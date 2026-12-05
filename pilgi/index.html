@@ -128,6 +128,7 @@ details>summary:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 .std{height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .std.on{background:var(--ink);color:var(--bg)}
 .star{color:#c98a00;font-weight:700;white-space:nowrap;margin-left:2px}
+.banner.done{background:var(--greenbg)}
 .banner{background:var(--penbg);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px}
 .subj{margin-top:16px}.srow{display:flex;justify-content:space-between;gap:8px;font-size:15px}.srow span{color:var(--mute);font-size:13px}
 .pbar{display:block;height:8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:4px}.pbar i{display:block;height:100%;background:var(--green)}.pbar i.lo{background:var(--pen)}
@@ -300,6 +301,7 @@ if (st.star === undefined) st.star = 0;
 Object.keys(st.ans).forEach(k => { if (st.ans[k] !== Q[k][3]) st.note[k] = st.note[k] || 'wrong'; if (!st.stat[k]) st.stat[k] = { n: 1, ok: st.ans[k] === Q[k][3] ? 1 : 0, last: st.ans[k] === Q[k][3] }; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 저장 불가 */ } };
 // 홈의 오답노트 바로가기(/pilgi/#note)
+if (location.hash === '#today') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오늘의 10'; st.i = 0; } history.replaceState(null, '', location.pathname); }
 if (location.hash === '#note') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오답노트'; st.i = 0; } history.replaceState(null, '', location.pathname); }
 const view = { retry: {} };
 
@@ -325,7 +327,22 @@ function weakList() {
   return allK().filter(k => wu.has(UOF[k]));
 }
 const starOk = k => !st.star || FREQ[k] === st.star;
+// 오늘의 10문제: 날짜마다 한 번 고정. 오답노트 최대 3개 + 안 푼 문제 + 나머지 순으로 섞어 고른다
+function today10() {
+  const d = window.KHDay ? KHDay.ymd(new Date()) : new Date().toDateString();
+  if (st.today && st.today.d === d && st.today.std === st.std) return st.today.ks;
+  let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const rnd = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const all = allK(), note = mix(all.filter(k => st.note[k])).slice(0, 3);
+  const fresh = mix(all.filter(k => !st.stat[k] && !note.includes(k)));
+  const rest = mix(all.filter(k => st.stat[k] && !note.includes(k)));
+  const ks = note.concat(fresh, rest).slice(0, 10);
+  st.today = { d, std: st.std, ks, ans: {} }; save();
+  return ks;
+}
 function list() {
+  if (st.tab === '오늘의 10') return today10();
   if (st.tab === '오답노트') return allK().filter(k => st.note[k]);
   if (st.tab === '약점 집중') return weakList();
   const n = parseInt(st.tab, 10);
@@ -363,11 +380,11 @@ const qMeta = k => `${SNO(Q[k][0])}과목 · ${esc(UOF[k])} ${stars(k)}`;
 function renderPractice() {
   $('tabs').hidden = false;
   const nNote = Object.keys(st.note).length, nWeak = weakList().length;
-  const tabs = ['전체', '1과목', '2과목', '3과목', '약점 집중', '오답노트'];
-  const useStar = !['약점 집중', '오답노트'].includes(st.tab);
+  const tabs = ['오늘의 10', '전체', '1과목', '2과목', '3과목', '약점 집중', '오답노트'];
+  const useStar = !['오늘의 10', '약점 집중', '오답노트'].includes(st.tab);
   $('stars').hidden = !useStar;
   if (useStar) { const base = allK().filter(k => st.tab === '전체' || SNO(Q[k][0]) === parseInt(st.tab, 10)); $('stars').innerHTML = [[0, '모든 빈도'], [3, '☆☆☆ 상'], [2, '☆☆ 중'], [1, '☆ 하']].map(([v, t]) => `<button class="sf ${st.star === v ? 'on' : ''}" data-s="${v}">${t} ${v ? base.filter(k => FREQ[k] === v).length : base.length}</button>`).join(''); }
-  $('tabs').innerHTML = tabs.map(t => `<button class="tab ${t === st.tab ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}${t === '오답노트' && nNote ? ` ${nNote}` : t === '약점 집중' && nWeak ? ` ${nWeak}` : ''}</button>`).join('');
+  $('tabs').innerHTML = tabs.map(t => `<button class="tab ${t === st.tab ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}${t === '오답노트' && nNote ? ` ${nNote}` : t === '약점 집중' && nWeak ? ` ${nWeak}` : t === '오늘의 10' ? ` ${(today10(), Object.keys(st.today.ans || {}).length)}/10` : ''}</button>`).join('');
   const L = list();
   if (st.i >= L.length) st.i = Math.max(0, L.length - 1);
   if (!L.length) {
@@ -375,9 +392,11 @@ function renderPractice() {
     $('bubs').innerHTML = ''; return;
   }
   const k = L[st.i], q = Q[k];
-  const isRetry = st.tab === '오답노트' || st.tab === '약점 집중';
-  const a = isRetry ? view.retry[k] : st.ans[k];
+  const isRetry = st.tab === '오답노트' || st.tab === '약점 집중', isToday = st.tab === '오늘의 10';
+  const tAns = isToday ? (st.today.ans = st.today.ans || {}) : null;
+  const a = isToday ? tAns[k] : isRetry ? view.retry[k] : st.ans[k];
   let h = '';
+  if (isToday) { const n = Object.keys(tAns).length, ok = L.filter(kk => tAns[kk] === Q[kk][3]).length; h += n >= L.length ? `<p class="banner done">오늘의 10문제 끝! <b>${ok} / ${L.length}</b> 맞혔어요. 틀린 문제는 오답노트에 담겼어요. 내일 새 10문제가 나와요.</p>` : st.i === 0 && n === 0 ? '<p class="banner done">하루 10문제씩. 오답노트 문제와 아직 안 푼 문제를 섞어 골랐어요.</p>' : ''; }
   if (st.tab === '약점 집중' && st.i === 0) h += `<p class="banner">정답률이 낮은 단원: <b>${weakUnits().map(x => esc(x.u)).join(', ')}</b></p>`;
   h += `<div class="qhead"><div class="qn">${qMeta(k)} · ${st.i + 1} / ${L.length}${st.tab === '오답노트' ? ` <span class="tag">${st.note[k] === 'wrong' ? '틀린 문제' : '모름 표시'}</span>` : ''}</div>${flagBtn(k)}</div><div class="q">${esc(q[1])}</div>`;
   h += optsHtml(q, a);
@@ -388,7 +407,7 @@ function renderPractice() {
   if (st.tab === '오답노트' && a === q[3]) h += `<div class="keep"><p>맞혔어요. 오답노트에서 뺄까요? 찍었거나 더 풀고 싶으면 그대로 두세요.</p><div class="nav"><button class="btn" id="unnote">빼기</button><button class="btn" id="next2">그대로 두고 다음 문제</button></div></div>`;
   $('card').innerHTML = h;
   $('sheetTitle').textContent = `답안지 · ${st.tab}`;
-  $('bubs').innerHTML = bubs(L, kk => { const v = isRetry ? view.retry[kk] : st.ans[kk]; return v === undefined ? '' : v === Q[kk][3] ? 'ok' : 'ng'; }, st.i);
+  $('bubs').innerHTML = bubs(L, kk => { const v = isToday ? tAns[kk] : isRetry ? view.retry[kk] : st.ans[kk]; return v === undefined ? '' : v === Q[kk][3] ? 'ok' : 'ng'; }, st.i);
 }
 
 function renderAnalysis() {
@@ -594,7 +613,7 @@ $('card').addEventListener('click', e => {
   const L = list(), k = L[st.i], isRetry = st.tab === '오답노트' || st.tab === '약점 집중';
   if (o && !o.disabled) {
     const j = +o.dataset.j;
-    if (isRetry) view.retry[k] = j; else st.ans[k] = j;
+    if (st.tab === '오늘의 10') { st.today.ans = st.today.ans || {}; st.today.ans[k] = j; st.ans[k] = j; } else if (isRetry) view.retry[k] = j; else st.ans[k] = j;
     record(k, j);
     if (j !== Q[k][3]) addNote(k, 'wrong');
     save(); render(); return;
@@ -603,7 +622,7 @@ $('card').addEventListener('click', e => {
   if (id === 'unnote') { delete st.note[k]; delete st.flag[k]; delete view.retry[k]; save(); render(); return; }
   if (id === 'next' || id === 'next2') { st.i = st.i < L.length - 1 ? st.i + 1 : 0; save(); render(); }
   if (id === 'prev') { st.i = Math.max(0, st.i - 1); save(); render(); }
-  if (id === 'redo') { delete st.ans[k]; save(); render(); }
+  if (id === 'redo') { if (st.tab === '오늘의 10' && st.today.ans) delete st.today.ans[k]; else delete st.ans[k]; save(); render(); }
 });
 $('card').addEventListener('change', e => { if (e.target.id === 'useLimit') { st.useLimit = e.target.checked; save(); } });
 $('bubs').addEventListener('click', e => {

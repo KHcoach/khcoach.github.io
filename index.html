@@ -145,9 +145,9 @@ h1 em{font-style:normal;color:var(--green)}
     $('tdT').textContent = `${i + 1}번 · ${PS[i].title}`;
     $('tdG').textContent = '바로 시작 →';
   } else if (pDone) {
-    $('today').href = '/pilgi/';
-    $('tdK').textContent = '이어서 풀기';
-    $('tdT').textContent = '필기 문제 계속 풀기';
+    $('today').href = '/pilgi/#today';
+    $('tdK').textContent = '필기';
+    $('tdT').textContent = '오늘의 10문제 풀기';
     $('tdG').textContent = '바로 시작 →';
   } else if (PS[0]) $('tdT').textContent = `1번 · ${PS[0].title}`;
 
