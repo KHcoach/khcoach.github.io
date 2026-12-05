@@ -7,6 +7,7 @@
 
 문제는 모두 새로 만든 연습 문제이며 기출 복원이 아닙니다. 출제빈도 ☆는 추정치입니다.
 푼 기록은 각자 브라우저에만 저장되고 서버로 보내지 않습니다.
+방문 수는 [GoatCounter](https://www.goatcounter.com)로 셉니다. 쿠키와 개인정보를 쓰지 않습니다.
 
 ## 개발
 서버 없이 정적 파일로 동작합니다. 테스트: `node tests/test-engine.js && node tests/test-problems.js`
