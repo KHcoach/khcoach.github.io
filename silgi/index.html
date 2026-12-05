@@ -175,6 +175,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 .keys button{border-radius:10px;border:0;background:var(--head)}
 .btn{border-radius:12px;font-family:inherit;font-weight:700}
 .btn.main{background:var(--btn);border-color:var(--btn);color:#fff}
+.ex .btn{width:100%;margin-top:10px}.btn.share{background:#fee500;border-color:#fee500;color:#191919}
 .coach,.weak{border:0;border-radius:20px;box-shadow:var(--shadow);padding:18px}
 .coach h3,.weak h3{font-weight:800;letter-spacing:-.02em}
 .q h2{font-weight:800;letter-spacing:-.03em}
@@ -248,6 +249,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 <script src="../help.js"></script>
 <script src="../walk.js"></script>
 <script src="../day.js"></script>
+<script src="../share.js"></script>
 <script src="../hamsu/map.js"></script>
 <script>
 {
@@ -362,6 +364,7 @@ function renderCoach() {
   if (view.shown || (view.diag && view.diag.ok) || (!view.diag && r.solved && !inNote(p))) {
     h += `<div class="ex"><b>모범 답안</b><div class="sol">${esc(p.solution)}</div>${richExplain(p, `<div class="exs"><b>왜 이렇게 쓰나요?</b><p>${esc(p.explain)}</p></div>`)}`;
     const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
+    if (view.diag && view.diag.ok && window.KHShare) h += `<button class="btn share" id="share">친구에게 공유하기</button>`;
     h += '</div>';
   }
   if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
@@ -724,7 +727,7 @@ $('hintBtn').addEventListener('click', () => {
   if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
   save(); renderCoach();
 });
-$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } });
+$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://khcoach.github.io/silgi/#p${st.cur + 1}`, 'silgi'); } });
 $('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b || b.dataset.f === st.flt) return; st.flt = b.dataset.f; save(); renderChips(); });
 $('chips').addEventListener('click', e => { const b = e.target.closest('.pc'); if (!b) return; const i = +b.dataset.i; if (i === st.cur) location.hash = 'p' + (i + 1); else openProblem(i); });
 $('prevP').addEventListener('click', () => { const l = navList(), k = l.indexOf(st.cur); if (k > 0) openProblem(l[k - 1], false, true); });
