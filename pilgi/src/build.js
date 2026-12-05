@@ -8,12 +8,13 @@ function hash(s) { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt
 const out = [];
 for (const f of files) {
   const sub = SUBJ[f.match(/s(\d)/)[1]];
-  for (const [unit, freq, q, opts, exp] of require(path.join(__dirname, f))) {
+  for (const [unit, freq, q, opts, exp, std] of require(path.join(__dirname, f))) {
+    if (std && !['26', '27'].includes(std)) throw new Error('기준 표시 오류: ' + q);
     if (opts.length !== 4 || new Set(opts).size !== 4) throw new Error('보기 4개가 아님/중복: ' + q);
     if (/[1-4]번(은|는|이|과|도)/.test(exp)) throw new Error('해설에 보기 번호: ' + q);
     let h = hash(q); const idx = [0, 1, 2, 3];
     for (let i = 3; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-    out.push([sub, q, idx.map(i => opts[i]), idx.indexOf(0), exp, unit, freq]);
+    out.push([sub, q, idx.map(i => opts[i]), idx.indexOf(0), exp, unit, freq].concat(std ? [std] : []));
   }
 }
 const dup = out.map(x => x[1]).filter((q, i, a) => a.indexOf(q) !== i);

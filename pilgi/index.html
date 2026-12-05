@@ -233,7 +233,9 @@ const ONLY26 = new Set([9, 14]); // 2027 기준에서 빠짐: 멀티미디어 �
 const stars = k => `<span class="star" title="출제빈도 추정">${'☆'.repeat(FREQ[k])} ${['', '하', '중', '상'][FREQ[k]]}</span>`;
 UNIT['매크로·VBA'] = [25]; UNIT['차트'] = [26]; delete UNIT['매크로·차트'];
 // 문제 은행(bank.js): 73번 뒤로 이어 붙인다. 번호가 기록의 열쇠라 순서를 바꾸지 않는다
-(window.KHBANK || []).forEach(b => { const k = Q.length; Q.push(b.slice(0, 5)); FREQ[k] = b[6]; (UNIT[b[5]] = UNIT[b[5]] || []).push(k); });
+(window.KHBANK || []).forEach(b => { const k = Q.length; Q.push(b.slice(0, 5)); FREQ[k] = b[6]; (UNIT[b[5]] = UNIT[b[5]] || []).push(k); if (b[7] === '26') ONLY26.add(k); if (b[7] === '27') ONLY27.add(k); });
+// 3과목 단원 세분화
+delete UNIT['액세스 개체·쿼리']; [[39, '테이블·관계'], [43, '테이블·관계'], [40, '폼·보고서'], [41, '폼·보고서'], [42, '쿼리'], [46, '쿼리']].forEach(([k, u]) => (UNIT[u] = UNIT[u] || []).unshift(k));
 const UOF = []; Object.entries(UNIT).forEach(([u, ks]) => ks.forEach(k => { UOF[k] = u; }));
 const KEY = 'khpilgi.v1';
 const $ = id => document.getElementById(id);
