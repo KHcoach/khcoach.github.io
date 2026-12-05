@@ -91,6 +91,8 @@
     COUNTIF: a => `${a[0]}에서 ${a[1]} 조건에 맞는 칸의 개수`,
     COUNTIFS: a => { const c = []; for (let i = 0; i + 1 < a.length; i += 2) c.push(`${a[i]}이(가) ${a[i + 1]}`); return `${c.join(' 그리고 ')}인 행의 개수`; },
     AVERAGEIF: a => `${a[0]}이(가) ${a[1]}인 행의 ${a[2]} 평균`,
+    SUMIF: a => `${a[0]}이(가) ${a[1]}인 행의 ${a[2]} 합계`,
+    SUMIFS: a => { const c = []; for (let i = 1; i + 1 < a.length; i += 2) c.push(`${a[i]}이(가) ${a[i + 1]}`); return `${c.join(' 그리고 ')}인 행의 ${a[0]} 합계`; },
     AVERAGEIFS: a => { const c = []; for (let i = 1; i + 1 < a.length; i += 2) c.push(`${a[i]}이(가) ${a[i + 1]}`); return `${c.join(' 그리고 ')}인 행의 ${a[0]} 평균`; },
     SUMPRODUCT: a => `${a.join(', ')}을(를) 같은 자리끼리 곱해서 모두 더함`,
     VLOOKUP: (a, n, v) => `${a[0]}을(를) ${a[1]}의 첫 열에서 ${v[3] === 0 || v[3] === false ? '정확히 같은 값으로' : '구간(근사값)으로'} 찾아, 그 행의 ${a[2]}번째 열 값을 가져옴`,

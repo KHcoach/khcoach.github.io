@@ -700,11 +700,74 @@
     'index-match2': 3, hlookup: 2, ifs: 2, 'dcounta-or': 2, 'or-array': 2, 'avgif-text': 2, 'rank-group': 2,
     'cf-high': 3, 'cf-and': 3, 'cf-avg': 3, 'cf-even': 2, 'cf-or': 3, 'cf-gap': 2,
     'af-and': 3, 'af-or': 3, 'af-sum': 2, 'af-avg': 3, 'af-maxmin': 2,
-    'wild-count': 2, workday: 1, eomonth: 2, 'mask-phone': 1
+    'wild-count': 2, workday: 1, eomonth: 2, 'mask-phone': 1,
+    'vlookup-pay': 3, 'vlookup-iferror': 3, 'sumif-unit': 3, 'sumifs-cross': 3
   };
   P.forEach(p => { p.freq = FREQ[p.id] || 2; });
   const RANK = { '기본': 0, '중급': 1, '심화': 2 };
   P.sort((a, b) => RANK[a.level] - RANK[b.level]);
+  // 새 문제는 정렬 뒤에 붙인다: 기존 문제 번호(#p12 같은 링크)가 바뀌지 않게
+  P.push(
+    {
+      id: 'vlookup-pay', level: '기본', title: '계급별 수당 찾기',
+      tags: ['VLOOKUP', '정확히 일치', '절대참조'], need: ['VLOOKUP'],
+      ask: '[A12:B14] 수당표에서 계급을 찾아 수당을 [F2:F9]에 표시하시오.',
+      data: sheet(['수당'], [['계급', '수당'], ['일병', 30000], ['상병', 45000], ['병장', 60000]]),
+      fmt: { 1: 'comma' }, tfmt: 'comma',
+      target: 'F2:F9',
+      solution: '=VLOOKUP(C2,$A$12:$B$14,2,FALSE)',
+      hints: [
+        '계급(C2)을 수당표의 첫 열에서 찾고, 같은 행의 2번째 열(수당)을 가져와요.',
+        '계급은 정확히 같은 값을 찾아야 하니 마지막 인수는 FALSE(또는 0)예요. 수당표는 $로 고정해요.',
+        '형태: =VLOOKUP(C2, $A$12:$B$14, 2, FALSE)'
+      ],
+      explain: 'VLOOKUP은 범위의 첫 열에서 값을 찾아 오른쪽 열의 값을 가져옵니다. 계급처럼 글자를 찾을 때는 FALSE(0)로 정확히 일치를 지정해야 하고, 아래로 채워도 수당표가 움직이지 않게 $A$12:$B$14로 고정합니다.'
+    },
+    {
+      id: 'vlookup-iferror', level: '중급', title: '수당표에 없는 계급은 "해당없음"',
+      tags: ['IFERROR', 'VLOOKUP', '오류 처리'], need: ['IFERROR', 'VLOOKUP'],
+      ask: '[A12:B13] 특별수당표에서 계급을 찾아 수당을 [F2:F9]에 표시하시오. 표에 없는 계급은 "해당없음"으로 표시하시오.',
+      data: sheet(['특별수당'], [['계급', '특별수당'], ['일병', 10000], ['상병', 20000]]),
+      fmt: { 1: 'comma' }, tfmt: 'comma',
+      target: 'F2:F9',
+      solution: '=IFERROR(VLOOKUP(C2,$A$12:$B$13,2,FALSE),"해당없음")',
+      hints: [
+        '병장은 표에 없어서 VLOOKUP이 #N/A 오류를 내요.',
+        'IFERROR(수식, 오류일 때 값)으로 VLOOKUP을 감싸면 오류 대신 다른 값을 보여줄 수 있어요.',
+        '형태: =IFERROR(VLOOKUP(C2,$A$12:$B$13,2,FALSE),"해당없음")'
+      ],
+      explain: 'VLOOKUP으로 정확히 일치하는 값을 찾지 못하면 #N/A 오류가 납니다. IFERROR로 감싸면 오류일 때만 "해당없음"을 표시하고, 찾았을 때는 그 값을 그대로 씁니다.'
+    },
+    {
+      id: 'sumif-unit', level: '기본', title: '소속별 실기 합계 (SUMIF)',
+      tags: ['SUMIF', '절대참조'], need: ['SUMIF'],
+      ask: '소속별 실기 점수 합계를 [B12:B14]에 표시하시오.',
+      data: sheet([], [['소속', '실기 합계']].concat(UNITS)),
+      target: 'B12:B14',
+      solution: '=SUMIF($B$2:$B$9,A12,$E$2:$E$9)',
+      hints: [
+        'SUMIF(조건 범위, 조건, 합계 범위)예요. 소속 열에서 A12와 같은 행의 실기 점수를 더해요.',
+        '조건 범위와 합계 범위는 아래로 채워도 움직이면 안 되니 $로 고정하고, 조건 A12는 그대로 둬요.',
+        '형태: =SUMIF($B$2:$B$9, A12, $E$2:$E$9)'
+      ],
+      explain: 'SUMIF는 조건 범위에서 조건에 맞는 행을 찾아 합계 범위의 값을 더합니다. 합계 범위가 맨 뒤에 온다는 점이 SUMIFS(맨 앞)와 다릅니다.'
+    },
+    {
+      id: 'sumifs-cross', level: '심화', title: '소속·계급별 실기 합계 (혼합참조)',
+      tags: ['SUMIFS', '혼합참조'], need: ['SUMIFS'],
+      ask: '소속과 계급이 모두 같은 사람의 실기 점수 합계를 [B12:D14]에 표시하시오. 하나의 수식으로 작성해 표 전체에 채우시오.',
+      data: sheet([], [['소속', '일병', '상병', '병장'], ['가부대'], ['나부대'], ['다부대']]),
+      target: 'B12:D14',
+      solution: '=SUMIFS($E$2:$E$9,$B$2:$B$9,$A12,$C$2:$C$9,B$11)',
+      hints: [
+        'SUMIFS(합계 범위, 조건 범위1, 조건1, 조건 범위2, 조건2)예요. 합계 범위가 맨 앞이에요.',
+        '소속(A열)은 오른쪽으로 채워도 A열에 머물러야 하니 $A12, 계급(11행)은 아래로 채워도 11행에 머물러야 하니 B$11이에요.',
+        '형태: =SUMIFS($E$2:$E$9, $B$2:$B$9, $A12, $C$2:$C$9, B$11)'
+      ],
+      explain: '표 전체를 한 수식으로 채우려면 혼합참조가 필요합니다. $A12는 열만 고정해서 오른쪽으로 가도 소속을 보고, B$11은 행만 고정해서 아래로 가도 계급을 봅니다. 다부대 병장은 없어서 0입니다.'
+    }
+  );
+  P.slice(-4).forEach(p => { p.freq = FREQ[p.id] || 2; });
   const api = { problems: P };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.KHProblems = api;

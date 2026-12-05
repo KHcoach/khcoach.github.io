@@ -93,9 +93,9 @@ h1 em{font-style:normal;color:var(--green)}
       <a class="today" id="today" href="/silgi/#p1"><small id="tdK">처음이라면 여기부터</small><b id="tdT">1번 · 환산 점수 구하기</b><span class="go" id="tdG">첫 문제 풀기 →</span><span class="cell" aria-hidden="true"></span></a>
     </section>
     <nav class="grid" aria-label="메뉴">
-      <a class="c" href="/silgi/"><div class="ic g1" aria-hidden="true">📊</div><b>실기 함수</b><small id="sM">45문제 · 바로 채점</small><div class="bar"><i id="sB" style="background:#12a150"></i></div></a>
+      <a class="c" href="/silgi/"><div class="ic g1" aria-hidden="true">📊</div><b>실기 함수</b><small id="sM">49문제 · 바로 채점</small><div class="bar"><i id="sB" style="background:#12a150"></i></div></a>
       <a class="c" href="/pilgi/"><div class="ic g2" aria-hidden="true">📝</div><b>필기 문제</b><small id="pM">400여 문항 · 모의고사</small><div class="bar"><i id="pB" style="background:#ff8a3d"></i></div></a>
-      <a class="c wide" href="/hamsu/"><div class="ic g3" aria-hidden="true">📖</div><div><b>함수 사전</b><small>VLOOKUP, COUNTIFS 등 25개 · 인쇄용 한 장 정리</small></div><span class="ar" aria-hidden="true">›</span></a>
+      <a class="c wide" href="/hamsu/"><div class="ic g3" aria-hidden="true">📖</div><div><b>함수 사전</b><small>VLOOKUP, SUMIFS 등 26개 · 인쇄용 한 장 정리</small></div><span class="ar" aria-hidden="true">›</span></a>
       <a class="c wide" id="noteL" href="/silgi/#note"><div class="ic g4" aria-hidden="true">🎯</div><div><b>오답노트</b><small id="nM">틀린 문제가 여기에 모여요</small></div><span class="ar" aria-hidden="true">›</span></a>
     </nav>
   </div>
@@ -122,6 +122,7 @@ h1 em{font-style:normal;color:var(--green)}
   const pDone = Object.keys(p.stat || {}).length;
   const used = Object.keys(rec).length > 0 || pDone > 0;
 
+  $('sM').textContent = `${N}문제 · 바로 채점`;
   if (solved) { $('sM').textContent = `${N}문제 중 ${solved}개 해결`; $('sB').style.width = Math.round(solved / N * 100) + '%'; }
   if (pDone) { $('pM').textContent = `${pDone}문항 풀어 봄`; $('pB').style.width = Math.min(100, Math.round(pDone / 400 * 100)) + '%'; }
   if (sNote.length || pNote.length) {
