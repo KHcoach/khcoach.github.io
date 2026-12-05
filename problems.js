@@ -702,7 +702,8 @@
     'af-and': 3, 'af-or': 3, 'af-sum': 2, 'af-avg': 3, 'af-maxmin': 2,
     'wild-count': 2, workday: 1, eomonth: 2, 'mask-phone': 1,
     'vlookup-pay': 3, 'vlookup-iferror': 3, 'sumif-unit': 3, 'sumifs-cross': 3,
-    'countifs-cross': 3, 'index-2d': 3, 'avg-if-rank': 2
+    'countifs-cross': 3, 'index-2d': 3, 'avg-if-rank': 2,
+    'text-day': 2, 'date-discharge': 2, 'count-if-array': 3
   };
   P.forEach(p => { p.freq = FREQ[p.id] || 2; });
   const RANK = { '기본': 0, '중급': 1, '심화': 2 };
@@ -811,6 +812,67 @@
         '형태: =ROUND(AVERAGE(IF($C$2:$C$9=A12,$D$2:$D$9)),1)  (시험에서는 Ctrl+Shift+Enter)'
       ],
       explain: '배열 수식에서 IF는 조건에 맞는 값만 남깁니다. AVERAGEIF로도 같은 결과가 나오지만, 문제에서 AVERAGE와 IF를 쓰라고 하면 이 형태로 써야 합니다. 시험에서는 Ctrl+Shift+Enter로 입력해야 중괄호 { }가 붙습니다.'
+    }
+  );
+  P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'text-day', level: '기본', title: '입대일의 요일 (TEXT)',
+      tags: ['TEXT', '날짜 서식'], need: ['TEXT'],
+      ask: '입대일의 요일을 [C2:C6]에 "월요일"처럼 표시하시오.',
+      data: [
+        ['성명', '입대일', '입대 요일'],
+        ['김도윤', D('2026-03-02')],
+        ['이서준', D('2026-05-14')],
+        ['박지호', D('2026-07-21')],
+        ['최민재', D('2026-09-05')],
+        ['정우진', D('2026-11-30')]
+      ],
+      fmt: { 1: 'date' },
+      target: 'C2:C6',
+      solution: '=TEXT(B2,"aaaa")',
+      hints: [
+        'TEXT(값, "표시 형식")은 날짜를 원하는 모양의 글자로 바꿔요.',
+        '요일을 "월요일"처럼 쓰는 형식은 "aaaa", "월"처럼 한 글자는 "aaa"예요.',
+        '형태: =TEXT(B2,"aaaa")'
+      ],
+      explain: 'TEXT 함수의 표시 형식 "aaaa"는 요일 전체(월요일), "aaa"는 한 글자(월)입니다. WEEKDAY와 CHOOSE를 써도 되지만, 요일 이름만 필요하면 TEXT가 가장 짧습니다.'
+    },
+    {
+      id: 'date-discharge', level: '중급', title: '18개월 뒤 전역 예정일 (DATE)',
+      tags: ['DATE', 'YEAR', 'MONTH', 'DAY', '날짜 계산'], need: ['DATE', 'YEAR', 'MONTH', 'DAY'],
+      ask: '입대일로부터 18개월 뒤 같은 날을 전역 예정일로 [C2:C6]에 표시하시오. DATE, YEAR, MONTH, DAY 함수를 이용하시오.',
+      data: [
+        ['성명', '입대일', '전역 예정일'],
+        ['김도윤', D('2026-03-02')],
+        ['이서준', D('2026-05-14')],
+        ['박지호', D('2026-07-21')],
+        ['최민재', D('2026-09-05')],
+        ['정우진', D('2026-11-30')]
+      ],
+      fmt: { 1: 'date' }, tfmt: 'date',
+      target: 'C2:C6',
+      solution: '=DATE(YEAR(B2),MONTH(B2)+18,DAY(B2))',
+      hints: [
+        'YEAR, MONTH, DAY로 입대일의 연·월·일을 꺼내요.',
+        '월에 18을 더해 DATE에 다시 넣어요. 12를 넘으면 다음 해로 알아서 넘어가요.',
+        '형태: =DATE(YEAR(B2), MONTH(B2)+18, DAY(B2))'
+      ],
+      explain: 'DATE는 월이 12를 넘으면 연도를 올려 계산합니다. 2026년 3월 + 18개월은 3+18=21월이라 2027년 9월이 됩니다. EDATE(B2,18)로도 같은 결과가 나오지만 문제에서 함수를 정해 주면 그대로 써야 합니다.'
+    },
+    {
+      id: 'count-if-array', level: '심화', title: '소속별 실기 70점 이상 인원 (배열 수식)',
+      tags: ['배열 수식', 'COUNT', 'IF', '조건 곱하기'], need: ['COUNT', 'IF'],
+      ask: '소속별로 실기 점수가 70 이상인 인원수를 [B12:B14]에 표시하시오. COUNT와 IF를 이용한 배열 수식으로 작성하시오.',
+      data: sheet([], [['소속', '70점 이상']].concat(UNITS)),
+      target: 'B12:B14',
+      solution: '=COUNT(IF(($B$2:$B$9=A12)*($E$2:$E$9>=70),1))',
+      hints: [
+        '두 조건을 모두 만족해야 하니 (조건1)*(조건2)로 곱해요. 둘 다 참인 행만 1이 돼요.',
+        'IF(곱한 결과, 1)은 맞는 행에만 1을 남기고, COUNT가 숫자 개수를 세요.',
+        '형태: =COUNT(IF(($B$2:$B$9=A12)*($E$2:$E$9>=70),1))  (시험에서는 Ctrl+Shift+Enter)'
+      ],
+      explain: '배열 수식에서 조건 "그리고"는 곱하기(*), "또는"은 더하기(+)로 씁니다. IF가 조건에 맞지 않는 행을 FALSE로 만들면 COUNT는 숫자 1만 셉니다. 가부대는 88·70, 나부대는 82·74, 다부대는 91이 해당합니다.'
     }
   );
   P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
