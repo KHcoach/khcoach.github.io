@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://khcoach.github.io/sitemap.xml
