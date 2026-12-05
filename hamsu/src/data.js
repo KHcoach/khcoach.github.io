@@ -530,5 +530,87 @@ module.exports = [
   ],
   tips: ['조건부 서식'],
   related: ['round', 'if']
+},
+{
+  slug: 'text', fns: ['TEXT'], name: 'TEXT', cat: '텍스트',
+  lead: '숫자나 날짜를 원하는 모양의 글자로 바꾸는 함수예요. 요일, 천 단위 쉼표, "12월 05일" 같은 표시를 만들 때 써요.',
+  syntax: '=TEXT(값, "표시 형식")',
+  args: [
+    ['값', '숫자나 날짜, 또는 그 셀이에요.'],
+    ['표시 형식', '따옴표 안에 써요. yyyy 연도, mm 월, dd 일, aaa 요일(월), aaaa 요일(월요일), #,##0 천 단위 쉼표, 0.0 소수 한 자리.']
+  ],
+  ex: [
+    { cap: '날짜를 여러 모양으로', fmt: { 0: 'date' }, data: [['날짜', '요일', '월·일', '연-월'], ['2026-12-05']],
+      rows: [['B2', '=TEXT(A2,"aaa")', '요일 한 글자예요. "aaaa"면 "토요일"이에요.'], ['C2', '=TEXT(A2,"mm월 dd일")', '형식 안의 글자(월, 일)는 그대로 나와요.'], ['D2', '=TEXT(A2,"yyyy-mm")', '연도와 월만 꺼내요.']] },
+    { cap: '숫자 모양 바꾸기', data: [['금액', '쉼표', '쉼표+원'], [1234500]],
+      rows: [['B2', '=TEXT(A2,"#,##0")', '천 단위마다 쉼표를 찍어요.'], ['C2', '=TEXT(A2,"#,##0")&"원"', '&로 단위를 붙여요.']] }
+  ],
+  mistakes: [
+    'TEXT의 결과는 글자예요. 오른쪽 정렬이 아니라 왼쪽 정렬로 보이고, 그 결과로 다시 계산하면 안 돼요.',
+    '표시 형식을 따옴표로 감싸지 않으면 오류가 나요.',
+    '요일은 aaa(토)·aaaa(토요일)로 써요. ddd·dddd는 영어 요일(Sat·Saturday)이 나와요.'
+  ],
+  tips: ['날짜 계산'],
+  related: ['weekday', 'left-mid-right', 'date-parts']
+},
+{
+  slug: 'date-parts', fns: ['DATE', 'YEAR', 'MONTH', 'DAY'], name: 'DATE · YEAR · MONTH · DAY', cat: '날짜',
+  lead: 'YEAR·MONTH·DAY는 날짜에서 연·월·일 숫자를 꺼내고, DATE는 연·월·일 세 숫자로 날짜를 만드는 함수예요.',
+  syntax: '=DATE(년, 월, 일)   =YEAR(날짜)   =MONTH(날짜)   =DAY(날짜)',
+  args: [
+    ['년, 월, 일', 'DATE에 넣는 세 숫자예요. 월에 13을 넣으면 다음 해 1월로 넘어가요.'],
+    ['날짜', 'YEAR·MONTH·DAY에 넣는 날짜(셀)예요.']
+  ],
+  ex: [
+    { cap: '날짜에서 꺼내기', fmt: { 0: 'date' }, data: [['날짜', '연', '월', '일'], ['2026-12-05']],
+      rows: [['B2', '=YEAR(A2)', '연도 숫자예요.'], ['C2', '=MONTH(A2)', '월 숫자예요.'], ['D2', '=DAY(A2)', '일 숫자예요.']] },
+    { cap: '날짜 만들기', fmt: { 0: 'date' }, data: [['날짜', '다음 달 1일', '같은 해 3월 1일'], ['2026-12-05']],
+      rows: [['B2', '=DATE(YEAR(A2),MONTH(A2)+1,1)', '12+1=13월은 다음 해 1월로 넘어가요.', 'date'], ['C2', '=DATE(YEAR(A2),3,1)', '연도만 꺼내 쓰고 월·일은 직접 넣어요.', 'date']] }
+  ],
+  mistakes: [
+    '"2026-12-05"처럼 글자로 된 날짜는 DATE가 아니라 DATEVALUE나 MID로 나눠서 DATE에 넣어요. 실기에서는 MID로 자르고 DATE로 합치는 문제가 자주 나와요.',
+    'YEAR(A2)-1990처럼 날짜끼리가 아닌 숫자 계산은 연도만 꺼낸 뒤에 해요.'
+  ],
+  tips: ['날짜 계산'],
+  related: ['eomonth', 'weekday', 'left-mid-right']
+},
+{
+  slug: 'count-counta', fns: ['COUNT', 'COUNTA', 'COUNTBLANK'], name: 'COUNT · COUNTA · COUNTBLANK', cat: '통계·집계',
+  lead: 'COUNT는 숫자가 든 셀, COUNTA는 비어 있지 않은 셀, COUNTBLANK는 빈 셀의 개수를 세요.',
+  syntax: '=COUNT(범위)   =COUNTA(범위)   =COUNTBLANK(범위)',
+  args: [
+    ['범위', '셀 개수를 셀 범위예요.']
+  ],
+  ex: [
+    { cap: '응시 현황', data: [['성명', '점수', '', '숫자 칸', '입력된 칸', '빈 칸'], ['김도윤', 78], ['이서준', '결시'], ['박지호', 92], ['최민재']],
+      rows: [['D2', '=COUNT(B2:B5)', '숫자인 78, 92만 세요. "결시"는 글자라 빠져요.'], ['E2', '=COUNTA(B2:B5)', '비어 있지 않은 칸은 모두 세요. "결시"도 들어가요.'], ['F2', '=COUNTBLANK(B2:B5)', '최민재 칸 하나만 비어 있어요.']] }
+  ],
+  mistakes: [
+    '응시자 수처럼 "점수가 있는 사람"은 COUNT, "무언가 적힌 칸"은 COUNTA예요. 문제의 표현을 잘 봐요.',
+    '조건이 붙으면 COUNTIF·COUNTIFS로 넘어가요.'
+  ],
+  tips: [],
+  related: ['countifs', 'database']
+},
+{
+  slug: 'int-trunc-abs', fns: ['INT', 'TRUNC', 'ABS'], name: 'INT · TRUNC · ABS', cat: '수학',
+  lead: 'INT는 소수점 아래를 버려 작은 쪽 정수로, TRUNC는 지정한 자리 아래를 그냥 잘라내요. ABS는 부호를 떼어 절댓값을 구해요.',
+  syntax: '=INT(수)   =TRUNC(수, [자릿수])   =ABS(수)',
+  args: [
+    ['수', '정리할 숫자예요.'],
+    ['자릿수', 'TRUNC에서 남길 소수 자리예요. 생략하면 0(정수)이에요.']
+  ],
+  ex: [
+    { cap: '양수와 음수', data: [['값', 'INT', 'TRUNC', 'TRUNC 1자리', 'ABS'], [-3.75]],
+      rows: [['B2', '=INT(A2)', '작은 쪽 정수라 -4예요.'], ['C2', '=TRUNC(A2)', '그냥 잘라내서 -3이에요.'], ['D2', '=TRUNC(A2,1)', '소수 첫째 자리까지만 남겨요.'], ['E2', '=ABS(A2)', '부호를 떼요.']] },
+    { cap: '두 점수의 차이', data: [['필기', '실기', '차이'], [78, 65]],
+      rows: [['C2', '=ABS(A2-B2)', '어느 쪽이 크든 차이는 양수로 나와요.']] }
+  ],
+  mistakes: [
+    '양수에서는 INT와 TRUNC가 같지만 음수에서는 달라요. INT(-3.75)는 -4, TRUNC(-3.75)는 -3이에요.',
+    '반올림이 필요하면 ROUND를 써요. INT·TRUNC는 버리기만 해요.'
+  ],
+  tips: [],
+  related: ['round', 'mod']
 }
 ];

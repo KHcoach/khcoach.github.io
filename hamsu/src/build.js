@@ -30,7 +30,7 @@ function evalExample(ex, slug) {
     const res = K.evaluate(K.parse(f), data, { row: p.r, col: p.c, dr: 0, dc: 0 });
     if (K.isErr(res.value)) throw new Error(`${slug}: ${at} ${f} → ${res.value.code}`);
     if (res.unknownFns.length || res.unknownNames.length) throw new Error(`${slug}: ${f} unknown ${res.unknownFns} ${res.unknownNames}`);
-    return { at, p, f, note, show: K.display(res.value, rf) };
+    return { at, p, f, note, show: K.display(res.value, rf), num: typeof res.value === 'number' };
   });
   return { data, fmt, out };
 }
@@ -47,7 +47,7 @@ function sheetHTML(ex) {
     h += `<tr${r === 0 ? ' class="hd"' : ''}><th>${r + 1}</th>`;
     for (let c = 0; c < nC; c++) {
       const o = res[r + ',' + c];
-      if (o) { h += `<td class="res${/^-?[\d,.]+$/.test(o.show) ? ' n' : ''}">${esc(o.show)}</td>`; continue; }
+      if (o) { h += `<td class="res${o.num ? ' n' : ''}">${esc(o.show)}</td>`; continue; }
       const v = data[r] ? data[r][c] : undefined;
       const txt = v === undefined || v === null ? '' : K.display(v, fmt[c] || (Number.isInteger(v) && Math.abs(v) >= 1000 ? 'comma' : undefined));
       h += `<td${typeof v === 'number' ? ' class="n"' : ''}>${esc(txt)}</td>`;
