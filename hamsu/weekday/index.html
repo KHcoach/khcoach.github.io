@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="날짜의 요일을 번호로 돌려주는 함수예요. CHOOSE와 함께 써서 요일 이름을 만들거나, 주말인지 판별해요. 형식, 예제, 자주 틀리는 실수와 연습 문제.">
+<link rel="canonical" href="https://khcoach.github.io/hamsu/weekday/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="컴활 1급 코치">
+<meta property="og:title" content="WEEKDAY 함수 사용법 · 컴활 1급 실기 | 컴활 1급 코치">
+<meta property="og:description" content="날짜의 요일을 번호로 돌려주는 함수예요. CHOOSE와 함께 써서 요일 이름을 만들거나, 주말인지 판별해요. 형식, 예제, 자주 틀리는 실수와 연습 문제.">
+<meta property="og:url" content="https://khcoach.github.io/hamsu/weekday/">
+<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<title>WEEKDAY 함수 사용법 · 컴활 1급 실기 | 컴활 1급 코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR white ground, Excel green band and results, red pen for common mistakes
+   TYPE IBM Plex Sans KR for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e3ece6);--mute:light-dark(#56665d,#9fb2a7);--green:light-dark(#107c41,#45c486);--greenbg:light-dark(#e6f3ec,#163526);--pen:light-dark(#cc2e1c,#ff7a66);--penbg:light-dark(#fdecea,#3a1b17);--line:light-dark(#d5ded8,#2b3b32);--head:light-dark(#f1f5f2,#16211b);--soft:light-dark(#f7faf8,#121b16);--card:light-dark(#ffffff,#121b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{background:#107c41;color:#fff;padding:12px max(5vw,16px) 26px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:#fff;font-weight:600;text-decoration:none}.crumb span{opacity:.7}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:10px 0 10px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;opacity:.95;max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--head);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:12px 14px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args th{white-space:nowrap;color:var(--green);font-weight:700;width:1%}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;background:var(--card)}
+.ex h3{margin:0 0 10px;font-size:17px}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:8px 10px;border-radius:8px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{border-left:3px solid var(--pen);padding:4px 0 4px 12px}
+.tip{background:var(--greenbg);border-radius:10px;padding:12px 14px;margin-top:10px}
+.tip b{color:var(--green)}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);min-height:56px;background:var(--card)}
+.go a:hover{border-color:var(--green)}
+.go .no{flex:none;width:32px;height:32px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{border:1.5px solid var(--green);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;background:#107c41;color:#fff;border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta p{margin:0;font-size:17px;font-weight:600}
+.cta a{background:#fff;color:#107c41;border-radius:10px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
+.list a:hover{border-color:var(--green)}
+.list b{display:block;font-size:17px;color:var(--green)}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media(max-width:600px){.args th{white-space:normal;width:6.5em}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://khcoach.github.io/"},{"@type":"ListItem","position":2,"name":"함수 사전","item":"https://khcoach.github.io/hamsu/"},{"@type":"ListItem","position":3,"name":"WEEKDAY","item":"https://khcoach.github.io/hamsu/weekday/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/hamsu/">함수 사전</a><span aria-hidden="true">›</span><span>WEEKDAY</span></nav>
+  <h1>WEEKDAY 함수</h1>
+  <p>날짜의 요일을 번호로 돌려주는 함수예요. CHOOSE와 함께 써서 요일 이름을 만들거나, 주말인지 판별해요.</p>
+</div></header>
+<main>
+<h2>형식</h2><div class="syn">=WEEKDAY(날짜, [유형])</div><table class="args"><tbody><tr><th>날짜</th><td>요일을 알고 싶은 날짜예요.</td></tr><tr><th>유형</th><td>1(생략)은 일요일=1 … 토요일=7, 2는 월요일=1 … 일요일=7이에요.</td></tr></tbody></table><h2>예제</h2><div class="ex"><h3>2026-12-05(토요일)</h3><div class="sheet"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr class="hd"><th>1</th><td>날짜</td><td>유형 1</td><td>유형 2</td><td>주말?</td></tr><tr><th>2</th><td class="n">2026-12-05</td><td class="res n">7</td><td class="res n">6</td><td class="res">주말</td></tr></tbody></table></div><ol class="fl"><li><span class="fx"><b>B2</b>=WEEKDAY(A2) <span class="to">→ 7</span></span><small>일요일이 1이라 토요일은 7이에요.</small></li><li><span class="fx"><b>C2</b>=WEEKDAY(A2,2) <span class="to">→ 6</span></span><small>월요일이 1이라 토요일은 6이에요.</small></li><li><span class="fx"><b>D2</b>=IF(WEEKDAY(A2,2)&gt;=6,&quot;주말&quot;,&quot;평일&quot;) <span class="to">→ 주말</span></span><small>유형 2에서 6, 7이 토·일이에요.</small></li></ol></div><h2>자주 틀리는 실수</h2><ul class="mis"><li>유형을 생략하면 일요일이 1이에요. 문제에서 월요일을 1로 하라고 하면 유형 2를 써요.</li><li>요일 이름이 필요하면 CHOOSE(WEEKDAY(날짜), &quot;일&quot;, &quot;월&quot;, …)처럼 써요.</li></ul><h2>시험 팁</h2><div class="tip"><b>날짜 계산</b> 날짜는 1900-01-01부터 센 숫자예요. 그래서 날짜끼리 빼면 일수가 나오고, 숫자를 더하면 며칠 뒤가 돼요.</div><h2>이 함수로 연습하기</h2><div class="go"><a href="/silgi/#p15"><span class="no">15</span><span>휴가 복귀 요일<small>WEEKDAY · CHOOSE</small></span></a></div><h2>함께 보면 좋은 함수</h2><div class="rel"><a href="/hamsu/choose/">CHOOSE</a><a href="/hamsu/workday/">WORKDAY</a></div>
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -87,6 +87,7 @@ body[data-v=weak] .top,body[data-v=weak] #vList,body[data-v=weak] #vSolve,body[d
 .q p{margin:0 0 8px}
 .need{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);align-items:center}
 .need b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink);background:var(--head);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.need a{text-decoration:none}.need a b{color:var(--green);border-color:var(--green);border-style:dashed}.need a:hover b{background:var(--greenbg)}.need .nh{font-size:12px}
 .sheet{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
 .g th,.g td{border:1px solid var(--line);height:34px;padding:0 8px;white-space:nowrap}
@@ -233,6 +234,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 <script src="../problems.js"></script>
 <script src="../help.js"></script>
 <script src="../walk.js"></script>
+<script src="../hamsu/map.js"></script>
 <script>
 {
 const K = window.KHEngine, PS = window.KHProblems.problems;
@@ -240,6 +242,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const code = s => '<code>' + esc(s) + '</code>';
 const KEY = 'khcoach.v1';
+const HAMSU = window.KHHamsu || {};
 
 function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
 let st = Object.assign({ cur: 0, rec: {}, drafts: {}, exam: '' }, load());
@@ -282,7 +285,7 @@ function renderChips() {
 function renderQ() {
   const p = prob();
   $('q').innerHTML = `<div class="lv">${st.cur + 1}번 · ${esc(p.level)} <span class="star" title="출제빈도 추정">${'☆'.repeat(p.freq)} ${['', '하', '중', '상'][p.freq]}</span></div><h2>${esc(p.title)}</h2><p>${esc(p.ask)}</p>
-    <div class="need">사용 함수 ${p.need.map(n => `<b>${esc(n)}</b>`).join('')}</div>`;
+    <div class="need">사용 함수 ${p.need.map(n => HAMSU[n] ? `<a href="/hamsu/${HAMSU[n]}/" title="${esc(n)} 설명 보기"><b>${esc(n)}</b></a>` : `<b>${esc(n)}</b>`).join('')}${p.need.some(n => HAMSU[n]) ? '<span class="nh">이름을 누르면 설명</span>' : ''}</div>`;
   const t = parseRange(p.target);
   $('at').textContent = p.kind === 'cf' ? p.target + ' 규칙' : p.kind === 'af' ? 'G2 조건' : K.toA1(t.r1, t.c1) + (p.target.includes(':') ? '부터' : '');
   $('legend').hidden = !rowKind(p);

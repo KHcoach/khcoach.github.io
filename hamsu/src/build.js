@@ -1,0 +1,221 @@
+/* 함수 사전 만들기: node hamsu/src/build.js
+   - hamsu/<slug>/index.html (함수별 페이지), hamsu/index.html (목록)
+   - hamsu/map.js (실기 연습장에서 함수 이름 → 사전 링크)
+   - sitemap.xml (전체 다시 씀)
+   예제 결과는 engine.js로 계산한다. 오류 값이 나오면 빌드를 멈춘다. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const K = require(path.join(ROOT, 'engine.js'));
+global.window = global.window || {};
+require(path.join(ROOT, 'problems.js'));
+const HELP = require(path.join(ROOT, 'help.js'));
+const PS = global.window.KHProblems.problems;
+const G = require('./data.js');
+const SITE = 'https://khcoach.github.io';
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const bySlug = Object.fromEntries(G.map(g => [g.slug, g]));
+const CATS = ['찾기·참조', '논리', '통계·집계', '수학', '텍스트', '날짜', '재무', '데이터베이스'];
+
+function cellPos(a1) { const m = /^([A-Z]+)(\d+)$/.exec(a1); return { r: +m[2] - 1, c: K.colToNum(m[1]) }; }
+
+function evalExample(ex, slug) {
+  const fmt = ex.fmt || {};
+  const data = ex.data.map(row => row.map((v, c) => fmt[c] === 'date' && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? K.D(v) : v));
+  const out = ex.rows.map(([at, f, note, rf]) => {
+    const p = cellPos(at);
+    const res = K.evaluate(K.parse(f), data, { row: p.r, col: p.c, dr: 0, dc: 0 });
+    if (K.isErr(res.value)) throw new Error(`${slug}: ${at} ${f} → ${res.value.code}`);
+    if (res.unknownFns.length || res.unknownNames.length) throw new Error(`${slug}: ${f} unknown ${res.unknownFns} ${res.unknownNames}`);
+    return { at, p, f, note, show: K.display(res.value, rf) };
+  });
+  return { data, fmt, out };
+}
+
+function sheetHTML(ex) {
+  const { data, fmt, out } = ex;
+  const nC = Math.max(...data.map(r => r.length), ...out.map(o => o.p.c + 1));
+  const nR = Math.max(data.length, ...out.map(o => o.p.r + 1));
+  const res = {}; out.forEach(o => { res[o.p.r + ',' + o.p.c] = o; });
+  let h = '<div class="sheet"><table><thead><tr><th></th>';
+  for (let c = 0; c < nC; c++) h += `<th>${K.numToCol(c)}</th>`;
+  h += '</tr></thead><tbody>';
+  for (let r = 0; r < nR; r++) {
+    h += `<tr${r === 0 ? ' class="hd"' : ''}><th>${r + 1}</th>`;
+    for (let c = 0; c < nC; c++) {
+      const o = res[r + ',' + c];
+      if (o) { h += `<td class="res${/^-?[\d,.]+$/.test(o.show) ? ' n' : ''}">${esc(o.show)}</td>`; continue; }
+      const v = data[r] ? data[r][c] : undefined;
+      const txt = v === undefined || v === null ? '' : K.display(v, fmt[c] || (Number.isInteger(v) && Math.abs(v) >= 1000 ? 'comma' : undefined));
+      h += `<td${typeof v === 'number' ? ' class="n"' : ''}>${esc(txt)}</td>`;
+    }
+    h += '</tr>';
+  }
+  return h + '</tbody></table></div>';
+}
+
+function practiceFor(g) {
+  return PS.map((p, i) => ({ p, i })).filter(({ p }) => p.need.some(n => g.fns.includes(n)));
+}
+
+const CSS = `:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e3ece6);--mute:light-dark(#56665d,#9fb2a7);--green:light-dark(#107c41,#45c486);--greenbg:light-dark(#e6f3ec,#163526);--pen:light-dark(#cc2e1c,#ff7a66);--penbg:light-dark(#fdecea,#3a1b17);--line:light-dark(#d5ded8,#2b3b32);--head:light-dark(#f1f5f2,#16211b);--soft:light-dark(#f7faf8,#121b16);--card:light-dark(#ffffff,#121b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{background:#107c41;color:#fff;padding:12px max(5vw,16px) 26px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:#fff;font-weight:600;text-decoration:none}.crumb span{opacity:.7}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:10px 0 10px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;opacity:.95;max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--head);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:12px 14px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args th{white-space:nowrap;color:var(--green);font-weight:700;width:1%}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;background:var(--card)}
+.ex h3{margin:0 0 10px;font-size:17px}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:8px 10px;border-radius:8px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{border-left:3px solid var(--pen);padding:4px 0 4px 12px}
+.tip{background:var(--greenbg);border-radius:10px;padding:12px 14px;margin-top:10px}
+.tip b{color:var(--green)}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);min-height:56px;background:var(--card)}
+.go a:hover{border-color:var(--green)}
+.go .no{flex:none;width:32px;height:32px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{border:1.5px solid var(--green);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;background:#107c41;color:#fff;border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta p{margin:0;font-size:17px;font-weight:600}
+.cta a{background:#fff;color:#107c41;border-radius:10px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
+.list a:hover{border-color:var(--green)}
+.list b{display:block;font-size:17px;color:var(--green)}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media(max-width:600px){.args th{white-space:normal;width:6.5em}}`;
+
+function shell({ title, desc, url, h1, lead, crumbs, body, ld }) {
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="컴활 1급 코치">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<title>${esc(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR white ground, Excel green band and results, red pen for common mistakes
+   TYPE IBM Plex Sans KR for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+${CSS}
+</style>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치">${crumbs}</nav>
+  <h1>${esc(h1)}</h1>
+  <p>${esc(lead)}</p>
+</div></header>
+<main>
+${body}
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+`;
+}
+
+function crumb(...items) {
+  return items.map(([t, href]) => href ? `<a href="${href}">${esc(t)}</a>` : `<span>${esc(t)}</span>`).join('<span aria-hidden="true">›</span>');
+}
+
+function page(g) {
+  const url = `${SITE}/hamsu/${g.slug}/`;
+  const title = `${g.name} 함수 사용법 · 컴활 1급 실기 | 컴활 1급 코치`;
+  const exs = g.ex.map(ex => ({ cap: ex.cap, ...evalExample(ex, g.slug) }));
+  let b = `<h2>형식</h2><div class="syn">${esc(g.syntax)}</div>`;
+  b += '<table class="args"><tbody>' + g.args.map(([a, d]) => `<tr><th>${esc(a)}</th><td>${esc(d)}</td></tr>`).join('') + '</tbody></table>';
+  b += '<h2>예제</h2>' + exs.map(ex => `<div class="ex"><h3>${esc(ex.cap)}</h3>${sheetHTML(ex)}<ol class="fl">` +
+    ex.out.map(o => `<li><span class="fx"><b>${esc(o.at)}</b>${esc(o.f)} <span class="to">→ ${esc(o.show === '' ? '(빈칸)' : o.show)}</span></span><small>${esc(o.note)}</small></li>`).join('') + '</ol></div>').join('');
+  b += '<h2>자주 틀리는 실수</h2><ul class="mis">' + g.mistakes.map(m => `<li>${esc(m)}</li>`).join('') + '</ul>';
+  const tips = g.tips.filter(t => HELP.TIP[t]);
+  if (tips.length) b += '<h2>시험 팁</h2>' + tips.map(t => `<div class="tip"><b>${esc(t)}</b> ${esc(HELP.TIP[t])}</div>`).join('');
+  const pr = practiceFor(g);
+  if (pr.length) b += `<h2>이 함수로 연습하기</h2><div class="go">` + pr.map(({ p, i }) => `<a href="/silgi/#p${i + 1}"><span class="no">${i + 1}</span><span>${esc(p.title)}<small>${esc(p.need.join(' · '))}</small></span></a>`).join('') + '</div>';
+  const rel = g.related.map(s => bySlug[s]).filter(Boolean);
+  if (rel.length) b += '<h2>함께 보면 좋은 함수</h2><div class="rel">' + rel.map(r => `<a href="/hamsu/${r.slug}/">${esc(r.name)}</a>`).join('') + '</div>';
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: '함수 사전', item: SITE + '/hamsu/' },
+    { '@type': 'ListItem', position: 3, name: g.name, item: url }] };
+  return shell({ title, desc: `${g.lead} 형식, 예제, 자주 틀리는 실수와 연습 문제.`, url, h1: `${g.name} 함수`, lead: g.lead,
+    crumbs: crumb(['홈', '/'], ['함수 사전', '/hamsu/'], [g.name]), body: b, ld });
+}
+
+function indexPage() {
+  const url = `${SITE}/hamsu/`;
+  let b = '';
+  for (const c of CATS) {
+    const gs = G.filter(g => g.cat === c); if (!gs.length) continue;
+    b += `<section class="cat"><h2>${esc(c)}</h2><div class="list">` + gs.map(g => `<a href="/hamsu/${g.slug}/"><b>${esc(g.name)}</b><small>${esc(g.lead.split('. ')[0].replace(/\.$/, ''))}.</small></a>`).join('') + '</div></section>';
+  }
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 사전', item: url }] };
+  return shell({ title: '컴활 1급 실기 함수 사전 · 형식과 예제, 자주 틀리는 실수 | 컴활 1급 코치',
+    desc: `컴활 1급 실기 계산작업에 나오는 함수 ${G.length}개를 정리했어요. 함수마다 형식, 시트 예제, 자주 틀리는 실수, 바로 풀어 볼 연습 문제가 있어요.`,
+    url, h1: '실기 함수 사전', lead: `컴활 1급 계산작업에 나오는 함수를 정리했어요. 함수마다 형식, 예제, 자주 틀리는 실수, 연습 문제가 있어요.`,
+    crumbs: crumb(['홈', '/'], ['함수 사전']), body: b, ld });
+}
+
+// ---- 쓰기 ----
+const outDir = path.join(ROOT, 'hamsu');
+let n = 0;
+for (const g of G) {
+  const d = path.join(outDir, g.slug); fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, 'index.html'), page(g)); n++;
+}
+fs.writeFileSync(path.join(outDir, 'index.html'), indexPage());
+const map = {}; G.forEach(g => g.fns.forEach(f => { map[f] = g.slug; }));
+fs.writeFileSync(path.join(outDir, 'map.js'), '/* build.js가 만든 파일: 함수 이름 → 함수 사전 주소 */\nwindow.KHHamsu = ' + JSON.stringify(map) + ';\n');
+const urls = ['/', '/silgi/', '/pilgi/', '/hamsu/', ...G.map(g => `/hamsu/${g.slug}/`)];
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+console.log(`함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);

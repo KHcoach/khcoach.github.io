@@ -55,6 +55,9 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.03em;margin:
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
 .meta span{font-size:14px;color:var(--mute);padding-top:8px}
 .meta b{color:var(--green);padding-top:8px;font-size:16px;white-space:nowrap}
+.dict{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;min-height:64px}
+.dict:hover{border-color:var(--green)}.dict:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.dict b{font-size:18px}.dict small{display:block;color:var(--mute);font-size:14px}.dict .go{flex:none;color:var(--green);font-size:16px}
 .foot{width:min(1000px,calc(100% - 2*max(5vw,18px)));margin:28px auto 36px;font-size:13px;color:var(--mute)}
 .foot p{margin:4px 0}
 </style>
@@ -77,6 +80,7 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.03em;margin:
     <div><h2>필기 문제</h2><p>과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석.</p></div>
     <div class="meta"><span id="pMeta">400여 문항</span><b>시작하기 →</b></div>
   </a>
+  <a class="dict" href="/hamsu/"><span><b>실기 함수 사전</b><small>VLOOKUP, COUNTIFS, INDEX·MATCH… 형식과 예제, 자주 틀리는 실수</small></span><b class="go">보기 →</b></a>
 </main>
 
 <footer class="foot">
