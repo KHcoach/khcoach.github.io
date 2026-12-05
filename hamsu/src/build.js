@@ -135,7 +135,7 @@ function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="컴활 1급 코치">
+<meta property="og:site_name" content="컴활코치">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -147,7 +147,7 @@ function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
 <meta name="theme-color" content="#0c1410" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="컴활 코치">
+<meta name="apple-mobile-web-app-title" content="컴활코치">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
 <title>${esc(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -187,7 +187,7 @@ function crumb(...items) {
 
 function page(g) {
   const url = `${SITE}/hamsu/${g.slug}/`;
-  const title = `${g.name} 함수 사용법 · 컴활 1급 실기 | 컴활 1급 코치`;
+  const title = `${g.name} 함수 사용법 · 컴활 1급 실기 | 컴활코치`;
   const exs = g.ex.map(ex => ({ cap: ex.cap, ...evalExample(ex, g.slug) }));
   let b = `<h2>형식</h2><div class="syn">${esc(g.syntax)}</div>`;
   b += '<table class="args"><tbody>' + g.args.map(([a, d]) => `<tr><th>${esc(a)}</th><td>${esc(d)}</td></tr>`).join('') + '</tbody></table>';
@@ -217,7 +217,7 @@ function indexPage() {
   }
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 사전', item: url }] };
-  return shell({ title: '컴활 1급 실기 함수 사전 · 형식과 예제, 자주 틀리는 실수 | 컴활 1급 코치',
+  return shell({ title: '컴활 1급 실기 함수 사전 · 형식과 예제, 자주 틀리는 실수 | 컴활코치',
     desc: `컴활 1급 실기 계산작업에 나오는 함수 ${G.length}개를 정리했어요. 함수마다 형식, 시트 예제, 자주 틀리는 실수, 바로 풀어 볼 연습 문제가 있어요.`,
     url, h1: '실기 함수 사전', lead: `컴활 1급 계산작업에 나오는 함수를 정리했어요. 함수마다 형식, 예제, 자주 틀리는 실수, 연습 문제가 있어요.`,
     crumbs: crumb(['홈', '/'], ['함수 사전']), body: '<a class="cs-link" href="/hamsu/cheatsheet/"><span><b>📄 한 장 정리 (인쇄용)</b><small>함수 '+G.length+'개 형식을 A4 한 장에. 시험 전날 보기 좋아요.</small></span><span class="ar">보기 →</span></a>' + b, ld });
@@ -233,7 +233,7 @@ function cheatPage() {
   b += '</div><div class="cta noprint"><p>외웠으면 바로 써 볼 차례예요. 수식을 쓰면 바로 채점해요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>';
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 사전', item: SITE + '/hamsu/' }, { '@type': 'ListItem', position: 3, name: '한 장 정리', item: url }] };
-  return shell({ title: `컴활 1급 실기 함수 한 장 정리 (${G.length}개, 인쇄용) | 컴활 1급 코치`,
+  return shell({ title: `컴활 1급 실기 함수 한 장 정리 (${G.length}개, 인쇄용) | 컴활코치`,
     desc: `컴활 1급 실기 계산작업 함수 ${G.length}개의 형식과 뜻을 A4 한 장에 정리했어요. 인쇄하거나 PDF로 저장해서 시험 직전에 보세요.`,
     url, h1: '실기 함수 한 장 정리', lead: `계산작업 함수 ${G.length}개의 형식과 뜻을 한 장에 모았어요. 함수 이름을 누르면 예제와 자주 틀리는 실수를 볼 수 있어요.`,
     crumbs: crumb(['홈', '/'], ['함수 사전', '/hamsu/'], ['한 장 정리']), body: b, ld, noCta: true });
