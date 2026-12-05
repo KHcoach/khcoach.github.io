@@ -114,9 +114,19 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
 footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
 a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
 @media(max-width:600px){.args th{white-space:normal;width:6.5em}}`;
 
-function shell({ title, desc, url, h1, lead, crumbs, body, ld }) {
+function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -155,7 +165,7 @@ ${CSS}
 </div></header>
 <main>
 ${body}
-<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+${noCta ? '' : '<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>'}
 </main>
 <footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
 <script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -203,7 +213,23 @@ function indexPage() {
   return shell({ title: '컴활 1급 실기 함수 사전 · 형식과 예제, 자주 틀리는 실수 | 컴활 1급 코치',
     desc: `컴활 1급 실기 계산작업에 나오는 함수 ${G.length}개를 정리했어요. 함수마다 형식, 시트 예제, 자주 틀리는 실수, 바로 풀어 볼 연습 문제가 있어요.`,
     url, h1: '실기 함수 사전', lead: `컴활 1급 계산작업에 나오는 함수를 정리했어요. 함수마다 형식, 예제, 자주 틀리는 실수, 연습 문제가 있어요.`,
-    crumbs: crumb(['홈', '/'], ['함수 사전']), body: b, ld });
+    crumbs: crumb(['홈', '/'], ['함수 사전']), body: '<a class="cs-link" href="/hamsu/cheatsheet/"><span><b>📄 한 장 정리 (인쇄용)</b><small>함수 '+G.length+'개 형식을 A4 한 장에. 시험 전날 보기 좋아요.</small></span><span class="ar">보기 →</span></a>' + b, ld });
+}
+
+function cheatPage() {
+  const url = `${SITE}/hamsu/cheatsheet/`;
+  let b = '<div class="cs-bar"><button type="button" class="pbtn" onclick="print()">인쇄 · PDF로 저장</button><span class="mute" style="color:var(--mute);font-size:14px">A4 한 장에 맞춰 인쇄돼요</span></div><div class="cs">';
+  for (const c of CATS) {
+    const gs = G.filter(g => g.cat === c); if (!gs.length) continue;
+    b += `<section><h2>${esc(c)}</h2><dl>` + gs.map(g => `<dt><a href="/hamsu/${g.slug}/">${esc(g.syntax).replace(/^=?([A-Z.]+)/, '<b>$1</b>')}</a></dt><dd>${esc(g.lead.split('. ')[0].replace(/\.$/, ''))}.</dd>`).join('') + '</dl></section>';
+  }
+  b += '</div><div class="cta noprint"><p>외웠으면 바로 써 볼 차례예요. 수식을 쓰면 바로 채점해요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>';
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 사전', item: SITE + '/hamsu/' }, { '@type': 'ListItem', position: 3, name: '한 장 정리', item: url }] };
+  return shell({ title: `컴활 1급 실기 함수 한 장 정리 (${G.length}개, 인쇄용) | 컴활 1급 코치`,
+    desc: `컴활 1급 실기 계산작업 함수 ${G.length}개의 형식과 뜻을 A4 한 장에 정리했어요. 인쇄하거나 PDF로 저장해서 시험 직전에 보세요.`,
+    url, h1: '실기 함수 한 장 정리', lead: `계산작업 함수 ${G.length}개의 형식과 뜻을 한 장에 모았어요. 함수 이름을 누르면 예제와 자주 틀리는 실수를 볼 수 있어요.`,
+    crumbs: crumb(['홈', '/'], ['함수 사전', '/hamsu/'], ['한 장 정리']), body: b, ld, noCta: true });
 }
 
 // ---- 쓰기 ----
@@ -214,9 +240,11 @@ for (const g of G) {
   fs.writeFileSync(path.join(d, 'index.html'), page(g)); n++;
 }
 fs.writeFileSync(path.join(outDir, 'index.html'), indexPage());
+fs.mkdirSync(path.join(outDir, 'cheatsheet'), { recursive: true });
+fs.writeFileSync(path.join(outDir, 'cheatsheet', 'index.html'), cheatPage());
 const map = {}; G.forEach(g => g.fns.forEach(f => { map[f] = g.slug; }));
 fs.writeFileSync(path.join(outDir, 'map.js'), '/* build.js가 만든 파일: 함수 이름 → 함수 사전 주소 */\nwindow.KHHamsu = ' + JSON.stringify(map) + ';\n');
-const urls = ['/', '/silgi/', '/pilgi/', '/hamsu/', ...G.map(g => `/hamsu/${g.slug}/`)];
+const urls = ['/', '/silgi/', '/pilgi/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);

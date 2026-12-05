@@ -247,6 +247,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 <script src="../problems.js"></script>
 <script src="../help.js"></script>
 <script src="../walk.js"></script>
+<script src="../day.js"></script>
 <script src="../hamsu/map.js"></script>
 <script>
 {
@@ -579,7 +580,7 @@ function grade() {
   const rr = rec(p.id);
   rr.tries++;
   if (rr.first === null) rr.first = allOk && !missing.length && view.hint === 0 && !view.shown;
-  if (allOk && !missing.length) rr.solved = true;
+  if (allOk && !missing.length) { rr.solved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
   view.noteMsg = ''; view.ask = false;
   if (!(allOk && !missing.length)) { if (!st.note[p.id]) { st.note[p.id] = 1; view.noteMsg = '오답노트에 담았어요. 문제 목록의 "오답노트"에서 다시 풀 수 있어요.'; } }
   else if (st.note[p.id] && view.wasNote) view.ask = true;
