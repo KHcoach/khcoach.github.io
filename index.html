@@ -67,6 +67,7 @@ h1 em{font-style:normal;color:var(--green)}
 .bar{height:7px;border-radius:9px;background:var(--track);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;min-width:7px}
 .wide{grid-column:1/-1;display:flex;align-items:center;gap:14px}.wide .ic{margin:0;flex:none}.wide .ar{margin-left:auto;color:var(--mute);font-size:22px;flex:none}
 .g1{background:light-dark(#e3f6ea,#173a29)}.g2{background:light-dark(#fff0e3,#3a2a1a)}.g3{background:light-dark(#efeaff,#2a2540)}.g4{background:light-dark(#ffe9ec,#3d1f25)}
+.sh{width:100%;margin-top:14px;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.g5{background:light-dark(#fff7c2,#3a3416)}
 .foot{margin-top:26px;font-size:13px;color:var(--mute)}
 .foot p{margin:3px 0}
 </style>
@@ -91,6 +92,7 @@ h1 em{font-style:normal;color:var(--green)}
       <a class="c wide" id="noteL" href="/silgi/#note"><div class="ic g4" aria-hidden="true">🎯</div><div><b>오답노트</b><small id="nM">틀린 문제가 여기에 모여요</small></div><span class="ar" aria-hidden="true">›</span></a>
     </nav>
   </div>
+  <button type="button" class="c wide sh" id="shareHub"><div class="ic g5" aria-hidden="true">💬</div><div><b>같이 준비하는 친구에게 알려주기</b><small>링크를 보내면 바로 써 볼 수 있어요</small></div><span class="ar" aria-hidden="true">›</span></button>
   <footer class="foot">
     <p>문제는 모두 새로 만든 연습 문제이며 기출 복원이 아니에요. ☆ 출제빈도는 추정치예요.</p>
     <p>푼 기록은 이 기기의 브라우저에만 저장돼요. 사이트 방문 수만 개인정보 없이 셉니다.</p>
@@ -155,6 +157,8 @@ h1 em{font-style:normal;color:var(--green)}
   if (ds[0]) $('dd').textContent = `${ds[0].label} ${ds[0].diff ? 'D-' + ds[0].diff : 'D-DAY'}`;
 }
 </script>
+<script src="/share.js"></script>
+<script>document.getElementById('shareHub').addEventListener('click', () => KHShare('컴활 1급 같이 준비하자! 실기 함수는 수식 쓰면 바로 채점해 주고, 필기 모의고사도 있어. 무료, 회원가입 없음 👉', 'https://khcoach.github.io/', 'hub'));</script>
 <script src="/welcome.js"></script>
 <script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

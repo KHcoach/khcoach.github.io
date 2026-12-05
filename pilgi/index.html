@@ -139,6 +139,7 @@ details>summary:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 .modes{border:0;border-radius:14px;box-shadow:var(--shadow);background:var(--card)}
 .mode{font-family:inherit}
 .btn{border-radius:14px;font-family:inherit;font-weight:700}
+.btn.share{flex:1;background:#fee500;border-color:#fee500;color:#191919}
 details>summary{border:0;border-radius:16px;box-shadow:var(--shadow);background:var(--card)}
 .scope{border-radius:14px}
 .ex{border-radius:14px}
@@ -173,6 +174,7 @@ details>summary{border:0;border-radius:16px;box-shadow:var(--shadow);background:
   </details>
 </main>
 <script src="../day.js"></script>
+<script src="../share.js"></script>
 <script src="bank.js"></script>
 <script>
 {
@@ -506,6 +508,7 @@ function renderResult() {
   h += `<p>틀렸거나 안 푼 ${wrong.length}문항과 "모름 표시"한 문항은 오답노트에 있어요. 답안지 번호를 누르면 해설을 볼 수 있어요.</p>`;
   if (ex.view !== undefined) { const k = ex.order[ex.view], q = Q[k]; h += `<div class="review"><div class="qn">${ex.view + 1}번 · ${qMeta(k)}</div><div class="q">${esc(q[1])}</div>${optsHtml(q, ex.ans[k] === undefined ? -1 : ex.ans[k])}${exHtml(q, ex.ans[k])}${ex.ans[k] === q[3] && st.note[k] ? '<div class="nav"><button class="btn" id="unnoteOne">이 문제 오답노트에서 빼기</button></div>' : ''}</div>`; }
   h += `<div class="nav"><button class="btn main" id="toAna">약점 분석 보기</button><button class="btn" id="again">새로 응시</button></div>`;
+  if (window.KHShare) h += `<div class="nav"><button class="btn share" id="shareRes">결과 친구에게 공유하기</button></div>`;
   $('card').innerHTML = h;
   $('sheetTitle').textContent = '답안지 · 결과';
   $('bubs').innerHTML = bubs(ex.order, kk => ex.ans[kk] === Q[kk][3] ? 'ok' : 'ng', ex.view);
@@ -569,6 +572,7 @@ $('card').addEventListener('click', e => {
       if (id === 'again') { st.exam = null; save(); render(); }
       if (id === 'unnoteAll') { ex.order.forEach(k => { if (ex.ans[k] === Q[k][3]) { delete st.note[k]; delete st.flag[k]; } }); save(); render(); }
       if (id === 'unnoteOne') { const k = ex.order[ex.view]; delete st.note[k]; delete st.flag[k]; save(); render(); }
+      if (id === 'shareRes') { const r = st.exam.res; KHShare(r.avg >= 60 ? `컴활 1급 필기 모의고사 ${r.pass ? '합격! ' : ''}평균 ${r.avg}점 나왔어. 무료로 과목별 연습이랑 모의고사 풀 수 있어 👉` : '컴활 1급 필기 모의고사 풀어 봤어. 무료로 과목별 연습이랑 모의고사 풀 수 있으니까 같이 하자 👉', 'https://khcoach.github.io/pilgi/', 'pilgi'); return; }
       if (id === 'toAna') { st.exam = null; st.mode = '약점 분석'; save(); render(); }
       return;
     }
