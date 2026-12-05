@@ -50,6 +50,7 @@ button{font:inherit;color:inherit}
 .ex.no{border-left-color:var(--pen)}
 .ex b{display:block;margin-bottom:2px}
 .nav{display:flex;gap:8px;margin-top:14px}
+.keep{margin-top:14px;padding:10px 12px;border:1.5px solid var(--line,#d9d9d9);border-radius:10px}.keep p{margin:0}.keep .nav{flex-wrap:wrap;margin-top:10px}
 .btn{height:46px;border-radius:10px;border:1.5px solid var(--green);background:var(--bg);color:var(--green);font-weight:600;padding:0 16px;cursor:pointer}
 .btn.main{background:var(--green);color:#fff;flex:1}
 .sheet{margin-top:18px}
@@ -318,7 +319,7 @@ function renderPractice() {
   h += `<div class="nav"><button class="btn" id="prev" ${st.i === 0 ? 'disabled' : ''}>이전</button><button class="btn main" id="next">${st.i < L.length - 1 ? '다음 문제' : '처음으로'}</button>`;
   if (a !== undefined && !isRetry) h += '<button class="btn" id="redo">다시 풀기</button>';
   h += '</div>';
-  if (st.tab === '오답노트' && a !== undefined) h += `<div class="nav"><button class="btn" id="unnote">이제 알아요 · 노트에서 빼기</button></div>`;
+  if (st.tab === '오답노트' && a === q[3]) h += `<div class="keep"><p>맞혔어요. 오답노트에서 뺄까요? 찍었거나 더 풀고 싶으면 그대로 두세요.</p><div class="nav"><button class="btn" id="unnote">빼기</button><button class="btn" id="next2">그대로 두고 다음 문제</button></div></div>`;
   $('card').innerHTML = h;
   $('sheetTitle').textContent = `답안지 · ${st.tab}`;
   $('bubs').innerHTML = bubs(L, kk => { const v = isRetry ? view.retry[kk] : st.ans[kk]; return v === undefined ? '' : v === Q[kk][3] ? 'ok' : 'ng'; }, st.i);
@@ -413,7 +414,6 @@ function submit(timeout) {
     if (ex.ans[k] !== undefined) record(k, ex.ans[k]);
     if (ex.ans[k] !== Q[k][3]) addNote(k, 'wrong');
     else if (st.flag[k]) addNote(k, 'flag');
-    else if (ex.scope === '오답노트' && !st.flag[k]) delete st.note[k];
   });
   const used = Date.now() - ex.start;
   ex.done = true; ex.timeout = !!timeout; ex.res = { s, avg, pass };
@@ -426,8 +426,10 @@ function renderResult() {
   let h = `<h2 class="h">${ex.timeout ? '시간이 끝나 자동 제출했어요' : '채점 결과'} · ${esc(ex.scope)}</h2>`;
   h += r.pass === null ? `<div class="res">${ex.order.length - wrong.length} / ${ex.order.length} 맞음 · ${r.avg}점</div>` : `<div class="res ${r.pass ? 'pass' : 'fail'}">${r.pass ? '합격' : '불합격'} · 평균 ${r.avg}점</div>`;
   h += `<ul class="hist">${SUBJ.map((sub, n) => r.s[n] === null ? '' : `<li>${n + 1}과목 ${esc(sub)} <b>${r.s[n]}점</b>${r.pass !== null && r.s[n] < 40 ? ' <span class="fail">과락</span>' : ''}</li>`).join('')}</ul>`;
-  h += `<p>${ex.scope === '오답노트' ? '이번에 맞힌 문제는 오답노트에서 뺐어요. ' : ''}틀렸거나 안 푼 ${wrong.length}문항과 "모름 표시"한 문항은 오답노트에 있어요. 답안지 번호를 누르면 해설을 볼 수 있어요.</p>`;
-  if (ex.view !== undefined) { const k = ex.order[ex.view], q = Q[k]; h += `<div class="review"><div class="qn">${ex.view + 1}번 · ${qMeta(k)}</div><div class="q">${esc(q[1])}</div>${optsHtml(q, ex.ans[k] === undefined ? -1 : ex.ans[k])}${exHtml(q, ex.ans[k])}</div>`; }
+  const kept = ex.order.filter(k => ex.ans[k] === Q[k][3] && st.note[k]);
+  if (kept.length) h += `<div class="keep"><p>오답노트 문제 중 <b>${kept.length}문항</b>을 맞혔어요. 오답노트에서 뺄지 골라 주세요. 그대로 두면 계속 남아요. 답안지 번호를 눌러 문제마다 뺄 수도 있어요.</p><div class="nav"><button class="btn" id="unnoteAll">맞힌 ${kept.length}문항 모두 빼기</button></div></div>`;
+  h += `<p>틀렸거나 안 푼 ${wrong.length}문항과 "모름 표시"한 문항은 오답노트에 있어요. 답안지 번호를 누르면 해설을 볼 수 있어요.</p>`;
+  if (ex.view !== undefined) { const k = ex.order[ex.view], q = Q[k]; h += `<div class="review"><div class="qn">${ex.view + 1}번 · ${qMeta(k)}</div><div class="q">${esc(q[1])}</div>${optsHtml(q, ex.ans[k] === undefined ? -1 : ex.ans[k])}${exHtml(q, ex.ans[k])}${ex.ans[k] === q[3] && st.note[k] ? '<div class="nav"><button class="btn" id="unnoteOne">이 문제 오답노트에서 빼기</button></div>' : ''}</div>`; }
   h += `<div class="nav"><button class="btn main" id="toAna">약점 분석 보기</button><button class="btn" id="again">새로 응시</button></div>`;
   $('card').innerHTML = h;
   $('sheetTitle').textContent = '답안지 · 결과';
@@ -486,6 +488,8 @@ $('card').addEventListener('click', e => {
     }
     if (ex.done) {
       if (id === 'again') { st.exam = null; save(); render(); }
+      if (id === 'unnoteAll') { ex.order.forEach(k => { if (ex.ans[k] === Q[k][3]) { delete st.note[k]; delete st.flag[k]; } }); save(); render(); }
+      if (id === 'unnoteOne') { const k = ex.order[ex.view]; delete st.note[k]; delete st.flag[k]; save(); render(); }
       if (id === 'toAna') { st.exam = null; st.mode = '약점 분석'; save(); render(); }
       return;
     }
@@ -507,7 +511,7 @@ $('card').addEventListener('click', e => {
   }
   if (id === 'flag') { st.flag[k] = !st.flag[k]; if (st.flag[k]) addNote(k, 'flag'); else if (st.note[k] === 'flag') delete st.note[k]; save(); render(); return; }
   if (id === 'unnote') { delete st.note[k]; delete st.flag[k]; delete view.retry[k]; save(); render(); return; }
-  if (id === 'next') { st.i = st.i < L.length - 1 ? st.i + 1 : 0; save(); render(); }
+  if (id === 'next' || id === 'next2') { st.i = st.i < L.length - 1 ? st.i + 1 : 0; save(); render(); }
   if (id === 'prev') { st.i = Math.max(0, st.i - 1); save(); render(); }
   if (id === 'redo') { delete st.ans[k]; save(); render(); }
 });

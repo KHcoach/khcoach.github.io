@@ -209,7 +209,7 @@ const rec = id => (st.rec[id] = st.rec[id] || { tries: 0, solved: false, first: 
 function renderChips() {
   const nN = PS.filter(inNote).length;
   $('flt').innerHTML = ['전체', '오답노트'].map(f => `<button class="ft ${st.flt === f ? 'on' : ''}" data-f="${f}">${f} ${f === '전체' ? PS.length : nN}</button>`).join('')
-    + (st.flt === '오답노트' ? '<span class="fnote">여기서 힌트·정답 없이 한 번에 맞히면 빠져요</span>' : '');
+    + (st.flt === '오답노트' ? '<span class="fnote">맞히면 뺄지 직접 고를 수 있어요</span>' : '');
   const list = shownList();
   if (!list.length) { $('chips').innerHTML = '<p class="empty2">오답노트가 비어 있어요. 첫 시도에 틀리거나 정답을 본 문제가 여기에 모여요.</p>'; $('prog').textContent = `${PS.filter(p => st.rec[p.id] && st.rec[p.id].solved).length} / ${PS.length} 해결`; return; }
   $('chips').innerHTML = list.map(i => {
@@ -274,7 +274,7 @@ function renderCoach() {
   let h = '';
   if (!view.diag) {
     h = inNote(p)
-      ? `<h3>오답노트 문제</h3><p class="empty">전에 틀렸거나 정답을 본 문제예요. 이번엔 힌트 없이 한 번에 맞혀 보세요. 맞히면 오답노트에서 빠져요.</p>`
+      ? `<h3>오답노트 문제</h3><p class="empty">전에 틀렸거나 정답을 본 문제예요. 이번엔 힌트 없이 한 번에 맞혀 보세요. 맞히면 오답노트에서 뺄지 고를 수 있어요.</p>`
       : r.solved
       ? `<div class="verdict ok">해결한 문제예요</div><p class="empty">해설을 다시 보거나, 수식을 지우고 다시 풀어 보세요.</p>`
       : `<h3>코치</h3><p class="empty">수식을 입력하고 채점하면, 틀린 칸과 이유를 짚어 드려요.</p>`;
@@ -290,7 +290,8 @@ function renderCoach() {
     const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
     h += '</div>';
   }
-  if (view.noteMsg) h += `<div class="notebox">${esc(view.noteMsg)}</div>`;
+  if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
+  else if (view.noteMsg) h += `<div class="notebox">${esc(view.noteMsg)}</div>`;
   $('coach').innerHTML = h;
   $('hintBtn').textContent = view.hint < 3 ? `힌트 ${view.hint + 1}/3` : (view.shown ? '힌트 끝' : '정답 보기');
 }
@@ -390,6 +391,7 @@ function openProblem(i) {
   st.cur = Math.max(0, Math.min(PS.length - 1, i));
   view = { results: null, hint: 0, shown: false, diag: null, att: 0 };
   lastTap = null;
+  view.wasNote = inNote(prob());
   $('fx').value = st.flt === '오답노트' && inNote(prob()) ? '=' : (st.drafts[prob().id] || '=');
   save(); renderAll();
 }
@@ -485,10 +487,9 @@ function grade() {
   rr.tries++;
   if (rr.first === null) rr.first = allOk && !missing.length && view.hint === 0 && !view.shown;
   if (allOk && !missing.length) rr.solved = true;
-  const clean = st.flt === '오답노트' && allOk && !missing.length && view.hint === 0 && !view.shown && view.att === 0;
-  view.noteMsg = '';
-  if (!(allOk && !missing.length) && !st.note[p.id]) { st.note[p.id] = 1; view.noteMsg = '오답노트에 담았어요. 위의 "오답노트"에서 다시 풀 수 있어요.'; }
-  else if (clean && st.note[p.id]) { delete st.note[p.id]; view.noteMsg = '한 번에 맞혀서 오답노트에서 뺐어요.'; }
+  view.noteMsg = ''; view.ask = false;
+  if (!(allOk && !missing.length)) { if (!st.note[p.id]) { st.note[p.id] = 1; view.noteMsg = '오답노트에 담았어요. 위의 "오답노트"에서 다시 풀 수 있어요.'; } }
+  else if (st.note[p.id] && view.wasNote) view.ask = true;
   view.att++;
   view.diag = { ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
   save(); renderGrid(); renderCoach(); renderChips(); renderWeak();
@@ -629,7 +630,7 @@ $('hintBtn').addEventListener('click', () => {
   if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
   save(); renderCoach();
 });
-$('coach').addEventListener('click', e => { if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
 $('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b || b.dataset.f === st.flt) return; st.flt = b.dataset.f; const l = shownList(); if (l.length) openProblem(l.includes(st.cur) ? st.cur : l[0]); else { save(); renderChips(); renderCoach(); } });
 $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) openProblem(+b.dataset.i); });
 $('exam').addEventListener('change', () => { st.exam = $('exam').value; save(); renderDday(); });
@@ -637,6 +638,7 @@ $('resetAsk').addEventListener('click', () => $('confirm').classList.add('on'));
 $('resetNo').addEventListener('click', () => $('confirm').classList.remove('on'));
 $('resetYes').addEventListener('click', () => { st.rec = {}; st.drafts = {}; st.note = {}; save(); $('confirm').classList.remove('on'); openProblem(st.cur); });
 
+view.wasNote = inNote(prob());
 fx.value = st.drafts[prob().id] || '=';
 renderAll();
 }
