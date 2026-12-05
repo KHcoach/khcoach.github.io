@@ -5,663 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="-y34BRY7FAVlI6jZO7l0Vbh4gJ9RuUEy-s7eHSsQJi0">
 <meta name="naver-site-verification" content="f627aeba8ed114cfda5b17b6838af77ae597e32c">
-<meta name="description" content="컴활 1급 실기 함수 연습장. 셀에 수식을 직접 쓰면 바로 채점하고, 틀린 수식이 어떻게 계산됐는지와 정답 풀이를 한 단계씩 보여줍니다. 무료, 회원가입 없음.">
+<meta name="description" content="컴활 1급 무료 연습. 실기 함수는 셀에 수식을 직접 쓰면 바로 채점하고 틀린 이유를 단계별로 보여줍니다. 필기는 과목별 400여 문항, 모의고사, 오답노트, 약점 분석. 회원가입 없음.">
 <link rel="canonical" href="https://khcoach.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="컴활 1급 코치">
-<meta property="og:title" content="컴활 1급 실기 함수 연습 · 바로 채점">
-<meta property="og:description" content="컴활 1급 실기 함수 연습장. 셀에 수식을 직접 쓰면 바로 채점하고, 틀린 수식이 어떻게 계산됐는지와 정답 풀이를 한 단계씩 보여줍니다. 무료, 회원가입 없음.">
+<meta property="og:title" content="컴활 1급 코치 · 실기 함수 연습과 필기 문제">
+<meta property="og:description" content="컴활 1급 무료 연습. 실기 함수는 셀에 수식을 직접 쓰면 바로 채점하고 틀린 이유를 단계별로 보여줍니다. 필기는 과목별 400여 문항, 모의고사, 오답노트, 약점 분석. 회원가입 없음.">
 <meta property="og:url" content="https://khcoach.github.io/">
 <meta property="og:image" content="https://khcoach.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<title>컴활 실기 코치</title>
+<title>컴활 1급 코치</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
-/* VOICE everyday study tool, calm and exact
-   IDEA an Excel worksheet that comes back marked like a graded exam paper
-   PICTURE the live sheet itself: target cells outlined, answers marked in green or red pen
-   COLOUR white ground, Excel green for headers and correct, red pen for mistakes
-   TYPE IBM Plex Sans KR for text, IBM Plex Mono for formulas and cell addresses
-   LAYOUT phone: title, problem chips, sheet, formula bar, coach; laptop: sheet left, coach right */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e3ece6);--mute:light-dark(#56665d,#9fb2a7);--green:light-dark(#107c41,#45c486);--greenbg:light-dark(#e6f3ec,#163526);--pen:light-dark(#cc2e1c,#ff7a66);--penbg:light-dark(#fdecea,#3a1b17);--line:light-dark(#d5ded8,#2b3b32);--head:light-dark(#f1f5f2,#16211b);--soft:light-dark(#f7faf8,#121b16);--card:light-dark(#ffffff,#121b16)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday study tool, calm and welcoming
+   IDEA the cover of a workbook with two tabs: practical (a worksheet) and written (an OMR sheet)
+   PICTURE two big doors: a mini worksheet marked in green and red, a row of filled answer bubbles
+   COLOUR white ground, Excel green band and correct marks, red pen for mistakes
+   TYPE IBM Plex Sans KR for text, IBM Plex Mono for formulas
+   LAYOUT green band with greeting; two large cards stacked on phone, side by side on laptop; quiet footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e3ece6);--mute:light-dark(#56665d,#9fb2a7);--green:light-dark(#107c41,#45c486);--band:#107c41;--greenbg:light-dark(#e6f3ec,#163526);--pen:light-dark(#cc2e1c,#ff7a66);--penbg:light-dark(#fdecea,#3a1b17);--line:light-dark(#d5ded8,#2b3b32);--head:light-dark(#f1f5f2,#16211b);--card:light-dark(#ffffff,#121b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-.top{background:var(--green);color:#fff;padding:14px max(4vw,16px) 0}
-.top h1{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.1;letter-spacing:-.02em}
-.topline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
-.meta label{display:flex;gap:6px;align-items:center}
-.meta input{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 6px;color:#fff;font-size:14px;color-scheme:dark}
-.dday{font-weight:700;white-space:nowrap}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 12px;scrollbar-width:thin}
-.chip{flex:none;min-width:44px;height:44px;border-radius:8px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600;cursor:pointer;padding:0 10px}
-.chip.on{background:#fff;color:var(--green);border-color:#fff}
-.chip.ok{background:rgba(255,255,255,.25)}
-.chip.ok::after{content:"";display:inline-block;width:6px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:6px;vertical-align:1px}
-.chip.bad{border-color:#ffb3a8}
-.flt{display:flex;gap:6px;padding-top:12px;flex-wrap:wrap;align-items:center}
-.ft{height:34px;padding:0 12px;border-radius:17px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-.ft.on{background:#fff;color:var(--green);border-color:#fff}
-.fnote{font-size:13px;opacity:.9}
-.chips .empty2{color:#fff;opacity:.9;font-size:14px;padding:10px 0}
-.notebox{border:1.5px solid var(--line,#d9d9d9);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
-.wrap{display:grid;gap:20px;padding:18px max(4vw,16px) 28px;max-width:1240px;margin:0 auto}
-@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:12px}}
-.q{margin-bottom:12px}
-.q .lv{font-size:13px;font-weight:600;color:var(--green)}
-.q h2{margin:2px 0 6px;font-size:22px;line-height:1.25;letter-spacing:-.01em}
-.q p{margin:0 0 8px}
-.need{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);align-items:center}
-.need b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink);background:var(--head);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
-.g th,.g td{border:1px solid var(--line);height:34px;padding:0 8px;white-space:nowrap}
-.g th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:34px}
-.g td{min-width:64px;cursor:pointer;position:relative}
-.g td.n{text-align:right;font-variant-numeric:tabular-nums}
-.g tr.hd td{font-weight:600;background:var(--soft)}
-.g td:hover{background:var(--greenbg)}
-.g td.t{outline:2px dashed var(--green);outline-offset:-3px;background:var(--soft)}
-.g td.first{outline-style:solid}
-.g td.right{color:var(--green);background:var(--greenbg)}
-.g td.wrong{color:var(--pen);background:var(--penbg);text-decoration:underline wavy var(--pen) 1px;text-underline-offset:4px}
-.g td.flash{animation:fl .5s}
-.g td.rng{box-shadow:inset 0 0 0 1px var(--green)}
-.g td.hl{background:#ffe680;color:#14201a}
-.g td.miss{box-shadow:inset 0 0 0 2px var(--pen)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 2px 0}
-.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border-radius:3px}
-@keyframes fl{from{opacity:.25}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.g td.flash{animation:none}}
-.note{font-size:13px;color:var(--mute);margin:6px 2px 0}
-@media(max-width:600px){table.g{font-size:13px}.g th,.g td{padding:0 4px;height:32px}.g th{min-width:24px}.g td{min-width:40px}.wrap{padding-left:12px;padding-right:12px}}
-.fxbar{margin-top:14px;border:1.5px solid var(--green);border-radius:10px;background:var(--card);padding:10px}
-.fxrow{display:flex;gap:8px;align-items:center}
-.fxrow .at{font:500 14px "IBM Plex Mono",monospace;color:var(--green);white-space:nowrap}
-#fx{flex:1;font:500 16px "IBM Plex Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);min-height:44px}
-#fx:focus{outline:2px solid var(--green);outline-offset:1px}
-.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.keys button{min-width:44px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--soft);font:500 15px "IBM Plex Mono",monospace;cursor:pointer;padding:0 8px}
-.keys button.wide{font-family:"IBM Plex Sans KR",sans-serif;font-size:13px}
-.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btn{height:44px;border-radius:8px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font-weight:600;padding:0 16px;cursor:pointer}
-.btn.main{background:var(--green);color:#fff;flex:1;min-width:120px}
-.btn:focus-visible,.chip:focus-visible,.keys button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
-.coach{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px}
-.coach h3{margin:0 0 8px;font-size:18px}
-.verdict{font-size:20px;font-weight:700;line-height:1.3;margin-bottom:6px}
-.verdict.ok{color:var(--green)}
-.verdict.no{color:var(--pen)}
-.diag{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.diag li{border-left:3px solid var(--pen);padding:4px 0 4px 10px}
-.diag li.tip{border-color:var(--green)}
-.diag .mine{list-style:decimal;display:block}.diag .mine li{border:0;padding:2px 0}
-.diag code,.hint code,.ex code{font-family:"IBM Plex Mono",monospace;background:var(--head);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
-.hint{margin-top:12px;padding:10px 12px;background:var(--soft);border-radius:8px}
-.hint b{color:var(--green)}
-.mine{margin:6px 0 0;padding-left:18px}.mine li{margin:4px 0;overflow-wrap:anywhere}
-#showSol{width:100%;margin-top:12px}
-.walk{margin-top:12px}.walk ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
-.walk li{display:flex;gap:10px;align-items:flex-start;background:var(--head);border-radius:8px;padding:8px 10px}
-.walk .no{flex:none;font-weight:700;color:var(--green);font-size:18px;line-height:1.3}
-.walk li div{min-width:0;flex:1}.walk li p{margin:3px 0 0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
-.calc{font:600 14.5px/1.5 "IBM Plex Mono",monospace;overflow-wrap:anywhere}.desc{font-size:13.5px;color:var(--mute)}
-.walk .val{font-weight:700;color:var(--green)}
-.walk .end{margin:10px 0 0;font-weight:600}
-.sol{font:600 15px/1.5 "IBM Plex Mono",monospace;background:var(--head);border-radius:8px;padding:8px 10px;margin-top:4px;overflow-wrap:anywhere}
-.exs p{margin:4px 0 0}
-.sw{display:inline-flex;gap:2px;padding:3px;border:1.5px solid rgba(255,255,255,.65);border-radius:999px}
-.sw a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:5px 14px;border-radius:999px;line-height:1.2}
-.sw a[aria-current]{background:#fff;color:var(--green)}
-.sw a:not([aria-current]):hover{background:rgba(255,255,255,.15)}
-.star{color:#c98a00;font-weight:700;white-space:nowrap;margin-left:4px}
-.exs{margin-top:12px;font-size:14px;line-height:1.55}.exs ol,.exs ul{margin:4px 0 0;padding-left:20px}.exs li{margin:3px 0;overflow-wrap:anywhere}.mute{color:var(--mute);font-size:12px}
-.ex{margin-top:12px;padding:12px;border:1px dashed var(--green);border-radius:8px}
-.empty{color:var(--mute)}
-.weak{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
-.weak h3{margin:0 0 4px;font-size:18px}
-.weak .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
-.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bar .tr{height:10px;background:var(--head);border-radius:5px;overflow:hidden}
-.bar .fl{height:100%;background:var(--green)}
-.bar .fl.lo{background:var(--pen)}
-.bar .v{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);font-size:13px}
-.row2{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.link{background:none;border:none;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:8px 0}
-.confirm{display:none;gap:8px;align-items:center;font-size:14px}
-.confirm.on{display:flex}
-.foot{font-size:13px;color:var(--mute);padding:0 max(4vw,16px) 28px;max-width:1240px;margin:0 auto}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.top{background:var(--band);color:#fff;padding:20px max(5vw,18px) 84px}
+.in{max-width:1000px;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-size:13px;font-weight:600}
+.wl-help{background:none;border:1.5px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;font-family:inherit;font-weight:600;font-size:14px;padding:5px 12px;min-height:36px;cursor:pointer}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 10px}
+.top p{margin:0;font-size:17px;opacity:.95;max-width:34em}
+.doors{width:min(1000px,calc(100% - 2*max(5vw,18px)));margin:-60px auto 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.door{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;box-shadow:0 10px 28px rgba(16,40,28,.12);transition:transform .15s,border-color .15s}
+.door:hover{border-color:var(--green);transform:translateY(-2px)}
+.door:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.pic{height:118px;border-radius:10px;background:var(--head);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.ms{width:86%;background:var(--card);border:1px solid var(--line);border-radius:6px;font:500 12.5px "IBM Plex Mono",monospace;overflow:hidden}
+.ms .f{padding:6px 9px;border-bottom:1px solid var(--line);background:var(--head)}.ms .f b{color:var(--green);margin-right:6px}
+.ms .r{display:flex;border-bottom:1px solid var(--line)}.ms .r:last-child{border:0}.ms .r span{padding:5px 9px}.ms .r span:first-child{width:40px;color:var(--mute);border-right:1px solid var(--line);background:var(--head)}
+.ok{color:var(--green);font-weight:700}.no{color:var(--pen);font-weight:700}
+.omr{display:grid;gap:8px}.omr div{display:flex;gap:8px;align-items:center;font:500 12px "IBM Plex Mono",monospace;color:var(--mute)}
+.omr i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute)}.omr i.on{background:var(--green);border-color:var(--green)}.omr i.x{border-color:var(--pen);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--pen)}
+.door h2{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.door p{margin:4px 0 0;color:var(--mute)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.meta span{font-size:14px;color:var(--mute);padding-top:8px}
+.meta b{color:var(--green);padding-top:8px;font-size:16px;white-space:nowrap}
+.foot{width:min(1000px,calc(100% - 2*max(5vw,18px)));margin:28px auto 36px;font-size:13px;color:var(--mute)}
+.foot p{margin:4px 0}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="topline">
-    <h1>컴활 1급 실기 함수 코치</h1>
-    <nav class="sw" aria-label="실기·필기 전환"><a href="/" aria-current="page">실기 함수 연습</a><a href="/pilgi/">필기 문제</a></nav>
-    <button type="button" class="wl-help" id="helpOpen">사용법</button>
-    <div class="meta">
-      <span id="prog">0 / 0 해결</span>
-      <label for="exam">실기 시험일 <input type="date" id="exam"></label>
-      <span class="dday" id="dday"></span>
-    </div>
-  </div>
-  <div class="flt" id="flt" role="group" aria-label="문제 범위"></div>
-  <nav class="chips" id="chips" aria-label="문제 목록"></nav>
-</header>
+<header class="top"><div class="in">
+  <div class="row"><span class="pill">무료 · 회원가입 없음</span><button type="button" class="wl-help" id="helpOpen">사용법</button></div>
+  <h1>컴활 1급 코치</h1>
+  <p>어떤 걸 연습할까? 실기 함수는 직접 써 보며 채점받고, 필기는 문제로 점검해.</p>
+</div></header>
 
-<main class="wrap">
-  <section>
-    <div class="q" id="q"></div>
-    <div class="sheet" id="sheetWrap"><table class="g" id="grid"></table></div>
-    <div class="legend" id="legend" hidden><span><i style="background:#ffe680"></i><span id="lgOn">내 규칙으로 칠해진 칸</span></span><span><i style="box-shadow:inset 0 0 0 2px var(--pen)"></i>정답과 다른 칸</span></div>
-    <p class="note">셀을 누르면 수식에 주소가 들어가요. 두 셀을 연달아 누르면 범위가 돼요. 표는 연습용 예시 데이터입니다.</p>
-    <div class="fxbar">
-      <div class="fxrow"><span class="at" id="at">F2</span><input id="fx" class="mono" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="=수식을 입력하세요" aria-label="수식 입력"></div>
-      <div class="keys" id="keys"></div>
-      <div class="acts">
-        <button class="btn main" id="grade">채점하기</button>
-        <button class="btn" id="hintBtn">힌트</button>
-        <button class="btn" id="clear">지우기</button>
-      </div>
-    </div>
-  </section>
-  <aside class="side">
-    <div class="coach" id="coach" aria-live="polite"></div>
-    <div class="weak">
-      <h3>내 약점</h3>
-      <p class="sub">함수·개념별 첫 시도 정답률. 낮은 것부터 다시 풀어보세요.</p>
-      <div id="weak"></div>
-      <div class="row2">
-        <button class="link" id="resetAsk">기록 초기화</button>
-        <span class="confirm" id="confirm">정말 지울까요? <button class="btn" id="resetYes">지우기</button><button class="btn" id="resetNo">취소</button></span>
-      </div>
-    </div>
-  </aside>
+<main class="doors">
+  <a class="door" href="/silgi/">
+    <div class="pic" aria-hidden="true"><div class="ms"><div class="f"><b>fx</b>=VLOOKUP(B3,$F$3:$G$9,2,0)</div><div class="r"><span>C3</span><span class="ok">✓ 정답</span></div><div class="r"><span>C4</span><span class="no">✗ 여기가 달라요</span></div></div></div>
+    <div><h2>실기 함수 연습</h2><p>셀에 수식을 쓰면 바로 채점하고, 틀린 이유를 한 단계씩 보여줘요.</p></div>
+    <div class="meta"><span id="sMeta">45문제</span><b>시작하기 →</b></div>
+  </a>
+  <a class="door" href="/pilgi/">
+    <div class="pic" aria-hidden="true"><div class="omr"><div>1 <i class="on"></i><i></i><i></i><i></i></div><div>2 <i></i><i></i><i class="x"></i><i></i></div><div>3 <i></i><i class="on"></i><i></i><i></i></div></div></div>
+    <div><h2>필기 문제</h2><p>과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석.</p></div>
+    <div class="meta"><span id="pMeta">400여 문항</span><b>시작하기 →</b></div>
+  </a>
 </main>
-<p class="foot">이 연습장은 Enter만 눌러도 배열 수식을 계산합니다. 실제 시험에서는 배열 수식을 Ctrl+Shift+Enter로 입력해야 합니다.</p>
-<p class="foot">☆는 출제빈도 추정(☆ 하 · ☆☆ 중 · ☆☆☆ 상)이에요. 공식 통계가 아니라 출제기준과 일반적인 출제 경향을 바탕으로 매긴 값이에요. 2027년부터 실기 환경이 Windows 11로 바뀌지만 엑셀(오피스 2021)의 함수와 작업 방식은 그대로예요.</p>
 
-<script src="engine.js"></script>
-<script src="problems.js"></script>
-<script src="help.js"></script>
-<script src="walk.js"></script>
+<footer class="foot">
+  <p>문제는 모두 새로 만든 연습 문제이며 기출 복원이 아니에요. ☆ 출제빈도는 추정치예요.</p>
+  <p>푼 기록은 이 기기의 브라우저에만 저장돼요. 사이트 방문 수만 개인정보 없이 셉니다.</p>
+</footer>
+
 <script>
 {
-const K = window.KHEngine, PS = window.KHProblems.problems;
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const code = s => '<code>' + esc(s) + '</code>';
-const KEY = 'khcoach.v1';
-
-function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-let st = Object.assign({ cur: 0, rec: {}, drafts: {}, exam: '' }, load());
-// 오답노트: 첫 시도에 틀렸거나, 틀리게 채점됐거나, 정답을 본 문제. 나중에 힌트·정답 없이 한 번에 맞히면 빠진다
-if (!st.note) { st.note = {}; for (const id in st.rec) if (st.rec[id].first === false) st.note[id] = 1; }
-if (!st.flt) st.flt = '전체';
-const inNote = p => !!st.note[p.id];
-const shownList = () => st.flt === '오답노트' ? PS.map((p, i) => i).filter(i => inNote(PS[i])) : PS.map((p, i) => i);
-function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 저장 불가 환경 */ } }
-
-let view = { results: null, hint: 0, shown: false, diag: null, att: 0 };
-let lastTap = null;
-
-function parseRange(t) {
-  const [a, b] = t.split(':');
-  const p = s => { const m = /([A-Z]+)(\d+)/.exec(s); return { r: +m[2] - 1, c: K.colToNum(m[1]) }; };
-  const A = p(a), B = b ? p(b) : A;
-  return { r1: A.r, c1: A.c, r2: B.r, c2: B.c };
-}
-const prob = () => PS[st.cur];
-const rec = id => (st.rec[id] = st.rec[id] || { tries: 0, solved: false, first: null, hints: 0 });
-
-// ---------- 화면 ----------
-function renderChips() {
-  const nN = PS.filter(inNote).length;
-  $('flt').innerHTML = ['전체', '오답노트'].map(f => `<button class="ft ${st.flt === f ? 'on' : ''}" data-f="${f}">${f} ${f === '전체' ? PS.length : nN}</button>`).join('')
-    + (st.flt === '오답노트' ? '<span class="fnote">맞히면 뺄지 직접 고를 수 있어요</span>' : '');
-  const list = shownList();
-  if (!list.length) { $('chips').innerHTML = '<p class="empty2">오답노트가 비어 있어요. 첫 시도에 틀리거나 정답을 본 문제가 여기에 모여요.</p>'; $('prog').textContent = `${PS.filter(p => st.rec[p.id] && st.rec[p.id].solved).length} / ${PS.length} 해결`; return; }
-  $('chips').innerHTML = list.map(i => {
-    const p = PS[i];
-    const r = st.rec[p.id];
-    const cls = ['chip', i === st.cur ? 'on' : '', r && r.solved ? 'ok' : r && r.tries ? 'bad' : ''].join(' ');
-    return `<button class="${cls}" data-i="${i}" aria-label="${i + 1}번 ${esc(p.title)}">${i + 1}</button>`;
-  }).join('');
-  const done = PS.filter(p => st.rec[p.id] && st.rec[p.id].solved).length;
-  $('prog').textContent = `${done} / ${PS.length} 해결`;
-  const on = $('chips').querySelector('.on'); if (on) on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-}
-function renderQ() {
-  const p = prob();
-  $('q').innerHTML = `<div class="lv">${st.cur + 1}번 · ${esc(p.level)} <span class="star" title="출제빈도 추정">${'☆'.repeat(p.freq)} ${['', '하', '중', '상'][p.freq]}</span></div><h2>${esc(p.title)}</h2><p>${esc(p.ask)}</p>
-    <div class="need">사용 함수 ${p.need.map(n => `<b>${esc(n)}</b>`).join('')}</div>`;
-  const t = parseRange(p.target);
-  $('at').textContent = p.kind === 'cf' ? p.target + ' 규칙' : p.kind === 'af' ? 'G2 조건' : K.toA1(t.r1, t.c1) + (p.target.includes(':') ? '부터' : '');
-  $('legend').hidden = !rowKind(p);
-  $('lgOn').textContent = p.kind === 'af' ? '내 조건으로 추출되는 행' : '내 규칙으로 칠해진 칸';
-}
-function renderGrid() {
-  const p = prob(), t = parseRange(p.target), data = p.data;
-  const nCols = Math.max(t.c2 + 1, ...data.map(r => r.length));
-  const nRows = Math.max(t.r2 + 1, data.length);
-  const headBelow = firstBelow(data);
-  let h = '<thead><tr><th></th>';
-  for (let c = 0; c < nCols; c++) h += `<th>${K.numToCol(c)}</th>`;
-  h += '</tr></thead><tbody>';
-  for (let r = 0; r < nRows; r++) {
-    const isHead = r === 0 || r === headBelow;
-    h += `<tr class="${isHead ? 'hd' : ''}"><th>${r + 1}</th>`;
-    for (let c = 0; c < nCols; c++) {
-      const inT = r >= t.r1 && r <= t.r2 && c >= t.c1 && c <= t.c2;
-      let v = data[r] ? data[r][c] : undefined, cls = [];
-      let txt = '';
-      if (inT && rowKind(p)) {
-        const res = view.results && view.results[r - t.r1] && view.results[r - t.r1][c - t.c1];
-        txt = v === undefined || v === null ? '' : K.display(v, p.fmt && p.fmt[c]);
-        if (typeof v === 'number') cls.push('n');
-        cls.push('rng');
-        if (res) { if (res.on) cls.push('hl'); if (!res.ok) cls.push('miss'); }
-      } else if (inT) {
-        cls.push('t'); if (r === t.r1 && c === t.c1) cls.push('first');
-        const res = view.results && view.results[r - t.r1] && view.results[r - t.r1][c - t.c1];
-        if (res) { txt = K.display(res.v, p.tfmt); cls.push(res.ok ? 'right' : 'wrong'); if (typeof res.v === 'number') cls.push('n'); }
-      } else if (v !== undefined && v !== null) {
-        txt = K.display(v, p.fmt && p.fmt[c]);
-        if (typeof v === 'number') cls.push('n');
-      }
-      h += `<td class="${cls.join(' ')}" data-r="${r}" data-c="${c}">${esc(txt)}</td>`;
-    }
-    h += '</tr>';
-  }
-  $('grid').innerHTML = h + '</tbody>';
-}
-function firstBelow(data) { for (let r = 1; r < data.length; r++) if (!data[r] || !data[r].length) return r + 1; return -1; }
-
-function nextIdx() { const l = shownList(); const a = l.find(i => i > st.cur); return a === undefined ? (st.flt === '오답노트' && l.length && l[0] !== st.cur ? l[0] : null) : a; }
-function renderCoach() {
-  const p = prob(), r = rec(p.id);
-  let h = '';
-  if (!view.diag) {
-    h = inNote(p)
-      ? `<h3>오답노트 문제</h3><p class="empty">전에 틀렸거나 정답을 본 문제예요. 이번엔 힌트 없이 한 번에 맞혀 보세요. 맞히면 오답노트에서 뺄지 고를 수 있어요.</p>`
-      : r.solved
-      ? `<div class="verdict ok">해결한 문제예요</div><p class="empty">해설을 다시 보거나, 수식을 지우고 다시 풀어 보세요.</p>`
-      : `<h3>코치</h3><p class="empty">수식을 입력하고 채점하면, 틀린 칸과 이유를 짚어 드려요.</p>`;
-  } else {
-    const d = view.diag;
-    h = `<div class="verdict ${d.ok ? 'ok' : 'no'}">${esc(d.title)}</div>`;
-    if (d.items.length) h += '<ul class="diag">' + d.items.map(it => `<li class="${it.tip ? 'tip' : ''}">${it.html}</li>`).join('') + '</ul>';
-    if (!d.ok && !view.shown) h += `<button class="btn main" id="showSol">정답 수식과 풀이 보기</button>`;
-  }
-  for (let i = 0; i < view.hint; i++) h += `<div class="hint"><b>힌트 ${i + 1}</b> ${esc(p.hints[i])}</div>`;
-  if (view.shown || (view.diag && view.diag.ok) || (!view.diag && r.solved && !inNote(p))) {
-    h += `<div class="ex"><b>모범 답안</b><div class="sol">${esc(p.solution)}</div>${richExplain(p, `<div class="exs"><b>왜 이렇게 쓰나요?</b><p>${esc(p.explain)}</p></div>`)}`;
-    const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
-    h += '</div>';
-  }
-  if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
-  else if (view.noteMsg) h += `<div class="notebox">${esc(view.noteMsg)}</div>`;
-  $('coach').innerHTML = h;
-  $('hintBtn').textContent = view.hint < 3 ? `힌트 ${view.hint + 1}/3` : (view.shown ? '힌트 끝' : '정답 보기');
-}
-// 해설 보강: 첫 칸 기준 단계별 계산, 쓰인 함수 문법, $ 의미, 시험 팁
-const HELP = window.KHHelp || { FN: {}, TIP: {} };
-const OPS = { '>=': '>=', '<=': '<=', '<>': '<>' };
-function unparse(n) {
-  if (!n) return '';
-  switch (n.k) {
-    case 'num': return String(n.v);
-    case 'str': return '"' + n.v + '"';
-    case 'bool': return n.v ? 'TRUE' : 'FALSE';
-    case 'err': return String(n.v);
-    case 'ref': return K.toA1(n.row, n.col, n.absR, n.absC);
-    case 'range': return unparse(n.a) + ':' + unparse(n.b);
-    case 'name': return n.v;
-    case 'empty': return '';
-    case 'neg': return '-' + unparse(n.a);
-    case 'pct': return unparse(n.a) + '%';
-    case 'paren': return '(' + unparse(n.a) + ')';
-    case 'bin': return unparse(n.a) + (OPS[n.op] || n.op) + unparse(n.b);
-    case 'fn': return n.name + '(' + n.args.map(unparse).join(',') + ')';
-    case 'arr': return '{…}';
-    default: return '';
-  }
-}
-function wrongAt(results) { for (let i = 0; i < results.length; i++) for (let j = 0; j < results[i].length; j++) if (!results[i][j].ok) return { dr: i, dc: j }; return null; }
-function needMsg(missing) {
-  return '이 문제는 ' + missing.map(code).join(', ') + ' 함수를 써야 해요.' + missing.filter(f => HELP.FN[f]).map(f => `<br>${code(HELP.FN[f][0])} ${esc(HELP.FN[f][1])}`).join('');
-}
-// 내가 쓴 수식이 첫 칸에서 실제로 어떻게 계산됐는지 풀어 보여준다
-function myWalk(p, src, at) {
-  try {
-    const w = window.KHWalk.walk(p, src, at);
-    if (!w.steps.length) return '';
-    const s = w.steps.slice(-4);
-    return `<b>내 수식은 ${esc(w.where)}에서 이렇게 계산됐어요</b><ol class="mine">` + s.map(x => `<li><span class="calc">${esc(x.calc)} → <b>${esc(x.val)}</b></span>${/[가-힣]/.test(x.desc) ? `<br><span class="desc">${esc(x.desc)}</span>` : ''}</li>`).join('') + '</ol>';
-  } catch (e) { return ''; }
-}
-function arrText(all) {
-  if (!all) return '배열(여러 값)';
-  const flat = [].concat(...all).map(x => x === null || x === undefined ? '' : x === false ? 'FALSE' : x === true ? 'TRUE' : K.display(x));
-  return '{' + (flat.length > 10 ? flat.slice(0, 10).join(', ') + ', …' : flat.join(', ')) + '}';
-}
-function refNotes(p) {
-  if (!p.target.includes(':') || p.kind === 'af' || !p.solution.includes('$')) return [];
-  const ast = K.parse(p.solution), seen = new Set(), out = [];
-  refsOf(ast).forEach(r => {
-    if (seen.has(r.txt)) return; seen.add(r.txt);
-    const a = r.abs, allAbs = a.every(Boolean), none = a.every(x => !x);
-    const rowOnly = a.length === 2 ? a[0] && !a[1] : a[0] && !a[1] && a[2] && !a[3];
-    const colOnly = a.length === 2 ? !a[0] && a[1] : !a[0] && a[1] && !a[2] && a[3];
-    const m = allAbs ? '행·열 모두 고정. 어디로 채워도 그대로예요.' : none ? '상대 참조. 칸을 옮길 때마다 같이 움직여요.' : colOnly ? '열만 고정. 옆으로 채워도 같은 열을 보고, 행은 바뀌어요.' : rowOnly ? '행만 고정. 아래로 채워도 같은 행을 보고, 열은 바뀌어요.' : '일부만 고정돼 있어요.';
-    out.push([r.txt, m]);
-  });
-  return out.slice(0, 6);
-}
-function richExplain(p, why) {
-  let h = '';
-  try {
-    const w = window.KHWalk.walk(p);
-    if (w.steps.length) {
-      h += `<div class="walk"><b>한 단계씩 풀어 보기</b> <span class="mute">${esc(w.where)} 기준 · 안쪽 계산부터</span><ol>` +
-        w.steps.map(s => `<li><span class="no">${'①②③④⑤⑥⑦⑧⑨⑩⑪⑫'[s.no - 1] || s.no}</span><div><p class="calc">${esc(s.calc)} <span class="val">→ ${esc(s.val)}</span></p>${/[가-힣]/.test(s.desc) ? `<p class="desc">${esc(s.desc)}</p>` : ''}</div></li>`).join('') +
-        `</ol><p class="end">${esc(w.end)}</p></div>`;
-    }
-  } catch (e) { /* 해설 생성 실패는 무시 */ }
-  h += why || '';
-  const fns = [...K.analyze(K.parse(p.solution)).fns].filter(f => HELP.FN[f]);
-  if (fns.length) h += '<div class="exs"><b>쓰인 함수</b><ul>' + fns.map(f => `<li>${code(HELP.FN[f][0])} ${esc(HELP.FN[f][1])}</li>`).join('') + '</ul></div>';
-  const rn = refNotes(p);
-  if (rn.length) h += '<div class="exs"><b>참조 읽는 법</b><ul>' + rn.map(([r, m]) => `<li>${code(r)} ${esc(m)}</li>`).join('') + '</ul></div>';
-  const tips = [...new Set(p.tags.filter(t => HELP.TIP[t]))];
-  if (tips.length) h += '<div class="exs"><b>시험 팁</b><ul>' + tips.map(t => `<li>${esc(HELP.TIP[t])}</li>`).join('') + '</ul></div>';
-  return h;
-}
-function renderWeak() {
-  const tags = {};
-  for (const p of PS) {
-    const r = st.rec[p.id]; if (!r || !r.tries) continue;
-    for (const t of p.tags) { const o = tags[t] = tags[t] || { n: 0, first: 0 }; o.n++; if (r.first) o.first++; }
-  }
-  const rows = Object.entries(tags).map(([t, o]) => ({ t, n: o.n, pct: Math.round(o.first / o.n * 100) })).sort((a, b) => a.pct - b.pct || b.n - a.n);
-  $('weak').innerHTML = rows.length ? rows.slice(0, 8).map(x => `<div class="bar"><span>${esc(x.t)}</span><span class="tr"><span class="fl ${x.pct < 50 ? 'lo' : ''}" style="width:${Math.max(x.pct, 3)}%"></span></span><span class="v">${x.pct}% · ${x.n}문제</span></div>`).join('') : '<p class="empty">아직 기록이 없어요. 문제를 풀면 여기에 쌓여요.</p>';
-}
-function renderDday() {
-  $('exam').value = st.exam || '';
-  if (!st.exam) { $('dday').textContent = ''; return; }
-  const now = new Date(); const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const [y, m, d] = st.exam.split('-').map(Number); const diff = Math.round((Date.UTC(y, m - 1, d) - today) / 864e5);
-  $('dday').textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : `D+${-diff}`;
-}
-function renderAll() { renderChips(); renderQ(); renderGrid(); renderCoach(); renderWeak(); renderDday(); }
-
-function openProblem(i) {
-  st.drafts[prob().id] = $('fx').value;
-  st.cur = Math.max(0, Math.min(PS.length - 1, i));
-  view = { results: null, hint: 0, shown: false, diag: null, att: 0 };
-  lastTap = null;
-  view.wasNote = inNote(prob());
-  $('fx').value = st.flt === '오답노트' && inNote(prob()) ? '=' : (st.drafts[prob().id] || '=');
-  save(); renderAll();
-}
-
-// ---------- 채점과 진단 ----------
-function lev(a, b) { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
-function closest(name) { let best = null, bd = 3; for (const f of K.functions) { const d = lev(name, f); if (d < bd) { bd = d; best = f; } } return best; }
-const ERR_TIP = {
-  '#N/A': '찾는 값을 못 찾았어요. 찾을 범위의 첫 열에 그 값이 있는지, 정확히 일치(FALSE/0)와 근사값(TRUE/1) 중 무엇이 맞는지 확인하세요.',
-  '#DIV/0!': '0으로 나누거나, 조건에 맞는 값이 하나도 없어 평균을 낼 수 없어요. 조건이 맞는지, IFERROR가 필요한지 확인하세요.',
-  '#VALUE!': '계산할 수 없는 값이 섞였어요. 글자를 숫자처럼 계산했거나, CHOOSE·MID 같은 함수에 범위를 벗어난 번호를 넣었는지 확인하세요.',
-  '#REF!': '범위 밖을 가리켜요. VLOOKUP·INDEX의 열 번호가 표의 열 수보다 큰지 확인하세요.',
-  '#NAME?': '함수 이름이 틀렸거나, 글자를 큰따옴표 없이 썼어요.',
-  '#NUM!': '숫자 범위를 벗어났어요. LARGE·SMALL의 순위가 데이터 개수보다 큰지 확인하세요.'
-};
-function grade() {
-  const p = prob(), t = parseRange(p.target), src = $('fx').value.trim();
-  const items = [];
-  st.drafts[p.id] = src;
-  let ast;
-  try { ast = K.parse(src); }
-  catch (e) {
-    view.results = null;
-    view.diag = { ok: false, title: '수식을 읽을 수 없어요', items: [{ html: esc(e.message) }] };
-    renderGrid(); renderCoach(); save(); return;
-  }
-  const solAst = K.parse(p.solution);
-  const results = []; let right = 0, total = 0, firstWrong = null, errCodes = new Set();
-  let unknownFns = [], unknownNames = [], argIssues = [];
-  for (let r = t.r1; r <= t.r2; r++) {
-    const row = [];
-    for (let c = t.c1; c <= t.c2; c++) {
-      if (p.kind === 'af' && c > t.c1) { row.push(row[0]); continue; }
-      const o = { row: t.r1, col: t.c1, dr: r - t.r1, dc: p.kind === 'af' ? 0 : c - t.c1 };
-      const u = K.evaluate(ast, p.data, o), e = K.evaluate(solAst, p.data, o);
-      unknownFns = unknownFns.concat(u.unknownFns); unknownNames = unknownNames.concat(u.unknownNames); argIssues = argIssues.concat(u.argIssues);
-      const cf = rowKind(p);
-      const ok = cf ? truthy(u.value) === truthy(e.value) && !K.isErr(u.value) : K.same(u.value, e.value);
-      if (ok) right++; else if (!firstWrong) firstWrong = { r, c, u: u.value, e: e.value };
-      if (K.isErr(u.value)) errCodes.add(u.value.code);
-      total++; row.push({ v: u.value, ok, exp: e.value, on: truthy(u.value), want: truthy(e.value) });
-    }
-    results.push(row);
-  }
-  view.results = results;
-  const info = K.analyze(ast), solInfo = K.analyze(solAst);
-  const missing = p.need.filter(n => !info.fns.has(n));
-  let allOk = right === total, variantFail = false;
-  if (allOk && p.variants && !unknownFns.length) {
-    const bad = p.variants.find(vr => !sameOnVariant(p, ast, solAst, t, vr));
-    if (bad) { allOk = false; variantFail = true; items.push({ html: `예시 표에서는 맞지만, ${esc(bad.note)} 결과가 달라져요. 이상(>=)과 초과(>), 이하(<=)와 미만(<)을 문제 문장과 맞춰 보세요.` }); }
-  }
-  const r0 = results[0][0];
-
-  [...new Set(unknownFns)].forEach(f => { const c = closest(f); items.push({ html: `${code(f)} 라는 함수는 없어요.` + (c ? ` ${code(c)}를 쓰려던 건가요?` : '') }); });
-  [...new Set(unknownNames)].forEach(n => items.push({ html: `${code(n)}는 셀 주소도 함수도 아니에요. 글자라면 ${code('"' + n + '"')}처럼 큰따옴표로 감싸세요.` }));
-  argIssues.forEach(a => items.push({ html: `${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.` }));
-
-  if (variantFail) { /* 경계값 안내만 표시 */ }
-  else if (p.kind === 'af') { afDiag(p, ast, solAst, results, items, allOk, missing, errCodes, src); if (!allOk) { const m = myWalk(p, src, wrongAt(results)); if (m) items.push({ html: m }); } }
-  else if (p.kind === 'cf') { cfDiag(p, ast, solAst, results, items, allOk, missing, errCodes); if (!allOk) { const m = myWalk(p, src, wrongAt(results)); if (m) items.push({ html: m }); } }
-  else if (allOk) {
-    if (missing.length) items.push({ html: `값은 모두 맞아요. 하지만 지정 함수 ${missing.map(code).join(', ')}를 쓰지 않았어요. 실제 시험에서는 지정 함수를 안 쓰면 점수를 받지 못해요.` });
-    else items.push({ tip: true, html: total > 1 ? `${total}칸 모두 맞았어요. 채우기로 복사해도 참조가 정확해요.` : '정확해요.' });
-  } else if (!unknownFns.length && !unknownNames.length) {
-    const multi = total > 1;
-    const loose = looseRefs(ast, solAst);
-    if (multi && r0.ok && right < total && !(loose.length || p.solution.includes('$'))) items.push({ html: '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적지 말고, 셀 주소로 가리켜야 아래 칸에서도 맞게 바뀌어요.' });
-    if (multi && r0.ok && right < total && (loose.length || p.solution.includes('$'))) {
-      items.push({ html: '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. 복사할 때 움직이면 안 되는 범위가 밀리고 있어요.' + (loose.length ? ` 이렇게 고정하세요: ${loose.join(', ')}. 주소를 누르고 $ 전환(F4) 버튼을 쓰면 돼요.` : ' $ 전환(F4) 버튼으로 표 범위를 절대참조로 고정하세요.') });
-      if (t.r2 > t.r1 && t.c2 > t.c1) items.push({ tip: true, html: '행과 열로 모두 채우는 문제예요. 행 머리글은 열만 고정(<code>$A12</code>), 열 머리글은 행만 고정(<code>B$11</code>)하는 혼합 참조를 쓰세요.' });
-    }
-    errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류: ${esc(ERR_TIP[c])}` }); });
-    if (/배열/.test(p.tags.join()) && (info.fns.has('AND') || info.fns.has('OR')) && !solInfo.fns.has('AND')) items.push({ html: '배열 수식 안에서 AND·OR는 범위 전체를 하나의 TRUE/FALSE로 뭉쳐버려요. 조건마다 괄호로 감싸서 그리고는 <code>*</code>, 또는은 <code>+</code>로 연결하세요.' });
-    if (firstWrong && typeof firstWrong.u === 'number' && typeof firstWrong.e === 'number' && !K.isErr(firstWrong.u) && Math.abs(firstWrong.u - firstWrong.e) < 1 && firstWrong.u !== firstWrong.e) items.push({ html: '값이 아주 조금 달라요. 반올림 함수나 자릿수(ROUND의 두 번째 인수)를 확인하세요.' });
-    if (firstWrong && typeof firstWrong.e === 'string' && typeof firstWrong.u === 'number' && firstWrong.e.startsWith(K.display(firstWrong.u))) items.push({ html: `숫자는 맞아요. 결과 뒤에 ${code('&"' + firstWrong.e.slice(K.display(firstWrong.u).length) + '"')}를 붙여 글자를 이어 주세요.` });
-    if (info.fns.has('VLOOKUP') && /근사값/.test(p.tags.join()) && /FALSE|,0\)/i.test(src)) items.push({ html: '구간표(0 이상, 60 이상…)에서 찾을 때는 정확히 일치(FALSE)가 아니라 근사값(TRUE 또는 생략)을 써야 해요.' });
-    if (missing.length) items.push({ html: needMsg(missing) });
-    if (firstWrong && typeof firstWrong.u === 'number' && typeof firstWrong.e === 'number' && firstWrong.e !== 0 && Math.abs(firstWrong.u + firstWrong.e) < 1e-6) items.push({ html: '값의 크기는 맞는데 부호가 반대예요. 재무 함수에서는 내가 내는 돈(납입액, 목표 금액)을 음수로 넣어야 결과가 양수로 나와요.' });
-    const quotedFn = /"[<>=]{1,2}[A-Za-z]+\(/.test(src);
-    if (quotedFn) items.push({ html: '큰따옴표 안에 함수를 넣으면 그냥 글자가 돼요. 비교 기호만 따옴표에 넣고 함수는 &로 이어 붙이세요. 예: <code>"&gt;="&amp;AVERAGE(D2:D9)</code>' });
-    if (info.fns.has('EDATE') && solInfo.fns.has('EOMONTH')) items.push({ html: 'EDATE는 같은 날짜(15일 → 15일)를 돌려줘요. 그 달의 마지막 날이 필요하면 EOMONTH를 쓰세요.' });
-    if (info.fns.has('EOMONTH') && solInfo.fns.has('EDATE')) items.push({ html: 'EOMONTH는 그 달의 마지막 날을 돌려줘요. 날짜(일)를 그대로 두려면 EDATE를 쓰세요.' });
-    if (solInfo.fns.has('WORKDAY') && !info.fns.has('WORKDAY')) items.push({ html: '날짜에 일수를 그냥 더하면 토요일·일요일도 세어져요. 주말을 건너뛰려면 WORKDAY를 쓰세요.' });
-    if (info.fns.has('SUBSTITUTE') && solInfo.fns.has('REPLACE')) items.push({ html: 'SUBSTITUTE는 찾을 글자를 정해서 바꿔요. 위치(몇 번째 글자부터 몇 개)로 바꾸려면 REPLACE를 쓰세요.' });
-    if (info.fns.has('DCOUNT') && solInfo.fns.has('DCOUNTA')) items.push({ html: 'DCOUNT는 숫자만 세요. 성명처럼 글자가 든 열을 셀 때는 DCOUNTA를 쓰세요.' });
-    if (info.fns.has('AVERAGEIF') && solInfo.fns.has('AVERAGEIFS') || info.fns.has('SUMIF') && solInfo.fns.has('SUMIFS')) items.push({ html: '조건이 두 개 이상이면 이름 끝에 S가 붙은 함수(AVERAGEIFS, SUMIFS)를 써요. 이때는 계산할 범위가 맨 앞으로 와요.' });
-    if (firstWrong) items.push({ html: `${code(K.toA1(firstWrong.r, firstWrong.c))} 칸: 정답은 ${code(K.display(firstWrong.e, p.tfmt) || '(빈칸)')}인데, 내 수식은 ${code(K.display(firstWrong.u, p.tfmt) || '(빈칸)')}이 나왔어요.` });
-    const mine = myWalk(p, src, firstWrong ? { dr: firstWrong.r - t.r1, dc: firstWrong.c - t.c1 } : null); if (mine) items.push({ html: mine });
-  }
-
-  const rr = rec(p.id);
-  rr.tries++;
-  if (rr.first === null) rr.first = allOk && !missing.length && view.hint === 0 && !view.shown;
-  if (allOk && !missing.length) rr.solved = true;
-  view.noteMsg = ''; view.ask = false;
-  if (!(allOk && !missing.length)) { if (!st.note[p.id]) { st.note[p.id] = 1; view.noteMsg = '오답노트에 담았어요. 위의 "오답노트"에서 다시 풀 수 있어요.'; } }
-  else if (st.note[p.id] && view.wasNote) view.ask = true;
-  view.att++;
-  view.diag = { ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
-  save(); renderGrid(); renderCoach(); renderChips(); renderWeak();
-  document.querySelectorAll('.g td.t').forEach(td => td.classList.add('flash'));
-}
-// 모범답안에서는 고정($)됐는데 내 수식에서는 덜 고정된 참조를 찾아, 고칠 모양을 제안한다
-function refsOf(ast) {
-  const out = [];
-  (function w(n) {
-    if (!n) return;
-    if (n.k === 'range') { out.push({ key: [n.a.row, n.a.col, n.b.row, n.b.col].join(), txt: K.toA1(n.a.row, n.a.col, n.a.absR, n.a.absC) + ':' + K.toA1(n.b.row, n.b.col, n.b.absR, n.b.absC), abs: [n.a.absR, n.a.absC, n.b.absR, n.b.absC] }); return; }
-    if (n.k === 'ref') { out.push({ key: [n.row, n.col].join(), txt: K.toA1(n.row, n.col, n.absR, n.absC), abs: [n.absR, n.absC] }); return; }
-    w(n.a); w(n.b); (n.args || []).forEach(w);
-  })(ast);
-  return out;
-}
-function looseRefs(ast, solAst) {
-  const sol = refsOf(solAst), out = [];
-  for (const u of refsOf(ast)) {
-    const s = sol.find(x => x.key === u.key && x.abs.length === u.abs.length);
-    if (s && s.abs.some((a, i) => a && !u.abs[i])) out.push(code(u.txt) + ' → ' + code(s.txt));
-  }
-  return [...new Set(out)];
-}
-
-function sameOnVariant(p, ast, solAst, t, vr) {
-  const data = p.data.map(r => r.slice());
-  for (const [a1, val] of Object.entries(vr.set)) { const m = /([A-Z]+)(\d+)/.exec(a1); const r = +m[2] - 1, c = K.colToNum(m[1]); while (data.length <= r) data.push([]); data[r][c] = val; }
-  for (let r = t.r1; r <= t.r2; r++) for (let c = t.c1; c <= (p.kind === 'af' ? t.c1 : t.c2); c++) {
-    const o = { row: t.r1, col: t.c1, dr: r - t.r1, dc: c - t.c1 };
-    const u = K.evaluate(ast, data, o).value, e = K.evaluate(solAst, data, o).value;
-    if (rowKind(p) ? truthy(u) !== truthy(e) : !K.same(u, e)) return false;
-  }
-  return true;
-}
-const rowKind = p => p.kind === 'cf' || p.kind === 'af';
-function afDiag(p, ast, solAst, results, items, allOk, missing, errCodes, src) {
-  if (allOk) {
-    if (missing.length) items.push({ html: `추출되는 행은 모두 맞아요. 하지만 지정 함수 ${missing.map(code).join(', ')}를 쓰지 않았어요.` });
-    else items.push({ tip: true, html: `${results.length}행 모두 정확하게 걸러져요. 조건 범위 제목(G1)은 비우거나 표의 열 이름과 다르게 쓰는 것도 잊지 마세요.` });
-    return;
-  }
-  const t = parseRange(p.target), lack = [], extra = [];
-  results.forEach((row, i) => { if (row[0].want && !row[0].on) lack.push(t.r1 + i + 1); if (!row[0].want && row[0].on) extra.push(t.r1 + i + 1); });
-  const loose = looseRefs(ast, solAst);
-  if (loose.length) items.push({ html: `엑셀은 조건 수식을 행마다 한 칸씩 내려 계산해요. 고정해야 할 범위가 같이 밀리고 있어요. 이렇게 고치세요: ${loose.join(', ')}` });
-  const same = results.every(row => row[0].on === results[0][0].on);
-  if (same && /\$[A-Z]+\$?\d|[A-Z]+\$\d/.test(src) && !loose.length) items.push({ html: '모든 행의 결과가 똑같아요. 비교할 칸(예: D2)의 행 번호에 $를 붙이면 모든 행이 2행만 보고 판단해요. 비교 대상 칸은 상대 참조로 두세요.' });
-  if (/^=?\s*"/.test(src) || /^=\s*[<>]/.test(src)) items.push({ html: '수식 조건은 <code>=D2&gt;=70</code>처럼 셀과 비교하는 식으로 써요. <code>"&gt;=70"</code> 같은 글자 조건은 제목에 열 이름을 쓰는 일반 조건 방식이에요.' });
-  errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류가 나는 행은 추출되지 않아요. ${esc(ERR_TIP[c])}` }); });
-  if (lack.length) items.push({ html: `추출돼야 하는데 빠진 행: ${lack.join(', ')}행` });
-  if (extra.length) items.push({ html: `추출되면 안 되는데 들어간 행: ${extra.join(', ')}행` });
-  if ((/AND/.test(src) && solAst && K.analyze(solAst).fns.has('OR')) || (/OR/.test(src) && K.analyze(solAst).fns.has('AND'))) items.push({ html: '"모두"는 AND, "이거나/또는"은 OR예요. 문제 문장을 다시 확인하세요.' });
-  if (missing.length) items.push({ html: needMsg(missing) });
-}
-const truthy = v => v === true || (typeof v === 'number' && v !== 0);
-function cfDiag(p, ast, solAst, results, items, allOk, missing, errCodes) {
-  if (allOk) {
-    if (missing.length) items.push({ html: `칠해진 칸은 모두 맞아요. 하지만 지정 함수 ${missing.map(code).join(', ')}를 쓰지 않았어요.` });
-    else items.push({ tip: true, html: `범위의 ${results.length * results[0].length}칸 모두 정확해요. 행 전체가 같은 기준으로 칠해졌어요.` });
-    return;
-  }
-  const uneven = results.some(row => row.some(x => x.on !== row[0].on));
-  const firstColOk = results.every(row => row[0].ok);
-  if (uneven || firstColOk) {
-    const loose = looseRefs(ast, solAst);
-    items.push({ html: '같은 행인데 칸마다 결과가 달라요. 조건부 서식 수식은 범위의 모든 칸에 복사되므로, 비교할 열 앞에 $를 붙여 고정해야 행 전체가 칠해져요.' + (loose.length ? ` 이렇게 고치세요: ${loose.join(', ')}` : '') });
-  }
-  errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류가 나는 칸은 서식이 적용되지 않아요. ${esc(ERR_TIP[c])}` }); });
-  const t = parseRange(p.target);
-  const lack = [], extra = [];
-  results.forEach((row, i) => { const want = row[0].want; const on = row.filter(x => x.on).length; if (want && on < row.length) lack.push(t.r1 + i + 1); if (!want && on > 0) extra.push(t.r1 + i + 1); });
-  if (!uneven && lack.length) items.push({ html: `칠해져야 하는데 빠진 행: ${lack.join(', ')}행` });
-  if (!uneven && extra.length) items.push({ html: `칠하면 안 되는데 칠해진 행: ${extra.join(', ')}행` });
-  if (missing.length) items.push({ html: needMsg(missing) });
-}
-
-// ---------- 입력 도우미 ----------
-const fx = $('fx');
-function caret() { return fx.selectionStart == null ? fx.value.length : fx.selectionStart; }
-function insert(text, sel) {
-  const s = caret(), e = fx.selectionEnd == null ? s : fx.selectionEnd;
-  fx.value = fx.value.slice(0, s) + text + fx.value.slice(e);
-  const pos = s + (sel === undefined ? text.length : sel);
-  fx.setSelectionRange(pos, pos);
-  st.drafts[prob().id] = fx.value; save();
-}
-const KEYS = ['=', '(', ')', ',', ':', '"', '$', '&', '*', '/', '+', '-', '>', '<', '>=', '<>'];
-$('keys').innerHTML = KEYS.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('') + '<button type="button" class="wide" data-k="F4">$ 전환 (F4)</button><button type="button" class="wide" data-k="BS">⌫</button>';
-$('keys').addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
-$('keys').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const k = b.dataset.k; lastTap = null;
-  if (k === 'F4') toggleAbs();
-  else if (k === 'BS') { const s = caret(); if (fx.selectionEnd > s) insert(''); else if (s > 0) { fx.value = fx.value.slice(0, s - 1) + fx.value.slice(s); fx.setSelectionRange(s - 1, s - 1); } }
-  else if (k === '"') insert('""', 1);
-  else insert(k);
-  fx.focus({ preventScroll: true });
-});
-function toggleAbs() {
-  const v = fx.value, pos = caret();
-  const re = /(\$?[A-Za-z]{1,3}\$?\d+)(:(\$?[A-Za-z]{1,3}\$?\d+))?/g; let m;
-  while ((m = re.exec(v))) {
-    if (pos >= m.index && pos <= m.index + m[0].length) {
-      const cyc = ref => { const x = /^(\$?)([A-Za-z]{1,3})(\$?)(\d+)$/.exec(ref); const st2 = (x[1] ? 1 : 0) * 2 + (x[3] ? 1 : 0); const next = { 0: 3, 3: 1, 1: 2, 2: 0 }[st2]; return (next & 2 ? '$' : '') + x[2].toUpperCase() + (next & 1 ? '$' : '') + x[4]; };
-      const rep = cyc(m[1]) + (m[3] ? ':' + cyc(m[3]) : '');
-      fx.value = v.slice(0, m.index) + rep + v.slice(m.index + m[0].length);
-      const p2 = m.index + rep.length; fx.setSelectionRange(p2, p2);
-      st.drafts[prob().id] = fx.value; save();
-      return;
-    }
-  }
-}
-$('grid').addEventListener('pointerdown', e => { if (e.target.closest('td')) e.preventDefault(); });
-$('grid').addEventListener('click', e => {
-  const td = e.target.closest('td'); if (!td) return;
-  const ref = K.toA1(+td.dataset.r, +td.dataset.c);
-  const pos = caret();
-  if (lastTap && fx.value === lastTap.after && pos === lastTap.end) {
-    const rng = lastTap.ref + ':' + ref;
-    fx.value = fx.value.slice(0, lastTap.start) + rng + fx.value.slice(lastTap.end);
-    const end = lastTap.start + rng.length; fx.setSelectionRange(end, end);
-    lastTap = null;
-  } else {
-    const start = pos; insert(ref);
-    lastTap = { ref, start, end: start + ref.length, after: fx.value };
-  }
-  st.drafts[prob().id] = fx.value; save();
-  fx.focus({ preventScroll: true });
-});
-fx.addEventListener('input', () => { lastTap = null; st.drafts[prob().id] = fx.value; save(); });
-fx.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); grade(); } if (e.key === 'F4') { e.preventDefault(); toggleAbs(); } });
-
-$('grade').addEventListener('click', grade);
-$('clear').addEventListener('click', () => { fx.value = '='; lastTap = null; view.results = null; view.diag = null; renderGrid(); renderCoach(); fx.focus(); });
-$('hintBtn').addEventListener('click', () => {
-  const r = rec(prob().id);
-  if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
-  save(); renderCoach();
-});
-$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
-$('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b || b.dataset.f === st.flt) return; st.flt = b.dataset.f; const l = shownList(); if (l.length) openProblem(l.includes(st.cur) ? st.cur : l[0]); else { save(); renderChips(); renderCoach(); } });
-$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) openProblem(+b.dataset.i); });
-$('exam').addEventListener('change', () => { st.exam = $('exam').value; save(); renderDday(); });
-$('resetAsk').addEventListener('click', () => $('confirm').classList.add('on'));
-$('resetNo').addEventListener('click', () => $('confirm').classList.remove('on'));
-$('resetYes').addEventListener('click', () => { st.rec = {}; st.drafts = {}; st.note = {}; save(); $('confirm').classList.remove('on'); openProblem(st.cur); });
-
-view.wasNote = inNote(prob());
-fx.value = st.drafts[prob().id] || '=';
-renderAll();
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
+  const s = read('khcoach.v1');
+  if (s && s.rec) { const n = Object.values(s.rec).filter(r => r && r.solved).length; if (n) document.getElementById('sMeta').textContent = `45문제 중 ${n}개 해결`; }
+  const p = read('khpilgi.v1');
+  if (p && p.stat) { const n = Object.keys(p.stat).length; if (n) document.getElementById('pMeta').textContent = `${n}문항 풀어 봄`; }
 }
 </script>
-<script src="welcome.js"></script>
+<script src="/welcome.js"></script>
 <script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
