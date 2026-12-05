@@ -38,7 +38,11 @@ button{font:inherit;color:inherit}
 .score div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 10px;font-size:13px}
 .score b{display:block;font-size:20px}
 .dday{font-weight:700;font-size:20px;white-space:nowrap}
-.xlink{color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-top:4px}
+.sw{display:inline-flex;gap:2px;padding:3px;border:1.5px solid rgba(255,255,255,.65);border-radius:999px}
+.sw a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:5px 14px;border-radius:999px;line-height:1.2}
+.sw a[aria-current]{background:#fff;color:var(--green)}
+.sw a:not([aria-current]):hover{background:rgba(255,255,255,.15)}
+.top .sw{margin-top:8px}
 .dwrap{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:8px}
 .dlab{font-size:12px;opacity:.92;display:flex;flex-direction:column;align-items:flex-end}
 .dlab input{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:0;border-radius:6px;padding:2px 4px;min-height:30px}
@@ -122,7 +126,7 @@ button{font:inherit;color:inherit}
 <header class="top">
   <div class="dwrap"><label class="dlab">필기 시험일 <input type="date" id="pdate"></label><span class="dday" id="dday"></span></div>
   <h1>컴활 1급 필기 점검</h1>
-  <a class="xlink" href="https://khcoach.github.io/">실기 함수 연습장 →</a>
+  <nav class="sw" aria-label="실기·필기 전환"><a href="/">실기 함수 연습</a><a href="/pilgi/" aria-current="page">필기 문제</a></nav>
   <p>기출 복원이 아니라 개념을 묻는 창작 연습 문제입니다. ☆는 출제빈도 추정(☆ 하 · ☆☆ 중 · ☆☆☆ 상)으로, 공식 통계가 아니에요.</p>
   <div class="stds" id="stds" role="group" aria-label="출제기준"></div>
   <div class="score" id="score"></div>
