@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 필기 과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석. 2026·2027 출제 기준 반영. 무료, 회원가입 없음.">
+<link rel="canonical" href="https://khcoach.github.io/pilgi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="컴활 1급 코치">
+<meta property="og:title" content="컴활 1급 필기 문제 · 모의고사 · 오답노트">
+<meta property="og:description" content="컴활 1급 필기 과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석. 2026·2027 출제 기준 반영. 무료, 회원가입 없음.">
+<meta property="og:url" content="https://khcoach.github.io/pilgi/">
+<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <title>컴활 1급 필기 점검</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -358,7 +370,7 @@ function renderAnalysis() {
   else h += '<p class="pass">정답률 80% 미만인 단원이 없어요.</p>';
   const nNote = Object.keys(st.note).length;
   if (nNote) h += `<div class="nav"><button class="btn" id="examNote">오답노트 ${nNote}문항 모의고사</button></div>`;
-  h += `<p class="foot">기록은 이 기기의 브라우저에만 저장되고 어디로도 보내지 않아요. 한 기기를 여러 사람이 쓰면 기록이 섞이니, 넘겨주기 전에 초기화하세요. <button class="linkbtn" id="reset">기록 초기화</button></p>`;
+  h += `<p class="foot">기록은 이 기기의 브라우저에만 저장되고 어디로도 보내지 않아요. 사이트 방문 수만 개인정보 없이 셉니다. 한 기기를 여러 사람이 쓰면 기록이 섞이니, 넘겨주기 전에 초기화하세요. <button class="linkbtn" id="reset">기록 초기화</button></p>`;
   $('card').innerHTML = h;
 }
 
@@ -560,5 +572,6 @@ dday(); render();
 setInterval(tick, 1000);
 }
 </script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
