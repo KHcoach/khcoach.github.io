@@ -126,7 +126,7 @@ button:focus-visible,.in:focus-visible{outline:3px solid var(--pen);outline-offs
     <button class="btn" id="importBtn">백업 불러오기</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </div>
-  <p class="note">계획은 이 브라우저에만 저장되고 서버로 보내지 않아요. 기기를 바꿀 땐 백업 파일을 쓰세요.</p>
+  <p class="note" id="status">계획은 이 브라우저에만 저장되고 서버로 보내지 않아요. 기기를 바꿀 땐 백업 파일을 쓰세요.</p>
 </main>
 
 <dialog id="edit">
@@ -146,7 +146,15 @@ button:focus-visible,.in:focus-visible{outline:3px solid var(--pen);outline-offs
   </form>
 </dialog>
 
+<dialog id="ask">
+  <form method="dialog">
+    <p id="askMsg" style="margin:0 0 8px"></p>
+    <div class="acts" style="justify-content:flex-end"><div><button class="btn" value="no">취소</button><button class="btn pri" value="yes" id="askYes">확인</button></div></div>
+  </form>
+</dialog>
+
 <script>
+{
 const KEY = 'planner.v1';
 const CATS = ['공부', '일', '운동', '약속', '기타'];
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -158,10 +166,62 @@ let view = 'list';
 let addCat = 0, editCat = 0, editId = null;
 
 function load() {
-  try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; }
+  try { return clean(JSON.parse(localStorage.getItem(KEY))); }
   catch { return []; }
 }
-function save() { localStorage.setItem(KEY, JSON.stringify(tasks)); }
+function clean(data) {
+  if (!Array.isArray(data)) return [];
+  return data.filter(t => t && typeof t.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t => ({
+    id: String(t.id || uid()), date: t.date, title: t.title.slice(0, 120),
+    start: /^\d{2}:\d{2}$/.test(t.start) ? t.start : '', end: /^\d{2}:\d{2}$/.test(t.end) ? t.end : '',
+    cat: Number.isInteger(t.cat) && t.cat >= 0 && t.cat < CATS.length ? t.cat : 4, done: !!t.done, created: +t.created || Date.now()
+  }));
+}
+const status = msg => { document.getElementById('status').textContent = msg; };
+let cloud = null, dirty = false, writing = false, timer = null;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch {}
+  if (cloud) { dirty = true; clearTimeout(timer); timer = setTimeout(flush, 400); }
+}
+async function flush() {
+  if (writing || !dirty) return;
+  writing = true; dirty = false;
+  try { await cloud.set({ tasks }); status('내 Claude 계정에 저장됐어요. 다른 기기에서 열어도 같은 계획이 보여요.'); }
+  catch (e) { dirty = true; status(e && e.code === 'quota_exceeded' ? '저장 공간이 가득 찼어요. 지난 계획을 조금 지워 주세요.' : '저장하지 못했어요. 잠시 뒤 다시 시도할게요.'); setTimeout(flush, 3000); }
+  writing = false;
+  if (dirty) flush();
+}
+async function initCloud() {
+  if (!window.claude || typeof window.claude.use !== 'function') return;
+  status('계획을 불러오는 중…');
+  const wait = setTimeout(() => status('계정 저장소에 연결하지 못해서 지금은 이 브라우저에만 저장해요.'), 10000);
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  const id = user ? await user.id() : null;
+  if (!db || !id) { clearTimeout(wait); status('로그인 정보를 받지 못해서 이 브라우저에만 저장해요.'); return; }
+  const ref = db.doc('data/users/' + id + '/planner');
+  let first = true;
+  ref.onSnapshot(snap => {
+    if (snap.metadata.fromCache) return;
+    clearTimeout(wait);
+    if (first) {
+      first = false; cloud = ref;
+      if (snap.exists) { tasks = clean(snap.data().tasks); try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch {} render(); }
+      else if (tasks.length) { save(); }
+      status('내 Claude 계정에 저장돼요. 나만 볼 수 있고, 다른 기기에서 열어도 같은 계획이 보여요.');
+      return;
+    }
+    if (snap.metadata.hasPendingWrites || writing || dirty || !snap.exists) return;
+    tasks = clean(snap.data().tasks); render();
+  }, () => { clearTimeout(wait); status('계정 저장소 연결이 끊겨서 지금은 이 브라우저에만 저장해요.'); cloud = null; });
+}
+function ask(msg, yes = '확인') {
+  const d = document.getElementById('ask');
+  document.getElementById('askMsg').textContent = msg;
+  document.getElementById('askYes').textContent = yes;
+  d.returnValue = '';
+  d.showModal();
+  return new Promise(r => d.addEventListener('close', () => r(d.returnValue === 'yes'), { once: true }));
+}
 function ymd(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function parse(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
 function addDays(s, n) { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); }
@@ -335,16 +395,19 @@ dlg.addEventListener('close', () => {
   t.cat = editCat;
   save(); render();
 });
-document.getElementById('eDel').onclick = () => {
-  if (!confirm('이 할 일을 삭제할까요?')) return;
-  tasks = tasks.filter(x => x.id !== editId); save(); dlg.close('del'); render();
+document.getElementById('eDel').onclick = async () => {
+  dlg.close('del');
+  if (!(await ask('이 할 일을 삭제할까요?', '삭제'))) return;
+  tasks = tasks.filter(x => x.id !== editId); save(); render();
 };
 
-document.getElementById('exportBtn').onclick = () => {
+document.getElementById('exportBtn').onclick = async () => {
+  const filename = `planner-backup-${ymd(new Date())}.json`, data = JSON.stringify(tasks, null, 1);
+  const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+  if (dl) { try { await dl.save({ filename, data }); } catch {} return; }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(tasks, null, 1)], { type: 'application/json' }));
-  a.download = `planner-backup-${ymd(new Date())}.json`;
-  a.click(); URL.revokeObjectURL(a.href);
+  a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+  a.download = filename; a.click(); URL.revokeObjectURL(a.href);
 };
 document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
 document.getElementById('importFile').onchange = async e => {
@@ -352,19 +415,17 @@ document.getElementById('importFile').onchange = async e => {
   try {
     const data = JSON.parse(await f.text());
     if (!Array.isArray(data)) throw 0;
-    const clean = data.filter(t => t && typeof t.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t => ({
-      id: String(t.id || uid()), date: t.date, title: t.title.slice(0, 120),
-      start: /^\d{2}:\d{2}$/.test(t.start) ? t.start : '', end: /^\d{2}:\d{2}$/.test(t.end) ? t.end : '',
-      cat: Number.isInteger(t.cat) && t.cat >= 0 && t.cat < CATS.length ? t.cat : 4, done: !!t.done, created: +t.created || Date.now()
-    }));
-    if (!confirm(`백업에서 ${clean.length}개를 불러와요. 지금 있는 계획은 백업 내용으로 바뀌어요. 계속할까요?`)) return;
-    tasks = clean; save(); render();
-  } catch { alert('백업 파일을 읽지 못했어요.'); }
-  e.target.value = '';
+    const list = clean(data);
+    e.target.value = '';
+    if (!(await ask(`백업에서 ${list.length}개를 불러와요. 지금 있는 계획은 백업 내용으로 바뀌어요. 계속할까요?`, '불러오기'))) return;
+    tasks = list; save(); render();
+  } catch { e.target.value = ''; status('백업 파일을 읽지 못했어요.'); }
 };
 
 setInterval(() => { if (view === 'time') renderGrid(); }, 60000);
 render();
+initCloud();
+}
 </script>
 </body>
 </html>
