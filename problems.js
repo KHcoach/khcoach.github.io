@@ -701,7 +701,8 @@
     'cf-high': 3, 'cf-and': 3, 'cf-avg': 3, 'cf-even': 2, 'cf-or': 3, 'cf-gap': 2,
     'af-and': 3, 'af-or': 3, 'af-sum': 2, 'af-avg': 3, 'af-maxmin': 2,
     'wild-count': 2, workday: 1, eomonth: 2, 'mask-phone': 1,
-    'vlookup-pay': 3, 'vlookup-iferror': 3, 'sumif-unit': 3, 'sumifs-cross': 3
+    'vlookup-pay': 3, 'vlookup-iferror': 3, 'sumif-unit': 3, 'sumifs-cross': 3,
+    'countifs-cross': 3, 'index-2d': 3, 'avg-if-rank': 2
   };
   P.forEach(p => { p.freq = FREQ[p.id] || 2; });
   const RANK = { '기본': 0, '중급': 1, '심화': 2 };
@@ -768,6 +769,51 @@
     }
   );
   P.slice(-4).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'countifs-cross', level: '중급', title: '소속·계급별 인원 (혼합참조)',
+      tags: ['COUNTIFS', '혼합참조'], need: ['COUNTIFS'],
+      ask: '소속과 계급이 모두 같은 인원수를 [B12:D14]에 표시하시오. 하나의 수식으로 작성해 표 전체에 채우시오.',
+      data: sheet([], [['소속', '일병', '상병', '병장'], ['가부대'], ['나부대'], ['다부대']]),
+      target: 'B12:D14',
+      solution: '=COUNTIFS($B$2:$B$9,$A12,$C$2:$C$9,B$11)',
+      hints: [
+        'COUNTIFS(조건 범위1, 조건1, 조건 범위2, 조건2)로 두 조건을 모두 만족하는 행을 세요.',
+        '소속은 A열에 고정($A12), 계급은 11행에 고정(B$11)해야 표 전체에 채울 수 있어요.',
+        '형태: =COUNTIFS($B$2:$B$9, $A12, $C$2:$C$9, B$11)'
+      ],
+      explain: '$A12는 열만 고정해서 오른쪽으로 채워도 소속을 보고, B$11은 행만 고정해서 아래로 채워도 계급을 봅니다. 다부대 병장은 없어서 0입니다.'
+    },
+    {
+      id: 'index-2d', level: '심화', title: '소속·계급으로 수당 찾기 (INDEX·MATCH 2개)',
+      tags: ['INDEX', 'MATCH', '2차원 찾기'], need: ['INDEX', 'MATCH'],
+      ask: '[A11:D14] 수당표에서 계급(행)과 소속(열)이 만나는 수당(천 원)을 [F2:F9]에 표시하시오.',
+      data: sheet(['수당'], [['계급', '가부대', '나부대', '다부대'], ['일병', 10, 12, 14], ['상병', 20, 22, 24], ['병장', 30, 32, 34]]),
+      target: 'F2:F9',
+      solution: '=INDEX($B$12:$D$14,MATCH(C2,$A$12:$A$14,0),MATCH(B2,$B$11:$D$11,0))',
+      hints: [
+        'INDEX(범위, 행 번호, 열 번호)에서 행 번호와 열 번호를 각각 MATCH로 구해요.',
+        '행은 계급(C2)을 $A$12:$A$14에서, 열은 소속(B2)을 $B$11:$D$11에서 찾아요. 둘 다 정확히 일치(0)예요.',
+        '형태: =INDEX($B$12:$D$14, MATCH(C2,$A$12:$A$14,0), MATCH(B2,$B$11:$D$11,0))'
+      ],
+      explain: '가로·세로 두 방향으로 찾아야 할 때는 INDEX에 MATCH를 두 번 넣습니다. INDEX 범위($B$12:$D$14)에는 머리글을 넣지 않아야 MATCH가 돌려준 번호와 위치가 맞습니다.'
+    },
+    {
+      id: 'avg-if-rank', level: '심화', title: '계급별 필기 평균 (배열 수식)',
+      tags: ['배열 수식', 'AVERAGE', 'IF', 'ROUND'], need: ['ROUND', 'AVERAGE', 'IF'],
+      ask: '계급별 필기 점수의 평균을 [B12:B14]에 소수 첫째 자리까지 반올림해 표시하시오. AVERAGE와 IF를 이용한 배열 수식으로 작성하시오.',
+      data: sheet([], [['계급', '필기 평균'], ['일병'], ['상병'], ['병장']]),
+      target: 'B12:B14',
+      solution: '=ROUND(AVERAGE(IF($C$2:$C$9=A12,$D$2:$D$9)),1)',
+      hints: [
+        'IF($C$2:$C$9=A12, $D$2:$D$9)는 계급이 같은 행의 필기 점수만 남기고 나머지는 FALSE로 만들어요.',
+        'AVERAGE는 FALSE를 빼고 평균을 내요. 그 결과를 ROUND(…,1)로 감싸요.',
+        '형태: =ROUND(AVERAGE(IF($C$2:$C$9=A12,$D$2:$D$9)),1)  (시험에서는 Ctrl+Shift+Enter)'
+      ],
+      explain: '배열 수식에서 IF는 조건에 맞는 값만 남깁니다. AVERAGEIF로도 같은 결과가 나오지만, 문제에서 AVERAGE와 IF를 쓰라고 하면 이 형태로 써야 합니다. 시험에서는 Ctrl+Shift+Enter로 입력해야 중괄호 { }가 붙습니다.'
+    }
+  );
+  P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
   const api = { problems: P };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.KHProblems = api;
