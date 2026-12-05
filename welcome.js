@@ -54,7 +54,7 @@
       '<h3>필기도 준비돼 있어</h3>' +
       '<p>과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석까지.<br>푼 기록은 이 기기에만 저장돼.</p>' +
       '<div class="wl-go">' +
-        '<button type="button" class="p" data-act="close">실기 연습 시작하기</button>' +
+        '<a class="p" href="/silgi/" data-act="silgi">실기 연습 시작하기</a>' +
         '<a class="s" href="/pilgi/" data-act="pilgi">필기 문제 풀러 가기</a>' +
       '</div>' +
     '</div>'
@@ -119,8 +119,9 @@
       if (swiped) { swiped = false; return; }
       var t = e.target.closest('button,a');
       if (t) {
-        if (t.classList.contains('wl-skip') || t.dataset.act === 'close') close();
-        else if (t.dataset.act === 'pilgi') mark();
+        if (t.classList.contains('wl-skip')) close();
+        else if (t.dataset.act === 'silgi' && location.pathname.indexOf('/silgi') === 0) { e.preventDefault(); close(); }
+        else mark();
         return;
       }
       if (i < slides.length - 1) go(i + 1);
