@@ -17,52 +17,53 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>컴활 1급 실기 함수 연습</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 /* VOICE everyday study tool, calm and exact
    IDEA an Excel worksheet that comes back marked like a graded exam paper
    PICTURE the live sheet itself: target cells outlined, answers marked in green or red pen
    COLOUR white ground, Excel green for headers and correct, red pen for mistakes
-   TYPE IBM Plex Sans KR for text, IBM Plex Mono for formulas and cell addresses
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
    LAYOUT phone: title, problem chips, sheet, formula bar, coach; laptop: sheet left, coach right */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e3ece6);--mute:light-dark(#56665d,#9fb2a7);--green:light-dark(#107c41,#45c486);--greenbg:light-dark(#e6f3ec,#163526);--pen:light-dark(#cc2e1c,#ff7a66);--penbg:light-dark(#fdecea,#3a1b17);--line:light-dark(#d5ded8,#2b3b32);--head:light-dark(#f1f5f2,#16211b);--soft:light-dark(#f7faf8,#121b16);--card:light-dark(#ffffff,#121b16)}
+:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--green:light-dark(#107c41,#4cc98b);--fill:light-dark(#12a150,#3dbb7c);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
 button,input{font:inherit;color:inherit}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-.top{background:#107c41;color:#fff;padding:12px max(4vw,16px) 16px}
-.top h1{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.1;letter-spacing:-.02em}
+.top{color:var(--ink);padding:14px max(4vw,16px) 6px;max-width:1080px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(26px,5vw,34px);line-height:1.15;letter-spacing:-.035em;font-weight:800}
 .topline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:600}.meta>*{background:var(--card);border-radius:99px;padding:6px 12px;box-shadow:var(--shadow)}.meta .dday{color:var(--green);margin-left:2px}
 .meta label{display:flex;gap:6px;align-items:center}
-.meta input{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 6px;color:#fff;font-size:14px;color-scheme:dark}
+.meta input{background:var(--head);border:0;border-radius:8px;padding:3px 6px;color:var(--ink);font-size:14px;font-family:inherit}
 .dday{font-weight:700;white-space:nowrap}
 .lhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.back{color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding-right:8px}
-.shead{position:sticky;top:0;z-index:5;background:#107c41;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px max(4vw,12px)}
+.back{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding-right:8px}
+.shead{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px max(4vw,12px);border-bottom:1px solid var(--line)}
 .shead .pos{font-weight:700;font-size:15px;white-space:nowrap}
 .pn{display:flex;gap:6px}
-.pbtn{width:44px;height:40px;border-radius:8px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.pbtn{width:44px;height:40px;border-radius:12px;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .pbtn:disabled{opacity:.35;cursor:default}
-.pbtn:focus-visible,.back:focus-visible,.pc:focus-visible,.weakbtn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
-.lview,.wview{max-width:1080px;margin:0 auto;padding:16px max(4vw,12px) 32px}
+.pbtn:focus-visible,.back:focus-visible,.pc:focus-visible,.weakbtn:focus-visible,.ft:focus-visible,.wl-help:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.lview,.wview{max-width:1080px;margin:0 auto;padding:12px max(4vw,12px) 32px}
 .ltool{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.ltool h2{margin:0;font-size:18px}
+.ltool h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
 .weakbtn{color:var(--green);font-weight:700;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.plist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.pc{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
-.pc:hover{border-color:var(--green)}
-.pc .pno{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-weight:700;background:var(--head);color:var(--mute);font-variant-numeric:tabular-nums}
+.plist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.pc{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:68px;padding:12px 14px;border:0;border-radius:18px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);font-family:inherit;transition:transform .15s}
+.pc:hover{transform:translateY(-1px)}
+.pc .pno{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;background:var(--head);color:var(--mute);font-variant-numeric:tabular-nums}
 .pc .pt{flex:1;display:grid;gap:2px}
-.pc .pt b{font-size:16px;line-height:1.3}
+.pc .pt b{font-size:16px;line-height:1.3;letter-spacing:-.01em}
 .pc .pt small{font:500 12.5px "IBM Plex Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
 .pc .ps{flex:none;font-size:13px;font-weight:700;white-space:nowrap}
-.pc.ok .pno{background:var(--green);color:#fff}.pc.ok .ps{color:var(--green)}
+.pc.ok .pno{background:var(--btn);color:#fff}.pc.ok .ps{color:var(--green)}
 .pc.bad .pno{background:var(--penbg);color:var(--pen)}.pc.bad .ps{color:var(--pen)}
-.pc.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.pc.on{box-shadow:inset 0 0 0 2px var(--fill),var(--shadow)}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
 body[data-v=list] .shead,body[data-v=list] #vSolve,body[data-v=list] .sfoot,body[data-v=list] #vWeak{display:none}
 body[data-v=solve] .top,body[data-v=solve] #vList,body[data-v=solve] #vWeak{display:none}
@@ -73,10 +74,10 @@ body[data-v=weak] .top,body[data-v=weak] #vList,body[data-v=weak] #vSolve,body[d
 .chip.ok{background:rgba(255,255,255,.25)}
 .chip.ok::after{content:"";display:inline-block;width:6px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:6px;vertical-align:1px}
 .chip.bad{border-color:#ffb3a8}
-.flt{display:flex;gap:6px;padding-top:12px;flex-wrap:wrap;align-items:center}
-.ft{height:34px;padding:0 12px;border-radius:17px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-.ft.on{background:#fff;color:#107c41;border-color:#fff}
-.fnote{font-size:13px;opacity:.9}
+.flt{display:flex;gap:6px;padding:12px 0 4px;flex-wrap:wrap;align-items:center}
+.ft{height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.ft.on{background:var(--ink);color:var(--bg)}
+.fnote{font-size:13px;color:var(--mute)}
 .chips .empty2{color:#fff;opacity:.9;font-size:14px;padding:10px 0}
 .notebox{border:1.5px solid var(--line,#d9d9d9);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
 .wrap{display:grid;gap:20px;padding:18px max(4vw,16px) 28px;max-width:1240px;margin:0 auto}
@@ -117,7 +118,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 #fx:focus{outline:2px solid var(--green);outline-offset:1px}
 .keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .keys button{min-width:44px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--soft);font:500 15px "IBM Plex Mono",monospace;cursor:pointer;padding:0 8px}
-.keys button.wide{font-family:"IBM Plex Sans KR",sans-serif;font-size:13px}
+.keys button.wide{font-family:inherit;font-size:13px}
 .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{height:44px;border-radius:8px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font-weight:600;padding:0 16px;cursor:pointer}
 .btn.main{background:var(--green);color:#fff;flex:1;min-width:120px}
@@ -166,7 +167,20 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 .confirm{display:none;gap:8px;align-items:center;font-size:14px}
 .confirm.on{display:flex}
 .foot{font-size:13px;color:var(--mute);padding:0 max(4vw,16px) 28px;max-width:1240px;margin:0 auto}
-.wl-help{background:none;border:1.5px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;font-family:inherit;font-weight:600;font-size:14px;padding:5px 12px;cursor:pointer}
+.wl-help{background:var(--card);border:0;box-shadow:var(--shadow);color:var(--ink);border-radius:999px;font-family:inherit;font-weight:700;font-size:13px;padding:0 14px;min-height:36px;cursor:pointer}
+/* A 스타일: 둥근 흰 카드 */
+.sheet{border:0;border-radius:16px;box-shadow:var(--shadow)}
+.fxbar{border:0;border-radius:18px;box-shadow:var(--shadow);padding:12px}
+#fx{border-radius:10px;background:var(--soft)}
+.keys button{border-radius:10px;border:0;background:var(--head)}
+.btn{border-radius:12px;font-family:inherit;font-weight:700}
+.btn.main{background:var(--btn);border-color:var(--btn);color:#fff}
+.coach,.weak{border:0;border-radius:20px;box-shadow:var(--shadow);padding:18px}
+.coach h3,.weak h3{font-weight:800;letter-spacing:-.02em}
+.q h2{font-weight:800;letter-spacing:-.03em}
+.q .lv{font-weight:700}
+.hint,.walk li,.sol{border-radius:12px}
+.ex{border-radius:14px}
 </style>
 </head>
 <body data-v="list">
@@ -179,8 +193,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
     <h1>실기 함수 연습</h1>
     <div class="meta">
       <span id="prog">0 / 0 해결</span>
-      <label for="exam">실기 시험일 <input type="date" id="exam"></label>
-      <span class="dday" id="dday"></span>
+      <label for="exam">실기 시험일 <input type="date" id="exam"> <span class="dday" id="dday"></span></label>
     </div>
   </div>
   <div class="flt" id="flt" role="group" aria-label="문제 범위"></div>
@@ -459,6 +472,7 @@ function route() {
     if (+m[1] - 1 !== st.cur) openProblem(+m[1] - 1, true);
     document.body.dataset.v = 'solve';
   } else if (h === 'weak') { renderWeak(); document.body.dataset.v = 'weak'; }
+  else if (h === 'note') { st.flt = '오답노트'; save(); history.replaceState(null, '', '#list'); renderChips(); document.body.dataset.v = 'list'; }
   else { renderChips(); document.body.dataset.v = 'list'; }
   renderPos(); window.scrollTo(0, 0);
 }

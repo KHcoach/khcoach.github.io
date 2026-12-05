@@ -18,83 +18,125 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <title>컴활 1급 코치</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* VOICE everyday study tool, calm and welcoming
-   IDEA the cover of a workbook with two tabs: practical (a worksheet) and written (an OMR sheet)
-   PICTURE two big doors: a mini worksheet marked in green and red, a row of filled answer bubbles
-   COLOUR white ground, Excel green band and correct marks, red pen for mistakes
-   TYPE IBM Plex Sans KR for text, IBM Plex Mono for formulas
-   LAYOUT green band with greeting; two large cards stacked on phone, side by side on laptop; quiet footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e3ece6);--mute:light-dark(#56665d,#9fb2a7);--green:light-dark(#107c41,#45c486);--band:#107c41;--greenbg:light-dark(#e6f3ec,#163526);--pen:light-dark(#cc2e1c,#ff7a66);--penbg:light-dark(#fdecea,#3a1b17);--line:light-dark(#d5ded8,#2b3b32);--head:light-dark(#f1f5f2,#16211b);--card:light-dark(#ffffff,#121b16)}
+/* VOICE friendly study app: short, warm, one clear next step
+   IDEA a study planner that opens to "today": continue where you stopped, then everything else
+   PICTURE a gradient "continue" card, rounded tiles with icon chips and progress bars
+   COLOUR mint ground, Excel green gradient for the main action, orange for 필기, violet for 사전, pink for 오답
+   TYPE Pretendard throughout, heavy headline
+   LAYOUT phone: greeting, continue card, 2x tiles, wide rows; laptop: greeting + continue left, tiles right */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--green:light-dark(#107c41,#4cc98b);--fill:light-dark(#12a150,#3dbb7c);--track:light-dark(#edf1ee,#26332b);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35));--pen:light-dark(#d23a2a,#ff7a66)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-.top{background:var(--band);color:#fff;padding:20px max(5vw,18px) 84px}
-.in{max-width:1000px;margin:0 auto}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pill{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-size:13px;font-weight:600}
-.wl-help{background:none;border:1.5px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;font-family:inherit;font-weight:600;font-size:14px;padding:5px 12px;min-height:36px;cursor:pointer}
-h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 10px}
-.top p{margin:0;font-size:17px;opacity:.95;max-width:34em}
-.doors{width:min(1000px,calc(100% - 2*max(5vw,18px)));margin:-60px auto 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.door{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;box-shadow:0 10px 28px rgba(16,40,28,.12);transition:transform .15s,border-color .15s}
-.door:hover{border-color:var(--green);transform:translateY(-2px)}
-.door:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
-.pic{height:118px;border-radius:10px;background:var(--head);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
-.ms{width:86%;background:var(--card);border:1px solid var(--line);border-radius:6px;font:500 12.5px "IBM Plex Mono",monospace;overflow:hidden}
-.ms .f{padding:6px 9px;border-bottom:1px solid var(--line);background:var(--head)}.ms .f b{color:var(--green);margin-right:6px}
-.ms .r{display:flex;border-bottom:1px solid var(--line)}.ms .r:last-child{border:0}.ms .r span{padding:5px 9px}.ms .r span:first-child{width:40px;color:var(--mute);border-right:1px solid var(--line);background:var(--head)}
-.ok{color:var(--green);font-weight:700}.no{color:var(--pen);font-weight:700}
-.omr{display:grid;gap:8px}.omr div{display:flex;gap:8px;align-items:center;font:500 12px "IBM Plex Mono",monospace;color:var(--mute)}
-.omr i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute)}.omr i.on{background:var(--green);border-color:var(--green)}.omr i.x{border-color:var(--pen);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--pen)}
-.door h2{margin:0;font-size:26px;line-height:1.15;letter-spacing:-.02em}
-.door p{margin:4px 0 0;color:var(--mute)}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
-.meta span{font-size:14px;color:var(--mute);padding-top:8px}
-.meta b{color:var(--green);padding-top:8px;font-size:16px;white-space:nowrap}
-.dict{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;min-height:64px}
-.dict:hover{border-color:var(--green)}.dict:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
-.dict b{font-size:18px}.dict small{display:block;color:var(--mute);font-size:14px}.dict .go{flex:none;color:var(--green);font-size:16px}
-.foot{width:min(1000px,calc(100% - 2*max(5vw,18px)));margin:28px auto 36px;font-size:13px;color:var(--mute)}
-.foot p{margin:4px 0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{width:min(1040px,100% - 36px);margin:0 auto;padding:18px 0 32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#12a150,#0b7a63);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.tr{display:flex;gap:8px;align-items:center}
+.dd{background:var(--card);border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px;color:var(--green);box-shadow:var(--shadow);white-space:nowrap}
+.dd:empty{display:none}
+.help{background:var(--card);border:0;border-radius:99px;padding:0 14px;min-height:36px;font:inherit;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.main{display:grid;gap:14px;margin-top:8px}
+@media(min-width:860px){.main{grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:28px}}
+h1{font-size:clamp(28px,7.6vw,40px);line-height:1.25;font-weight:800;letter-spacing:-.035em;margin:22px 0 6px}
+h1 em{font-style:normal;color:var(--green)}
+.sub{color:var(--mute);font-size:15.5px;margin:0}
+.sub b{color:var(--ink)}
+.today{display:block;margin-top:20px;background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(15,132,67,.25);transition:transform .15s}
+.today:hover{transform:translateY(-2px)}
+.today small{font-size:13px;font-weight:700;opacity:.9}
+.today b{display:block;font-size:21px;line-height:1.3;margin:4px 0 14px;letter-spacing:-.02em;padding-right:70px}
+.today .go{display:inline-flex;background:#fff;color:#0b6e3a;font-weight:800;border-radius:14px;padding:11px 16px;font-size:15px}
+.today .cell{position:absolute;right:-8px;bottom:-14px;width:120px;height:96px;border-radius:16px;background:rgba(255,255,255,.14);transform:rotate(-10deg)}
+.today .cell::after{content:"fx";position:absolute;left:18px;top:14px;font-weight:800;font-size:30px;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow);transition:transform .15s}
+.c:hover{transform:translateY(-2px)}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.c b{font-size:17px;display:block;letter-spacing:-.02em;line-height:1.3}
+.c small{color:var(--mute);font-size:13px;display:block;margin-top:2px}
+.bar{height:7px;border-radius:9px;background:var(--track);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;min-width:7px}
+.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px}.wide .ic{margin:0;flex:none}.wide .ar{margin-left:auto;color:var(--mute);font-size:22px;flex:none}
+.g1{background:light-dark(#e3f6ea,#173a29)}.g2{background:light-dark(#fff0e3,#3a2a1a)}.g3{background:light-dark(#efeaff,#2a2540)}.g4{background:light-dark(#ffe9ec,#3d1f25)}
+.foot{margin-top:26px;font-size:13px;color:var(--mute)}
+.foot p{margin:3px 0}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <div class="row"><span class="pill">무료 · 회원가입 없음</span><button type="button" class="wl-help" id="helpOpen">사용법</button></div>
-  <h1>컴활 1급 코치</h1>
-  <p>어떤 걸 연습할까? 실기 함수는 직접 써 보며 채점받고, 필기는 문제로 점검해.</p>
-</div></header>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><i aria-hidden="true">✓</i>컴활 1급 코치</div>
+    <div class="tr"><span class="dd" id="dd"></span><button type="button" class="help" id="helpOpen">사용법</button></div>
+  </header>
+  <div class="main">
+    <section>
+      <h1 id="hi">어서와!<br>오늘은 <em>3문제</em>만 풀자</h1>
+      <p class="sub" id="sub">실기는 수식을 직접 써서 채점받고, 필기는 문제로 점검해. 무료, 회원가입 없음.</p>
+      <a class="today" id="today" href="/silgi/#p1"><small id="tdK">처음이라면 여기부터</small><b id="tdT">1번 · 환산 점수 구하기</b><span class="go" id="tdG">첫 문제 풀기 →</span><span class="cell" aria-hidden="true"></span></a>
+    </section>
+    <nav class="grid" aria-label="메뉴">
+      <a class="c" href="/silgi/"><div class="ic g1" aria-hidden="true">📊</div><b>실기 함수</b><small id="sM">45문제 · 바로 채점</small><div class="bar"><i id="sB" style="background:#12a150"></i></div></a>
+      <a class="c" href="/pilgi/"><div class="ic g2" aria-hidden="true">📝</div><b>필기 문제</b><small id="pM">400여 문항 · 모의고사</small><div class="bar"><i id="pB" style="background:#ff8a3d"></i></div></a>
+      <a class="c wide" href="/hamsu/"><div class="ic g3" aria-hidden="true">📖</div><div><b>함수 사전</b><small>VLOOKUP, COUNTIFS 등 25개 · 예제와 실수</small></div><span class="ar" aria-hidden="true">›</span></a>
+      <a class="c wide" id="noteL" href="/silgi/#note"><div class="ic g4" aria-hidden="true">🎯</div><div><b>오답노트</b><small id="nM">틀린 문제가 여기에 모여요</small></div><span class="ar" aria-hidden="true">›</span></a>
+    </nav>
+  </div>
+  <footer class="foot">
+    <p>문제는 모두 새로 만든 연습 문제이며 기출 복원이 아니에요. ☆ 출제빈도는 추정치예요.</p>
+    <p>푼 기록은 이 기기의 브라우저에만 저장돼요. 사이트 방문 수만 개인정보 없이 셉니다.</p>
+  </footer>
+</div>
 
-<main class="doors">
-  <a class="door" href="/silgi/">
-    <div class="pic" aria-hidden="true"><div class="ms"><div class="f"><b>fx</b>=VLOOKUP(B3,$F$3:$G$9,2,0)</div><div class="r"><span>C3</span><span class="ok">✓ 정답</span></div><div class="r"><span>C4</span><span class="no">✗ 여기가 달라요</span></div></div></div>
-    <div><h2>실기 함수 연습</h2><p>셀에 수식을 쓰면 바로 채점하고, 틀린 이유를 한 단계씩 보여줘요.</p></div>
-    <div class="meta"><span id="sMeta">45문제</span><b>시작하기 →</b></div>
-  </a>
-  <a class="door" href="/pilgi/">
-    <div class="pic" aria-hidden="true"><div class="omr"><div>1 <i class="on"></i><i></i><i></i><i></i></div><div>2 <i></i><i></i><i class="x"></i><i></i></div><div>3 <i></i><i class="on"></i><i></i><i></i></div></div></div>
-    <div><h2>필기 문제</h2><p>과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석.</p></div>
-    <div class="meta"><span id="pMeta">400여 문항</span><b>시작하기 →</b></div>
-  </a>
-  <a class="dict" href="/hamsu/"><span><b>실기 함수 사전</b><small>VLOOKUP, COUNTIFS, INDEX·MATCH… 형식과 예제, 자주 틀리는 실수</small></span><b class="go">보기 →</b></a>
-</main>
-
-<footer class="foot">
-  <p>문제는 모두 새로 만든 연습 문제이며 기출 복원이 아니에요. ☆ 출제빈도는 추정치예요.</p>
-  <p>푼 기록은 이 기기의 브라우저에만 저장돼요. 사이트 방문 수만 개인정보 없이 셉니다.</p>
-</footer>
-
+<script src="/engine.js"></script>
+<script src="/problems.js"></script>
 <script>
 {
+  const $ = id => document.getElementById(id);
   const read = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
-  const s = read('khcoach.v1');
-  if (s && s.rec) { const n = Object.values(s.rec).filter(r => r && r.solved).length; if (n) document.getElementById('sMeta').textContent = `45문제 중 ${n}개 해결`; }
-  const p = read('khpilgi.v1');
-  if (p && p.stat) { const n = Object.keys(p.stat).length; if (n) document.getElementById('pMeta').textContent = `${n}문항 풀어 봄`; }
+  const PS = (window.KHProblems && window.KHProblems.problems) || [];
+  const N = PS.length || 45;
+  const s = read('khcoach.v1') || {}, p = read('khpilgi.v1') || {};
+  const rec = s.rec || {}, sNote = Object.keys(s.note || {}).filter(id => PS.some(q => q.id === id)), pNote = Object.keys(p.note || {});
+  const solved = Object.values(rec).filter(r => r && r.solved).length;
+  const pDone = Object.keys(p.stat || {}).length;
+  const used = Object.keys(rec).length > 0 || pDone > 0;
+
+  if (solved) { $('sM').textContent = `${N}문제 중 ${solved}개 해결`; $('sB').style.width = Math.round(solved / N * 100) + '%'; }
+  if (pDone) { $('pM').textContent = `${pDone}문항 풀어 봄`; $('pB').style.width = Math.min(100, Math.round(pDone / 400 * 100)) + '%'; }
+  if (sNote.length || pNote.length) {
+    $('nM').textContent = `다시 풀 문제 · 실기 ${sNote.length}개 · 필기 ${pNote.length}개`;
+    if (!sNote.length) $('noteL').href = '/pilgi/#note';
+  }
+
+  // 이어서 풀기: 실기에서 마지막으로 보던 문제
+  if (used) {
+    $('hi').innerHTML = '다시 왔네!<br>오늘도 <em>3문제</em>만 풀자';
+    const firstNote = PS.find(q => sNote.includes(q.id));
+    $('sub').innerHTML = firstNote ? `지난번에 틀린 <b>${firstNote.title.replace(/[&<>]/g, '')}</b>부터 다시 볼까?` : '한 문제씩 쌓으면 돼. 기록은 이 기기에 저장돼 있어.';
+  }
+  if (Object.keys(rec).length && PS[s.cur || 0]) {
+    const i = s.cur || 0;
+    $('today').href = `/silgi/#p${i + 1}`;
+    $('tdK').textContent = '이어서 풀기';
+    $('tdT').textContent = `${i + 1}번 · ${PS[i].title}`;
+    $('tdG').textContent = '바로 시작 →';
+  } else if (pDone) {
+    $('today').href = '/pilgi/';
+    $('tdK').textContent = '이어서 풀기';
+    $('tdT').textContent = '필기 문제 계속 풀기';
+    $('tdG').textContent = '바로 시작 →';
+  } else if (PS[0]) $('tdT').textContent = `1번 · ${PS[0].title}`;
+
+  // 시험일: 가까운 쪽
+  const dd = (d, label) => { if (!d) return null; const [y, m, dd] = d.split('-').map(Number); const t = new Date(); const diff = Math.round((Date.UTC(y, m - 1, dd) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); return diff >= 0 ? { diff, label } : null; };
+  const ds = [dd(s.exam, '실기'), dd(p.pdate, '필기')].filter(Boolean).sort((a, b) => a.diff - b.diff);
+  if (ds[0]) $('dd').textContent = `${ds[0].label} ${ds[0].diff ? 'D-' + ds[0].diff : 'D-DAY'}`;
 }
 </script>
 <script src="/welcome.js"></script>
