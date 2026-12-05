@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offs
 .wrap{width:min(1040px,100% - 36px);margin:0 auto;padding:18px 0 32px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;letter-spacing:-.02em}
-.logo i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#12a150,#0b7a63);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.logo img{display:block}
 .tr{display:flex;gap:8px;align-items:center}
 .dd{background:var(--card);border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px;color:var(--green);box-shadow:var(--shadow);white-space:nowrap}
 .dd:empty{display:none}
@@ -82,7 +82,7 @@ h1 em{font-style:normal;color:var(--green)}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="logo"><i aria-hidden="true">✓</i>컴활코치</div>
+    <div class="logo"><img src="/cell.svg" alt="" width="38" height="30">컴활코치</div>
     <div class="tr"><span class="dd" id="dd"></span><button type="button" class="help" id="helpOpen">사용법</button></div>
   </header>
   <div class="main">
