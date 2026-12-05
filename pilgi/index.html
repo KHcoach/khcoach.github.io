@@ -25,7 +25,11 @@ button{font:inherit;color:inherit}
 .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .score div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 10px;font-size:13px}
 .score b{display:block;font-size:20px}
-.dday{float:right;font-weight:700;font-size:20px}
+.dday{font-weight:700;font-size:20px;white-space:nowrap}
+.xlink{color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-top:4px}
+.dwrap{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:8px}
+.dlab{font-size:12px;opacity:.92;display:flex;flex-direction:column;align-items:flex-end}
+.dlab input{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:0;border-radius:6px;padding:2px 4px;min-height:30px}
 .main{max-width:720px;margin:0 auto;padding:16px max(4vw,16px) 32px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 .tab{flex:none;height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
@@ -100,8 +104,9 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <header class="top">
-  <span class="dday" id="dday"></span>
+  <div class="dwrap"><label class="dlab">필기 시험일 <input type="date" id="pdate"></label><span class="dday" id="dday"></span></div>
   <h1>컴활 1급 필기 점검</h1>
+  <a class="xlink" href="https://khcoach.github.io/">실기 함수 연습장 →</a>
   <p>기출 복원이 아니라 개념을 묻는 창작 연습 문제입니다. ☆는 출제빈도 추정(☆ 하 · ☆☆ 중 · ☆☆☆ 상)으로, 공식 통계가 아니에요.</p>
   <div class="stds" id="stds" role="group" aria-label="출제기준"></div>
   <div class="score" id="score"></div>
@@ -426,10 +431,19 @@ function render() {
   else { $('clock').textContent = ''; if (st.mode === '약점 분석') renderAnalysis(); else renderPractice(); }
 }
 function dday() {
+  $('pdate').value = st.pdate || '';
+  if (!st.pdate) { $('dday').textContent = ''; return; }
   const now = new Date(); const t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = Math.round((Date.UTC(2026, 11, 10) - t) / 864e5);
+  const [y, m, d] = st.pdate.split('-').map(Number);
+  const diff = Math.round((Date.UTC(y, m - 1, d) - t) / 864e5);
   $('dday').textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : '';
 }
+// 시험일을 정하면 그날 적용되는 출제기준으로 맞춘다 (2027-01-01부터 새 기준)
+$('pdate').addEventListener('change', () => {
+  st.pdate = $('pdate').value;
+  if (st.pdate && !(st.exam && !st.exam.done)) { const v = st.pdate >= '2027-01-01' ? '2027' : '2026'; if (v !== st.std) { st.std = v; st.i = 0; st.exam = null; view.retry = {}; } }
+  save(); dday(); render();
+});
 $('stds').addEventListener('click', e => { const b = e.target.closest('.std'); if (!b || b.dataset.v === st.std) return; if (st.exam && !st.exam.done) return; st.std = b.dataset.v; st.i = 0; st.exam = null; view.retry = {}; save(); render(); });
 $('modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b) return; st.mode = b.dataset.m; save(); render(); });
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; st.tab = b.dataset.t; st.i = 0; view.retry = {}; save(); render(); });
