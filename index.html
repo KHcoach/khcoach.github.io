@@ -55,6 +55,9 @@ h1 em{font-style:normal;color:var(--green)}
 .today .go{display:inline-flex;background:#fff;color:#0b6e3a;font-weight:800;border-radius:14px;padding:11px 16px;font-size:15px}
 .today .cell{position:absolute;right:-8px;bottom:-14px;width:120px;height:96px;border-radius:16px;background:rgba(255,255,255,.14);transform:rotate(-10deg)}
 .today .cell::after{content:"fx";position:absolute;left:18px;top:14px;font-weight:800;font-size:30px;opacity:.8}
+.goal{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:14.5px}
+.goal .dots{display:flex;gap:5px}.goal .dots i{width:22px;height:8px;border-radius:9px;background:var(--track)}.goal .dots i.on{background:var(--fill)}
+.goal b{font-weight:800}.goal .st{margin-left:auto;color:var(--mute);font-weight:700;white-space:nowrap}.goal .st.hot{color:light-dark(#c2410c,#ff9f5a)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .c{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow);transition:transform .15s}
 .c:hover{transform:translateY(-2px)}
@@ -78,12 +81,13 @@ h1 em{font-style:normal;color:var(--green)}
     <section>
       <h1 id="hi">어서와!<br>오늘은 <em>3문제</em>만 풀자</h1>
       <p class="sub" id="sub">실기는 수식을 직접 써서 채점받고, 필기는 문제로 점검해. 무료, 회원가입 없음.</p>
+      <div class="goal" id="goal" aria-label="오늘의 목표"><span class="dots" id="gD" aria-hidden="true"><i></i><i></i><i></i></span><b id="gT">오늘 0 / 3문제</b><span class="st" id="gS">첫 문제부터!</span></div>
       <a class="today" id="today" href="/silgi/#p1"><small id="tdK">처음이라면 여기부터</small><b id="tdT">1번 · 환산 점수 구하기</b><span class="go" id="tdG">첫 문제 풀기 →</span><span class="cell" aria-hidden="true"></span></a>
     </section>
     <nav class="grid" aria-label="메뉴">
       <a class="c" href="/silgi/"><div class="ic g1" aria-hidden="true">📊</div><b>실기 함수</b><small id="sM">45문제 · 바로 채점</small><div class="bar"><i id="sB" style="background:#12a150"></i></div></a>
       <a class="c" href="/pilgi/"><div class="ic g2" aria-hidden="true">📝</div><b>필기 문제</b><small id="pM">400여 문항 · 모의고사</small><div class="bar"><i id="pB" style="background:#ff8a3d"></i></div></a>
-      <a class="c wide" href="/hamsu/"><div class="ic g3" aria-hidden="true">📖</div><div><b>함수 사전</b><small>VLOOKUP, COUNTIFS 등 25개 · 예제와 실수</small></div><span class="ar" aria-hidden="true">›</span></a>
+      <a class="c wide" href="/hamsu/"><div class="ic g3" aria-hidden="true">📖</div><div><b>함수 사전</b><small>VLOOKUP, COUNTIFS 등 25개 · 인쇄용 한 장 정리</small></div><span class="ar" aria-hidden="true">›</span></a>
       <a class="c wide" id="noteL" href="/silgi/#note"><div class="ic g4" aria-hidden="true">🎯</div><div><b>오답노트</b><small id="nM">틀린 문제가 여기에 모여요</small></div><span class="ar" aria-hidden="true">›</span></a>
     </nav>
   </div>
@@ -93,6 +97,7 @@ h1 em{font-style:normal;color:var(--green)}
   </footer>
 </div>
 
+<script src="/day.js"></script>
 <script src="/engine.js"></script>
 <script src="/problems.js"></script>
 <script>
@@ -121,9 +126,11 @@ h1 em{font-style:normal;color:var(--green)}
     $('sub').innerHTML = firstNote ? `지난번에 틀린 <b>${firstNote.title.replace(/[&<>]/g, '')}</b>부터 다시 볼까?` : '한 문제씩 쌓으면 돼. 기록은 이 기기에 저장돼 있어.';
   }
   if (Object.keys(rec).length && PS[s.cur || 0]) {
-    const i = s.cur || 0;
+    // 보던 문제를 이미 풀었으면 그다음 안 푼 문제로
+    let i = s.cur || 0;
+    if (rec[PS[i].id] && rec[PS[i].id].solved) { for (let k = 1; k <= PS.length; k++) { const j = (i + k) % PS.length; if (!(rec[PS[j].id] && rec[PS[j].id].solved)) { i = j; break; } } }
     $('today').href = `/silgi/#p${i + 1}`;
-    $('tdK').textContent = '이어서 풀기';
+    $('tdK').textContent = i === (s.cur || 0) ? '이어서 풀기' : '다음 문제';
     $('tdT').textContent = `${i + 1}번 · ${PS[i].title}`;
     $('tdG').textContent = '바로 시작 →';
   } else if (pDone) {
@@ -133,6 +140,15 @@ h1 em{font-style:normal;color:var(--green)}
     $('tdG').textContent = '바로 시작 →';
   } else if (PS[0]) $('tdT').textContent = `1번 · ${PS[0].title}`;
 
+  // 오늘의 목표와 연속 공부 일수
+  if (window.KHDay) {
+    const d = KHDay.info();
+    [...$('gD').children].forEach((el, k) => el.classList.toggle('on', k < d.today));
+    $('gT').textContent = d.today >= d.goal ? `오늘 ${d.today}문제 · 목표 달성!` : `오늘 ${d.today} / ${d.goal}문제`;
+    $('gS').textContent = d.streak >= 1 ? `🔥 ${d.streak}일 연속` : d.total ? '오늘 다시 시작!' : '첫 문제부터!';
+    $('gS').classList.toggle('hot', d.streak >= 1);
+    if (d.today >= d.goal) $('hi').innerHTML = '오늘 목표 달성! 🎉<br>한 문제만 <em>더</em> 해볼까?';
+  }
   // 시험일: 가까운 쪽
   const dd = (d, label) => { if (!d) return null; const [y, m, dd] = d.split('-').map(Number); const t = new Date(); const diff = Math.round((Date.UTC(y, m - 1, dd) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); return diff >= 0 ? { diff, label } : null; };
   const ds = [dd(s.exam, '실기'), dd(p.pdate, '필기')].filter(Boolean).sort((a, b) => a.diff - b.diff);

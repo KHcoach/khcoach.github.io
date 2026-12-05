@@ -172,6 +172,7 @@ details>summary{border:0;border-radius:16px;box-shadow:var(--shadow);background:
     <p class="foot">정확한 시험 일정과 규정은 대한상공회의소 자격평가사업단 공지를 확인하세요.</p>
   </details>
 </main>
+<script src="../day.js"></script>
 <script src="bank.js"></script>
 <script>
 {
@@ -294,7 +295,7 @@ if (location.hash === '#note') { if (!(st.exam && !st.exam.done)) { st.mode = '�
 const view = { retry: {} };
 
 function addNote(k, why) { if (!st.note[k] || why === 'wrong') st.note[k] = why; }
-function record(k, j) { const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) s.ok++; s.last = j === Q[k][3]; }
+function record(k, j) { if (window.KHDay) KHDay.bump('p:' + k); const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) s.ok++; s.last = j === Q[k][3]; }
 const allK = () => Q.map((q, k) => k).filter(k => st.std === '2027' ? !ONLY26.has(k) : !ONLY27.has(k));
 
 // 약점 분석: 단원·과목별로 "마지막으로 풀었을 때 맞힌 비율"
