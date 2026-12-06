@@ -705,7 +705,8 @@
     'countifs-cross': 3, 'index-2d': 3, 'avg-if-rank': 2,
     'text-day': 2, 'date-discharge': 2, 'count-if-array': 3,
     'email-id': 2, 'rank-asc': 2, 'gender-mod': 3,
-    'phone-clean': 2, 'if-and-grade': 3, 'point-rounddown': 2
+    'phone-clean': 2, 'if-and-grade': 3, 'point-rounddown': 2,
+    'xlookup-left': 2, 'xlookup-notfound': 2
   };
   P.forEach(p => { p.freq = FREQ[p.id] || 2; });
   const RANK = { '기본': 0, '중급': 1, '심화': 2 };
@@ -1017,6 +1018,53 @@
     }
   );
   P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'xlookup-left', level: '중급', title: '코드로 왼쪽 열의 품목명 찾기 (XLOOKUP)',
+      tags: ['XLOOKUP', '절대참조'], need: ['XLOOKUP'],
+      ask: '[E1:G5] 품목표에서 코드(G열)를 찾아 품목명(E열)을 [C2:C7]에 표시하시오. XLOOKUP 함수를 이용하시오.',
+      data: [
+        ['주문번호', '코드', '품목명', '', '품목명', '단가', '코드'],
+        ['A-101', 'M20', '', '', '키보드', 32000, 'K10'],
+        ['A-102', 'H30', '', '', '마우스', 18000, 'M20'],
+        ['A-103', 'K10', '', '', '헤드셋', 54000, 'H30'],
+        ['A-104', 'C40', '', '', '충전기', 21000, 'C40'],
+        ['A-105', 'M20'],
+        ['A-106', 'K10']
+      ],
+      target: 'C2:C7',
+      solution: '=XLOOKUP(B2,$G$2:$G$5,$E$2:$E$5)',
+      hints: [
+        'XLOOKUP(찾을 값, 찾을 범위, 가져올 범위) 순서예요.',
+        '찾을 범위(코드, G열)와 가져올 범위(품목명, E열)를 따로 잡아요. 둘 다 $로 고정해요.',
+        '형태: =XLOOKUP(B2,$G$2:$G$5,$E$2:$E$5)'
+      ],
+      explain: 'VLOOKUP은 찾을 값이 표의 첫 열에 있어야 해서, 코드가 오른쪽에 있는 이 표에서는 쓸 수 없습니다. XLOOKUP은 찾을 범위와 가져올 범위를 따로 지정하므로 왼쪽 열도 가져옵니다. 기본이 정확히 일치라서 FALSE를 붙일 필요가 없습니다. INDEX(E:E, MATCH(…))와 같은 결과입니다.'
+    },
+    {
+      id: 'xlookup-notfound', level: '중급', title: '없는 코드는 "미등록" 표시 (XLOOKUP 4번째 인수)',
+      tags: ['XLOOKUP', '오류 처리', '절대참조'], need: ['XLOOKUP'],
+      ask: '[E1:G5] 품목표에서 코드(G열)를 찾아 단가(F열)를 [C2:C7]에 표시하되, 표에 없는 코드는 "미등록"으로 표시하시오. XLOOKUP 함수만 이용하시오.',
+      data: [
+        ['주문번호', '코드', '단가', '', '품목명', '단가', '코드'],
+        ['B-201', 'K10', '', '', '키보드', 32000, 'K10'],
+        ['B-202', 'Z99', '', '', '마우스', 18000, 'M20'],
+        ['B-203', 'H30', '', '', '헤드셋', 54000, 'H30'],
+        ['B-204', 'C40', '', '', '충전기', 21000, 'C40'],
+        ['B-205', 'X00'],
+        ['B-206', 'M20']
+      ],
+      target: 'C2:C7',
+      solution: '=XLOOKUP(B2,$G$2:$G$5,$F$2:$F$5,"미등록")',
+      hints: [
+        'XLOOKUP의 4번째 인수는 "못 찾았을 때 보여줄 값"이에요.',
+        'IFERROR로 감싸지 않아도 돼요. 4번째 자리에 "미등록"을 넣어요.',
+        '형태: =XLOOKUP(B2,$G$2:$G$5,$F$2:$F$5,"미등록")'
+      ],
+      explain: 'VLOOKUP은 못 찾으면 #N/A가 나와서 IFERROR로 감싸야 하지만, XLOOKUP은 4번째 인수에 대신 보여줄 값을 바로 적습니다. 4번째 인수를 비우면 XLOOKUP도 #N/A를 돌려줍니다.'
+    }
+  );
+  P.slice(-2).forEach(p => { p.freq = FREQ[p.id] || 2; });
   const api = { problems: P };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.KHProblems = api;
