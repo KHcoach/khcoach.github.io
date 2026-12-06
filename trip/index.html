@@ -96,6 +96,14 @@ dialog form{display:grid;gap:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 input[type=time].in,input[type=date].in{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;text-align:left}
 input[type=time].in::-webkit-date-and-time-value,input[type=date].in::-webkit-date-and-time-value{text-align:left}
+.subs{display:grid;gap:1px;font-size:13px;margin-top:4px;padding:4px 0 2px 8px;border-left:2px solid var(--line)}
+.subs span{display:flex;justify-content:space-between;gap:10px}
+.subs i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.plus{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--sea);background:var(--bg);color:var(--sea);font-size:20px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0;margin-top:2px}
+.subrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 36px;gap:6px;align-items:center}
+.subbox{display:grid;gap:6px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--soft)}
+.subbox .lbl{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.btn.sm{height:40px;font-size:14px}
 .sumbar{display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;flex-wrap:wrap;background:var(--seabg);border-radius:12px;padding:10px 14px;margin:4px 0 10px}
 .sumbar span{font-size:14px;color:var(--mute)}
 .sumbar b{font:400 22px/1.2 Jua,sans-serif;color:var(--sea);white-space:nowrap}
@@ -242,6 +250,11 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
       <label class="f">비용<input class="in money" id="eCost" inputmode="numeric" autocomplete="off" placeholder="예: 30,000원"></label>
       <label class="f">실제 사용금액<input class="in money" id="eSpent" inputmode="numeric" autocomplete="off" placeholder="다녀와서 적기"></label>
     </div>
+    <div class="subbox">
+      <div class="lbl"><span>세부 사용 내역 (어디서 / 얼마)</span><span id="eSubSum"></span></div>
+      <div id="eSubs" style="display:grid;gap:6px"></div>
+      <button class="btn sm" type="button" id="eSubAdd">＋ 내역 추가</button>
+    </div>
     <label class="f">메모<textarea class="in" id="eMemo" maxlength="400" placeholder="예약번호, 주차 정보 등"></textarea></label>
     <div class="acts">
       <button class="btn danger" type="button" id="eDel">삭제</button>
@@ -288,6 +301,17 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
     </div>
     <p class="note" id="invWho" style="margin:0"></p>
     <div class="acts"><button class="btn" type="button" id="invNew">새 코드 만들기</button><div><button class="btn" value="close">닫기</button></div></div>
+  </form>
+</dialog>
+
+<dialog id="subDlg">
+  <h3 id="sbH">쓴 돈 추가</h3>
+  <form method="dialog" id="subForm" style="display:grid;gap:10px" autocomplete="off">
+    <p class="note" id="sbMsg" style="margin:0"></p>
+    <label class="f">어디서<input class="in" id="sbW" maxlength="40" placeholder="예: 어묵집, 닭강정"></label>
+    <label class="f">얼마<input class="in money" id="sbA" inputmode="numeric" placeholder="예: 3,000원"></label>
+    <p class="err" id="sbErr"></p>
+    <div class="acts"><button class="btn" type="button" id="sbMore">추가하고 하나 더</button><div><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn pri" value="ok">추가</button></div></div>
   </form>
 </dialog>
 
@@ -343,6 +367,8 @@ document.addEventListener('input', e => {
   const p = Math.max(0, el.value.length - 1); try { el.setSelectionRange(p, p); } catch {}
 });
 document.addEventListener('focusin', e => { const el = e.target; if (el.classList && el.classList.contains('money') && el.value) { const p = el.value.length - 1; setTimeout(() => { try { el.setSelectionRange(p, p); } catch {} }, 0); } });
+const cleanSubs = a => Array.isArray(a) ? a.slice(0, 50).map(o => ({ w: str(o && o.w, 40), a: num(o && o.a) })).filter(o => o.w || o.a) : [];
+const sumSubs = a => a.reduce((t, o) => t + o.a, 0);
 const MODES = { car: '차로', transit: '대중교통으로', walk: '걸어서', taxi: '택시로' };
 const hm = m => m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ' ' + (m % 60) + '분' : ''}` : `${m}분`;
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
@@ -538,7 +564,7 @@ function openTrip(tid) {
   }, fail));
   watch('items', cleanItem); watch('packs', cleanPack); watch('costs', cleanCost);
 }
-const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), spent: num(v.spent), move: Math.min(num(v.move), 1440), mode: MODES[v.mode] ? v.mode : 'car', done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
+const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), subs: cleanSubs(v.subs), spent: Array.isArray(v.subs) && v.subs.length ? sumSubs(cleanSubs(v.subs)) : num(v.spent), move: Math.min(num(v.move), 1440), mode: MODES[v.mode] ? v.mode : 'car', done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
 const cleanPack = d => { const v = d.data(); return { id: d.id, text: str(v.text, 80), done: !!v.done, by: str(v.by, 20), created: +v.created || 0 }; };
 const cleanCost = d => { const v = d.data(); return { id: d.id, title: str(v.title, 60), amount: num(v.amount), payer: str(v.payer, 20), by: str(v.by, 20), created: +v.created || 0 }; };
 
@@ -625,11 +651,12 @@ function renderPlan() {
         <button class="cb" data-act="edit" data-id="${esc(x.id)}">
           <span class="tt">${esc(x.title)}</span>
           ${x.place || x.cost || x.spent ? `<span class="dl">${[esc(x.place), x.cost ? '비용 ' + won(x.cost) : '', x.spent ? '사용 ' + won(x.spent) : ''].filter(Boolean).join(' · ')}</span>` : ''}
+          ${x.subs.length ? `<span class="subs">${x.subs.map(o => `<span>${esc(o.w || '이름 없음')}<i>${won(o.a)}</i></span>`).join('')}</span>` : ''}
           ${x.hours ? `<span class="hours"><em>영업</em>${esc(x.hours)}</span>` : ''}
           ${x.memo ? `<span class="memo">${esc(x.memo)}</span>` : ''}
           <span class="by"><i></i>${esc(subj(x.eb || x.by))} ${x.eb && x.eb !== x.by ? '고침' : '추가'}</span>
         </button>
-        ${x.place || x.link ? `<span class="links">${x.link ? `<a class="map" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${linkName(x.link)}</a>` : ''}${x.place ? `<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">지도</a>` : ''}</span>` : ''}
+        <span class="links"><button class="plus" data-act="sub" data-id="${esc(x.id)}" aria-label="${esc(x.title)}에서 쓴 돈 추가">＋</button>${x.link ? `<a class="map" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${linkName(x.link)}</a>` : ''}${x.place ? `<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">지도</a>` : ''}</span>
       </div></li>`).join('')
     : `<li class="empty">${S.ready < 4 ? '불러오는 중…' : S.day === WISH ? '날짜는 아직 안 정했지만 가 보고 싶은 곳을 모아 두세요.' : '이 날은 아직 비어 있어요.'}</li>`;
   const dCost = list.reduce((a, x) => a + x.cost, 0), dSpent = list.reduce((a, x) => a + x.spent, 0);
@@ -690,13 +717,13 @@ function openEv(x) {
   $('eDay').innerHTML = ds.map((d, i) => `<option value="${d}">${i + 1}일차 · ${md(d)}</option>`).join('') + '<option value="">가고 싶은 곳 (날짜 미정)</option>';
   $('eDay').value = x ? x.date : (S.day === WISH ? '' : S.day);
   $('eTitle').value = x?.title || ''; $('eTime').value = x?.time || ''; $('ePlace').value = x?.place || '';
-  $('eCost').value = wonIn(x?.cost); $('eSpent').value = wonIn(x?.spent); $('eMemo').value = x?.memo || ''; $('eLink').value = x?.link || ''; $('eHours').value = x?.hours || '';
+  $('eCost').value = wonIn(x?.cost); $('eSpent').value = wonIn(x?.spent); $('eSubs').innerHTML = ''; (x?.subs || []).forEach(o => addSubRow(o)); syncSubs(); $('eMemo').value = x?.memo || ''; $('eLink').value = x?.link || ''; $('eHours').value = x?.hours || '';
   $('eDel').hidden = !x;
   $('evDlg').showModal();
 }
 $('evDlg').addEventListener('close', () => {
   if ($('evDlg').returnValue !== 'ok' || !S.tid) return;
-  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: wonOut($('eCost').value), spent: wonOut($('eSpent').value), memo: $('eMemo').value.trim().slice(0, 400), link: urlOf($('eLink').value), hours: $('eHours').value.trim().slice(0, 100), eb: me };
+  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: wonOut($('eCost').value), subs: readSubs(), spent: readSubs().length ? sumSubs(readSubs()) : wonOut($('eSpent').value), memo: $('eMemo').value.trim().slice(0, 400), link: urlOf($('eLink').value), hours: $('eHours').value.trim().slice(0, 100), eb: me };
   if (!f.title) return;
   if (editing) write(F.updateDoc(sub('items', editing.id), f));
   else { delete f.eb; write(F.addDoc(col('items'), { ...f, by: me, done: false, created: Date.now() })); S.day = f.date || WISH; S.dayPicked = true; }
@@ -707,6 +734,46 @@ $('eDel').onclick = async () => {
   const x = editing; $('evDlg').close('del');
   if (x && await ask(`"${x.title}" 일정을 지울까요?`, '삭제')) write(F.deleteDoc(sub('items', x.id)));
 };
+
+// ---------- spending details
+function addSubRow(o = {}) {
+  const r = document.createElement('div'); r.className = 'subrow';
+  r.innerHTML = `<input class="in" maxlength="40" placeholder="어디서" aria-label="어디서"><input class="in money" inputmode="numeric" placeholder="얼마" aria-label="얼마"><button type="button" class="x" aria-label="이 내역 지우기">×</button>`;
+  r.children[0].value = o.w || ''; r.children[1].value = wonIn(o.a);
+  $('eSubs').append(r); return r;
+}
+function readSubs() { return [...$('eSubs').children].map(r => ({ w: r.children[0].value.trim().slice(0, 40), a: wonOut(r.children[1].value) })).filter(o => o.w || o.a).slice(0, 50); }
+function syncSubs() {
+  const l = readSubs(), t = sumSubs(l);
+  $('eSubSum').textContent = l.length ? `합계 ${won(t)}` : '';
+  $('eSpent').readOnly = l.length > 0;
+  if (l.length) $('eSpent').value = wonIn(t);
+}
+$('eSubAdd').onclick = () => addSubRow().children[0].focus();
+$('eSubs').addEventListener('input', syncSubs);
+$('eSubs').addEventListener('click', e => { if (e.target.closest('.x')) { e.target.closest('.subrow').remove(); syncSubs(); } });
+
+let subFor = null;
+function openSub(x) {
+  subFor = x;
+  $('sbH').textContent = `${x.title}에서 쓴 돈`;
+  $('sbMsg').textContent = x.subs.length ? `지금까지 ${x.subs.length}개 · ${won(x.spent)}` : '하나씩 적으면 이 일정의 실제 사용금액에 자동으로 더해져요.';
+  $('sbW').value = ''; $('sbA').value = ''; $('sbErr').textContent = '';
+  if (!$('subDlg').open) $('subDlg').showModal();
+  $('sbW').focus();
+}
+async function saveSub() {
+  const o = { w: $('sbW').value.trim().slice(0, 40), a: wonOut($('sbA').value) };
+  if (!o.a) { $('sbErr').textContent = '얼마를 썼는지 적어 주세요.'; return false; }
+  const live = S.items.find(v => v.id === subFor.id);
+  const cur = live && live.subs.length >= subFor.subs.length ? live : subFor;
+  const subs = [...cur.subs, o].slice(0, 50);
+  const ok = await write(F.updateDoc(sub('items', cur.id), { subs, spent: sumSubs(subs), eb: me }));
+  if (ok) { subFor = { ...cur, subs, spent: sumSubs(subs) }; toast(`${o.w || '내역'} ${won(o.a)} 추가했어요.`); }
+  return ok;
+}
+$('subForm').addEventListener('submit', e => { if (e.submitter?.value === 'ok') { e.preventDefault(); saveSub().then(ok => ok && $('subDlg').close()); } });
+$('sbMore').onclick = async () => { if (await saveSub()) openSub(subFor); };
 
 // ---------- move dialog
 let moving = null, mvMode = 'car';
@@ -775,6 +842,7 @@ $('stubs').onclick = e => { const b = e.target.closest('.stub'); if (b) { S.day 
 $('app').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || !S.tid) return;
   const id = b.dataset.id, a = b.dataset.act;
+  if (a === 'sub') { const i = S.items.find(v => v.id === id); if (i) openSub(i); return; }
   if (a === 'move') { const i = S.items.find(v => v.id === id); if (i) openMove(i); return; }
   if (a === 'done' || a === 'edit') {
     const x = S.items.find(i => i.id === id); if (!x) return;
