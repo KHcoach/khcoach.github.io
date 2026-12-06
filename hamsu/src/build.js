@@ -1,6 +1,7 @@
 /* 함수 사전 만들기: node hamsu/src/build.js
    - hamsu/<slug>/index.html (함수별 페이지), hamsu/index.html (목록)
    - hamsu/map.js (실기 연습장에서 함수 이름 → 사전 링크)
+   - silgi/p/<번호>/index.html (실기 문제별 페이지, 검색 유입용), silgi/p/index.html
    - sitemap.xml (전체 다시 씀)
    예제 결과는 engine.js로 계산한다. 오류 값이 나오면 빌드를 멈춘다. */
 'use strict';
@@ -96,6 +97,7 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
 .tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
 .tip b{color:var(--green)}
 .go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
@@ -239,6 +241,44 @@ function cheatPage() {
     crumbs: crumb(['홈', '/'], ['함수 사전', '/hamsu/'], ['한 장 정리']), body: b, ld, noCta: true });
 }
 
+
+// ---- 실기 문제별 페이지 (/silgi/p/N/) : 검색 유입용 ----
+const fnSlug = {}; G.forEach(g => g.fns.forEach(f => { fnSlug[f] = g.slug; }));
+function probPage(p, i) {
+  const N = i + 1, url = `${SITE}/silgi/p/${N}/`;
+  const t = p.target.split(':'), a = cellPos(t[0]), z = cellPos(t[1] || t[0]);
+  const out = [];
+  for (let r = a.r; r <= z.r; r++) for (let c = a.c; c <= z.c; c++) out.push({ p: { r, c }, show: '?', num: false });
+  const kind = p.kind === 'cf' ? '조건부 서식' : p.kind === 'af' ? '고급 필터' : '계산작업';
+  let b = `<h2>문제</h2><p class="ask">${esc(p.ask)}</p>`;
+  b += `<div class="ex"><h3>${kind} · 결과를 넣을 칸은 ?로 표시했어요</h3>${sheetHTML({ data: p.data, fmt: p.fmt || {}, out })}</div>`;
+  const fl = p.need.map(f => fnSlug[f] ? `<a href="/hamsu/${fnSlug[f]}/">${esc(f)}</a>` : `<span>${esc(f)}</span>`).join('');
+  if (fl) b += `<h2>쓰는 함수</h2><div class="rel">${fl}</div>`;
+  b += `<div class="cta"><p>정답을 보기 전에 직접 써 보세요. 수식을 입력하면 바로 채점하고, 틀린 칸과 이유를 알려줘요.</p><a href="/silgi/#p${N}">${N}번 직접 풀고 채점받기 →</a></div>`;
+  b += '<h2>힌트</h2>' + p.hints.map((h, k) => `<details class="tip"><summary><b>힌트 ${k + 1}</b></summary>${esc(h)}</details>`).join('');
+  b += `<h2>정답과 해설</h2><details class="tip"><summary><b>정답 수식 보기</b></summary><div class="syn">${esc(p.solution)}</div><p>${esc(p.explain)}</p></details>`;
+  const nav = [];
+  if (i > 0) nav.push(`<a href="/silgi/p/${N - 1}/">← ${N - 1}번 ${esc(PS[i - 1].title)}</a>`);
+  if (i < PS.length - 1) nav.push(`<a href="/silgi/p/${N + 1}/">${N + 1}번 ${esc(PS[i + 1].title)} →</a>`);
+  b += `<h2>다른 문제</h2><div class="rel">${nav.join('')}<a href="/silgi/p/">전체 ${PS.length}문제 목록</a></div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: '실기 문제', item: SITE + '/silgi/p/' },
+    { '@type': 'ListItem', position: 3, name: `${N}번 ${p.title}`, item: url }] };
+  return shell({ title: `${p.title} | 컴활 1급 실기 ${N}번${p.need.length ? ` (${p.need.join('·')})` : ''} | 컴활코치`,
+    desc: `컴활 1급 실기 연습 ${N}번. ${p.ask} 힌트와 정답 수식, 해설, 바로 채점.`, url,
+    h1: `${N}번 · ${p.title}`, lead: `컴활 1급 실기 ${kind} 연습 문제 · ${[p.level, ...p.need].join(' · ')}`,
+    crumbs: crumb(['홈', '/'], ['실기 문제', '/silgi/p/'], [`${N}번`]), body: b, ld, noCta: true });
+}
+function probIndex() {
+  const url = `${SITE}/silgi/p/`;
+  const b = '<div class="go">' + PS.map((p, i) => `<a href="/silgi/p/${i + 1}/"><span class="no">${i + 1}</span><span>${esc(p.title)}<small>${esc([p.level, ...p.need].join(' · '))}</small></span></a>`).join('') + '</div>';
+  return shell({ title: `컴활 1급 실기 함수 연습 문제 ${PS.length}개 | 컴활코치`, desc: `VLOOKUP, SUMIFS, INDEX·MATCH, 배열 수식, 조건부 서식, 고급 필터까지 컴활 1급 실기 연습 문제 ${PS.length}개. 힌트·정답·해설과 바로 채점.`,
+    url, h1: `실기 연습 문제 ${PS.length}개`, lead: '문제를 고르면 힌트와 해설을 볼 수 있고, 직접 풀면 바로 채점해 줘요.',
+    crumbs: crumb(['홈', '/'], ['실기 문제']), body: b,
+    ld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기 문제', item: url }] } });
+}
+
 // ---- 쓰기 ----
 const outDir = path.join(ROOT, 'hamsu');
 let n = 0;
@@ -251,7 +291,10 @@ fs.mkdirSync(path.join(outDir, 'cheatsheet'), { recursive: true });
 fs.writeFileSync(path.join(outDir, 'cheatsheet', 'index.html'), cheatPage());
 const map = {}; G.forEach(g => g.fns.forEach(f => { map[f] = g.slug; }));
 fs.writeFileSync(path.join(outDir, 'map.js'), '/* build.js가 만든 파일: 함수 이름 → 함수 사전 주소 */\nwindow.KHHamsu = ' + JSON.stringify(map) + ';\n');
-const urls = ['/', '/silgi/', '/pilgi/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`)];
+const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
+fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
+PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
+const urls = ['/', '/silgi/', '/silgi/p/', '/pilgi/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
-console.log(`함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
+console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
