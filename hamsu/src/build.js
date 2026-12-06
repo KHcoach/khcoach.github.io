@@ -280,6 +280,44 @@ function probIndex() {
     ld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기 문제', item: url }] } });
 }
 
+// ---- 안내 페이지: 2027 개정 (/guide/2027/) ----
+function guide2027() {
+  const url = `${SITE}/guide/2027/`;
+  const b = `<h2>한눈에 보기</h2>
+<table class="args"><tbody>
+<tr><th>적용 시점</th><td>2027년 1월 1일 시험부터 새 출제기준(2027~2029)이 적용돼요. 2026년 12월 31일까지 응시하면 지금 기준이에요.</td></tr>
+<tr><th>필기 1과목</th><td>컴퓨터 일반에 생성형 AI의 개념과 활용을 다루는 <b>AI 기초</b> 내용이 새로 들어가고, 멀티미디어 관련 항목 일부가 빠져요.</td></tr>
+<tr><th>운영체제</th><td>기준 운영체제가 Windows 10에서 <b>Windows 11</b>로 바뀌어요.</td></tr>
+<tr><th>필기 2·3과목</th><td>스프레드시트 일반, 데이터베이스 일반의 큰 틀은 그대로예요.</td></tr>
+<tr><th>실기 함수</th><td>VLOOKUP, SUMIFS, INDEX·MATCH, 배열 수식처럼 계산작업의 핵심 함수는 그대로 연습하면 돼요.</td></tr>
+</tbody></table>
+<h2>그래서 언제 보는 게 좋을까요?</h2>
+
+<div class="tip"><b>지금 기준으로 공부해 왔다면</b> 2026년 안에 응시하는 편이 안전해요. 새로 추가되는 AI 내용을 따로 공부하지 않아도 돼요.</div>
+<div class="tip"><b>2027년에 응시한다면</b> 1과목에서 AI 기초와 Windows 11 관련 내용을 추가로 봐야 해요. 2·3과목과 실기 함수는 지금 공부한 내용을 그대로 쓸 수 있어요.</div>
+<div class="tip">필기에 합격한 뒤 실기를 해를 넘겨 보는 경우, 실기 시험 환경이 달라질 수 있으니 접수 전에 공식 공지를 꼭 확인하세요.</div>
+
+<h2>합격 기준은 그대로예요</h2>
+<table class="args"><tbody>
+<tr><th>필기</th><td>3과목(컴퓨터 일반 · 스프레드시트 일반 · 데이터베이스 일반), 과목당 20문항. 과목마다 40점 이상이고 평균 60점 이상이면 합격이에요. 한 과목이라도 40점 미만이면 불합격(과락)이에요.</td></tr>
+<tr><th>실기</th><td>스프레드시트 실무와 데이터베이스 실무, 두 과목 모두 70점 이상이어야 합격이에요.</td></tr>
+<tr><th>시험 방식</th><td>정해진 회차 없이 상시검정으로 운영돼요. 원하는 날짜와 시험장을 골라 접수해요.</td></tr>
+</tbody></table>
+<h2>2027 기준으로 미리 연습하기</h2>
+<div class="go">
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초 문항 포함 · 멀티미디어 일부 제외</small></span></a>
+<a href="/silgi/p/"><span class="no">실기</span><span>실기 함수 연습 문제 ${PS.length}개<small>수식을 쓰면 바로 채점</small></span></a>
+<a href="/hamsu/"><span class="no">사전</span><span>함수 사전 ${G.length}개<small>형식 · 예제 · 자주 틀리는 실수</small></span></a>
+</div>
+<div class="tip"><b>확인하고 응시하세요</b> 이 페이지는 공개된 안내와 수험 자료를 바탕으로 정리한 요약이에요(2026년 12월 기준). 세부 출제 항목, 응시료, 시험 일정은 바뀔 수 있으니 접수 전에 <a href="https://license.korcham.net" rel="noopener">대한상공회의소 자격평가사업단</a> 공지를 꼭 확인하세요.</div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '2027 컴활 1급 개정', item: url }] };
+  return shell({ title: '2027년 컴활 1급 개정 정리 | 바뀌는 점과 응시 시기 | 컴활코치',
+    desc: '2027년 1월 1일부터 적용되는 컴퓨터활용능력 1급 새 출제기준 요약. 필기 1과목 AI 기초 추가, Windows 11 기준, 언제 응시하는 게 유리한지, 합격 기준까지.',
+    url, h1: '2027년 컴활 1급, 뭐가 바뀌나요?', lead: '2027년 1월 1일부터 새 출제기준이 적용돼요. 바뀌는 점과 응시 시기를 짧게 정리했어요.',
+    crumbs: crumb(['홈', '/'], ['2027 개정']), body: b, ld });
+}
+
 // ---- 쓰기 ----
 const outDir = path.join(ROOT, 'hamsu');
 let n = 0;
@@ -292,10 +330,12 @@ fs.mkdirSync(path.join(outDir, 'cheatsheet'), { recursive: true });
 fs.writeFileSync(path.join(outDir, 'cheatsheet', 'index.html'), cheatPage());
 const map = {}; G.forEach(g => g.fns.forEach(f => { map[f] = g.slug; }));
 fs.writeFileSync(path.join(outDir, 'map.js'), '/* build.js가 만든 파일: 함수 이름 → 함수 사전 주소 */\nwindow.KHHamsu = ' + JSON.stringify(map) + ';\n');
+fs.mkdirSync(path.join(ROOT, 'guide', '2027'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', '2027', 'index.html'), guide2027());
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/pilgi/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/pilgi/', '/guide/2027/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
