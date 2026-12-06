@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MAX는 가장 큰 값, MIN은 가장 작은 값, MEDIAN은 크기 순으로 줄 세웠을 때 가운데 값이에요. 조건이 붙으면 MAX(IF())처럼 배열 수식으로 써요. 형식, 예제, 자주 틀리는 실수와 연습 문제.">
+<link rel="canonical" href="https://khcoach.github.io/hamsu/max-min-median/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="컴활코치">
+<meta property="og:title" content="MAX · MIN · MEDIAN 함수 사용법 · 컴활 1급 실기 | 컴활코치">
+<meta property="og:description" content="MAX는 가장 큰 값, MIN은 가장 작은 값, MEDIAN은 크기 순으로 줄 세웠을 때 가운데 값이에요. 조건이 붙으면 MAX(IF())처럼 배열 수식으로 써요. 형식, 예제, 자주 틀리는 실수와 연습 문제.">
+<meta property="og:url" content="https://khcoach.github.io/hamsu/max-min-median/">
+<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#eef8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1410" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="컴활코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>MAX · MIN · MEDIAN 함수 사용법 · 컴활 1급 실기 | 컴활코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--green:light-dark(#107c41,#4cc98b);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{color:var(--ink);padding:14px max(5vw,16px) 6px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none}.crumb span{color:var(--mute)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spacing:-.03em}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args th{white-space:nowrap;color:var(--green);font-weight:700;width:1%}
+.ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
+.ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
+.tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+.tip b{color:var(--green)}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.go a:hover{transform:translateY(-2px)}
+.go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff;border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(15,132,67,.25)}
+.cta p{margin:0;font-size:17px;font-weight:700}
+.cta a{background:#fff;color:#0b6e3a;border-radius:14px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.list a:hover{transform:translateY(-2px)}
+.list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
+@media(max-width:600px){.args th{white-space:normal;width:6.5em}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://khcoach.github.io/"},{"@type":"ListItem","position":2,"name":"함수 사전","item":"https://khcoach.github.io/hamsu/"},{"@type":"ListItem","position":3,"name":"MAX · MIN · MEDIAN","item":"https://khcoach.github.io/hamsu/max-min-median/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/hamsu/">함수 사전</a><span aria-hidden="true">›</span><span>MAX · MIN · MEDIAN</span></nav>
+  <h1>MAX · MIN · MEDIAN 함수</h1>
+  <p>MAX는 가장 큰 값, MIN은 가장 작은 값, MEDIAN은 크기 순으로 줄 세웠을 때 가운데 값이에요. 조건이 붙으면 MAX(IF())처럼 배열 수식으로 써요.</p>
+</div></header>
+<main>
+<h2>형식</h2><div class="syn">=MAX(범위)   =MIN(범위)   =MEDIAN(범위)</div><table class="args"><tbody><tr><th>범위</th><td>값을 찾을 셀 범위예요. 쉼표로 여러 범위를 넣을 수도 있어요.</td></tr></tbody></table><h2>예제</h2><div class="ex"><h3>최고·최저·중간값</h3><div class="sheet"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr class="hd"><th>1</th><td>점수1</td><td>점수2</td><td>점수3</td><td>점수4</td><td>점수5</td><td>최고</td><td>최저</td><td>중간값</td></tr><tr><th>2</th><td class="n">72</td><td class="n">95</td><td class="n">64</td><td class="n">88</td><td class="n">70</td><td class="res n">95</td><td class="res n">64</td><td class="res n">72</td></tr></tbody></table></div><ol class="fl"><li><span class="fx"><b>F2</b>=MAX(A2:E2) <span class="to">→ 95</span></span><small>가장 큰 값이에요.</small></li><li><span class="fx"><b>G2</b>=MIN(A2:E2) <span class="to">→ 64</span></span><small>가장 작은 값이에요.</small></li><li><span class="fx"><b>H2</b>=MEDIAN(A2:E2) <span class="to">→ 72</span></span><small>64, 70, 72, 88, 95 중 가운데인 72예요.</small></li></ol></div><div class="ex"><h3>최고점과 최저점 차이</h3><div class="sheet"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr class="hd"><th>1</th><td>점수1</td><td>점수2</td><td>점수3</td><td>점수4</td><td>차이</td></tr><tr><th>2</th><td class="n">81</td><td class="n">66</td><td class="n">90</td><td class="n">75</td><td class="res n">24</td></tr></tbody></table></div><ol class="fl"><li><span class="fx"><b>E2</b>=MAX(A2:D2)-MIN(A2:D2) <span class="to">→ 24</span></span><small>90-66=24예요. 값이 짝수 개면 MEDIAN은 가운데 두 값의 평균이에요.</small></li></ol></div><h2>자주 틀리는 실수</h2><ul class="mis"><li>MEDIAN은 평균(AVERAGE)과 달라요. 값이 짝수 개면 가운데 두 값의 평균이에요.</li><li>조건에 맞는 최고점은 MAXIFS가 없는 시험 환경을 대비해 =MAX(IF(조건,범위))를 배열 수식으로 써요.</li><li>빈 셀과 글자는 무시하고 숫자만 비교해요.</li></ul><h2>시험 팁</h2><div class="tip"><b>배열 수식</b> 시험에서는 수식을 입력한 뒤 Ctrl+Shift+Enter로 끝내야 배열 수식이 돼요. 수식 앞뒤에 { }가 생기면 성공이에요. 조건끼리는 AND 대신 *(그리고), +(또는)로 연결해요.</div><h2>이 함수로 연습하기</h2><div class="go"><a href="/silgi/#p13"><span class="no">13</span><span>실기 최고점자 이름<small>INDEX · MATCH · MAX</small></span></a><a href="/silgi/#p36"><span class="no">36</span><span>소속별 실기 최고점 (배열 수식)<small>MAX · IF</small></span></a><a href="/silgi/#p45"><span class="no">45</span><span>고급 필터: 필기 최고점 또는 실기 최저점<small>OR · MAX · MIN</small></span></a></div><h2>함께 보면 좋은 함수</h2><div class="rel"><a href="/hamsu/large-small/">LARGE · SMALL</a><a href="/hamsu/rank-eq/">RANK.EQ</a><a href="/hamsu/averageifs/">AVERAGEIF · AVERAGEIFS</a></div>
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
