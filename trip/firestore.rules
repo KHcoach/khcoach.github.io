@@ -36,7 +36,7 @@ service cloud.firestore {
 
         match /{kind}/{id} {
           function shapeOk(d) {
-            return (kind == 'items' && d.keys().hasOnly(['title', 'date', 'time', 'place', 'cost', 'memo', 'link', 'hours', 'done', 'by', 'eb', 'created'])
+            return (kind == 'items' && d.keys().hasOnly(['title', 'date', 'time', 'place', 'cost', 'memo', 'link', 'hours', 'move', 'mode', 'done', 'by', 'eb', 'created'])
                       && d.title is string && d.title.size() <= 80 && d.get('memo', '').size() <= 400
                       && d.get('link', '').size() <= 500 && d.get('hours', '').size() <= 100)
                 || (kind == 'packs' && d.keys().hasOnly(['text', 'done', 'by', 'created'])

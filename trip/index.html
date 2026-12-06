@@ -115,6 +115,14 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 .mylist li a{flex:1}
 .mylist .tinfo{display:grid;gap:2px}
 .links{display:flex;flex-direction:column;gap:2px;align-items:flex-end;flex:none}
+.mv{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px}
+.mvb{margin-left:16px;border-left:2px dashed var(--line);padding:2px 0 2px 14px;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute);min-height:40px}
+.mvset{background:none;border:0;padding:8px 0;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mvset.has{color:var(--ink);font-weight:700;text-decoration:none}
+.warn{color:var(--coral);font-weight:700}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.mode{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
+.mode.on{border-color:var(--sea);background:var(--seabg);color:var(--sea)}
 .hours{font-size:13px;display:flex;gap:6px;align-items:baseline;margin-top:3px;color:var(--ink)}
 .hours em{font-style:normal;font-size:12px;font-weight:700;color:var(--sea);background:var(--seabg);border-radius:6px;padding:0 6px;flex:none}
 .mylist .tinfo span{font-size:14px;color:var(--mute)}
@@ -270,6 +278,17 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   </form>
 </dialog>
 
+<dialog id="mvDlg">
+  <h3 id="mvH">이동 시간</h3>
+  <form method="dialog" style="display:grid;gap:10px">
+    <p class="note" id="mvMsg" style="margin:0"></p>
+    <div class="modes" id="mvModes"></div>
+    <label class="f">걸리는 시간(분)<input class="in" id="mvMin" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="예: 25"></label>
+    <a class="btn" id="mvNaver" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">네이버 지도에서 길찾기</a>
+    <div class="acts"><button class="btn danger" type="button" id="mvClear">지우기</button><div><button class="btn" value="cancel" formnovalidate>취소</button><button class="btn pri" value="ok">저장</button></div></div>
+  </form>
+</dialog>
+
 <dialog id="ask">
   <form method="dialog">
     <p id="askMsg" style="margin:0 0 8px"></p>
@@ -299,6 +318,9 @@ const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 const md = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()} (${DOW[d.getDay()]})`; };
 const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 const num = v => Number.isFinite(+v) && +v > 0 ? Math.round(+v) : 0;
+const MODES = { car: '차로', transit: '대중교통으로', walk: '걸어서', taxi: '택시로' };
+const hm = m => m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ' ' + (m % 60) + '분' : ''}` : `${m}분`;
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const urlOf = v => { const m = typeof v === 'string' && v.match(/https?:\/\/[^\s<>"']+/); if (!m) return ''; try { const u = new URL(m[0]); return /^https?:$/.test(u.protocol) ? u.href.slice(0, 500) : ''; } catch { return ''; } };
 function linkName(u) {
   const h = new URL(u).hostname.replace(/^www\.|^m\./, '');
@@ -491,7 +513,7 @@ function openTrip(tid) {
   }, fail));
   watch('items', cleanItem); watch('packs', cleanPack); watch('costs', cleanCost);
 }
-const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
+const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), move: Math.min(num(v.move), 1440), mode: MODES[v.mode] ? v.mode : 'car', done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
 const cleanPack = d => { const v = d.data(); return { id: d.id, text: str(v.text, 80), done: !!v.done, by: str(v.by, 20), created: +v.created || 0 }; };
 const cleanCost = d => { const v = d.data(); return { id: d.id, title: str(v.title, 60), amount: num(v.amount), payer: str(v.payer, 20), by: str(v.by, 20), created: +v.created || 0 }; };
 
@@ -548,6 +570,16 @@ function renderTripHead() {
   const st = status(t), dd = $('dday');
   dd.hidden = !ds.length; dd.textContent = st.cls === '' ? `여행까지 ${st.text}` : st.cls === 'now' ? st.text : '다녀온 여행';
 }
+function moveRow(prev, x) {
+  if (!prev) return '';
+  let txt = '이동 시간 적기', warn = '';
+  if (x.move) {
+    txt = `${MODES[x.mode]} ${hm(x.move)}`;
+    if (prev.time && x.time) { const gap = toMin(x.time) - toMin(prev.time); if (gap >= 0 && gap < x.move) warn = `<span class="warn">이동 시간 부족 (간격 ${hm(gap)})</span>`; }
+  }
+  const dest = x.place || x.title;
+  return `<li class="mv"><span></span><div class="mvb"><button class="mvset${x.move ? ' has' : ''}" data-act="move" data-id="${esc(x.id)}" aria-label="${esc(prev.title)}에서 ${esc(x.title)}까지 이동 시간">${x.move ? '↓ ' : ''}${txt}</button>${warn}<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(dest)}" target="_blank" rel="noopener">길찾기</a></div></li>`;
+}
 function renderPlan() {
   const ds = days();
   if (!S.dayPicked || !S.day || (S.day !== WISH && !ds.includes(S.day))) {
@@ -561,7 +593,7 @@ function renderPlan() {
   const list = S.items.filter(x => x.date === key).sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : a.created - b.created);
   $('dTitle').textContent = S.day === WISH ? '가고 싶은 곳' : `${ds.indexOf(S.day) + 1}일차 · ${md(S.day)}`;
   $('dSum').textContent = list.length ? `${list.filter(x => x.done).length}/${list.length} 완료` : '';
-  $('tl').innerHTML = list.length ? list.map(x => `<li class="ev">
+  $('tl').innerHTML = list.length ? list.map((x, i) => moveRow(list[i - 1], x) + `<li class="ev">
       <div class="tm${x.time ? '' : ' no'}">${x.time ? esc(x.time) : '언제든'}</div>
       <div class="card${x.done ? ' done' : ''}${S.flash.has(x.id) ? ' flash' : ''}" style="${whoStyle(x.eb || x.by)}">
         <button class="chk" data-act="done" data-id="${esc(x.id)}" aria-label="${x.done ? '완료 취소' : '다녀옴'}: ${esc(x.title)}">${x.done ? '✓' : ''}</button>
@@ -647,6 +679,27 @@ $('eDel').onclick = async () => {
   if (x && await ask(`"${x.title}" 일정을 지울까요?`, '삭제')) write(F.deleteDoc(sub('items', x.id)));
 };
 
+// ---------- move dialog
+let moving = null, mvMode = 'car';
+const pickMode = m => { mvMode = m; $('mvModes').innerHTML = Object.entries({ car: '자동차', transit: '대중교통', walk: '도보', taxi: '택시' }).map(([k, v]) => `<button type="button" class="mode${k === m ? ' on' : ''}" data-m="${k}" aria-pressed="${k === m}">${v}</button>`).join(''); };
+$('mvModes').onclick = e => { const b = e.target.closest('.mode'); if (b) pickMode(b.dataset.m); };
+function openMove(x) {
+  moving = x;
+  const key = x.date, list = S.items.filter(v => v.date === key).sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : a.created - b.created);
+  const prev = list[list.indexOf(x) - 1];
+  $('mvH').textContent = '이동 시간';
+  $('mvMsg').textContent = `${prev ? prev.title : '이전 장소'} → ${x.title}${prev && prev.time ? ` · ${prev.time} 출발 기준` : ''}. 네이버 지도에서 확인한 시간을 적어 두세요.`;
+  $('mvNaver').href = 'https://map.naver.com/p/search/' + encodeURIComponent(x.place || x.title);
+  pickMode(x.mode || 'car'); $('mvMin').value = x.move || '';
+  $('mvClear').hidden = !x.move;
+  $('mvDlg').showModal();
+}
+$('mvDlg').addEventListener('close', () => {
+  if ($('mvDlg').returnValue !== 'ok' || !moving) return;
+  write(F.updateDoc(sub('items', moving.id), { move: Math.min(num($('mvMin').value), 1440), mode: mvMode, eb: me }));
+});
+$('mvClear').onclick = () => { const x = moving; $('mvDlg').close('clear'); if (x) write(F.updateDoc(sub('items', x.id), { move: 0, eb: me })); };
+
 // ---------- trip dialog (add or edit)
 let creating = false;
 function openTripDlg(create) {
@@ -693,6 +746,7 @@ $('stubs').onclick = e => { const b = e.target.closest('.stub'); if (b) { S.day 
 $('app').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || !S.tid) return;
   const id = b.dataset.id, a = b.dataset.act;
+  if (a === 'move') { const i = S.items.find(v => v.id === id); if (i) openMove(i); return; }
   if (a === 'done' || a === 'edit') {
     const x = S.items.find(i => i.id === id); if (!x) return;
     if (a === 'edit') return openEv(x);
