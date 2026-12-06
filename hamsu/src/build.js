@@ -307,7 +307,7 @@ function guide2027() {
 </tbody></table>
 <h2>2027 기준으로 미리 연습하기</h2>
 <div class="go">
-<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 문항 포함 · 멀티미디어 활용 제외</small></span></a>
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 23문항 · Windows 11 10문항 포함</small></span></a>
 <a href="/guide/ai/"><span class="no">AI</span><span>새로 나오는 AI 기초 핵심 정리<small>지도·비지도 학습, 과적합, 할루시네이션</small></span></a>
 <a href="/silgi/p/"><span class="no">실기</span><span>실기 함수 연습 문제 ${PS.length}개<small>수식을 쓰면 바로 채점</small></span></a>
 <a href="/hamsu/"><span class="no">사전</span><span>함수 사전 ${G.length}개<small>형식 · 예제 · 자주 틀리는 실수</small></span></a>
@@ -369,7 +369,7 @@ ${t([['공정성', '특정 집단을 차별하지 않아야 해요.'],
 <div class="tip"><b>자연어 처리 vs 컴퓨터 비전</b> 글과 말은 자연어 처리, 사진과 영상은 컴퓨터 비전이에요.</div>
 <h2>문제로 확인하기</h2>
 <div class="go">
-<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 13문항 포함</small></span></a>
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 23문항 포함</small></span></a>
 <a href="/guide/2027/"><span class="no">개정</span><span>2027 개정에서 바뀌는 점 전체 보기<small>공식 출제기준 대조</small></span></a>
 </div>
 <div class="tip"><b>참고</b> 항목 구성은 대한상공회의소 "2027-2029년 컴퓨터활용능력 출제기준"의 세세항목을 따랐어요. 아직 새 기준으로 치러진 시험이 없어서, 용어 설명은 출제기준 항목에 맞춰 일반적인 내용으로 정리한 것이에요. 실제 출제 범위는 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a>을 확인하세요.</div>`;
