@@ -97,6 +97,13 @@ dialog form{display:grid;gap:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 input[type=time].in,input[type=date].in{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;text-align:left}
 input[type=time].in::-webkit-date-and-time-value,input[type=date].in::-webkit-date-and-time-value{text-align:left}
+.cgroup{margin-top:16px}
+.cgroup h3{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:16px}
+.cgroup h3 span{color:var(--sea);font-variant-numeric:tabular-nums;white-space:nowrap}
+.citem{display:block;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--who,var(--sea));border-radius:10px;padding:8px 12px;margin-bottom:6px;cursor:pointer}
+.citem .top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.citem .top i{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sech{margin:22px 0 4px;font-size:17px}
 .subs{display:grid;gap:1px;font-size:13px;margin-top:4px;padding:4px 0 2px 8px;border-left:2px solid var(--line)}
 .subs span{display:flex;justify-content:space-between;gap:10px}
 .subs i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
@@ -225,6 +232,9 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   </section>
   <section id="cost" hidden>
     <div class="settle" id="settle"></div>
+    <div id="planCosts"></div>
+    <h2 class="sech">따로 적은 경비</h2>
+    <p class="note" style="margin:0">일정에 없는 지출(기름값, 주차비 등)을 적어요.</p>
     <form class="inl" id="costForm" autocomplete="off">
       <input class="in" id="cTitle" placeholder="어디에 썼나요 (예: 저녁 횟집)" maxlength="60" required>
       <input class="in money" id="cAmt" inputmode="numeric" autocomplete="off" placeholder="금액" required>
@@ -251,6 +261,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
       <label class="f">비용<input class="in money" id="eCost" inputmode="numeric" autocomplete="off" placeholder="예: 30,000원"></label>
       <label class="f">실제 사용금액<input class="in money" id="eSpent" inputmode="numeric" autocomplete="off" placeholder="다녀와서 적기"></label>
     </div>
+    <label class="f">낸 사람<select class="in" id="ePayer"></select></label>
     <div class="subbox">
       <div class="lbl"><span>세부 사용 내역 (어디서 / 얼마)</span><span id="eSubSum"></span></div>
       <div id="eSubs" style="display:grid;gap:6px"></div>
@@ -405,7 +416,7 @@ function subj(id) { return id === me ? '내가' : nameOf(id) + '이'; }
 const whoStyle = id => id === me ? '--who:var(--sea)' : '--who:var(--coral)';
 function people() {
   const ids = new Set([me, ...Object.keys(members())]);
-  for (const x of S.costs) if (x.payer) ids.add(x.payer);
+  for (const x of [...S.costs, ...S.items]) if (x.payer) ids.add(x.payer);
   return [...ids];
 }
 function status(t) {
@@ -565,7 +576,7 @@ function openTrip(tid) {
   }, fail));
   watch('items', cleanItem); watch('packs', cleanPack); watch('costs', cleanCost);
 }
-const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), subs: cleanSubs(v.subs), spent: Array.isArray(v.subs) && v.subs.length ? sumSubs(cleanSubs(v.subs)) : num(v.spent), move: Math.min(num(v.move), 1440), mode: MODES[v.mode] ? v.mode : 'car', done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
+const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), subs: cleanSubs(v.subs), payer: str(v.payer, 20), spent: Array.isArray(v.subs) && v.subs.length ? sumSubs(cleanSubs(v.subs)) : num(v.spent), move: Math.min(num(v.move), 1440), mode: MODES[v.mode] ? v.mode : 'car', done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
 const cleanPack = d => { const v = d.data(); return { id: d.id, text: str(v.text, 80), done: !!v.done, by: str(v.by, 20), created: +v.created || 0 }; };
 const cleanCost = d => { const v = d.data(); return { id: d.id, title: str(v.title, 60), amount: num(v.amount), payer: str(v.payer, 20), by: str(v.by, 20), created: +v.created || 0 }; };
 
@@ -680,18 +691,34 @@ function renderCost() {
   const sel = $('cPayer'), prev = sel.value;
   sel.innerHTML = ppl.map(id => `<option value="${esc(id)}">${esc(subj(id))} 냄</option>`).join('');
   sel.value = ppl.includes(prev) ? prev : me;
+  // costs written in the itinerary, grouped by day
+  const ds = days(), items = S.items.filter(x => x.cost);
+  const order = (a, b) => (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : a.created - b.created;
+  const groups = [...ds.map((d, i) => ({ key: d, title: `${i + 1}일차 · ${md(d)}` })), { key: '', title: '가고 싶은 곳 (날짜 미정)' }]
+    .map(g => ({ ...g, list: items.filter(x => x.date === g.key).sort(order) })).filter(g => g.list.length);
+  const who = x => x.payer ? `${subj(x.payer)} 냄` : '같이 냄';
+  $('planCosts').innerHTML = groups.length ? `<h2 class="sech">일정에서 적은 비용</h2>` + groups.map(g => `<div class="cgroup"><h3>${g.title}<span>${won(g.list.reduce((t, x) => t + x.cost, 0))}</span></h3>
+      ${g.list.map(x => `<button class="citem" data-act="edit" data-id="${esc(x.id)}" style="${x.payer ? whoStyle(x.payer) : '--who:var(--line)'}">
+        <span class="top"><span>${x.time ? esc(x.time) + ' ' : ''}${esc(x.title)}</span><i>${won(x.cost)}</i></span>
+        ${x.subs.length ? `<span class="subs">${x.subs.map(o => `<span>${esc(o.w || '이름 없음')}<i>${won(o.a)}</i></span>`).join('')}</span>` : ''}
+        <span class="by"><i></i>${esc(who(x))}</span></button>`).join('')}</div>`).join('')
+    : (S.ready < 4 ? '' : '<p class="note">일정에 비용을 적으면 여기에 날짜별로 모여요.</p>');
   const list = [...S.costs].sort((a, b) => b.created - a.created);
   $('costList').innerHTML = list.length ? list.map(x => `<li class="row" style="${whoStyle(x.payer)}">
       <span class="cb"><span class="tt">${esc(x.title)}</span><span class="by"><i></i>${esc(subj(x.payer))} 냄</span></span>
       <span class="amt">${won(x.amount)}</span>
       <button class="x" data-act="cdel" data-id="${esc(x.id)}" aria-label="삭제: ${esc(x.title)}">×</button></li>`).join('')
-    : `<li class="empty">${S.ready < 4 ? '불러오는 중…' : '여행 중에 쓴 돈을 적으면 누가 얼마를 더 냈는지 바로 계산해 줘요.'}</li>`;
-  const total = S.costs.reduce((a, x) => a + x.amount, 0);
-  const paid = id => S.costs.filter(x => x.payer === id).reduce((a, x) => a + x.amount, 0);
+    : `<li class="empty">${S.ready < 4 ? '불러오는 중…' : '아직 따로 적은 경비가 없어요.'}</li>`;
+  // totals and settlement: items without a payer are split evenly
+  const planTotal = items.reduce((t, x) => t + x.cost, 0), extra = S.costs.reduce((t, x) => t + x.amount, 0), total = planTotal + extra;
+  const shared = items.filter(x => !x.payer).reduce((t, x) => t + x.cost, 0);
+  const n = Math.max(ppl.length, 1);
+  const paid = id => S.costs.filter(x => x.payer === id).reduce((t, x) => t + x.amount, 0) + items.filter(x => x.payer === id).reduce((t, x) => t + x.cost, 0) + shared / n;
   let html = `<div>이 여행에서 쓴 돈</div><div class="big">${won(total)}</div>`;
+  if (total) html += `<p>일정 비용 ${won(planTotal)} · 따로 적은 경비 ${won(extra)}</p>`;
   if (total && ppl.length === 2) {
     const [a, b] = ppl, d = paid(a) - total / 2;
-    html += `<p>${esc(nameOf(a))} ${won(paid(a))} · ${esc(nameOf(b))} ${won(paid(b))}</p>`;
+    html += `<p>${esc(nameOf(a))} ${won(paid(a))} · ${esc(nameOf(b))} ${won(paid(b))}${shared ? ' (같이 낸 돈은 반씩)' : ''}</p>`;
     html += Math.abs(d) < 1 ? '<p><b>딱 반반이에요.</b></p>' : `<p><b>${esc(subj(d > 0 ? b : a))} ${esc(nameOf(d > 0 ? a : b))}에게 ${won(Math.abs(d))} 보내면 반반이에요.</b></p>`;
   } else if (total && ppl.length > 2) {
     const share = total / ppl.length;
@@ -718,13 +745,13 @@ function openEv(x) {
   $('eDay').innerHTML = ds.map((d, i) => `<option value="${d}">${i + 1}일차 · ${md(d)}</option>`).join('') + '<option value="">가고 싶은 곳 (날짜 미정)</option>';
   $('eDay').value = x ? x.date : (S.day === WISH ? '' : S.day);
   $('eTitle').value = x?.title || ''; $('eTime').value = x?.time || ''; $('ePlace').value = x?.place || '';
-  $('eCost').value = wonIn(x?.cost); $('eSpent').value = wonIn(x?.spent); $('eSubs').innerHTML = ''; (x?.subs || []).forEach(o => addSubRow(o)); syncSubs(); $('eMemo').value = x?.memo || ''; $('eLink').value = x?.link || ''; $('eHours').value = x?.hours || '';
+  $('eCost').value = wonIn(x?.cost); $('ePayer').innerHTML = '<option value="">같이 냄 (반반)</option>' + people().map(id => `<option value="${esc(id)}">${esc(subj(id))} 냄</option>`).join(''); $('ePayer').value = x?.payer || ''; $('eSpent').value = wonIn(x?.spent); $('eSubs').innerHTML = ''; (x?.subs || []).forEach(o => addSubRow(o)); syncSubs(); $('eMemo').value = x?.memo || ''; $('eLink').value = x?.link || ''; $('eHours').value = x?.hours || '';
   $('eDel').hidden = !x;
   $('evDlg').showModal();
 }
 $('evDlg').addEventListener('close', () => {
   if ($('evDlg').returnValue !== 'ok' || !S.tid) return;
-  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: readSubs().length ? sumSubs(readSubs()) : wonOut($('eCost').value), subs: readSubs(), spent: readSubs().length ? sumSubs(readSubs()) : wonOut($('eSpent').value), memo: $('eMemo').value.trim().slice(0, 400), link: urlOf($('eLink').value), hours: $('eHours').value.trim().slice(0, 100), eb: me };
+  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: readSubs().length ? sumSubs(readSubs()) : wonOut($('eCost').value), payer: $('ePayer').value, subs: readSubs(), spent: readSubs().length ? sumSubs(readSubs()) : wonOut($('eSpent').value), memo: $('eMemo').value.trim().slice(0, 400), link: urlOf($('eLink').value), hours: $('eHours').value.trim().slice(0, 100), eb: me };
   if (!f.title) return;
   if (editing) write(F.updateDoc(sub('items', editing.id), f));
   else { delete f.eb; write(F.addDoc(col('items'), { ...f, by: me, done: false, created: Date.now() })); S.day = f.date || WISH; S.dayPicked = true; }
