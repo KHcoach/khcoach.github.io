@@ -3,48 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>컴활 1급 필기 점검</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<meta name="description" content="컴활 1급 필기 과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석. 2026·2027 출제 기준 반영. 무료, 회원가입 없음.">
+<link rel="canonical" href="https://khcoach.github.io/pilgi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="컴활코치">
+<meta property="og:title" content="컴활 1급 필기 문제 · 모의고사 · 오답노트">
+<meta property="og:description" content="컴활 1급 필기 과목별 연습 400여 문항, 제한시간 모의고사, 오답노트, 약점 분석. 2026·2027 출제 기준 반영. 무료, 회원가입 없음.">
+<meta property="og:url" content="https://khcoach.github.io/pilgi/">
+<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#eef8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1410" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="컴활코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>컴활 1급 필기 점검 | 컴활코치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&display=swap">
 <style>
 /* VOICE everyday study, quick and calm, for the last week before the exam
    IDEA an OMR answer sheet: numbered bubbles, filled in green or circled in red pen
    PICTURE the question card with large choice bubbles, and a row of bubbles for progress
    COLOUR white ground, Excel green for headers and correct, red pen for wrong
-   TYPE IBM Plex Sans KR throughout
+   TYPE Pretendard throughout
    LAYOUT one column: header with D-day and scores, subject tabs, card, bubble row */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#14201a,#e3ece6);--mute:light-dark(#56665d,#9fb2a7);--green:light-dark(#107c41,#45c486);--greenbg:light-dark(#e6f3ec,#163526);--pen:light-dark(#cc2e1c,#ff7a66);--penbg:light-dark(#fdecea,#3a1b17);--line:light-dark(#d5ded8,#2b3b32);--soft:light-dark(#f5f8f6,#131c17)}
+:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--green:light-dark(#107c41,#4cc98b);--fill:light-dark(#12a150,#3dbb7c);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f3f8f5,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
 button{font:inherit;color:inherit}
-.top{background:var(--green);color:#fff;padding:16px max(4vw,16px)}
-.top h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:-.02em}
+.top{color:var(--ink);padding:14px max(4vw,16px) 4px;max-width:720px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(26px,5vw,34px);line-height:1.15;letter-spacing:-.035em;font-weight:800}
 .top p{margin:6px 0 0;font-size:14px;opacity:.92}
 .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.score div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 10px;font-size:13px}
+.score div{background:var(--card);border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mute);box-shadow:var(--shadow)}.score b{color:var(--ink)}
 .score b{display:block;font-size:20px}
-.dday{font-weight:700;font-size:20px;white-space:nowrap}
-.xlink{color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-top:4px}
+.dday{font-weight:800;font-size:18px;white-space:nowrap;color:var(--green)}
+.sw{display:inline-flex;gap:2px;padding:3px;border:1.5px solid rgba(255,255,255,.65);border-radius:999px}
+.sw a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:5px 14px;border-radius:999px;line-height:1.2}
+.sw a[aria-current]{background:#fff;color:var(--green)}
+.sw a:not([aria-current]):hover{background:rgba(255,255,255,.15)}
+.top .sw{margin-top:8px}
 .dwrap{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:8px}
 .dlab{font-size:12px;opacity:.92;display:flex;flex-direction:column;align-items:flex-end}
-.dlab input{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:0;border-radius:6px;padding:2px 4px;min-height:30px}
+.dlab input{font:inherit;font-size:13px;color:var(--ink);background:var(--head);border:0;border-radius:8px;padding:2px 4px;min-height:30px}
 .main{max-width:720px;margin:0 auto;padding:16px max(4vw,16px) 32px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px}
 .stars{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.stars[hidden]{display:none}
-.sf{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);font-size:13px;cursor:pointer}.sf.on{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:700}
-.tab{flex:none;height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
-.tab.on{background:var(--green);border-color:var(--green);color:#fff}
+.sf{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:13px;cursor:pointer}.sf.on{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:700}
+.tab{flex:none;height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .card{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:18px}
 .qn{font-size:13px;color:var(--green);font-weight:600}
 .q{font-size:19px;font-weight:600;line-height:1.45;margin:6px 0 14px}
 .opts{display:grid;gap:8px}
 .q,.opt{white-space:pre-wrap}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;cursor:pointer;min-height:48px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;cursor:pointer;min-height:48px}
 .opt .bub{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
 .opt.right{border-color:var(--green);background:var(--greenbg)}
-.opt.right .bub{background:var(--green);border-color:var(--green);color:#fff}
+.opt.right .bub{background:var(--btn);border-color:var(--btn);color:#fff}
 .opt.wrong{border-color:var(--pen);background:var(--penbg)}
 .opt.wrong .bub{border-color:var(--pen);color:var(--pen);box-shadow:0 0 0 3px var(--penbg),0 0 0 4.5px var(--pen)}
 .opt:disabled{cursor:default}
@@ -54,29 +78,38 @@ button{font:inherit;color:inherit}
 .ex b{display:block;margin-bottom:2px}
 .nav{display:flex;gap:8px;margin-top:14px}
 .keep{margin-top:14px;padding:10px 12px;border:1.5px solid var(--line,#d9d9d9);border-radius:10px}.keep p{margin:0}.keep .nav{flex-wrap:wrap;margin-top:10px}
-.btn{height:46px;border-radius:10px;border:1.5px solid var(--green);background:var(--bg);color:var(--green);font-weight:600;padding:0 16px;cursor:pointer}
-.btn.main{background:var(--green);color:#fff;flex:1}
+.btn{height:46px;border-radius:10px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font-weight:600;padding:0 16px;cursor:pointer}
+.btn.main{background:var(--btn);border-color:var(--btn);color:#fff;flex:1}
 .sheet{margin-top:18px}
-.sheet h2{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:600}
+.sheet h2{font-size:15px;margin:0;color:var(--mute);font-weight:600}
+details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}
+details>summary::-webkit-details-marker{display:none}
+details>summary .more{flex:none;font-size:14px;font-weight:700;color:var(--green)}
+details>summary .more::after{content:" ▾"}
+details[open]>summary .more{font-size:0}details[open]>summary .more::after{content:"접기 ▴";font-size:14px}
+details[open]>summary{margin-bottom:10px}
+details>summary:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.back{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.back:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .bubs{display:flex;flex-wrap:wrap;gap:6px}
-.b{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:12px;cursor:pointer;color:var(--mute)}
+.b{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:12px;cursor:pointer;color:var(--mute)}
 .b.cur{border-color:var(--ink);color:var(--ink);font-weight:700}
-.b.ok{background:var(--green);border-color:var(--green);color:#fff}
+.b.ok{background:var(--btn);border-color:var(--btn);color:#fff}
 .b.ng{border-color:var(--pen);color:var(--pen);font-weight:700}
-.tips{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
-.tips h2{font-size:17px;margin:0 0 6px}
+.tips{margin-top:18px;font-size:15px}
+.tips h2{font-size:16px;margin:0}
 .tips ul{margin:0;padding-left:20px}
 .empty{color:var(--mute)}
 .tabs[hidden]{display:none}
 .sheet:has(.bubs:empty){display:none}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .modes{display:flex;border:1.5px solid var(--green);border-radius:10px;overflow:hidden}
-.mode{height:42px;padding:0 12px;border:0;background:var(--bg);color:var(--green);font-weight:700;cursor:pointer}
-.mode.on{background:var(--green);color:#fff}
+.mode{height:42px;padding:0 12px;border:0;background:var(--card);color:var(--green);font-weight:700;cursor:pointer}
+.mode.on{background:var(--btn);color:#fff}
 .clock{font:700 17px "IBM Plex Mono",ui-monospace,monospace;color:var(--green)}
 .clock.low{color:var(--pen)}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.flag{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--pen);background:var(--bg);color:var(--pen);font-size:13px;font-weight:600;cursor:pointer}
+.flag{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--pen);background:var(--card);color:var(--pen);font-size:13px;font-weight:600;cursor:pointer}
 .flag.on{background:var(--penbg);border-style:solid}
 .tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:4px;background:var(--penbg);color:var(--pen);font-size:12px}
 .opt.pick{border-color:var(--ink);border-width:2px}
@@ -92,46 +125,85 @@ button{font:inherit;color:inherit}
 .btn.arm,.linkbtn.arm{border-color:var(--pen);color:var(--pen);border-style:solid}
 .linkbtn{background:none;border:0;padding:0;color:var(--pen);text-decoration:underline;cursor:pointer;font-size:13px}
 .stds{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.std{height:34px;padding:0 12px;border-radius:17px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-.std.on{background:#fff;color:var(--green);border-color:#fff}
+.std{height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.std.on{background:var(--ink);color:var(--bg)}
 .star{color:#c98a00;font-weight:700;white-space:nowrap;margin-left:2px}
+.banner.done{background:var(--greenbg)}
 .banner{background:var(--penbg);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px}
 .subj{margin-top:16px}.srow{display:flex;justify-content:space-between;gap:8px;font-size:15px}.srow span{color:var(--mute);font-size:13px}
 .pbar{display:block;height:8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:4px}.pbar i{display:block;height:100%;background:var(--green)}.pbar i.lo{background:var(--pen)}
 .units{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.units li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}.units .pbar{margin:0}.units em{font-style:normal;text-align:right;color:var(--mute);font-size:13px}
 .scopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.scope{min-height:56px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;display:grid;place-items:center;line-height:1.2;padding:6px}
+.scope{min-height:56px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;display:grid;place-items:center;line-height:1.2;padding:6px}
 .scope small{font-weight:400;color:var(--mute);font-size:12px}.scope.on{border-color:var(--green);background:var(--greenbg);color:var(--green)}.scope:disabled{opacity:.4;cursor:default}
 .review{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .foot{font-size:13px;color:var(--mute);margin-top:18px}
+/* A 스타일: 둥근 흰 카드 */
+.card{border:0;border-radius:22px;background:var(--card);box-shadow:var(--shadow);padding:20px}
+.q{font-weight:700;letter-spacing:-.02em}
+.opt{border-radius:14px;border-color:var(--line)}
+.tab{border:0;box-shadow:var(--shadow);font-family:inherit;font-weight:700}
+.sf{border:0;box-shadow:var(--shadow);font-family:inherit}
+.modes{border:0;border-radius:14px;box-shadow:var(--shadow);background:var(--card)}
+.mode{font-family:inherit}
+.btn{border-radius:14px;font-family:inherit;font-weight:700}
+.btn.share{flex:1;background:#fee500;border-color:#fee500;color:#191919}
+details>summary{border:0;border-radius:16px;box-shadow:var(--shadow);background:var(--card)}
+.scope{border-radius:14px}
+.ex{border-radius:14px}
+.dwrap{background:var(--card);border-radius:16px;padding:6px 10px;box-shadow:var(--shadow)}
+.dlab{color:var(--mute);font-weight:600}
+
+/* 필기 홈: 폴더처럼 고르고 들어가는 메뉴 */
+.card[hidden]{display:none}
+.menu{display:grid;gap:10px}.menu[hidden],.crumbbar[hidden],.bar[hidden],.score[hidden],.stds[hidden],.tips[hidden]{display:none}
+.menu h2{margin:14px 2px 0;font-size:14px;color:var(--mute);font-weight:700}
+.menu h2:first-child{margin-top:0}
+.mi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;box-shadow:var(--shadow);cursor:pointer;font:inherit}
+.mi:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.mi .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--greenbg)}
+.mi b{display:block;font-size:17px;letter-spacing:-.02em}.mi small{display:block;color:var(--mute);font-size:13.5px;margin-top:1px}
+.mi .tx{flex:1;min-width:0}.mi .ar{color:var(--mute);font-size:20px}
+.mi.hero{background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff}.mi.hero small{color:rgba(255,255,255,.9)}.mi.hero .ic{background:rgba(255,255,255,.18)}.mi.hero .ar{color:#fff}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mg .mi{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
+.mg .mi b{font-size:16px}.mg .pb{width:100%;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.mg .pb i{display:block;height:100%;background:var(--fill);border-radius:9px}
+.crumbbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.crumbbar button{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;border-radius:99px;padding:9px 14px;box-shadow:var(--shadow);cursor:pointer}
+.crumbbar b{font-size:17px;letter-spacing:-.02em}.crumbbar .clock{margin-left:auto}
+#modes,#tabs{display:none!important}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="dwrap"><label class="dlab">필기 시험일 <input type="date" id="pdate"></label><span class="dday" id="dday"></span></div>
-  <h1>컴활 1급 필기 점검</h1>
-  <a class="xlink" href="https://khcoach.github.io/">실기 함수 연습장 →</a>
-  <p>기출 복원이 아니라 개념을 묻는 창작 연습 문제입니다. ☆는 출제빈도 추정(☆ 하 · ☆☆ 중 · ☆☆☆ 상)으로, 공식 통계가 아니에요.</p>
+  <a class="back" href="/">← 홈</a>
+  <h1>필기 문제</h1>
   <div class="stds" id="stds" role="group" aria-label="출제기준"></div>
   <div class="score" id="score"></div>
 </header>
 <main class="main">
-  <div class="bar"><nav class="modes" id="modes" aria-label="모드"></nav><span class="clock" id="clock" aria-live="off"></span></div>
+  <nav class="menu" id="menu" aria-label="필기 메뉴"></nav>
+  <div class="crumbbar" id="crumb" hidden><button type="button" id="goHome">← 필기 홈</button><b id="crumbT"></b><span class="clock" id="clock" aria-live="off"></span></div>
+  <nav class="modes" id="modes" aria-label="모드" hidden></nav>
   <nav class="tabs" id="tabs" aria-label="과목"></nav>
   <nav class="stars" id="stars" aria-label="출제빈도"></nav>
   <section class="card" id="card" aria-live="polite"></section>
-  <section class="sheet"><h2 id="sheetTitle">답안지</h2><div class="bubs" id="bubs"></div></section>
-  <section class="tips">
-    <h2>합격 기준과 시험 운영</h2>
+  <details class="sheet" id="sheetBox"><summary><h2 id="sheetTitle">답안지</h2><span class="more">펼치기</span></summary><div class="bubs" id="bubs"></div></details>
+  <details class="tips" id="tipsBox">
+    <summary><h2>합격 기준과 시험 운영</h2><span class="more">펼치기</span></summary>
     <ul>
+      <li>문제는 기출 복원이 아니라 개념을 묻는 창작 연습 문제예요. ☆는 출제빈도 추정(☆ 하 · ☆☆ 중 · ☆☆☆ 상)으로, 공식 통계가 아니에요.</li>
       <li>과목당 20문항, 총 60문항입니다.</li>
       <li>2027년 1월 1일부터 새 출제기준이 적용돼요. 실기는 Windows 11로 바뀌고(오피스 2021은 그대로), 필기 1과목에 "AI 기초 활용"과 보안의 "AI 윤리"가 추가되고 멀티미디어 활용이 빠져요(2027 기준을 고르면 그래픽·동영상 형식 2문항이 빠지고 AI 13문항이 나와요). 2026년 12월 31일까지 응시하면 현행 기준이에요. 이 페이지의 2027 기준 문제는 아직 틀을 잡는 단계예요.</li>
       <li>과목마다 100점 만점에 40점 이상, 세 과목 평균 60점 이상이면 합격입니다. 한 과목이라도 40점 미만이면 평균과 상관없이 불합격입니다.</li>
       <li>강한 과목으로 평균을 올리고, 약한 과목은 과락(40점)만 넘기는 전략이 현실적입니다.</li>
     </ul>
     <p class="foot">정확한 시험 일정과 규정은 대한상공회의소 자격평가사업단 공지를 확인하세요.</p>
-  </section>
+  </details>
 </main>
+<script src="../day.js"></script>
+<script src="../share.js"></script>
 <script src="bank.js"></script>
 <script>
 {
@@ -229,7 +301,7 @@ UNIT['AI 윤리 (2027 신설)'] = [70, 71, 72];
 // 출제빈도 ☆: AI가 출제기준과 일반적인 출제 경향으로 추정한 값 (공식 통계 아님). 1 하, 2 중, 3 상
 const FREQ = [3,3,3,2,3,2,2,2,1,2,2,2,2,2,2,1, 3,3,3,1,3,3,3,3,3,2,2,2,1,2,3,2, 3,3,3,2,3,3,2,2,2,2,3,3,2,2,3,2, 2,2,2,2, 2,1,3,2, 3,2,2,3, 2,2,2,2, 1,3,2,2,2,2,2,2,2];
 const ONLY27 = new Set([60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72]); // 2027 기준에만
-const ONLY26 = new Set([9, 14]); // 2027 기준에서 빠짐: 멀티미디어 활용(그래픽·동영상 형식). 보도 기준, 공식 PDF 대조 전
+const ONLY26 = new Set([9, 14]); // 2027 기준에서 빠짐: 멀티미디어 활용(그래픽·동영상 형식). 공식 대조표로 확인(2026-12)
 const stars = k => `<span class="star" title="출제빈도 추정">${'☆'.repeat(FREQ[k])} ${['', '하', '중', '상'][FREQ[k]]}</span>`;
 UNIT['매크로·VBA'] = [25]; UNIT['차트'] = [26]; delete UNIT['매크로·차트'];
 // 문제 은행(bank.js): 73번 뒤로 이어 붙인다. 번호가 기록의 열쇠라 순서를 바꾸지 않는다
@@ -249,10 +321,14 @@ if (st.tab === '빈출 ☆☆☆') { st.tab = '전체'; st.star = 3; }
 if (st.star === undefined) st.star = 0;
 Object.keys(st.ans).forEach(k => { if (st.ans[k] !== Q[k][3]) st.note[k] = st.note[k] || 'wrong'; if (!st.stat[k]) st.stat[k] = { n: 1, ok: st.ans[k] === Q[k][3] ? 1 : 0, last: st.ans[k] === Q[k][3] }; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 저장 불가 */ } };
-const view = { retry: {} };
+const viaHash = location.hash === '#today' || location.hash === '#note';
+// 홈의 오답노트 바로가기(/pilgi/#note)
+if (location.hash === '#today') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오늘의 10'; st.i = 0; } history.replaceState(null, '', location.pathname); }
+if (location.hash === '#note') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오답노트'; st.i = 0; } history.replaceState(null, '', location.pathname); }
+const view = { retry: {}, home: !viaHash && !(st.exam && !st.exam.done) };
 
 function addNote(k, why) { if (!st.note[k] || why === 'wrong') st.note[k] = why; }
-function record(k, j) { const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) s.ok++; s.last = j === Q[k][3]; }
+function record(k, j) { if (window.KHDay) KHDay.bump('p:' + k); const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) s.ok++; s.last = j === Q[k][3]; }
 const allK = () => Q.map((q, k) => k).filter(k => st.std === '2027' ? !ONLY26.has(k) : !ONLY27.has(k));
 
 // 약점 분석: 단원·과목별로 "마지막으로 풀었을 때 맞힌 비율"
@@ -273,7 +349,22 @@ function weakList() {
   return allK().filter(k => wu.has(UOF[k]));
 }
 const starOk = k => !st.star || FREQ[k] === st.star;
+// 오늘의 10문제: 날짜마다 한 번 고정. 오답노트 최대 3개 + 안 푼 문제 + 나머지 순으로 섞어 고른다
+function today10() {
+  const d = window.KHDay ? KHDay.ymd(new Date()) : new Date().toDateString();
+  if (st.today && st.today.d === d && st.today.std === st.std) return st.today.ks;
+  let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const rnd = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
+  const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const all = allK(), note = mix(all.filter(k => st.note[k])).slice(0, 3);
+  const fresh = mix(all.filter(k => !st.stat[k] && !note.includes(k)));
+  const rest = mix(all.filter(k => st.stat[k] && !note.includes(k)));
+  const ks = note.concat(fresh, rest).slice(0, 10);
+  st.today = { d, std: st.std, ks, ans: {} }; save();
+  return ks;
+}
 function list() {
+  if (st.tab === '오늘의 10') return today10();
   if (st.tab === '오답노트') return allK().filter(k => st.note[k]);
   if (st.tab === '약점 집중') return weakList();
   const n = parseInt(st.tab, 10);
@@ -311,11 +402,11 @@ const qMeta = k => `${SNO(Q[k][0])}과목 · ${esc(UOF[k])} ${stars(k)}`;
 function renderPractice() {
   $('tabs').hidden = false;
   const nNote = Object.keys(st.note).length, nWeak = weakList().length;
-  const tabs = ['전체', '1과목', '2과목', '3과목', '약점 집중', '오답노트'];
-  const useStar = !['약점 집중', '오답노트'].includes(st.tab);
+  const tabs = ['오늘의 10', '전체', '1과목', '2과목', '3과목', '약점 집중', '오답노트'];
+  const useStar = !['오늘의 10', '약점 집중', '오답노트'].includes(st.tab);
   $('stars').hidden = !useStar;
   if (useStar) { const base = allK().filter(k => st.tab === '전체' || SNO(Q[k][0]) === parseInt(st.tab, 10)); $('stars').innerHTML = [[0, '모든 빈도'], [3, '☆☆☆ 상'], [2, '☆☆ 중'], [1, '☆ 하']].map(([v, t]) => `<button class="sf ${st.star === v ? 'on' : ''}" data-s="${v}">${t} ${v ? base.filter(k => FREQ[k] === v).length : base.length}</button>`).join(''); }
-  $('tabs').innerHTML = tabs.map(t => `<button class="tab ${t === st.tab ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}${t === '오답노트' && nNote ? ` ${nNote}` : t === '약점 집중' && nWeak ? ` ${nWeak}` : ''}</button>`).join('');
+  $('tabs').innerHTML = tabs.map(t => `<button class="tab ${t === st.tab ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}${t === '오답노트' && nNote ? ` ${nNote}` : t === '약점 집중' && nWeak ? ` ${nWeak}` : t === '오늘의 10' ? ` ${(today10(), Object.keys(st.today.ans || {}).length)}/10` : ''}</button>`).join('');
   const L = list();
   if (st.i >= L.length) st.i = Math.max(0, L.length - 1);
   if (!L.length) {
@@ -323,9 +414,11 @@ function renderPractice() {
     $('bubs').innerHTML = ''; return;
   }
   const k = L[st.i], q = Q[k];
-  const isRetry = st.tab === '오답노트' || st.tab === '약점 집중';
-  const a = isRetry ? view.retry[k] : st.ans[k];
+  const isRetry = st.tab === '오답노트' || st.tab === '약점 집중', isToday = st.tab === '오늘의 10';
+  const tAns = isToday ? (st.today.ans = st.today.ans || {}) : null;
+  const a = isToday ? tAns[k] : isRetry ? view.retry[k] : st.ans[k];
   let h = '';
+  if (isToday) { const n = Object.keys(tAns).length, ok = L.filter(kk => tAns[kk] === Q[kk][3]).length; h += n >= L.length ? `<p class="banner done">오늘의 10문제 끝! <b>${ok} / ${L.length}</b> 맞혔어요. 틀린 문제는 오답노트에 담겼어요. 내일 새 10문제가 나와요.</p>` : st.i === 0 && n === 0 ? '<p class="banner done">하루 10문제씩. 오답노트 문제와 아직 안 푼 문제를 섞어 골랐어요.</p>' : ''; }
   if (st.tab === '약점 집중' && st.i === 0) h += `<p class="banner">정답률이 낮은 단원: <b>${weakUnits().map(x => esc(x.u)).join(', ')}</b></p>`;
   h += `<div class="qhead"><div class="qn">${qMeta(k)} · ${st.i + 1} / ${L.length}${st.tab === '오답노트' ? ` <span class="tag">${st.note[k] === 'wrong' ? '틀린 문제' : '모름 표시'}</span>` : ''}</div>${flagBtn(k)}</div><div class="q">${esc(q[1])}</div>`;
   h += optsHtml(q, a);
@@ -336,7 +429,7 @@ function renderPractice() {
   if (st.tab === '오답노트' && a === q[3]) h += `<div class="keep"><p>맞혔어요. 오답노트에서 뺄까요? 찍었거나 더 풀고 싶으면 그대로 두세요.</p><div class="nav"><button class="btn" id="unnote">빼기</button><button class="btn" id="next2">그대로 두고 다음 문제</button></div></div>`;
   $('card').innerHTML = h;
   $('sheetTitle').textContent = `답안지 · ${st.tab}`;
-  $('bubs').innerHTML = bubs(L, kk => { const v = isRetry ? view.retry[kk] : st.ans[kk]; return v === undefined ? '' : v === Q[kk][3] ? 'ok' : 'ng'; }, st.i);
+  $('bubs').innerHTML = bubs(L, kk => { const v = isToday ? tAns[kk] : isRetry ? view.retry[kk] : st.ans[kk]; return v === undefined ? '' : v === Q[kk][3] ? 'ok' : 'ng'; }, st.i);
 }
 
 function renderAnalysis() {
@@ -358,7 +451,7 @@ function renderAnalysis() {
   else h += '<p class="pass">정답률 80% 미만인 단원이 없어요.</p>';
   const nNote = Object.keys(st.note).length;
   if (nNote) h += `<div class="nav"><button class="btn" id="examNote">오답노트 ${nNote}문항 모의고사</button></div>`;
-  h += `<p class="foot">기록은 이 기기의 브라우저에만 저장되고 어디로도 보내지 않아요. 한 기기를 여러 사람이 쓰면 기록이 섞이니, 넘겨주기 전에 초기화하세요. <button class="linkbtn" id="reset">기록 초기화</button></p>`;
+  h += `<p class="foot">기록은 이 기기의 브라우저에만 저장되고 어디로도 보내지 않아요. 사이트 방문 수만 개인정보 없이 셉니다. 한 기기를 여러 사람이 쓰면 기록이 섞이니, 넘겨주기 전에 초기화하세요. <button class="linkbtn" id="reset">기록 초기화</button></p>`;
   $('card').innerHTML = h;
 }
 
@@ -463,6 +556,7 @@ function renderResult() {
   h += `<p>틀렸거나 안 푼 ${wrong.length}문항과 "모름 표시"한 문항은 오답노트에 있어요. 답안지 번호를 누르면 해설을 볼 수 있어요.</p>`;
   if (ex.view !== undefined) { const k = ex.order[ex.view], q = Q[k]; h += `<div class="review"><div class="qn">${ex.view + 1}번 · ${qMeta(k)}</div><div class="q">${esc(q[1])}</div>${optsHtml(q, ex.ans[k] === undefined ? -1 : ex.ans[k])}${exHtml(q, ex.ans[k])}${ex.ans[k] === q[3] && st.note[k] ? '<div class="nav"><button class="btn" id="unnoteOne">이 문제 오답노트에서 빼기</button></div>' : ''}</div>`; }
   h += `<div class="nav"><button class="btn main" id="toAna">약점 분석 보기</button><button class="btn" id="again">새로 응시</button></div>`;
+  if (window.KHShare) h += `<div class="nav"><button class="btn share" id="shareRes">결과 친구에게 공유하기</button></div>`;
   $('card').innerHTML = h;
   $('sheetTitle').textContent = '답안지 · 결과';
   $('bubs').innerHTML = bubs(ex.order, kk => ex.ans[kk] === Q[kk][3] ? 'ok' : 'ng', ex.view);
@@ -471,11 +565,39 @@ function renderResult() {
 function renderStd() {
   $('stds').innerHTML = [['2026', '2026년까지 (현행)'], ['2027', '2027년부터 (Win 11·AI)']].map(([v, t]) => `<button class="std ${st.std === v ? 'on' : ''}" data-v="${v}">${t}</button>`).join('');
 }
+function syncSheet() { const b = $('sheetBox'); const want = st.mode === '모의고사' || !!view.sheetOpen; if (b.open !== want) { view.syncing = true; b.open = want; } }
+function renderMenu() {
+  const t10 = today10(), tDone = Object.keys((st.today && st.today.ans) || {}).length;
+  const nNote = allK().filter(k => st.note[k]).length;
+  const running = st.exam && !st.exam.done;
+  const subj = SUBJ.map(s => { const n = SNO(s), ks = allK().filter(k => Q[k][0] === s), dk = ks.filter(k => st.stat[k]), done = dk.length, pct = done ? Math.round(dk.filter(k => st.stat[k].last).length / done * 100) : null;
+    return `<button class="mi" data-go="s${n}"><span class="ic">${['💻', '📊', '🗂️'][n - 1]}</span><span class="tx"><b>${n}과목</b><small>${['컴퓨터 일반', '스프레드시트', '데이터베이스'][n - 1]}</small></span><span class="pb"><i style="width:${ks.length ? Math.round(done / ks.length * 100) : 0}%"></i></span><small>${done}/${ks.length}${pct === null ? '' : ` · 정답률 ${pct}%`}</small></button>`; }).join('');
+  $('menu').innerHTML = `<h2>오늘</h2>
+<button class="mi hero" data-go="today"><span class="ic">✏️</span><span class="tx"><b>오늘의 10문제</b><small>${tDone >= t10.length ? '오늘 분량 끝! 다시 볼 수 있어요' : `${tDone} / ${t10.length} 풀었어요 · 5분이면 끝나요`}</small></span><span class="ar">›</span></button>
+<h2>과목별 연습</h2><div class="mg">${subj}</div>
+<button class="mi" data-go="all"><span class="ic">📚</span><span class="tx"><b>전체 문제</b><small>${allK().length}문항 · 출제빈도로 골라 풀기</small></span><span class="ar">›</span></button>
+<h2>실전</h2>
+<button class="mi" data-go="exam"><span class="ic">⏱️</span><span class="tx"><b>모의고사</b><small>${running ? '풀던 시험 이어서 하기' : '과목당 20문항 · 합격 여부 바로 확인'}</small></span><span class="ar">›</span></button>
+<h2>복습</h2>
+<button class="mi" data-go="note"><span class="ic">🎯</span><span class="tx"><b>오답노트</b><small>${nNote ? `${nNote}문제가 모여 있어요` : '틀린 문제가 여기에 모여요'}</small></span><span class="ar">›</span></button>
+<button class="mi" data-go="ana"><span class="ic">🔍</span><span class="tx"><b>약점 분석</b><small>단원별 정답률과 약한 단원</small></span><span class="ar">›</span></button>`;
+}
 function render() {
   renderMode(); renderScore(); renderStd();
+  const running = st.exam && !st.exam.done;
+  if (running && st.mode === '모의고사') view.home = false;
+  const H = view.home;
+  $('menu').hidden = !H; $('crumb').hidden = H; $('score').hidden = true; document.querySelector('.top h1').style.display = document.querySelector('.top .back').style.display = H ? '' : 'none'; $('stds').hidden = !H; $('tipsBox').hidden = !H;
+  $('card').hidden = H; $('stars').style.display = H ? 'none' : ''; $('sheetBox').style.display = H ? 'none' : '';
+  document.querySelector('.dwrap').style.display = H ? '' : 'none';
+  if (H) { renderMenu(); $('clock').textContent = ''; return; }
+  $('goHome').hidden = running && st.mode === '모의고사';
+  $('crumbT').textContent = st.mode === '연습' ? (/과목$/.test(st.tab) ? st.tab + ' 연습' : st.tab === '전체' ? '전체 문제' : st.tab === '오늘의 10' ? '오늘의 10문제' : st.tab) : st.mode;
   if (st.mode === '모의고사') renderExam();
   else { $('clock').textContent = ''; if (st.mode === '약점 분석') renderAnalysis(); else renderPractice(); }
+  syncSheet();
 }
+$('sheetBox').addEventListener('toggle', () => { if (view.syncing) { view.syncing = false; return; } if (st.mode !== '모의고사') view.sheetOpen = $('sheetBox').open; });
 function dday() {
   $('pdate').value = st.pdate || '';
   if (!st.pdate) { $('dday').textContent = ''; return; }
@@ -491,6 +613,14 @@ $('pdate').addEventListener('change', () => {
   save(); dday(); render();
 });
 $('stds').addEventListener('click', e => { const b = e.target.closest('.std'); if (!b || b.dataset.v === st.std) return; if (st.exam && !st.exam.done) return; st.std = b.dataset.v; st.i = 0; st.exam = null; view.retry = {}; save(); render(); });
+$('menu').addEventListener('click', e => {
+  const b = e.target.closest('.mi'); if (!b) return; const g = b.dataset.go;
+  if (g === 'exam') st.mode = '모의고사';
+  else if (g === 'ana') st.mode = '약점 분석';
+  else { st.mode = '연습'; const t = g === 'today' ? '오늘의 10' : g === 'all' ? '전체' : g === 'note' ? '오답노트' : g.slice(1) + '과목'; if (t !== st.tab) { st.tab = t; st.i = 0; view.retry = {}; } }
+  view.home = false; save(); render(); scrollTo(0, 0);
+});
+$('goHome').addEventListener('click', () => { view.home = true; render(); scrollTo(0, 0); });
 $('modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b) return; st.mode = b.dataset.m; save(); render(); });
 $('stars').addEventListener('click', e => { const b = e.target.closest('.sf'); if (!b) return; st.star = +b.dataset.s; st.i = 0; save(); render(); });
 $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; st.tab = b.dataset.t; st.i = 0; view.retry = {}; save(); render(); });
@@ -523,6 +653,7 @@ $('card').addEventListener('click', e => {
       if (id === 'again') { st.exam = null; save(); render(); }
       if (id === 'unnoteAll') { ex.order.forEach(k => { if (ex.ans[k] === Q[k][3]) { delete st.note[k]; delete st.flag[k]; } }); save(); render(); }
       if (id === 'unnoteOne') { const k = ex.order[ex.view]; delete st.note[k]; delete st.flag[k]; save(); render(); }
+      if (id === 'shareRes') { const r = st.exam.res; KHShare(r.avg >= 60 ? `컴활 1급 필기 모의고사 ${r.pass ? '합격! ' : ''}평균 ${r.avg}점 나왔어. 무료로 과목별 연습이랑 모의고사 풀 수 있어 👉` : '컴활 1급 필기 모의고사 풀어 봤어. 무료로 과목별 연습이랑 모의고사 풀 수 있으니까 같이 하자 👉', 'https://khcoach.github.io/pilgi/', 'pilgi'); return; }
       if (id === 'toAna') { st.exam = null; st.mode = '약점 분석'; save(); render(); }
       return;
     }
@@ -537,7 +668,7 @@ $('card').addEventListener('click', e => {
   const L = list(), k = L[st.i], isRetry = st.tab === '오답노트' || st.tab === '약점 집중';
   if (o && !o.disabled) {
     const j = +o.dataset.j;
-    if (isRetry) view.retry[k] = j; else st.ans[k] = j;
+    if (st.tab === '오늘의 10') { st.today.ans = st.today.ans || {}; st.today.ans[k] = j; st.ans[k] = j; } else if (isRetry) view.retry[k] = j; else st.ans[k] = j;
     record(k, j);
     if (j !== Q[k][3]) addNote(k, 'wrong');
     save(); render(); return;
@@ -546,7 +677,7 @@ $('card').addEventListener('click', e => {
   if (id === 'unnote') { delete st.note[k]; delete st.flag[k]; delete view.retry[k]; save(); render(); return; }
   if (id === 'next' || id === 'next2') { st.i = st.i < L.length - 1 ? st.i + 1 : 0; save(); render(); }
   if (id === 'prev') { st.i = Math.max(0, st.i - 1); save(); render(); }
-  if (id === 'redo') { delete st.ans[k]; save(); render(); }
+  if (id === 'redo') { if (st.tab === '오늘의 10' && st.today.ans) delete st.today.ans[k]; else delete st.ans[k]; save(); render(); }
 });
 $('card').addEventListener('change', e => { if (e.target.id === 'useLimit') { st.useLimit = e.target.checked; save(); } });
 $('bubs').addEventListener('click', e => {
@@ -560,5 +691,6 @@ dday(); render();
 setInterval(tick, 1000);
 }
 </script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

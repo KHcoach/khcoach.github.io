@@ -700,11 +700,252 @@
     'index-match2': 3, hlookup: 2, ifs: 2, 'dcounta-or': 2, 'or-array': 2, 'avgif-text': 2, 'rank-group': 2,
     'cf-high': 3, 'cf-and': 3, 'cf-avg': 3, 'cf-even': 2, 'cf-or': 3, 'cf-gap': 2,
     'af-and': 3, 'af-or': 3, 'af-sum': 2, 'af-avg': 3, 'af-maxmin': 2,
-    'wild-count': 2, workday: 1, eomonth: 2, 'mask-phone': 1
+    'wild-count': 2, workday: 1, eomonth: 2, 'mask-phone': 1,
+    'vlookup-pay': 3, 'vlookup-iferror': 3, 'sumif-unit': 3, 'sumifs-cross': 3,
+    'countifs-cross': 3, 'index-2d': 3, 'avg-if-rank': 2,
+    'text-day': 2, 'date-discharge': 2, 'count-if-array': 3,
+    'email-id': 2, 'rank-asc': 2, 'gender-mod': 3
   };
   P.forEach(p => { p.freq = FREQ[p.id] || 2; });
   const RANK = { '기본': 0, '중급': 1, '심화': 2 };
   P.sort((a, b) => RANK[a.level] - RANK[b.level]);
+  // 새 문제는 정렬 뒤에 붙인다: 기존 문제 번호(#p12 같은 링크)가 바뀌지 않게
+  P.push(
+    {
+      id: 'vlookup-pay', level: '기본', title: '계급별 수당 찾기',
+      tags: ['VLOOKUP', '정확히 일치', '절대참조'], need: ['VLOOKUP'],
+      ask: '[A12:B14] 수당표에서 계급을 찾아 수당을 [F2:F9]에 표시하시오.',
+      data: sheet(['수당'], [['계급', '수당'], ['일병', 30000], ['상병', 45000], ['병장', 60000]]),
+      fmt: { 1: 'comma' }, tfmt: 'comma',
+      target: 'F2:F9',
+      solution: '=VLOOKUP(C2,$A$12:$B$14,2,FALSE)',
+      hints: [
+        '계급(C2)을 수당표의 첫 열에서 찾고, 같은 행의 2번째 열(수당)을 가져와요.',
+        '계급은 정확히 같은 값을 찾아야 하니 마지막 인수는 FALSE(또는 0)예요. 수당표는 $로 고정해요.',
+        '형태: =VLOOKUP(C2, $A$12:$B$14, 2, FALSE)'
+      ],
+      explain: 'VLOOKUP은 범위의 첫 열에서 값을 찾아 오른쪽 열의 값을 가져옵니다. 계급처럼 글자를 찾을 때는 FALSE(0)로 정확히 일치를 지정해야 하고, 아래로 채워도 수당표가 움직이지 않게 $A$12:$B$14로 고정합니다.'
+    },
+    {
+      id: 'vlookup-iferror', level: '중급', title: '수당표에 없는 계급은 "해당없음"',
+      tags: ['IFERROR', 'VLOOKUP', '오류 처리'], need: ['IFERROR', 'VLOOKUP'],
+      ask: '[A12:B13] 특별수당표에서 계급을 찾아 수당을 [F2:F9]에 표시하시오. 표에 없는 계급은 "해당없음"으로 표시하시오.',
+      data: sheet(['특별수당'], [['계급', '특별수당'], ['일병', 10000], ['상병', 20000]]),
+      fmt: { 1: 'comma' }, tfmt: 'comma',
+      target: 'F2:F9',
+      solution: '=IFERROR(VLOOKUP(C2,$A$12:$B$13,2,FALSE),"해당없음")',
+      hints: [
+        '병장은 표에 없어서 VLOOKUP이 #N/A 오류를 내요.',
+        'IFERROR(수식, 오류일 때 값)으로 VLOOKUP을 감싸면 오류 대신 다른 값을 보여줄 수 있어요.',
+        '형태: =IFERROR(VLOOKUP(C2,$A$12:$B$13,2,FALSE),"해당없음")'
+      ],
+      explain: 'VLOOKUP으로 정확히 일치하는 값을 찾지 못하면 #N/A 오류가 납니다. IFERROR로 감싸면 오류일 때만 "해당없음"을 표시하고, 찾았을 때는 그 값을 그대로 씁니다.'
+    },
+    {
+      id: 'sumif-unit', level: '기본', title: '소속별 실기 합계 (SUMIF)',
+      tags: ['SUMIF', '절대참조'], need: ['SUMIF'],
+      ask: '소속별 실기 점수 합계를 [B12:B14]에 표시하시오.',
+      data: sheet([], [['소속', '실기 합계']].concat(UNITS)),
+      target: 'B12:B14',
+      solution: '=SUMIF($B$2:$B$9,A12,$E$2:$E$9)',
+      hints: [
+        'SUMIF(조건 범위, 조건, 합계 범위)예요. 소속 열에서 A12와 같은 행의 실기 점수를 더해요.',
+        '조건 범위와 합계 범위는 아래로 채워도 움직이면 안 되니 $로 고정하고, 조건 A12는 그대로 둬요.',
+        '형태: =SUMIF($B$2:$B$9, A12, $E$2:$E$9)'
+      ],
+      explain: 'SUMIF는 조건 범위에서 조건에 맞는 행을 찾아 합계 범위의 값을 더합니다. 합계 범위가 맨 뒤에 온다는 점이 SUMIFS(맨 앞)와 다릅니다.'
+    },
+    {
+      id: 'sumifs-cross', level: '심화', title: '소속·계급별 실기 합계 (혼합참조)',
+      tags: ['SUMIFS', '혼합참조'], need: ['SUMIFS'],
+      ask: '소속과 계급이 모두 같은 사람의 실기 점수 합계를 [B12:D14]에 표시하시오. 하나의 수식으로 작성해 표 전체에 채우시오.',
+      data: sheet([], [['소속', '일병', '상병', '병장'], ['가부대'], ['나부대'], ['다부대']]),
+      target: 'B12:D14',
+      solution: '=SUMIFS($E$2:$E$9,$B$2:$B$9,$A12,$C$2:$C$9,B$11)',
+      hints: [
+        'SUMIFS(합계 범위, 조건 범위1, 조건1, 조건 범위2, 조건2)예요. 합계 범위가 맨 앞이에요.',
+        '소속(A열)은 오른쪽으로 채워도 A열에 머물러야 하니 $A12, 계급(11행)은 아래로 채워도 11행에 머물러야 하니 B$11이에요.',
+        '형태: =SUMIFS($E$2:$E$9, $B$2:$B$9, $A12, $C$2:$C$9, B$11)'
+      ],
+      explain: '표 전체를 한 수식으로 채우려면 혼합참조가 필요합니다. $A12는 열만 고정해서 오른쪽으로 가도 소속을 보고, B$11은 행만 고정해서 아래로 가도 계급을 봅니다. 다부대 병장은 없어서 0입니다.'
+    }
+  );
+  P.slice(-4).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'countifs-cross', level: '중급', title: '소속·계급별 인원 (혼합참조)',
+      tags: ['COUNTIFS', '혼합참조'], need: ['COUNTIFS'],
+      ask: '소속과 계급이 모두 같은 인원수를 [B12:D14]에 표시하시오. 하나의 수식으로 작성해 표 전체에 채우시오.',
+      data: sheet([], [['소속', '일병', '상병', '병장'], ['가부대'], ['나부대'], ['다부대']]),
+      target: 'B12:D14',
+      solution: '=COUNTIFS($B$2:$B$9,$A12,$C$2:$C$9,B$11)',
+      hints: [
+        'COUNTIFS(조건 범위1, 조건1, 조건 범위2, 조건2)로 두 조건을 모두 만족하는 행을 세요.',
+        '소속은 A열에 고정($A12), 계급은 11행에 고정(B$11)해야 표 전체에 채울 수 있어요.',
+        '형태: =COUNTIFS($B$2:$B$9, $A12, $C$2:$C$9, B$11)'
+      ],
+      explain: '$A12는 열만 고정해서 오른쪽으로 채워도 소속을 보고, B$11은 행만 고정해서 아래로 채워도 계급을 봅니다. 다부대 병장은 없어서 0입니다.'
+    },
+    {
+      id: 'index-2d', level: '심화', title: '소속·계급으로 수당 찾기 (INDEX·MATCH 2개)',
+      tags: ['INDEX', 'MATCH', '2차원 찾기'], need: ['INDEX', 'MATCH'],
+      ask: '[A11:D14] 수당표에서 계급(행)과 소속(열)이 만나는 수당(천 원)을 [F2:F9]에 표시하시오.',
+      data: sheet(['수당'], [['계급', '가부대', '나부대', '다부대'], ['일병', 10, 12, 14], ['상병', 20, 22, 24], ['병장', 30, 32, 34]]),
+      target: 'F2:F9',
+      solution: '=INDEX($B$12:$D$14,MATCH(C2,$A$12:$A$14,0),MATCH(B2,$B$11:$D$11,0))',
+      hints: [
+        'INDEX(범위, 행 번호, 열 번호)에서 행 번호와 열 번호를 각각 MATCH로 구해요.',
+        '행은 계급(C2)을 $A$12:$A$14에서, 열은 소속(B2)을 $B$11:$D$11에서 찾아요. 둘 다 정확히 일치(0)예요.',
+        '형태: =INDEX($B$12:$D$14, MATCH(C2,$A$12:$A$14,0), MATCH(B2,$B$11:$D$11,0))'
+      ],
+      explain: '가로·세로 두 방향으로 찾아야 할 때는 INDEX에 MATCH를 두 번 넣습니다. INDEX 범위($B$12:$D$14)에는 머리글을 넣지 않아야 MATCH가 돌려준 번호와 위치가 맞습니다.'
+    },
+    {
+      id: 'avg-if-rank', level: '심화', title: '계급별 필기 평균 (배열 수식)',
+      tags: ['배열 수식', 'AVERAGE', 'IF', 'ROUND'], need: ['ROUND', 'AVERAGE', 'IF'],
+      ask: '계급별 필기 점수의 평균을 [B12:B14]에 소수 첫째 자리까지 반올림해 표시하시오. AVERAGE와 IF를 이용한 배열 수식으로 작성하시오.',
+      data: sheet([], [['계급', '필기 평균'], ['일병'], ['상병'], ['병장']]),
+      target: 'B12:B14',
+      solution: '=ROUND(AVERAGE(IF($C$2:$C$9=A12,$D$2:$D$9)),1)',
+      hints: [
+        'IF($C$2:$C$9=A12, $D$2:$D$9)는 계급이 같은 행의 필기 점수만 남기고 나머지는 FALSE로 만들어요.',
+        'AVERAGE는 FALSE를 빼고 평균을 내요. 그 결과를 ROUND(…,1)로 감싸요.',
+        '형태: =ROUND(AVERAGE(IF($C$2:$C$9=A12,$D$2:$D$9)),1)  (시험에서는 Ctrl+Shift+Enter)'
+      ],
+      explain: '배열 수식에서 IF는 조건에 맞는 값만 남깁니다. AVERAGEIF로도 같은 결과가 나오지만, 문제에서 AVERAGE와 IF를 쓰라고 하면 이 형태로 써야 합니다. 시험에서는 Ctrl+Shift+Enter로 입력해야 중괄호 { }가 붙습니다.'
+    }
+  );
+  P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'text-day', level: '기본', title: '입대일의 요일 (TEXT)',
+      tags: ['TEXT', '날짜 서식'], need: ['TEXT'],
+      ask: '입대일의 요일을 [C2:C6]에 "월요일"처럼 표시하시오.',
+      data: [
+        ['성명', '입대일', '입대 요일'],
+        ['김도윤', D('2026-03-02')],
+        ['이서준', D('2026-05-14')],
+        ['박지호', D('2026-07-21')],
+        ['최민재', D('2026-09-05')],
+        ['정우진', D('2026-11-30')]
+      ],
+      fmt: { 1: 'date' },
+      target: 'C2:C6',
+      solution: '=TEXT(B2,"aaaa")',
+      hints: [
+        'TEXT(값, "표시 형식")은 날짜를 원하는 모양의 글자로 바꿔요.',
+        '요일을 "월요일"처럼 쓰는 형식은 "aaaa", "월"처럼 한 글자는 "aaa"예요.',
+        '형태: =TEXT(B2,"aaaa")'
+      ],
+      explain: 'TEXT 함수의 표시 형식 "aaaa"는 요일 전체(월요일), "aaa"는 한 글자(월)입니다. WEEKDAY와 CHOOSE를 써도 되지만, 요일 이름만 필요하면 TEXT가 가장 짧습니다.'
+    },
+    {
+      id: 'date-discharge', level: '중급', title: '18개월 뒤 전역 예정일 (DATE)',
+      tags: ['DATE', 'YEAR', 'MONTH', 'DAY', '날짜 계산'], need: ['DATE', 'YEAR', 'MONTH', 'DAY'],
+      ask: '입대일로부터 18개월 뒤 같은 날을 전역 예정일로 [C2:C6]에 표시하시오. DATE, YEAR, MONTH, DAY 함수를 이용하시오.',
+      data: [
+        ['성명', '입대일', '전역 예정일'],
+        ['김도윤', D('2026-03-02')],
+        ['이서준', D('2026-05-14')],
+        ['박지호', D('2026-07-21')],
+        ['최민재', D('2026-09-05')],
+        ['정우진', D('2026-11-30')]
+      ],
+      fmt: { 1: 'date' }, tfmt: 'date',
+      target: 'C2:C6',
+      solution: '=DATE(YEAR(B2),MONTH(B2)+18,DAY(B2))',
+      hints: [
+        'YEAR, MONTH, DAY로 입대일의 연·월·일을 꺼내요.',
+        '월에 18을 더해 DATE에 다시 넣어요. 12를 넘으면 다음 해로 알아서 넘어가요.',
+        '형태: =DATE(YEAR(B2), MONTH(B2)+18, DAY(B2))'
+      ],
+      explain: 'DATE는 월이 12를 넘으면 연도를 올려 계산합니다. 2026년 3월 + 18개월은 3+18=21월이라 2027년 9월이 됩니다. EDATE(B2,18)로도 같은 결과가 나오지만 문제에서 함수를 정해 주면 그대로 써야 합니다.'
+    },
+    {
+      id: 'count-if-array', level: '심화', title: '소속별 실기 70점 이상 인원 (배열 수식)',
+      tags: ['배열 수식', 'COUNT', 'IF', '조건 곱하기'], need: ['COUNT', 'IF'],
+      ask: '소속별로 실기 점수가 70 이상인 인원수를 [B12:B14]에 표시하시오. COUNT와 IF를 이용한 배열 수식으로 작성하시오.',
+      data: sheet([], [['소속', '70점 이상']].concat(UNITS)),
+      target: 'B12:B14',
+      solution: '=COUNT(IF(($B$2:$B$9=A12)*($E$2:$E$9>=70),1))',
+      hints: [
+        '두 조건을 모두 만족해야 하니 (조건1)*(조건2)로 곱해요. 둘 다 참인 행만 1이 돼요.',
+        'IF(곱한 결과, 1)은 맞는 행에만 1을 남기고, COUNT가 숫자 개수를 세요.',
+        '형태: =COUNT(IF(($B$2:$B$9=A12)*($E$2:$E$9>=70),1))  (시험에서는 Ctrl+Shift+Enter)'
+      ],
+      explain: '배열 수식에서 조건 "그리고"는 곱하기(*), "또는"은 더하기(+)로 씁니다. IF가 조건에 맞지 않는 행을 FALSE로 만들면 COUNT는 숫자 1만 셉니다. 가부대는 88·70, 나부대는 82·74, 다부대는 91이 해당합니다.'
+    }
+  );
+  P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'email-id', level: '기본', title: '이메일에서 아이디만 뽑기 (FIND)',
+      tags: ['LEFT', 'FIND', '텍스트 함수'], need: ['LEFT', 'FIND'],
+      ask: '[B2:B6]의 이메일 주소에서 "@" 앞부분만 [C2:C6]에 표시하시오. LEFT와 FIND 함수를 이용하시오.',
+      data: [
+        ['성명', '이메일', '아이디'],
+        ['김도윤', 'doyun92@mail.kr'],
+        ['이서준', 'sj.lee@school.ac.kr'],
+        ['박지호', 'jiho_park@mail.kr'],
+        ['최민재', 'mj7@corp.co.kr'],
+        ['정우진', 'woojin.jung@mail.kr']
+      ],
+      target: 'C2:C6',
+      solution: '=LEFT(B2,FIND("@",B2)-1)',
+      hints: [
+        'FIND("@",B2)는 @가 몇 번째 글자인지 알려줘요.',
+        '아이디는 @ 바로 앞까지라서 그 위치에서 1을 빼요.',
+        '형태: =LEFT(B2,FIND("@",B2)-1)'
+      ],
+      explain: '아이디 길이가 사람마다 달라서 LEFT(B2,7)처럼 숫자를 고정하면 틀립니다. FIND로 @ 위치를 찾고 1을 빼면 @ 앞 글자 수가 됩니다. doyun92@...는 @가 8번째라 왼쪽 7글자를 가져옵니다.'
+    },
+    {
+      id: 'rank-asc', level: '중급', title: '달리기 기록 순위 (짧을수록 1위)',
+      tags: ['RANK.EQ', '오름차순', '&'], need: ['RANK.EQ'],
+      ask: '3km 달리기 기록(초)이 짧을수록 높은 순위가 되도록 [D2:D8]에 "1위" 형식으로 표시하시오. RANK.EQ 함수와 & 연산자를 이용하시오.',
+      data: [
+        ['성명', '소속', '기록(초)', '순위'],
+        ['김도윤', '가부대', 812],
+        ['이서준', '나부대', 765],
+        ['박지호', '가부대', 901],
+        ['최민재', '다부대', 744],
+        ['정우진', '나부대', 830],
+        ['강하람', '다부대', 765],
+        ['조은성', '가부대', 798]
+      ],
+      target: 'D2:D8',
+      solution: '=RANK.EQ(C2,$C$2:$C$8,1)&"위"',
+      hints: [
+        'RANK.EQ(값, 범위, 순서)에서 순서를 비우거나 0이면 큰 값이 1위예요.',
+        '기록은 짧을수록 좋으니 순서에 1을 넣어 오름차순으로 해요. 범위는 $로 고정!',
+        '형태: =RANK.EQ(C2,$C$2:$C$8,1)&"위"'
+      ],
+      explain: '세 번째 인수 1은 오름차순(작은 값이 1위)입니다. 765초가 두 명이면 둘 다 2위가 되고 다음 사람은 4위입니다. &"위"로 숫자 뒤에 글자를 붙입니다.'
+    },
+    {
+      id: 'gender-mod', level: '중급', title: '주민번호 뒷자리로 성별 표시 (MOD)',
+      tags: ['MID', 'MOD', 'IF', '텍스트 함수'], need: ['IF', 'MOD', 'MID'],
+      ask: '[B2:B7] 주민등록번호의 8번째 글자가 홀수이면 "남", 짝수이면 "여"를 [C2:C7]에 표시하시오. IF, MOD, MID 함수를 이용하시오.',
+      data: [
+        ['성명', '주민등록번호', '성별'],
+        ['김도윤', '990312-1******'],
+        ['이서준', '010527-3******'],
+        ['박지호', '981104-2******'],
+        ['최민재', '000219-4******'],
+        ['정우진', '970830-1******'],
+        ['강하람', '021015-4******']
+      ],
+      target: 'C2:C7',
+      solution: '=IF(MOD(MID(B2,8,1),2)=1,"남","여")',
+      hints: [
+        'MID(B2,8,1)은 8번째 글자 하나, 즉 하이픈 뒤 첫 숫자예요.',
+        'MOD(수,2)는 2로 나눈 나머지예요. 홀수면 1, 짝수면 0이에요.',
+        '형태: =IF(MOD(MID(B2,8,1),2)=1,"남","여")'
+      ],
+      explain: '뒷자리 첫 숫자는 1·3이 남자, 2·4가 여자라서 홀짝으로 나눌 수 있습니다. MID가 돌려주는 "1"은 글자지만 MOD에 넣으면 숫자로 계산됩니다. CHOOSE(MID(B2,8,1),"남","여","남","여")로도 풀 수 있습니다. (예시 번호는 모두 가상입니다)'
+    }
+  );
+  P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
   const api = { problems: P };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.KHProblems = api;
