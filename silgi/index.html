@@ -132,6 +132,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 .btn:focus-visible,.chip:focus-visible,.keys button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 .coach{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px}
 .coach h3{margin:0 0 8px;font-size:18px}
+.cm{display:flex;gap:10px;align-items:center;margin-bottom:6px}.cm img{width:46px;height:auto;flex:none}.cm .verdict,.cm h3{margin:0}
 .verdict{font-size:20px;font-weight:700;line-height:1.3;margin-bottom:6px}
 .verdict.ok{color:var(--green)}
 .verdict.no{color:var(--pen)}
@@ -359,11 +360,11 @@ function renderCoach() {
     h = inNote(p)
       ? `<h3>오답노트 문제</h3><p class="empty">전에 틀렸거나 정답을 본 문제예요. 이번엔 힌트 없이 한 번에 맞혀 보세요. 맞히면 오답노트에서 뺄지 고를 수 있어요.</p>`
       : r.solved
-      ? `<div class="verdict ok">해결한 문제예요</div><p class="empty">해설을 다시 보거나, 수식을 지우고 다시 풀어 보세요.</p>`
-      : `<h3>코치</h3><p class="empty">수식을 입력하고 채점하면, 틀린 칸과 이유를 짚어 드려요.</p>`;
+      ? `<div class="cm"><img src="/cell-smile.svg" alt=""><div class="verdict ok">해결한 문제예요</div></div><p class="empty">해설을 다시 보거나, 수식을 지우고 다시 풀어 보세요.</p>`
+      : `<div class="cm"><img src="/cell.svg" alt=""><h3>셀코치</h3></div><p class="empty">수식을 입력하고 채점하면, 틀린 칸과 이유를 콕 집어 줄게요.</p>`;
   } else {
     const d = view.diag;
-    h = `<div class="verdict ${d.ok ? 'ok' : 'no'}">${esc(d.title)}</div>`;
+    h = `<div class="cm"><img src="/cell-${d.ok ? 'smile' : 'oh'}.svg" alt=""><div class="verdict ${d.ok ? 'ok' : 'no'}">${esc(d.title)}</div></div>`;
     if (d.items.length) h += '<ul class="diag">' + d.items.map(it => `<li class="${it.tip ? 'tip' : ''}">${it.html}</li>`).join('') + '</ul>';
     if (!d.ok && !view.shown) h += `<button class="btn main" id="showSol">정답 수식과 풀이 보기</button>`;
   }
