@@ -111,6 +111,13 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 .mylist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .mylist a{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--soft)}
 .mylist small{color:var(--mute);font-size:13px;white-space:nowrap}
+.mylist .tinfo{display:grid;gap:2px}
+.mylist .tinfo span{font-size:14px;color:var(--mute)}
+.mylist a.past{border-left-color:var(--line);opacity:.8}
+.tag{font-size:13px;font-weight:700;color:var(--sea);background:var(--seabg);border-radius:999px;padding:3px 10px;white-space:nowrap;flex:none}
+.tag.now{color:#fff;background:var(--coral)}
+.tag.past{color:var(--mute);background:var(--soft)}
+.big-empty{text-align:center;padding:28px 12px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute)}
 .steps{margin:0;padding:0 0 0 20px;color:var(--mute);font-size:15px}
 .steps li{margin:4px 0}
 .code{font:400 clamp(40px,12vw,56px)/1.1 Jua,sans-serif;letter-spacing:.12em;text-align:center;color:var(--sea);background:var(--seabg);border-radius:14px;padding:14px 8px;margin:4px 0;user-select:all}
@@ -122,9 +129,9 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 <body>
 <header class="ticket">
   <div class="wrap">
-    <a class="back" href="#" id="back" hidden>‹ 내 여행</a>
+    <a class="back" href="#" id="back" hidden>‹ 우리 여행 목록</a>
     <div class="trow"><h1 id="tTitle">우리 여행 계획</h1><button class="ib" id="tEdit" hidden>여행 정보</button></div>
-    <p class="sub" id="tSub">둘만의 링크로 함께 고치는 실시간 여행 일정</p>
+    <p class="sub" id="tSub">둘이 한 번 연결하고, 여행은 계속 추가하며 쓰는 커플 여행 계획</p>
     <div class="meta" id="meta" hidden>
       <button class="link" id="linkBtn"></button>
       <span class="pill d" id="dday" hidden></span>
@@ -136,9 +143,8 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 <main class="wrap" id="home" hidden>
   <div class="home">
     <div id="setup" hidden class="banner">아직 저장소가 연결되지 않았어요. <code>trip/firebase-config.js</code>에 Firebase 설정을 넣어 주세요.</div>
-    <div id="mine"></div>
     <div class="grid2">
-      <button class="btn pri" id="newTrip">새 여행 만들기</button>
+      <button class="btn pri" id="newSpace">우리 공간 만들기</button>
       <button class="btn" id="joinOpen">초대 코드로 연결하기</button>
     </div>
     <form id="joinForm" hidden autocomplete="off" style="display:grid;gap:8px">
@@ -148,17 +154,24 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
     </form>
     <h2>이렇게 써요</h2>
     <ol class="steps">
-      <li>한 사람이 <b>새 여행 만들기</b>로 여행방을 만들어요.</li>
-      <li>위쪽 <b>상대 초대하기</b>를 눌러 6자리 코드나 링크를 카톡으로 보내요.</li>
-      <li>상대가 코드를 넣거나 링크를 열고 이름을 정하면 둘이 연결돼요.</li>
-      <li>그다음부터는 누가 고쳐도 서로의 화면에 바로 보여요.</li>
+      <li>한 사람이 <b>우리 공간 만들기</b>를 눌러요.</li>
+      <li>위쪽 <b>상대 초대하기</b>로 6자리 코드나 링크를 카톡으로 보내요.</li>
+      <li>상대가 코드를 넣거나 링크를 열고 이름을 정하면 둘이 연결돼요. 연결은 한 번이면 끝이에요.</li>
+      <li>그다음부터 제주, 강릉, 속초… 여행을 계속 추가하며 같이 고쳐요.</li>
     </ol>
-    <p class="note">여행방마다 추측할 수 없는 고유 주소가 있어서 다른 커플의 여행과 섞이지 않아요. 단, 이 링크를 아는 사람은 누구나 열고 고칠 수 있으니 둘만 간직하세요. 로그인은 필요 없어요.</p>
+    <p class="note">우리 공간마다 추측할 수 없는 고유 주소가 있어서 다른 커플과 섞이지 않아요. 단, 이 링크를 아는 사람은 누구나 열고 고칠 수 있으니 둘만 간직하세요. 로그인은 필요 없어요.</p>
+  </div>
+</main>
+
+<main class="wrap" id="space" hidden>
+  <div class="home">
+    <div id="tripList"></div>
+    <button class="btn pri" id="newTrip">새 여행 추가</button>
+    <p class="note">이 기기에서는 다음에 열면 바로 우리 공간으로 들어와요. 다른 기기에서는 같은 링크를 열면 돼요.</p>
   </div>
 </main>
 
 <main class="wrap" id="app" hidden>
-  <div id="banner"></div>
   <div class="secs" role="tablist">
     <button class="sec on" data-s="plan" role="tab" aria-selected="true">일정</button>
     <button class="sec" data-s="pack" role="tab" aria-selected="false">준비물</button>
@@ -210,17 +223,19 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 </dialog>
 
 <dialog id="tripDlg">
-  <h3 id="trH">여행 정보</h3>
+  <h3 id="trH">새 여행 추가</h3>
   <form method="dialog" id="tripForm">
-    <label class="f" id="trNameL">내 이름 (상대에게 이렇게 보여요)<input class="in" id="trName" placeholder="예: 민수" maxlength="12"></label>
-    <label class="f">여행 이름<input class="in" id="trTitle" placeholder="예: 우리 첫 제주도" maxlength="40" required></label>
+    <label class="f">여행 이름<input class="in" id="trTitle" placeholder="예: 겨울 제주도" maxlength="40" required></label>
     <label class="f">어디로<input class="in" id="trPlace" placeholder="예: 제주" maxlength="40"></label>
     <div class="two">
       <label class="f">가는 날<input class="in" type="date" id="trStart" required></label>
       <label class="f">오는 날<input class="in" type="date" id="trEnd" required></label>
     </div>
     <p class="err" id="trErr"></p>
-    <div class="acts"><div><button class="btn" value="cancel" formnovalidate>취소</button><button class="btn pri" value="ok">저장</button></div></div>
+    <div class="acts">
+      <button class="btn danger" type="button" id="trDel">여행 삭제</button>
+      <div><button class="btn" value="cancel" formnovalidate>취소</button><button class="btn pri" value="ok">저장</button></div>
+    </div>
   </form>
 </dialog>
 
@@ -229,14 +244,14 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   <form method="dialog" id="nameForm">
     <p id="nmMsg" style="margin:0"></p>
     <label class="f">내 이름 (상대에게 이렇게 보여요)<input class="in" id="nmIn" placeholder="예: 지민" maxlength="12" required></label>
-    <div class="acts"><div><button class="btn" value="cancel" formnovalidate>나중에</button><button class="btn pri" value="ok">연결하기</button></div></div>
+    <div class="acts"><div><button class="btn" value="cancel" formnovalidate>나중에</button><button class="btn pri" value="ok" id="nmOk">연결하기</button></div></div>
   </form>
 </dialog>
 
 <dialog id="invDlg">
   <h3>상대 초대하기</h3>
   <form method="dialog" style="display:grid;gap:10px">
-    <p style="margin:0">같이 가는 사람에게 이 코드를 알려 주거나 링크를 보내세요.</p>
+    <p style="margin:0">같이 여행할 사람에게 이 코드를 알려 주거나 링크를 보내세요. 한 번 연결하면 앞으로 만드는 여행도 모두 같이 봐요.</p>
     <div class="code" id="invCode">······</div>
     <p class="note" id="invExp" style="margin:0;text-align:center"></p>
     <div class="grid2">
@@ -261,7 +276,7 @@ const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
-const WISH = 'wish', TID = /^[a-z0-9]{20,40}$/, CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const WISH = 'wish', CID = /^[a-z0-9]{20,40}$/, TRIP = /^[a-z0-9]{10,40}$/, CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LS = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -279,15 +294,19 @@ const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 const num = v => Number.isFinite(+v) && +v > 0 ? Math.round(+v) : 0;
 
 let F = null, db = null;
-const S = { tid: null, trip: null, items: [], packs: [], costs: [], sec: 'plan', day: null, dayPicked: false, flash: new Set(), ready: 0, unsubs: [], asked: false };
+const S = { cid: null, couple: null, trips: [], cReady: 0, cUnsubs: [], asked: false,
+  tid: null, trip: null, items: [], packs: [], costs: [], ready: 0, tUnsubs: [],
+  sec: 'plan', day: null, dayPicked: false, flash: new Set() };
 
-function days() {
-  const t = S.trip; if (!t || !isDate(t.start) || !isDate(t.end)) return [];
+function tripDays(t) {
+  if (!t || !isDate(t.start) || !isDate(t.end)) return [];
   const out = [], d = parse(t.start), end = parse(t.end);
   while (d <= end && out.length < 31) { out.push(ymd(d)); d.setDate(d.getDate() + 1); }
   return out;
 }
-const members = () => S.trip?.members || {};
+const days = () => tripDays(S.trip);
+const members = () => S.couple?.members || {};
+const others = () => Object.entries(members()).filter(([k]) => k !== me).map(([, v]) => v);
 function nameOf(id) { return id === me ? '나' : (members()[id] ? members()[id] + '님' : '같이 가는 사람'); }
 function subj(id) { return id === me ? '내가' : nameOf(id) + '이'; }
 const whoStyle = id => id === me ? '--who:var(--sea)' : '--who:var(--coral)';
@@ -296,6 +315,13 @@ function people() {
   for (const x of S.costs) if (x.payer) ids.add(x.payer);
   return [...ids];
 }
+function status(t) {
+  const ds = tripDays(t); if (!ds.length) return { cls: '', text: '날짜 미정' };
+  const today = ymd(new Date()), diff = Math.round((parse(ds[0]) - parse(today)) / 864e5);
+  if (diff > 0) return { cls: '', text: `D-${diff}` };
+  if (today <= ds[ds.length - 1]) return { cls: 'now', text: `여행 ${1 - diff}일째` };
+  return { cls: 'past', text: '다녀옴' };
+}
 let toastT;
 function toast(msg) {
   let t = document.querySelector('.toast');
@@ -303,30 +329,37 @@ function toast(msg) {
   t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 3200);
 }
 async function write(p) {
-  try { await p; return true; }
+  try { return (await p) ?? true; }
   catch (e) { toast(e && e.code === 'resource-exhausted' ? '오늘 무료 저장 한도를 넘었어요. 내일 다시 해 주세요.' : '저장하지 못했어요. 인터넷 연결을 확인해 주세요.'); return false; }
 }
 function ask(msg, yes = '확인') {
   const d = $('ask'); $('askMsg').textContent = msg; $('askYes').textContent = yes; d.returnValue = ''; d.showModal();
   return new Promise(r => d.addEventListener('close', () => r(d.returnValue === 'yes'), { once: true }));
 }
-const tripRef = () => F.doc(db, 'trips', S.tid);
-const col = n => F.collection(db, 'trips', S.tid, n);
-const sub = n => F.doc(db, 'trips', S.tid, n.split('/')[0], n.split('/')[1]);
-
-// ---------- home
-function myTrips() { return LS.get('trip.list', []).filter(x => x && TID.test(x.id)); }
-function remember(id, title) {
-  const l = myTrips().filter(x => x.id !== id); l.unshift({ id, title: str(title, 40), at: Date.now() }); LS.set('trip.list', l.slice(0, 20));
+function askName(title, msg, okText) {
+  const d = $('nameDlg');
+  $('nmH').textContent = title; $('nmMsg').textContent = msg; $('nmOk').textContent = okText;
+  $('nmIn').value = LS.get('trip.name', ''); d.returnValue = ''; d.showModal();
+  return new Promise(r => d.addEventListener('close', () => {
+    const n = $('nmIn').value.trim().slice(0, 12);
+    if (d.returnValue === 'ok' && n) { LS.set('trip.name', n); r(n); } else r(null);
+  }, { once: true }));
 }
+const coupleRef = () => F.doc(db, 'couples', S.cid);
+const tripsCol = () => F.collection(db, 'couples', S.cid, 'trips');
+const tripRef = (tid = S.tid) => F.doc(db, 'couples', S.cid, 'trips', tid);
+const col = n => F.collection(db, 'couples', S.cid, 'trips', S.tid, n);
+const sub = (n, id) => F.doc(db, 'couples', S.cid, 'trips', S.tid, n, id);
+function setLive(ok, msg) { $('live').className = 'live' + (ok ? '' : ' off'); $('live').lastElementChild.textContent = msg; }
+function show(view) { for (const v of ['home', 'space', 'app']) $(v).hidden = v !== view; }
+
+// ---------- home (not connected yet)
 function showHome() {
-  stopTrip();
-  S.tid = null; S.trip = null;
-  $('home').hidden = false; $('app').hidden = true; $('meta').hidden = true; $('back').hidden = true; $('tEdit').hidden = true;
-  $('tTitle').textContent = '우리 여행 계획'; $('tSub').textContent = '둘만의 링크로 함께 고치는 실시간 여행 일정';
+  stopCouple();
+  show('home'); $('meta').hidden = true; $('back').hidden = true; $('tEdit').hidden = true;
+  $('tTitle').textContent = '우리 여행 계획';
+  $('tSub').textContent = '둘이 한 번 연결하고, 여행은 계속 추가하며 쓰는 커플 여행 계획';
   document.title = '우리 여행 계획';
-  const l = myTrips();
-  $('mine').innerHTML = l.length ? `<h2>내 여행</h2><ul class="mylist">${l.map(x => `<li><a href="#${esc(x.id)}"><b>${esc(x.title || '이름 없는 여행')}</b><small>열기 ›</small></a></li>`).join('')}</ul>` : '';
   $('setup').hidden = !!db;
 }
 $('joinOpen').onclick = () => { $('joinForm').hidden = false; $('joinCode').focus(); };
@@ -338,43 +371,95 @@ $('joinForm').onsubmit = async e => {
   if (!db) return;
   try {
     const s = await F.getDoc(F.doc(db, 'invites', code));
-    const t = s.exists() && s.data().trip;
-    if (!t || !TID.test(t)) throw 0;
-    location.hash = t;
+    const c = s.exists() && s.data().couple;
+    if (!c || !CID.test(c)) throw 0;
+    location.hash = c;
   } catch { $('joinErr').textContent = '코드를 찾을 수 없어요. 7일이 지났다면 상대에게 새 코드를 받아 주세요.'; }
 };
-$('newTrip').onclick = () => { if (db) openTripDlg(true); };
+$('newSpace').onclick = async () => {
+  if (!db) return;
+  const name = await askName('우리 공간 만들기', '둘만의 여행 공간을 만들어요. 만든 다음 상대를 초대하면 돼요.', '만들기');
+  if (!name) return;
+  const cid = rid(22);
+  if (await write(F.setDoc(F.doc(db, 'couples', cid), { members: { [me]: name }, created: Date.now() }))) {
+    LS.set('trip.couple', cid); location.hash = cid;
+    setTimeout(() => openInvite(false), 700);
+  }
+};
 
-// ---------- trip view
-function stopTrip() { S.unsubs.forEach(u => u()); S.unsubs = []; }
+// ---------- couple space
+function stopCouple() { stopTrip(); S.cUnsubs.forEach(u => u()); S.cUnsubs = []; S.cid = null; S.couple = null; S.trips = []; }
+function openCouple(cid) {
+  stopCouple();
+  Object.assign(S, { cid, couple: null, trips: [], cReady: 0, asked: false });
+  $('meta').hidden = false; setLive(false, '연결하는 중');
+  const slow = setTimeout(() => setLive(false, '연결이 느려요'), 10000);
+  const firsts = new Set();
+  const done = (k, s) => { if (!firsts.has(k)) { firsts.add(k); S.cReady++; } if (S.cReady >= 2 && !S.tid) { clearTimeout(slow); setLive(!s.metadata.fromCache, s.metadata.fromCache ? '오프라인' : '실시간 함께 보는 중'); } if (S.cReady >= 2) clearTimeout(slow); };
+  const fail = () => { clearTimeout(slow); setLive(false, '연결이 끊겼어요. 새로고침해 주세요'); };
+  S.cUnsubs.push(F.onSnapshot(coupleRef(), s => {
+    if (!s.exists()) {
+      if (s.metadata.fromCache) return;
+      clearTimeout(slow);
+      if (LS.get('trip.couple', '') === cid) LS.set('trip.couple', '');
+      show('home'); $('meta').hidden = true; $('back').hidden = true; $('tEdit').hidden = true;
+      $('tTitle').textContent = '공간을 찾을 수 없어요'; $('tSub').textContent = '링크가 잘못됐거나 지워진 공간이에요. 새로 만들거나 초대 코드로 연결해 주세요.';
+      return;
+    }
+    const d = s.data(), mem = {};
+    if (d.members && typeof d.members === 'object') for (const [k, v] of Object.entries(d.members)) if (/^d[a-z0-9]{12}$/.test(k) && typeof v === 'string') mem[k] = v.slice(0, 12);
+    S.couple = { members: mem };
+    done('couple', s); render();
+    if (!mem[me] && !S.asked && !s.metadata.fromCache) { S.asked = true; join(); }
+    else if (mem[me]) LS.set('trip.couple', cid);
+  }, fail));
+  S.cUnsubs.push(F.onSnapshot(tripsCol(), s => {
+    S.trips = s.docs.map(d => { const v = d.data(); return { id: d.id, title: str(v.title, 40), place: str(v.place, 40), start: isDate(v.start) ? v.start : '', end: isDate(v.end) ? v.end : '', created: +v.created || 0 }; });
+    if (S.tid) { const t = S.trips.find(x => x.id === S.tid); if (t) S.trip = t; else if (!s.metadata.fromCache && S.ready) { toast('이 여행은 지워졌어요.'); location.hash = S.cid; return; } }
+    done('trips', s); render();
+  }, fail));
+}
+async function join() {
+  const o = others();
+  const name = await askName('우리 공간에 함께하기', o.length ? `${o.join(', ')}님이 여행 공간에 초대했어요. 연결하면 앞으로의 여행을 모두 같이 봐요.` : '여행 공간에 들어왔어요.', '연결하기');
+  if (!name || !S.cid) return;
+  if (await write(F.updateDoc(coupleRef(), { ['members.' + me]: name }))) { LS.set('trip.couple', S.cid); toast('연결됐어요! 이제 같이 고칠 수 있어요.'); }
+}
+function renderSpace() {
+  const o = others();
+  $('tTitle').textContent = '우리 여행';
+  document.title = '우리 여행 계획';
+  $('tSub').textContent = S.cReady < 2 ? '불러오는 중…' : S.trips.length ? `함께 계획한 여행 ${S.trips.length}개` : '첫 여행을 추가해 보세요';
+  $('tEdit').hidden = true; $('back').hidden = true; $('dday').hidden = true;
+  const today = ymd(new Date());
+  const list = [...S.trips].sort((a, b) => {
+    const ap = a.end && a.end < today, bp = b.end && b.end < today;
+    if (ap !== bp) return ap ? 1 : -1;
+    return ap ? (b.start || '').localeCompare(a.start || '') : (a.start || '9').localeCompare(b.start || '9');
+  });
+  $('tripList').innerHTML = S.cReady < 2 ? '<p class="empty">불러오는 중…</p>'
+    : list.length ? `<ul class="mylist">${list.map(t => { const st = status(t), ds = tripDays(t); return `<li><a href="#${esc(S.cid)}/${esc(t.id)}" class="${st.cls === 'past' ? 'past' : ''}">
+        <span class="tinfo"><b>${esc(t.title || '이름 없는 여행')}</b><span>${[esc(t.place), ds.length ? `${md(ds[0])} – ${md(ds[ds.length - 1])}` : ''].filter(Boolean).join(' · ')}</span></span>
+        <span class="tag ${st.cls}">${st.text}</span></a></li>`; }).join('')}</ul>`
+    : '<div class="big-empty">아직 여행이 없어요.<br>제주, 강릉, 속초… 첫 여행을 추가해 보세요.</div>';
+}
+
+// ---------- one trip
+function stopTrip() { S.tUnsubs.forEach(u => u()); S.tUnsubs = []; S.tid = null; S.trip = null; S.items = []; S.packs = []; S.costs = []; }
 function openTrip(tid) {
   stopTrip();
-  Object.assign(S, { tid, trip: null, items: [], packs: [], costs: [], day: null, dayPicked: false, ready: 0, asked: false });
-  $('home').hidden = true; $('app').hidden = false; $('meta').hidden = false; $('back').hidden = false;
-  $('tTitle').textContent = '불러오는 중…'; $('tSub').textContent = ''; $('banner').innerHTML = '';
-  setLive(false, '연결하는 중');
-  render();
+  Object.assign(S, { tid, trip: S.trips.find(x => x.id === tid) || null, items: [], packs: [], costs: [], day: null, dayPicked: false, ready: 0, sec: 'plan' });
   const slow = setTimeout(() => setLive(false, '연결이 느려요'), 10000);
   const firsts = new Set();
   const done = (k, s) => { if (!firsts.has(k)) { firsts.add(k); S.ready++; } if (S.ready >= 4) { clearTimeout(slow); setLive(!s.metadata.fromCache, s.metadata.fromCache ? '오프라인' : '실시간 함께 보는 중'); } };
   const fail = () => { clearTimeout(slow); setLive(false, '연결이 끊겼어요. 새로고침해 주세요'); };
-  S.unsubs.push(F.onSnapshot(tripRef(), s => {
-    if (!s.exists()) {
-      if (s.metadata.fromCache) return;
-      clearTimeout(slow);
-      $('tTitle').textContent = '여행을 찾을 수 없어요';
-      $('tSub').textContent = '링크가 잘못됐거나 지워진 여행이에요.';
-      $('app').hidden = true; $('meta').hidden = true; return;
-    }
-    const d = s.data();
-    const mem = {};
-    if (d.members && typeof d.members === 'object') for (const [k, v] of Object.entries(d.members)) if (/^d[a-z0-9]{12}$/.test(k) && typeof v === 'string') mem[k] = v.slice(0, 12);
-    S.trip = { title: str(d.title, 40), place: str(d.place, 40), start: isDate(d.start) ? d.start : '', end: isDate(d.end) ? d.end : '', members: mem };
-    remember(tid, S.trip.title);
+  S.tUnsubs.push(F.onSnapshot(tripRef(tid), s => {
+    if (!s.exists()) { if (!s.metadata.fromCache) { clearTimeout(slow); toast('여행을 찾을 수 없어요.'); location.hash = S.cid; } return; }
+    const v = s.data();
+    S.trip = { id: tid, title: str(v.title, 40), place: str(v.place, 40), start: isDate(v.start) ? v.start : '', end: isDate(v.end) ? v.end : '' };
     done('trip', s); render();
-    if (!mem[me] && !S.asked && !s.metadata.fromCache) { S.asked = true; askJoin(); }
   }, fail));
-  const watch = (name, clean) => S.unsubs.push(F.onSnapshot(col(name), s => {
+  const watch = (name, clean) => S.tUnsubs.push(F.onSnapshot(col(name), s => {
     S[name] = s.docs.map(clean);
     if (name === 'items' && firsts.has(name) && !s.metadata.hasPendingWrites) {
       for (const c of s.docChanges()) {
@@ -390,75 +475,59 @@ function openTrip(tid) {
 const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
 const cleanPack = d => { const v = d.data(); return { id: d.id, text: str(v.text, 80), done: !!v.done, by: str(v.by, 20), created: +v.created || 0 }; };
 const cleanCost = d => { const v = d.data(); return { id: d.id, title: str(v.title, 60), amount: num(v.amount), payer: str(v.payer, 20), by: str(v.by, 20), created: +v.created || 0 }; };
-function setLive(ok, msg) { $('live').className = 'live' + (ok ? '' : ' off'); $('live').lastElementChild.textContent = msg; }
-
-function askJoin() {
-  const others = Object.values(members());
-  $('nmH').textContent = '여행에 함께하기';
-  $('nmMsg').textContent = others.length ? `${others.join(', ')}님이 "${S.trip.title || '우리 여행'}"에 초대했어요.` : `"${S.trip.title || '우리 여행'}"에 들어왔어요.`;
-  $('nmIn').value = LS.get('trip.name', '');
-  $('nameDlg').showModal();
-}
-$('nameDlg').addEventListener('close', () => {
-  if ($('nameDlg').returnValue !== 'ok' || !S.tid) return;
-  const n = $('nmIn').value.trim().slice(0, 12); if (!n) return;
-  LS.set('trip.name', n);
-  write(F.updateDoc(tripRef(), { ['members.' + me]: n })).then(ok => ok && toast('연결됐어요! 이제 같이 고칠 수 있어요.'));
-});
 
 // ---------- invite
 async function makeCode() {
   for (let i = 0; i < 4; i++) {
     const code = rid(6, CODE_ABC), exp = Date.now() + 7 * 864e5;
     try {
-      await F.setDoc(F.doc(db, 'invites', code), { trip: S.tid, expires: F.Timestamp.fromMillis(exp) });
-      const inv = { code, exp }; LS.set('trip.inv.' + S.tid, inv); return inv;
+      await F.setDoc(F.doc(db, 'invites', code), { couple: S.cid, expires: F.Timestamp.fromMillis(exp) });
+      const inv = { code, exp }; LS.set('trip.inv.' + S.cid, inv); return inv;
     } catch {}
   }
   return null;
 }
-const shareUrl = () => location.origin + location.pathname + '#' + S.tid;
+const shareUrl = () => location.origin + location.pathname + '#' + S.cid;
 async function openInvite(fresh) {
+  if (!S.cid) return;
   $('invCode').textContent = '······'; $('invExp').textContent = '';
   if (!$('invDlg').open) $('invDlg').showModal();
-  let inv = LS.get('trip.inv.' + S.tid, null);
+  const o = others();
+  $('invWho').textContent = o.length ? `지금 연결된 사람: ${o.join(', ')}` : '아직 아무도 연결되지 않았어요.';
+  let inv = LS.get('trip.inv.' + S.cid, null);
   if (fresh || !inv || !inv.code || inv.exp < Date.now() + 864e5) inv = await makeCode();
   if (!inv) { $('invExp').textContent = '코드를 만들지 못했어요. 링크 보내기를 써 주세요.'; return; }
   $('invCode').textContent = inv.code.slice(0, 3) + ' ' + inv.code.slice(3);
   const d = new Date(inv.exp); $('invExp').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일까지 쓸 수 있어요`;
-  const others = Object.entries(members()).filter(([k]) => k !== me).map(([, v]) => v);
-  $('invWho').textContent = others.length ? `지금 연결된 사람: ${others.join(', ')}` : '아직 아무도 연결되지 않았어요.';
 }
 $('linkBtn').onclick = () => openInvite(false);
 $('invNew').onclick = () => openInvite(true);
 $('invCopy').onclick = async () => { try { await navigator.clipboard.writeText($('invCode').textContent.replace(' ', '')); toast('코드를 복사했어요.'); } catch { toast('복사하지 못했어요. 코드를 직접 알려 주세요.'); } };
 $('invShare').onclick = async () => {
   const code = $('invCode').textContent.replace(' ', '');
-  const text = `"${S.trip?.title || '우리 여행'}" 같이 계획하자! 링크를 열거나 초대 코드 ${code}를 넣어 줘.`;
+  const text = `우리 여행 같이 계획하자! 링크를 열거나 초대 코드 ${code}를 넣어 줘.`;
   if (navigator.share) { try { await navigator.share({ title: '우리 여행 계획', text, url: shareUrl() }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(text + '\n' + shareUrl()); toast('초대 문구와 링크를 복사했어요. 카톡에 붙여 넣으세요.'); } catch { toast('복사하지 못했어요.'); }
 };
 
 // ---------- render
-function renderHead() {
-  if (!S.tid) return;
+function renderLink() {
+  const o = others(), lb = $('linkBtn');
+  lb.className = 'link' + (o.length ? '' : ' wait');
+  lb.innerHTML = o.length ? `나 <b>♥</b> ${esc(o.join(', '))}` : '상대 초대하기 ›';
+  lb.setAttribute('aria-label', o.length ? `${o.join(', ')}님과 연결됨. 초대 코드 보기` : '상대 초대하기');
+}
+function renderTripHead() {
   const t = S.trip;
+  $('back').hidden = false; $('back').href = '#' + S.cid;
   $('tEdit').hidden = !t;
-  if (!t) return;
-  $('tTitle').textContent = t.title || '우리 여행';
-  document.title = (t.title || '우리 여행') + ' · 우리 여행 계획';
+  if (!t) { $('tTitle').textContent = '불러오는 중…'; $('tSub').textContent = ''; $('dday').hidden = true; return; }
+  $('tTitle').textContent = t.title || '이름 없는 여행';
+  document.title = (t.title || '여행') + ' · 우리 여행 계획';
   const ds = days();
   $('tSub').textContent = [t.place, ds.length ? `${md(ds[0])} – ${md(ds[ds.length - 1])} · ${ds.length - 1}박 ${ds.length}일` : ''].filter(Boolean).join(' · ');
-  const others = Object.entries(t.members).filter(([k]) => k !== me).map(([, v]) => v);
-  const lb = $('linkBtn');
-  lb.className = 'link' + (others.length ? '' : ' wait');
-  lb.innerHTML = others.length ? `나 <b>♥</b> ${esc(others.join(', '))}` : '상대 초대하기 ›';
-  lb.setAttribute('aria-label', others.length ? `${others.join(', ')}님과 연결됨. 초대 코드 보기` : '상대 초대하기');
-  const today = ymd(new Date()), dd = $('dday');
-  if (!ds.length) { dd.hidden = true; return; }
-  const diff = Math.round((parse(ds[0]) - parse(today)) / 864e5);
-  dd.hidden = false;
-  dd.textContent = diff > 0 ? `여행까지 D-${diff}` : today <= ds[ds.length - 1] ? `여행 ${1 - diff}일째` : '다녀온 여행';
+  const st = status(t), dd = $('dday');
+  dd.hidden = !ds.length; dd.textContent = st.cls === '' ? `여행까지 ${st.text}` : st.cls === 'now' ? st.text : '다녀온 여행';
 }
 function renderPlan() {
   const ds = days();
@@ -510,7 +579,7 @@ function renderCost() {
     : `<li class="empty">${S.ready < 4 ? '불러오는 중…' : '여행 중에 쓴 돈을 적으면 누가 얼마를 더 냈는지 바로 계산해 줘요.'}</li>`;
   const total = S.costs.reduce((a, x) => a + x.amount, 0);
   const paid = id => S.costs.filter(x => x.payer === id).reduce((a, x) => a + x.amount, 0);
-  let html = `<div>지금까지 쓴 돈</div><div class="big">${won(total)}</div>`;
+  let html = `<div>이 여행에서 쓴 돈</div><div class="big">${won(total)}</div>`;
   if (total && ppl.length === 2) {
     const [a, b] = ppl, d = paid(a) - total / 2;
     html += `<p>${esc(nameOf(a))} ${won(paid(a))} · ${esc(nameOf(b))} ${won(paid(b))}</p>`;
@@ -522,7 +591,10 @@ function renderCost() {
   $('settle').innerHTML = html;
 }
 function render() {
-  renderHead();
+  if (!S.cid) return;
+  renderLink();
+  if (!S.tid) { show('space'); renderSpace(); return; }
+  show('app'); renderTripHead();
   for (const s of ['plan', 'pack', 'cost']) $(s).hidden = S.sec !== s;
   document.querySelectorAll('.sec').forEach(b => { b.classList.toggle('on', b.dataset.s === S.sec); b.setAttribute('aria-selected', b.dataset.s === S.sec); });
   ({ plan: renderPlan, pack: renderPack, cost: renderCost })[S.sec]();
@@ -545,22 +617,21 @@ $('evDlg').addEventListener('close', () => {
   if ($('evDlg').returnValue !== 'ok' || !S.tid) return;
   const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: num($('eCost').value), memo: $('eMemo').value.trim().slice(0, 400), eb: me };
   if (!f.title) return;
-  if (editing) write(F.updateDoc(sub('items/' + editing.id), f));
+  if (editing) write(F.updateDoc(sub('items', editing.id), f));
   else { delete f.eb; write(F.addDoc(col('items'), { ...f, by: me, done: false, created: Date.now() })); S.day = f.date || WISH; S.dayPicked = true; }
 });
 $('eDel').onclick = async () => {
   const x = editing; $('evDlg').close('del');
-  if (x && await ask(`"${x.title}" 일정을 지울까요?`, '삭제')) write(F.deleteDoc(sub('items/' + x.id)));
+  if (x && await ask(`"${x.title}" 일정을 지울까요?`, '삭제')) write(F.deleteDoc(sub('items', x.id)));
 };
 
-// ---------- trip dialog (create or edit)
+// ---------- trip dialog (add or edit)
 let creating = false;
 function openTripDlg(create) {
   creating = create;
   const t = create ? {} : (S.trip || {});
-  $('trH').textContent = create ? '새 여행 만들기' : '여행 정보';
-  $('trNameL').hidden = !create; $('trName').required = create;
-  $('trName').value = LS.get('trip.name', '');
+  $('trH').textContent = create ? '새 여행 추가' : '여행 정보';
+  $('trDel').hidden = create;
   $('trTitle').value = t.title || ''; $('trPlace').value = t.place || '';
   $('trStart').value = t.start || ''; $('trEnd').value = t.end || ''; $('trErr').textContent = '';
   $('tripDlg').showModal();
@@ -572,19 +643,24 @@ $('tripForm').addEventListener('submit', e => {
   if ((parse(en) - parse(s)) / 864e5 > 30) { e.preventDefault(); $('trErr').textContent = '여행은 31일까지 넣을 수 있어요.'; }
 });
 $('tripDlg').addEventListener('close', async () => {
-  if ($('tripDlg').returnValue !== 'ok' || !db) return;
+  if ($('tripDlg').returnValue !== 'ok' || !S.cid) return;
   const info = { title: $('trTitle').value.trim().slice(0, 40), place: $('trPlace').value.trim().slice(0, 40), start: $('trStart').value, end: $('trEnd').value };
   if (creating) {
-    const name = $('trName').value.trim().slice(0, 12) || '나';
-    LS.set('trip.name', name);
-    const tid = rid(22);
-    if (await write(F.setDoc(F.doc(db, 'trips', tid), { ...info, members: { [me]: name }, created: Date.now() }))) {
-      remember(tid, info.title); location.hash = tid;
-      setTimeout(() => toast('여행방을 만들었어요. 위쪽 "상대 초대하기"로 같이 가는 사람을 불러 주세요.'), 600);
-    }
+    const tid = rid(14);
+    if (await write(F.setDoc(tripRef(tid), { ...info, created: Date.now(), by: me }))) location.hash = S.cid + '/' + tid;
   } else write(F.updateDoc(tripRef(), info));
 });
+$('trDel').onclick = async () => {
+  const t = S.trip; $('tripDlg').close('del');
+  if (!t || !(await ask(`"${t.title}" 여행을 지울까요? 일정, 준비물, 경비가 모두 사라지고 되돌릴 수 없어요.`, '여행 삭제'))) return;
+  const ids = { items: S.items.map(x => x.id), packs: S.packs.map(x => x.id), costs: S.costs.map(x => x.id) };
+  const cid = S.cid, tid = S.tid;
+  location.hash = cid;
+  for (const [k, list] of Object.entries(ids)) for (const id of list) await F.deleteDoc(F.doc(db, 'couples', cid, 'trips', tid, k, id)).catch(() => {});
+  write(F.deleteDoc(F.doc(db, 'couples', cid, 'trips', tid))).then(ok => ok && toast('여행을 지웠어요.'));
+};
 $('tEdit').onclick = () => openTripDlg(false);
+$('newTrip').onclick = () => openTripDlg(true);
 $('addEv').onclick = () => openEv();
 
 // ---------- clicks
@@ -596,13 +672,13 @@ $('app').addEventListener('click', async e => {
   if (a === 'done' || a === 'edit') {
     const x = S.items.find(i => i.id === id); if (!x) return;
     if (a === 'edit') return openEv(x);
-    write(F.updateDoc(sub('items/' + id), { done: !x.done, eb: me }));
+    write(F.updateDoc(sub('items', id), { done: !x.done, eb: me }));
   } else if (a === 'pdone') {
-    const x = S.packs.find(i => i.id === id); if (x) write(F.updateDoc(sub('packs/' + id), { done: !x.done }));
-  } else if (a === 'pdel') write(F.deleteDoc(sub('packs/' + id)));
+    const x = S.packs.find(i => i.id === id); if (x) write(F.updateDoc(sub('packs', id), { done: !x.done }));
+  } else if (a === 'pdel') write(F.deleteDoc(sub('packs', id)));
   else if (a === 'cdel') {
     const x = S.costs.find(i => i.id === id);
-    if (x && await ask(`"${x.title}" ${won(x.amount)}을 지울까요?`, '삭제')) write(F.deleteDoc(sub('costs/' + id)));
+    if (x && await ask(`"${x.title}" ${won(x.amount)}을 지울까요?`, '삭제')) write(F.deleteDoc(sub('costs', id)));
   }
 });
 $('packForm').onsubmit = e => {
@@ -619,9 +695,18 @@ $('costForm').onsubmit = e => {
 
 // ---------- start
 function route() {
-  const h = location.hash.slice(1);
-  if (db && TID.test(h)) { if (h !== S.tid) openTrip(h); }
-  else showHome();
+  const [c, t] = location.hash.slice(1).split('/');
+  if (!db) return showHome();
+  if (!CID.test(c || '')) {
+    const saved = LS.get('trip.couple', '');
+    if (CID.test(saved || '')) { location.replace('#' + saved); return; }
+    return showHome();
+  }
+  if (c !== S.cid) openCouple(c);
+  if (TRIP.test(t || '')) { if (t !== S.tid) openTrip(t); }
+  else if (S.tid) stopTrip();
+  render();
+  scrollTo(0, 0);
 }
 if (CFG && CFG.projectId) {
   try {

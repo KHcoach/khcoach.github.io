@@ -1,43 +1,53 @@
 rules_version = '2';
 // 우리 여행 계획 (trip/) 저장소 규칙
-// - 여행방 ID(22자, 추측 불가)를 아는 사람만 그 여행을 읽고 고칠 수 있어요.
-// - 여행방 목록은 누구도 볼 수 없어서 다른 커플의 여행을 찾아낼 수 없어요.
+// - 커플마다 "우리 공간"(22자, 추측 불가 ID)이 있고, 그 안에 여행을 계속 추가해요.
+// - 공간 ID를 아는 사람만 그 공간을 읽고 고칠 수 있어요.
+// - 공간 목록은 누구도 볼 수 없어서 다른 커플의 여행을 찾아낼 수 없어요.
 // - 초대 코드는 7일 동안만 읽을 수 있고, 만든 뒤에는 바꾸거나 지울 수 없어요.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function okTripId(tid) {
-      return tid.matches('^[a-z0-9]{20,40}$');
-    }
-    function tripShape(d) {
-      return d.keys().hasOnly(['title', 'place', 'start', 'end', 'members', 'created'])
-        && d.title is string && d.title.size() <= 40
-        && d.place is string && d.place.size() <= 40
-        && d.start is string && d.start.size() <= 10
-        && d.end is string && d.end.size() <= 10
-        && d.members is map && d.members.size() <= 6;
+    function okId(id) {
+      return id.matches('^[a-z0-9]{10,40}$');
     }
 
-    match /trips/{tid} {
-      allow get: if okTripId(tid);
+    match /couples/{cid} {
+      function coupleOk(d) {
+        return d.keys().hasOnly(['members', 'created'])
+          && d.members is map && d.members.size() <= 6;
+      }
+      allow get: if cid.matches('^[a-z0-9]{20,40}$');
       allow list: if false;
-      allow create: if okTripId(tid) && tripShape(request.resource.data);
-      allow update: if okTripId(tid) && tripShape(request.resource.data);
+      allow create, update: if cid.matches('^[a-z0-9]{20,40}$') && coupleOk(request.resource.data);
       allow delete: if false;
 
-      match /{kind}/{id} {
-        function shapeOk(d) {
-          return (kind == 'items' && d.keys().hasOnly(['title', 'date', 'time', 'place', 'cost', 'memo', 'done', 'by', 'eb', 'created'])
-                    && d.title is string && d.title.size() <= 80 && d.get('memo', '').size() <= 400)
-              || (kind == 'packs' && d.keys().hasOnly(['text', 'done', 'by', 'created'])
-                    && d.text is string && d.text.size() <= 80)
-              || (kind == 'costs' && d.keys().hasOnly(['title', 'amount', 'payer', 'by', 'created'])
-                    && d.title is string && d.title.size() <= 60 && d.amount is number);
+      match /trips/{tid} {
+        function tripOk(d) {
+          return d.keys().hasOnly(['title', 'place', 'start', 'end', 'created', 'by'])
+            && d.title is string && d.title.size() <= 40
+            && d.place is string && d.place.size() <= 40
+            && d.start is string && d.start.size() <= 10
+            && d.end is string && d.end.size() <= 10;
         }
-        allow get, list: if okTripId(tid) && kind in ['items', 'packs', 'costs'];
-        allow create, update: if okTripId(tid) && shapeOk(request.resource.data)
-          && exists(/databases/$(database)/documents/trips/$(tid));
-        allow delete: if okTripId(tid) && kind in ['items', 'packs', 'costs'];
+        allow get, list: if true;
+        allow create, update: if okId(tid) && tripOk(request.resource.data)
+          && exists(/databases/$(database)/documents/couples/$(cid));
+        allow delete: if true;
+
+        match /{kind}/{id} {
+          function shapeOk(d) {
+            return (kind == 'items' && d.keys().hasOnly(['title', 'date', 'time', 'place', 'cost', 'memo', 'done', 'by', 'eb', 'created'])
+                      && d.title is string && d.title.size() <= 80 && d.get('memo', '').size() <= 400)
+                || (kind == 'packs' && d.keys().hasOnly(['text', 'done', 'by', 'created'])
+                      && d.text is string && d.text.size() <= 80)
+                || (kind == 'costs' && d.keys().hasOnly(['title', 'amount', 'payer', 'by', 'created'])
+                      && d.title is string && d.title.size() <= 60 && d.amount is number);
+          }
+          allow get, list: if kind in ['items', 'packs', 'costs'];
+          allow create, update: if shapeOk(request.resource.data)
+            && exists(/databases/$(database)/documents/couples/$(cid)/trips/$(tid));
+          allow delete: if kind in ['items', 'packs', 'costs'];
+        }
       }
     }
 
@@ -45,9 +55,9 @@ service cloud.firestore {
       allow get: if resource.data.expires > request.time;
       allow list: if false;
       allow create: if code.matches('^[A-Z0-9]{6}$')
-        && request.resource.data.keys().hasOnly(['trip', 'expires'])
-        && request.resource.data.trip is string
-        && exists(/databases/$(database)/documents/trips/$(request.resource.data.trip))
+        && request.resource.data.keys().hasOnly(['couple', 'expires'])
+        && request.resource.data.couple is string
+        && exists(/databases/$(database)/documents/couples/$(request.resource.data.couple))
         && request.resource.data.expires is timestamp
         && request.resource.data.expires < request.time + duration.value(8, 'd');
       allow update, delete: if false;
