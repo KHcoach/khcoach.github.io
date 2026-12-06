@@ -111,7 +111,12 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 .mylist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .mylist a{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--soft)}
 .mylist small{color:var(--mute);font-size:13px;white-space:nowrap}
+.mylist li{display:flex;align-items:center;gap:4px}
+.mylist li a{flex:1}
 .mylist .tinfo{display:grid;gap:2px}
+.links{display:flex;flex-direction:column;gap:2px;align-items:flex-end;flex:none}
+.hours{font-size:13px;display:flex;gap:6px;align-items:baseline;margin-top:3px;color:var(--ink)}
+.hours em{font-style:normal;font-size:12px;font-weight:700;color:var(--sea);background:var(--seabg);border-radius:6px;padding:0 6px;flex:none}
 .mylist .tinfo span{font-size:14px;color:var(--mute)}
 .mylist a.past{border-left-color:var(--line);opacity:.8}
 .tag{font-size:13px;font-weight:700;color:var(--sea);background:var(--seabg);border-radius:999px;padding:3px 10px;white-space:nowrap;flex:none}
@@ -213,6 +218,8 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
       <label class="f">시간<input class="in" type="time" id="eTime"></label>
     </div>
     <label class="f">장소<input class="in" id="ePlace" placeholder="지도에서 찾을 이름" maxlength="80"></label>
+    <label class="f">링크 (네이버 지도, 인스타, 블로그 등)<input class="in" id="eLink" type="url" inputmode="url" placeholder="https://naver.me/..." maxlength="500"></label>
+    <label class="f">영업 정보<input class="in" id="eHours" placeholder="예: 11:00–21:00 · 월요일 휴무 · 브레이크 15–17시" maxlength="100"></label>
     <label class="f">예상 비용(원)<input class="in" id="eCost" type="number" inputmode="numeric" min="0" step="1"></label>
     <label class="f">메모<textarea class="in" id="eMemo" maxlength="400" placeholder="예약번호, 주차 정보 등"></textarea></label>
     <div class="acts">
@@ -292,6 +299,18 @@ const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 const md = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()} (${DOW[d.getDay()]})`; };
 const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 const num = v => Number.isFinite(+v) && +v > 0 ? Math.round(+v) : 0;
+const urlOf = v => { const m = typeof v === 'string' && v.match(/https?:\/\/[^\s<>"']+/); if (!m) return ''; try { const u = new URL(m[0]); return /^https?:$/.test(u.protocol) ? u.href.slice(0, 500) : ''; } catch { return ''; } };
+function linkName(u) {
+  const h = new URL(u).hostname.replace(/^www\.|^m\./, '');
+  if (/naver\.me|map\.naver|place\.naver/.test(h)) return '네이버';
+  if (/blog\.naver/.test(h)) return '블로그';
+  if (/instagram/.test(h)) return '인스타';
+  if (/kakao/.test(h)) return '카카오';
+  if (/google|goo\.gl/.test(h)) return '구글';
+  if (/youtu/.test(h)) return '유튜브';
+  if (/catchtable|tabling/.test(h)) return '예약';
+  return '링크';
+}
 
 let F = null, db = null;
 const S = { cid: null, couple: null, trips: [], cReady: 0, cUnsubs: [], asked: false,
@@ -440,7 +459,7 @@ function renderSpace() {
   $('tripList').innerHTML = S.cReady < 2 ? '<p class="empty">불러오는 중…</p>'
     : list.length ? `<ul class="mylist">${list.map(t => { const st = status(t), ds = tripDays(t); return `<li><a href="#${esc(S.cid)}/${esc(t.id)}" class="${st.cls === 'past' ? 'past' : ''}">
         <span class="tinfo"><b>${esc(t.title || '이름 없는 여행')}</b><span>${[esc(t.place), ds.length ? `${md(ds[0])} – ${md(ds[ds.length - 1])}` : ''].filter(Boolean).join(' · ')}</span></span>
-        <span class="tag ${st.cls}">${st.text}</span></a></li>`; }).join('')}</ul>`
+        <span class="tag ${st.cls}">${st.text}</span></a><button class="x" data-del="${esc(t.id)}" aria-label="여행 삭제: ${esc(t.title)}">×</button></li>`; }).join('')}</ul>`
     : '<div class="big-empty">아직 여행이 없어요.<br>제주, 강릉, 속초… 첫 여행을 추가해 보세요.</div>';
 }
 
@@ -472,7 +491,7 @@ function openTrip(tid) {
   }, fail));
   watch('items', cleanItem); watch('packs', cleanPack); watch('costs', cleanCost);
 }
-const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
+const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
 const cleanPack = d => { const v = d.data(); return { id: d.id, text: str(v.text, 80), done: !!v.done, by: str(v.by, 20), created: +v.created || 0 }; };
 const cleanCost = d => { const v = d.data(); return { id: d.id, title: str(v.title, 60), amount: num(v.amount), payer: str(v.payer, 20), by: str(v.by, 20), created: +v.created || 0 }; };
 
@@ -549,10 +568,11 @@ function renderPlan() {
         <button class="cb" data-act="edit" data-id="${esc(x.id)}">
           <span class="tt">${esc(x.title)}</span>
           ${x.place || x.cost ? `<span class="dl">${[esc(x.place), x.cost ? won(x.cost) : ''].filter(Boolean).join(' · ')}</span>` : ''}
+          ${x.hours ? `<span class="hours"><em>영업</em>${esc(x.hours)}</span>` : ''}
           ${x.memo ? `<span class="memo">${esc(x.memo)}</span>` : ''}
           <span class="by"><i></i>${esc(subj(x.eb || x.by))} ${x.eb && x.eb !== x.by ? '고침' : '추가'}</span>
         </button>
-        ${x.place ? `<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">지도</a>` : ''}
+        ${x.place || x.link ? `<span class="links">${x.link ? `<a class="map" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${linkName(x.link)}</a>` : ''}${x.place ? `<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">지도</a>` : ''}</span>` : ''}
       </div></li>`).join('')
     : `<li class="empty">${S.ready < 4 ? '불러오는 중…' : S.day === WISH ? '날짜는 아직 안 정했지만 가 보고 싶은 곳을 모아 두세요.' : '이 날은 아직 비어 있어요.'}</li>`;
   const sum = list.reduce((a, x) => a + (x.cost || 0), 0);
@@ -609,17 +629,19 @@ function openEv(x) {
   $('eDay').innerHTML = ds.map((d, i) => `<option value="${d}">${i + 1}일차 · ${md(d)}</option>`).join('') + '<option value="">가고 싶은 곳 (날짜 미정)</option>';
   $('eDay').value = x ? x.date : (S.day === WISH ? '' : S.day);
   $('eTitle').value = x?.title || ''; $('eTime').value = x?.time || ''; $('ePlace').value = x?.place || '';
-  $('eCost').value = x?.cost || ''; $('eMemo').value = x?.memo || '';
+  $('eCost').value = x?.cost || ''; $('eMemo').value = x?.memo || ''; $('eLink').value = x?.link || ''; $('eHours').value = x?.hours || '';
   $('eDel').hidden = !x;
   $('evDlg').showModal();
 }
 $('evDlg').addEventListener('close', () => {
   if ($('evDlg').returnValue !== 'ok' || !S.tid) return;
-  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: num($('eCost').value), memo: $('eMemo').value.trim().slice(0, 400), eb: me };
+  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: num($('eCost').value), memo: $('eMemo').value.trim().slice(0, 400), link: urlOf($('eLink').value), hours: $('eHours').value.trim().slice(0, 100), eb: me };
   if (!f.title) return;
   if (editing) write(F.updateDoc(sub('items', editing.id), f));
   else { delete f.eb; write(F.addDoc(col('items'), { ...f, by: me, done: false, created: Date.now() })); S.day = f.date || WISH; S.dayPicked = true; }
 });
+$('eLink').type = 'text';
+$('eLink').addEventListener('change', () => { const u = urlOf($('eLink').value); if ($('eLink').value.trim() && !u) toast('링크는 https://로 시작해야 해요.'); else $('eLink').value = u; });
 $('eDel').onclick = async () => {
   const x = editing; $('evDlg').close('del');
   if (x && await ask(`"${x.title}" 일정을 지울까요?`, '삭제')) write(F.deleteDoc(sub('items', x.id)));
@@ -650,15 +672,17 @@ $('tripDlg').addEventListener('close', async () => {
     if (await write(F.setDoc(tripRef(tid), { ...info, created: Date.now(), by: me }))) location.hash = S.cid + '/' + tid;
   } else write(F.updateDoc(tripRef(), info));
 });
-$('trDel').onclick = async () => {
-  const t = S.trip; $('tripDlg').close('del');
-  if (!t || !(await ask(`"${t.title}" 여행을 지울까요? 일정, 준비물, 경비가 모두 사라지고 되돌릴 수 없어요.`, '여행 삭제'))) return;
-  const ids = { items: S.items.map(x => x.id), packs: S.packs.map(x => x.id), costs: S.costs.map(x => x.id) };
-  const cid = S.cid, tid = S.tid;
-  location.hash = cid;
-  for (const [k, list] of Object.entries(ids)) for (const id of list) await F.deleteDoc(F.doc(db, 'couples', cid, 'trips', tid, k, id)).catch(() => {});
-  write(F.deleteDoc(F.doc(db, 'couples', cid, 'trips', tid))).then(ok => ok && toast('여행을 지웠어요.'));
-};
+async function deleteTrip(t) {
+  if (!t || !(await ask(`"${t.title || '이름 없는 여행'}" 여행을 지울까요? 일정, 준비물, 경비가 모두 사라지고 되돌릴 수 없어요.`, '여행 삭제'))) return;
+  const cid = S.cid, tid = t.id;
+  if (S.tid === tid) location.hash = cid;
+  for (const k of ['items', 'packs', 'costs']) {
+    try { const snap = await F.getDocs(F.collection(db, 'couples', cid, 'trips', tid, k)); for (const d of snap.docs) await F.deleteDoc(d.ref).catch(() => {}); } catch {}
+  }
+  if (await write(F.deleteDoc(F.doc(db, 'couples', cid, 'trips', tid)))) toast('여행을 지웠어요.');
+}
+$('trDel').onclick = () => { const t = S.trip; $('tripDlg').close('del'); deleteTrip(t); };
+$('tripList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) deleteTrip(S.trips.find(x => x.id === b.dataset.del)); });
 $('tEdit').onclick = () => openTripDlg(false);
 $('newTrip').onclick = () => openTripDlg(true);
 $('addEv').onclick = () => openEv();
