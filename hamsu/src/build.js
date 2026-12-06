@@ -97,7 +97,7 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
 .tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
-details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
 .tip b{color:var(--green)}
 .go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
@@ -199,7 +199,8 @@ function page(g) {
   const tips = g.tips.filter(t => HELP.TIP[t]);
   if (tips.length) b += '<h2>시험 팁</h2>' + tips.map(t => `<div class="tip"><b>${esc(t)}</b> ${esc(HELP.TIP[t])}</div>`).join('');
   const pr = practiceFor(g);
-  if (pr.length) b += `<h2>이 함수로 연습하기</h2><div class="go">` + pr.map(({ p, i }) => `<a href="/silgi/#p${i + 1}"><span class="no">${i + 1}</span><span>${esc(p.title)}<small>${esc(p.need.join(' · '))}</small></span></a>`).join('') + '</div>';
+  if (pr.length) b += `<h2>이 함수로 연습하기</h2><div class="go">` + pr.map(({ p, i }) => `<a href="/silgi/#p${i + 1}"><span class="no">${i + 1}</span><span>${esc(p.title)}<small>${esc(p.need.join(' · '))}</small></span></a>`).join('') + '</div>' +
+    '<p class="more">풀기 전에 문제와 해설을 먼저 보고 싶다면 ' + pr.map(({ i }) => `<a href="/silgi/p/${i + 1}/">${i + 1}번</a>`).join(' · ') + ' · <a href="/silgi/p/">전체 목록</a></p>';
   const rel = g.related.map(s => bySlug[s]).filter(Boolean);
   if (rel.length) b += '<h2>함께 보면 좋은 함수</h2><div class="rel">' + rel.map(r => `<a href="/hamsu/${r.slug}/">${esc(r.name)}</a>`).join('') + '</div>';
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
