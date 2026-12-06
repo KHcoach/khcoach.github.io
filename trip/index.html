@@ -78,6 +78,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .inl .in{flex:1 1 140px;width:auto}
 textarea.in{height:76px;padding:10px 12px;resize:vertical}
 .in:focus{outline:none;border-color:var(--sea)}
+.in[readonly]{background:var(--seabg);color:var(--sea);font-weight:700}
 .list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:52px;border-left:4px solid var(--who,var(--sea))}
 .row.done .tt{text-decoration:line-through;color:var(--mute)}
@@ -650,7 +651,7 @@ function renderPlan() {
         <button class="chk" data-act="done" data-id="${esc(x.id)}" aria-label="${x.done ? '완료 취소' : '다녀옴'}: ${esc(x.title)}">${x.done ? '✓' : ''}</button>
         <button class="cb" data-act="edit" data-id="${esc(x.id)}">
           <span class="tt">${esc(x.title)}</span>
-          ${x.place || x.cost || x.spent ? `<span class="dl">${[esc(x.place), x.cost ? '비용 ' + won(x.cost) : '', x.spent ? '사용 ' + won(x.spent) : ''].filter(Boolean).join(' · ')}</span>` : ''}
+          ${x.place || x.cost || x.spent ? `<span class="dl">${[esc(x.place), x.cost ? '비용 ' + won(x.cost) : '', x.spent && x.spent !== x.cost ? '사용 ' + won(x.spent) : ''].filter(Boolean).join(' · ')}</span>` : ''}
           ${x.subs.length ? `<span class="subs">${x.subs.map(o => `<span>${esc(o.w || '이름 없음')}<i>${won(o.a)}</i></span>`).join('')}</span>` : ''}
           ${x.hours ? `<span class="hours"><em>영업</em>${esc(x.hours)}</span>` : ''}
           ${x.memo ? `<span class="memo">${esc(x.memo)}</span>` : ''}
@@ -660,7 +661,7 @@ function renderPlan() {
       </div></li>`).join('')
     : `<li class="empty">${S.ready < 4 ? '불러오는 중…' : S.day === WISH ? '날짜는 아직 안 정했지만 가 보고 싶은 곳을 모아 두세요.' : '이 날은 아직 비어 있어요.'}</li>`;
   const dCost = list.reduce((a, x) => a + x.cost, 0), dSpent = list.reduce((a, x) => a + x.spent, 0);
-  $('daySpent').innerHTML = S.day !== WISH && (dCost || dSpent) ? `<div class="sumbar"><span>하루 총 사용금액</span><b>${won(dSpent)}</b>${dCost ? `<small>비용 합계 ${won(dCost)}${dSpent ? ` · ${dSpent > dCost ? won(dSpent - dCost) + ' 더 씀' : dSpent < dCost ? won(dCost - dSpent) + ' 덜 씀' : '딱 맞음'}` : ''}</small>` : ''}</div>` : '';
+  $('daySpent').innerHTML = S.day !== WISH && (dCost || dSpent) ? `<div class="sumbar"><span>하루 총 사용금액</span><b>${won(dSpent)}</b>${dCost ? `<small>비용 합계 ${won(dCost)}${dSpent && dSpent !== dCost ? ` · ${dSpent > dCost ? won(dSpent - dCost) + ' 더 씀' : dSpent < dCost ? won(dCost - dSpent) + ' 덜 씀' : '딱 맞음'}` : ''}</small>` : ''}</div>` : '';
   $('dCost').textContent = '';
   const tSpent = S.items.reduce((a, x) => a + x.spent, 0), tCost = S.items.reduce((a, x) => a + x.cost, 0), st = status(S.trip);
   $('tripSum').innerHTML = st.cls === 'past' && (tSpent || tCost) ? `<div class="sumbar trip"><span>전체 사용금액</span><b>${won(tSpent)}</b>${tCost ? `<small>비용 합계 ${won(tCost)} · 여행 ${days().length}일 동안</small>` : ''}</div>`
@@ -723,7 +724,7 @@ function openEv(x) {
 }
 $('evDlg').addEventListener('close', () => {
   if ($('evDlg').returnValue !== 'ok' || !S.tid) return;
-  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: wonOut($('eCost').value), subs: readSubs(), spent: readSubs().length ? sumSubs(readSubs()) : wonOut($('eSpent').value), memo: $('eMemo').value.trim().slice(0, 400), link: urlOf($('eLink').value), hours: $('eHours').value.trim().slice(0, 100), eb: me };
+  const f = { title: $('eTitle').value.trim().slice(0, 80), date: $('eDay').value, time: $('eTime').value, place: $('ePlace').value.trim().slice(0, 80), cost: readSubs().length ? sumSubs(readSubs()) : wonOut($('eCost').value), subs: readSubs(), spent: readSubs().length ? sumSubs(readSubs()) : wonOut($('eSpent').value), memo: $('eMemo').value.trim().slice(0, 400), link: urlOf($('eLink').value), hours: $('eHours').value.trim().slice(0, 100), eb: me };
   if (!f.title) return;
   if (editing) write(F.updateDoc(sub('items', editing.id), f));
   else { delete f.eb; write(F.addDoc(col('items'), { ...f, by: me, done: false, created: Date.now() })); S.day = f.date || WISH; S.dayPicked = true; }
@@ -746,8 +747,8 @@ function readSubs() { return [...$('eSubs').children].map(r => ({ w: r.children[
 function syncSubs() {
   const l = readSubs(), t = sumSubs(l);
   $('eSubSum').textContent = l.length ? `합계 ${won(t)}` : '';
-  $('eSpent').readOnly = l.length > 0;
-  if (l.length) $('eSpent').value = wonIn(t);
+  $('eSpent').readOnly = $('eCost').readOnly = l.length > 0;
+  if (l.length) $('eSpent').value = $('eCost').value = wonIn(t);
 }
 $('eSubAdd').onclick = () => addSubRow().children[0].focus();
 $('eSubs').addEventListener('input', syncSubs);
@@ -757,7 +758,7 @@ let subFor = null;
 function openSub(x) {
   subFor = x;
   $('sbH').textContent = `${x.title}에서 쓴 돈`;
-  $('sbMsg').textContent = x.subs.length ? `지금까지 ${x.subs.length}개 · ${won(x.spent)}` : '하나씩 적으면 이 일정의 실제 사용금액에 자동으로 더해져요.';
+  $('sbMsg').textContent = x.subs.length ? `지금까지 ${x.subs.length}개 · ${won(x.spent)}` : '하나씩 적으면 이 일정의 비용과 실제 사용금액에 자동으로 더해져요.';
   $('sbW').value = ''; $('sbA').value = ''; $('sbErr').textContent = '';
   if (!$('subDlg').open) $('subDlg').showModal();
   $('sbW').focus();
@@ -768,8 +769,8 @@ async function saveSub() {
   const live = S.items.find(v => v.id === subFor.id);
   const cur = live && live.subs.length >= subFor.subs.length ? live : subFor;
   const subs = [...cur.subs, o].slice(0, 50);
-  const ok = await write(F.updateDoc(sub('items', cur.id), { subs, spent: sumSubs(subs), eb: me }));
-  if (ok) { subFor = { ...cur, subs, spent: sumSubs(subs) }; toast(`${o.w || '내역'} ${won(o.a)} 추가했어요.`); }
+  const ok = await write(F.updateDoc(sub('items', cur.id), { subs, spent: sumSubs(subs), cost: sumSubs(subs), eb: me }));
+  if (ok) { subFor = { ...cur, subs, spent: sumSubs(subs), cost: sumSubs(subs) }; toast(`${o.w || '내역'} ${won(o.a)} 추가했어요.`); }
   return ok;
 }
 $('subForm').addEventListener('submit', e => { if (e.submitter?.value === 'ok') { e.preventDefault(); saveSub().then(ok => ok && $('subDlg').close()); } });
