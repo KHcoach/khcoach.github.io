@@ -279,11 +279,14 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 </dialog>
 
 <dialog id="mvDlg">
-  <h3 id="mvH">이동 시간</h3>
+  <h3>이동 시간</h3>
   <form method="dialog" style="display:grid;gap:10px">
     <p class="note" id="mvMsg" style="margin:0"></p>
     <div class="modes" id="mvModes"></div>
-    <label class="f">걸리는 시간(분)<input class="in" id="mvMin" type="number" inputmode="numeric" min="1" max="1440" step="1" placeholder="예: 25"></label>
+    <div class="two">
+      <label class="f">시간<input class="in" id="mvH" type="number" inputmode="numeric" min="0" max="23" step="1" placeholder="0"></label>
+      <label class="f">분<input class="in" id="mvM" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="25"></label>
+    </div>
     <a class="btn" id="mvNaver" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">네이버 지도에서 길찾기</a>
     <div class="acts"><button class="btn danger" type="button" id="mvClear">지우기</button><div><button class="btn" value="cancel" formnovalidate>취소</button><button class="btn pri" value="ok">저장</button></div></div>
   </form>
@@ -687,16 +690,16 @@ function openMove(x) {
   moving = x;
   const key = x.date, list = S.items.filter(v => v.date === key).sort((a, b) => (a.time || '99') < (b.time || '99') ? -1 : (a.time || '99') > (b.time || '99') ? 1 : a.created - b.created);
   const prev = list[list.indexOf(x) - 1];
-  $('mvH').textContent = '이동 시간';
   $('mvMsg').textContent = `${prev ? prev.title : '이전 장소'} → ${x.title}${prev && prev.time ? ` · ${prev.time} 출발 기준` : ''}. 네이버 지도에서 확인한 시간을 적어 두세요.`;
   $('mvNaver').href = 'https://map.naver.com/p/search/' + encodeURIComponent(x.place || x.title);
-  pickMode(x.mode || 'car'); $('mvMin').value = x.move || '';
+  pickMode(x.mode || 'car'); $('mvH').value = x.move >= 60 ? Math.floor(x.move / 60) : ''; $('mvM').value = x.move ? x.move % 60 || '' : '';
   $('mvClear').hidden = !x.move;
   $('mvDlg').showModal();
 }
 $('mvDlg').addEventListener('close', () => {
   if ($('mvDlg').returnValue !== 'ok' || !moving) return;
-  write(F.updateDoc(sub('items', moving.id), { move: Math.min(num($('mvMin').value), 1440), mode: mvMode, eb: me }));
+  const total = Math.min(num($('mvH').value), 23) * 60 + Math.min(num($('mvM').value), 59);
+  write(F.updateDoc(sub('items', moving.id), { move: total, mode: mvMode, eb: me }));
 });
 $('mvClear').onclick = () => { const x = moving; $('mvDlg').close('clear'); if (x) write(F.updateDoc(sub('items', x.id), { move: 0, eb: me })); };
 
