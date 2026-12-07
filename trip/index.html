@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="build" content="202612070617">
+<meta name="build" content="202612070645">
 <script>
 // 새 버전이 올라갔는데 예전 사본이 보이면 한 번만 새로 불러와요
 (function () {
@@ -184,6 +184,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 .in-links{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .in-links button{background:none;border:0;padding:6px 2px;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .in-links i{font-style:normal}
+@media (max-width:360px){.in-links{gap:2px 14px}.in-links i{display:none}}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 @keyframes mkPop{0%{opacity:0;transform:scale(.6) rotate(-8deg)}100%{opacity:1;transform:none}}
