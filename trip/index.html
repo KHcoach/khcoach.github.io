@@ -145,6 +145,13 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 .mvset.has{color:var(--ink);font-weight:700;text-decoration:none}
 .warn{color:var(--coral);font-weight:700}
 .modes{display:flex;gap:6px;flex-wrap:wrap}
+.pick{display:grid;gap:8px}
+.pick .btn{width:100%}
+.pick small{color:var(--muted);font-size:13px}
+.people{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.people li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.people li b{flex:1;font-weight:600}
+.people li .btn{height:34px;padding:0 12px;font-size:13px}
 .mode{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
 .mode.on{border-color:var(--sea);background:var(--seabg);color:var(--sea)}
 .hours{font-size:13px;display:flex;gap:6px;align-items:baseline;margin-top:3px;color:var(--ink)}
@@ -296,7 +303,8 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   <h3 id="nmH">여행에 함께하기</h3>
   <form method="dialog" id="nameForm">
     <p id="nmMsg" style="margin:0"></p>
-    <label class="f">내 이름 (상대에게 이렇게 보여요)<input class="in" id="nmIn" placeholder="예: 지민" maxlength="12" required></label>
+    <div id="nmPick" class="pick" hidden></div>
+    <label class="f" id="nmLbl">내 이름 (상대에게 이렇게 보여요)<input class="in" id="nmIn" placeholder="예: 지민" maxlength="12" required></label>
     <div class="acts"><div><button class="btn" value="cancel" formnovalidate>나중에</button><button class="btn pri" value="ok" id="nmOk">연결하기</button></div></div>
   </form>
 </dialog>
@@ -312,6 +320,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
       <button class="btn" type="button" id="invCopy">코드 복사</button>
     </div>
     <p class="note" id="invWho" style="margin:0"></p>
+    <ul class="people" id="invPeople"></ul>
     <div class="acts"><button class="btn" type="button" id="invNew">새 코드 만들기</button><div><button class="btn" value="close">닫기</button></div></div>
   </form>
 </dialog>
@@ -415,7 +424,8 @@ function nameOf(id) { return id === me ? '나' : (members()[id] ? members()[id] 
 function subj(id) { return id === me ? '내가' : nameOf(id) + '이'; }
 const whoStyle = id => id === me ? '--who:var(--sea)' : '--who:var(--coral)';
 function people() {
-  const ids = new Set([me, ...Object.keys(members())]);
+  const keys = Object.keys(members());
+  const ids = new Set(members()[me] || !keys.length ? [me, ...keys] : keys);
   for (const x of [...S.costs, ...S.items]) if (x.payer) ids.add(x.payer);
   return [...ids];
 }
@@ -434,20 +444,41 @@ function toast(msg) {
 }
 async function write(p) {
   try { return (await p) ?? true; }
-  catch (e) { toast(e && e.code === 'resource-exhausted' ? '오늘 무료 저장 한도를 넘었어요. 내일 다시 해 주세요.' : '저장하지 못했어요. 인터넷 연결을 확인해 주세요.'); return false; }
+  catch (e) {
+    const c = e && e.code;
+    toast(c === 'resource-exhausted' ? '오늘 무료 저장 한도를 넘었어요. 내일 다시 해 주세요.'
+      : c === 'permission-denied' ? '저장이 막혔어요. Firebase 규칙을 최신으로 바꿔 주세요.'
+      : '저장하지 못했어요. 인터넷 연결을 확인해 주세요.');
+    return false;
+  }
 }
 function ask(msg, yes = '확인') {
   const d = $('ask'); $('askMsg').textContent = msg; $('askYes').textContent = yes; d.returnValue = ''; d.showModal();
   return new Promise(r => d.addEventListener('close', () => r(d.returnValue === 'yes'), { once: true }));
 }
-function askName(title, msg, okText) {
+// picks: [[memberId, name]] — "나는 OO예요" buttons, so a person opening the link in another app
+// (카톡 안 브라우저, 사파리, 홈 화면 앱은 저장 공간이 따로예요) is the same person, not a new one
+function askName(title, msg, okText, picks = []) {
   const d = $('nameDlg');
   $('nmH').textContent = title; $('nmMsg').textContent = msg; $('nmOk').textContent = okText;
-  $('nmIn').value = LS.get('trip.name', ''); d.returnValue = ''; d.showModal();
+  $('nmPick').hidden = !picks.length;
+  $('nmPick').innerHTML = picks.length ? '<small>이미 연결한 적 있다면 내 이름을 눌러 주세요</small>' + picks.map(([id, n]) => `<button class="btn" type="button" data-pick="${esc(id)}">나는 ${esc(ieyo(n))}</button>`).join('') + '<small>처음이라면 이름을 적어 주세요</small>' : '';
+  $('nmIn').value = picks.length ? '' : LS.get('trip.name', ''); d.returnValue = ''; d.showModal();
+  let picked = null;
+  $('nmPick').onclick = e => { const b = e.target.closest('[data-pick]'); if (b) { picked = b.dataset.pick; d.close('pick'); } };
   return new Promise(r => d.addEventListener('close', () => {
     const n = $('nmIn').value.trim().slice(0, 12);
-    if (d.returnValue === 'ok' && n) { LS.set('trip.name', n); r(n); } else r(null);
+    if (d.returnValue === 'pick' && picked) r({ pick: picked });
+    else if (d.returnValue === 'ok' && n) { LS.set('trip.name', n); r(n); } else r(null);
   }, { once: true }));
+}
+const ieyo = n => { const c = n.charCodeAt(n.length - 1); return n + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '이에요' : '예요'); };
+function becomeMember(id) {
+  if (!/^d[a-z0-9]{12}$/.test(id)) return;
+  me = id; LS.set('trip.device', id);
+  if (members()[id]) LS.set('trip.name', members()[id]);
+  if (S.cid) LS.set('trip.couple', S.cid);
+  render();
 }
 const coupleRef = () => F.doc(db, 'couples', S.cid);
 const tripsCol = () => F.collection(db, 'couples', S.cid, 'trips');
@@ -514,7 +545,7 @@ function openCouple(cid) {
     if (d.members && typeof d.members === 'object') for (const [k, v] of Object.entries(d.members)) if (/^d[a-z0-9]{12}$/.test(k) && typeof v === 'string') mem[k] = v.slice(0, 12);
     S.couple = { members: mem };
     done('couple', s); render();
-    if (!mem[me] && !S.asked && !s.metadata.fromCache) { S.asked = true; join(); }
+    if (!mem[me] && !S.asked && !s.metadata.fromCache && !LS.get('trip.later.' + cid, false)) { S.asked = true; join(); }
     else if (mem[me]) LS.set('trip.couple', cid);
   }, fail));
   S.cUnsubs.push(F.onSnapshot(tripsCol(), s => {
@@ -524,11 +555,31 @@ function openCouple(cid) {
   }, fail));
 }
 async function join() {
-  const o = others();
-  const name = await askName('우리 공간에 함께하기', o.length ? `${o.join(', ')}님이 여행 공간에 초대했어요. 연결하면 앞으로의 여행을 모두 같이 봐요.` : '여행 공간에 들어왔어요.', '연결하기');
-  if (!name || !S.cid) return;
-  if (await write(F.updateDoc(coupleRef(), { ['members.' + me]: name }))) { LS.set('trip.couple', S.cid); toast('연결됐어요! 이제 같이 고칠 수 있어요.'); }
+  const o = others(), cid = S.cid;
+  const r = await askName('우리 공간에 함께하기', o.length ? `${o.join(', ')}님의 여행 공간이에요. 연결하면 앞으로의 여행을 모두 같이 봐요.` : '여행 공간에 들어왔어요.', '연결하기', Object.entries(members()));
+  if (!S.cid || S.cid !== cid) return;
+  if (!r) { LS.set('trip.later.' + cid, true); toast('나중에 위쪽 이름 버튼을 눌러 연결할 수 있어요.'); return; }
+  if (r.pick) { becomeMember(r.pick); toast(`${members()[r.pick]}님으로 들어왔어요.`); return; }
+  // same name typed again = same person
+  const same = Object.entries(members()).find(([, v]) => v === r);
+  if (same) { becomeMember(same[0]); toast(`${r}님으로 들어왔어요.`); return; }
+  if (await write(F.updateDoc(coupleRef(), { ['members.' + me]: r }))) { LS.set('trip.couple', S.cid); toast('연결됐어요! 이제 같이 고칠 수 있어요.'); }
 }
+function renderPeople() {
+  const mem = members(), list = Object.entries(mem), joined = !!mem[me];
+  $('invPeople').innerHTML = list.map(([id, n]) => `<li><b>${esc(n)}${id === me ? ' (나)' : ''}</b>${id === me ? '' : `${joined ? '' : `<button class="btn" type="button" data-iam="${esc(id)}">나예요</button>`}<button class="btn" type="button" data-kick="${esc(id)}">빼기</button>`}</li>`).join('')
+    + (joined ? '' : `<li><b>이 기기는 아직 연결 안 됨</b><button class="btn pri" type="button" data-joinnow="1">연결하기</button></li>`);
+}
+$('invPeople').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.iam) { becomeMember(b.dataset.iam); renderPeople(); toast(`${members()[me]}님으로 들어왔어요.`); return; }
+  if (b.dataset.joinnow) { $('invDlg').close(); LS.set('trip.later.' + S.cid, false); join(); return; }
+  const id = b.dataset.kick, n = members()[id]; if (!id || !n) return;
+  $('invDlg').close();
+  if (!(await ask(`${n}님을 우리 공간에서 뺄까요? 같은 사람이 두 번 들어와 있을 때 쓰세요. 뺀 사람도 링크로 다시 들어올 수 있어요.`, '빼기'))) return;
+  const next = { ...members() }; delete next[id];
+  if (await write(F.updateDoc(coupleRef(), { members: next }))) toast(`${n}님을 뺐어요.`);
+};
 function renderSpace() {
   const o = others();
   $('tTitle').textContent = '우리 여행';
@@ -597,7 +648,8 @@ async function openInvite(fresh) {
   $('invCode').textContent = '······'; $('invExp').textContent = '';
   if (!$('invDlg').open) $('invDlg').showModal();
   const o = others();
-  $('invWho').textContent = o.length ? `지금 연결된 사람: ${o.join(', ')}` : '아직 아무도 연결되지 않았어요.';
+  $('invWho').textContent = o.length ? '연결된 사람 (같은 사람이 두 번 있으면 하나를 빼 주세요)' : '아직 아무도 연결되지 않았어요.';
+  renderPeople();
   let inv = LS.get('trip.inv.' + S.cid, null);
   if (fresh || !inv || !inv.code || inv.exp < Date.now() + 864e5) inv = await makeCode();
   if (!inv) { $('invExp').textContent = '코드를 만들지 못했어요. 링크 보내기를 써 주세요.'; return; }
@@ -617,6 +669,7 @@ $('invShare').onclick = async () => {
 // ---------- render
 function renderLink() {
   const o = others(), lb = $('linkBtn');
+  if (o.length && !members()[me]) { lb.className = 'link wait'; lb.textContent = '이 기기 연결하기 ›'; lb.setAttribute('aria-label', '이 기기 연결하기'); return; }
   lb.className = 'link' + (o.length ? '' : ' wait');
   lb.innerHTML = o.length ? `나 <b>♥</b> ${esc(o.join(', '))}` : '상대 초대하기 ›';
   lb.setAttribute('aria-label', o.length ? `${o.join(', ')}님과 연결됨. 초대 코드 보기` : '상대 초대하기');
