@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 실기 엑셀의 분석작업과 기타작업에서 자주 놓치는 지시사항을 정리했습니다. 피벗 테이블 레이아웃과 그룹, 부분합, 목표값 찾기, 차트 수정, 매크로 기록 체크리스트.">
+<link rel="canonical" href="https://khcoach.github.io/guide/silgi/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="컴활코치">
+<meta property="og:title" content="컴활 1급 실기 엑셀 체크리스트: 피벗 테이블, 차트, 매크로에서 놓치기 쉬운 것 | 컴활코치">
+<meta property="og:description" content="컴활 1급 실기 엑셀의 분석작업과 기타작업에서 자주 놓치는 지시사항을 정리했습니다. 피벗 테이블 레이아웃과 그룹, 부분합, 목표값 찾기, 차트 수정, 매크로 기록 체크리스트.">
+<meta property="og:url" content="https://khcoach.github.io/guide/silgi/">
+<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#eef8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1410" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="컴활코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>컴활 1급 실기 엑셀 체크리스트: 피벗 테이블, 차트, 매크로에서 놓치기 쉬운 것 | 컴활코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#4cc98b);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{color:var(--ink);padding:14px max(5vw,16px) 6px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none}.crumb span{color:var(--mute)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spacing:-.03em}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden}
+.args th,.args td{padding:12px 14px}.args tr:last-child th,.args tr:last-child td{border-bottom:0}
+.args th{white-space:nowrap;color:var(--ink);font-weight:800;width:1%}.args td{color:var(--txt)}
+@media(max-width:620px){.args,.args tbody{display:block}.args tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.args tr:last-child{border-bottom:0}.args th,.args td{display:block;border:0;padding:0;width:auto;white-space:normal}.args th{font-size:16.5px;margin-bottom:3px}}
+.vs{display:grid;gap:10px}.vs+.vs{margin-top:10px}
+.vr{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vr>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vp>div{border-radius:12px;padding:9px 12px 10px;font-weight:700;font-size:15.5px;line-height:1.45}
+.vp small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:2px;opacity:.75}
+.vp .o{background:var(--head);color:var(--txt)}.vp .n{background:var(--btn);color:#fff}.vp .k{background:var(--greenbg);color:var(--ink)}
+.vp .o.gone,.vp .n.gone{font-weight:600}.vp .n.gone{background:var(--penbg);color:var(--pen)}
+.vp>i{align-self:center;font-style:normal;font-weight:800;color:var(--mute);font-size:17px}
+.vr>p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--txt)}
+.vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
+main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
+.ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
+.tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
+.tip{color:var(--ink);border-left:4px solid var(--green)}.tip b{color:var(--ink);font-weight:800}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.go a:hover{transform:translateY(-2px)}
+.go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff;border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(15,132,67,.25)}
+.cta p{margin:0;font-size:17px;font-weight:700}
+.cta a{background:#fff;color:#0b6e3a;border-radius:14px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.list a:hover{transform:translateY(-2px)}
+.list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://khcoach.github.io/"},{"@type":"ListItem","position":2,"name":"실기 엑셀 체크리스트","item":"https://khcoach.github.io/guide/silgi/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><span>실기 엑셀 체크리스트</span></nav>
+  <h1>실기 엑셀 체크리스트</h1>
+  <p>피벗 테이블, 차트, 매크로처럼 엑셀에서 직접 연습해야 하는 작업에서 놓치기 쉬운 것만 모았어요.</p>
+</div></header>
+<main>
+<div class="tip"><b>이 페이지는</b> 컴활코치에서 연습할 수 없는 부분, 곧 엑셀을 켜고 직접 눌러 봐야 하는 작업의 체크리스트예요. 연습할 때 옆에 두고 하나씩 확인해 보세요. 함수(계산작업)와 프로시저는 <a href="/silgi/">실기 연습</a>에서 풀 수 있어요.</div>
+<p class="allbar"><button type="button" id="allT" aria-pressed="false">모두 펼치기</button></p><details class="sec"><summary><h2>먼저, 실기 엑셀은 이렇게 나뉘어요</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
+<table class="args"><tbody><tr><th>기본작업</th><td>고급 필터, 조건부 서식, 페이지 레이아웃, 시트 보호 등. 수식을 쓰는 부분은 <a href="/silgi/">여기서 연습</a>할 수 있어요.</td></tr><tr><th>계산작업</th><td>함수와 배열 수식, 사용자 정의 함수. <a href="/silgi/">여기서 연습</a>할 수 있어요.</td></tr><tr><th>분석작업</th><td>피벗 테이블, 데이터 유효성 검사, 부분합, 정렬, 목표값 찾기, 시나리오, 데이터 표, 통합 등. 엑셀에서 직접 연습해요.</td></tr><tr><th>기타작업</th><td>차트 수정, 매크로 기록, 프로시저(VBA). 프로시저는 <a href="/silgi/vba/">빈칸 채우기</a>로 연습할 수 있어요.</td></tr></tbody></table>
+</div></details><details class="sec"><summary><h2>피벗 테이블에서 자주 놓치는 것</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
+<table class="args"><tbody><tr><th>시작 위치</th><td>문제에서 지정한 셀에서 시작하게 만들었는지 확인해요. 위치가 다르면 점수를 받기 어려워요.</td></tr><tr><th>보고서 레이아웃</th><td>"개요 형식"이나 "테이블 형식"으로 바꾸라는 지시가 있으면 [디자인] 탭의 [보고서 레이아웃]에서 바꿔요. 기본값은 압축 형식이에요.</td></tr><tr><th>그룹</th><td>날짜를 월·분기로, 숫자를 구간으로 묶으라는 지시는 해당 필드에서 마우스 오른쪽 단추의 [그룹]으로 해요.</td></tr><tr><th>값 요약 기준</th><td>합계가 기본이에요. 평균, 개수, 최대로 바꾸라는 지시는 [값 필드 설정]에서 바꿔요.</td></tr><tr><th>표시 형식</th><td>천 단위 구분 기호 같은 지시는 셀 서식이 아니라 [값 필드 설정]의 [표시 형식]에서 지정해요.</td></tr><tr><th>빈 셀·총합계</th><td>빈 셀에 "*"를 표시하거나 행·열 총합계를 숨기는 지시는 [피벗 테이블 옵션]에 있어요.</td></tr><tr><th>피벗 스타일</th><td>스타일 이름과 "줄무늬 행", "줄무늬 열" 같은 옵션을 지시대로 골랐는지 확인해요.</td></tr></tbody></table>
+</div></details><details class="sec"><summary><h2>분석작업의 다른 기능</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
+<table class="args"><tbody><tr><th>부분합</th><td>부분합을 넣기 전에 그룹으로 삼을 필드를 먼저 정렬해요. 부분합을 두 번 넣을 때는 두 번째에서 "새로운 값으로 대치"를 해제해요.</td></tr><tr><th>데이터 유효성 검사</th><td>제한 대상(목록, 정수, 사용자 지정 등)과 함께 설명 메시지, 오류 메시지의 제목·내용·스타일까지 지시가 있으면 모두 입력해요.</td></tr><tr><th>목표값 찾기</th><td>"수식 셀"에는 수식이 들어 있는 셀, "값을 바꿀 셀"에는 숫자가 직접 입력된 셀을 지정해요.</td></tr><tr><th>시나리오</th><td>변경 셀과 결과 셀에 이름을 정의하라는 지시가 있으면 먼저 이름부터 정의해요. 시나리오 이름도 지시된 그대로 입력해요.</td></tr><tr><th>데이터 표</th><td>행 입력 셀과 열 입력 셀을 서로 바꿔 넣지 않았는지 확인해요. 표의 맨 위 왼쪽 셀에는 수식이 연결되어 있어야 해요.</td></tr><tr><th>통합</th><td>"첫 행"과 "왼쪽 열" 사용할 레이블을 지시대로 선택했는지 확인해요.</td></tr></tbody></table>
+</div></details><details class="sec"><summary><h2>차트 수정에서 자주 놓치는 것</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
+<table class="args"><tbody><tr><th>데이터 범위</th><td>계열을 추가하거나 빼라는 지시는 [데이터 선택]에서 처리해요. 지시에 없는 계열이 남아 있지 않은지 확인해요.</td></tr><tr><th>차트 종류</th><td>한 계열만 꺾은선형으로 바꾸고 보조 축에 표시하라는 지시가 자주 나와요. [차트 종류 변경]의 혼합(콤보)에서 계열별로 지정해요.</td></tr><tr><th>차트 제목</th><td>제목을 특정 셀과 연동하라는 지시는 제목을 선택한 뒤 수식 입력줄에 =을 입력하고 그 셀을 눌러요.</td></tr><tr><th>축 눈금</th><td>세로 축의 최소값, 최대값, 기본 단위를 지시한 숫자로 맞춰요.</td></tr><tr><th>데이터 레이블</th><td>어느 계열(또는 어느 요소 하나)에 표시하는지, 값·항목 이름·계열 이름 중 무엇을 표시하는지 확인해요.</td></tr><tr><th>범례</th><td>위치(위쪽, 아래쪽, 오른쪽 등)와 글꼴, 테두리 지시를 확인해요.</td></tr><tr><th>차트 영역 서식</th><td>"둥근 모서리"와 "그림자"는 차트 영역 서식에서 지정해요.</td></tr></tbody></table>
+</div></details><details class="sec"><summary><h2>매크로 기록에서 자주 놓치는 것</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
+<table class="args"><tbody><tr><th>매크로 이름</th><td>지시된 이름을 글자 하나 다르지 않게 입력해요. 이름에는 공백을 쓸 수 없어요.</td></tr><tr><th>기록 전 셀 위치</th><td>기록을 시작하기 전에, 매크로와 상관없는 빈 셀을 눌러 둬요. 기록을 시작한 뒤에 대상 범위를 선택해야 그 선택이 매크로에 들어가요.</td></tr><tr><th>사용자 지정 서식</th><td>매크로 문제는 셀 서식의 사용자 지정 표시 형식과 함께 나오는 경우가 많아요. [빨강], [>=90] 같은 대괄호 조건과 0, #, @ 기호의 뜻을 알아 두세요.</td></tr><tr><th>단추·도형 연결</th><td>지시된 위치와 크기로 단추나 도형을 만들고, 텍스트를 입력한 뒤 매크로를 지정해요. 셀에 맞추려면 Alt 키를 누른 채 끌어요.</td></tr><tr><th>잘못 기록했을 때</th><td>고치려 하지 말고 매크로를 삭제한 뒤 같은 이름으로 다시 기록하는 편이 빨라요.</td></tr></tbody></table>
+</div></details><details class="sec"><summary><h2>연습 순서 추천</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
+<p>함수가 손에 익으면 나머지는 순서를 외우는 작업이라 훨씬 빨리 늘어요. 하루에 분석작업 하나, 기타작업 하나씩 직접 눌러 보고, 이동 시간에는 폰으로 함수와 프로시저를 풀어 보세요.</p>
+<p><a href="/silgi/">실기 함수 연습 →</a> · <a href="/silgi/vba/">VBA 프로시저 빈칸 채우기 →</a> · <a href="/silgi/sql/">액세스 쿼리 빈칸 채우기 →</a></p>
+<div class="tip"><b>참고</b> 메뉴 이름과 위치는 MS Office 2021 기준이에요. 실제 문제의 지시사항은 회차마다 다르니, 여기 적힌 것은 "확인할 곳"의 목록으로 써 주세요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</div></div></details><script>{const b=document.getElementById('allT'),d=[...document.querySelectorAll('details.sec')];b.onclick=()=>{const o=b.getAttribute('aria-pressed')!=='true';d.forEach(x=>x.open=o);b.setAttribute('aria-pressed',o);b.textContent=o?'모두 접기':'모두 펼치기'};if(location.hash){const t=document.querySelector(location.hash);if(t&&t.closest('details'))t.closest('details').open=true}}</script>
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

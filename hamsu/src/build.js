@@ -486,6 +486,56 @@ ${vs([['Windows 보안이 있는 곳', '[업데이트 및 보안]', '[개인정�
     crumbs: crumb(['홈', '/'], ['Windows 11 정리']), body: fold(b), ld });
 }
 
+function guideExcel() {
+  const url = `${SITE}/guide/silgi/`;
+  const t = rows => `<table class="args"><tbody>${rows.map(([a, c]) => `<tr><th>${a}</th><td>${c}</td></tr>`).join('')}</tbody></table>`;
+  const b = `<div class="tip"><b>이 페이지는</b> 컴활코치에서 연습할 수 없는 부분, 곧 엑셀을 켜고 직접 눌러 봐야 하는 작업의 체크리스트예요. 연습할 때 옆에 두고 하나씩 확인해 보세요. 함수(계산작업)와 프로시저는 <a href="/silgi/">실기 연습</a>에서 풀 수 있어요.</div>
+<h2>먼저, 실기 엑셀은 이렇게 나뉘어요</h2>
+${t([['기본작업', '고급 필터, 조건부 서식, 페이지 레이아웃, 시트 보호 등. 수식을 쓰는 부분은 <a href="/silgi/">여기서 연습</a>할 수 있어요.'],
+    ['계산작업', '함수와 배열 수식, 사용자 정의 함수. <a href="/silgi/">여기서 연습</a>할 수 있어요.'],
+    ['분석작업', '피벗 테이블, 데이터 유효성 검사, 부분합, 정렬, 목표값 찾기, 시나리오, 데이터 표, 통합 등. 엑셀에서 직접 연습해요.'],
+    ['기타작업', '차트 수정, 매크로 기록, 프로시저(VBA). 프로시저는 <a href="/silgi/vba/">빈칸 채우기</a>로 연습할 수 있어요.']])}
+<h2>피벗 테이블에서 자주 놓치는 것</h2>
+${t([['시작 위치', '문제에서 지정한 셀에서 시작하게 만들었는지 확인해요. 위치가 다르면 점수를 받기 어려워요.'],
+    ['보고서 레이아웃', '"개요 형식"이나 "테이블 형식"으로 바꾸라는 지시가 있으면 [디자인] 탭의 [보고서 레이아웃]에서 바꿔요. 기본값은 압축 형식이에요.'],
+    ['그룹', '날짜를 월·분기로, 숫자를 구간으로 묶으라는 지시는 해당 필드에서 마우스 오른쪽 단추의 [그룹]으로 해요.'],
+    ['값 요약 기준', '합계가 기본이에요. 평균, 개수, 최대로 바꾸라는 지시는 [값 필드 설정]에서 바꿔요.'],
+    ['표시 형식', '천 단위 구분 기호 같은 지시는 셀 서식이 아니라 [값 필드 설정]의 [표시 형식]에서 지정해요.'],
+    ['빈 셀·총합계', '빈 셀에 "*"를 표시하거나 행·열 총합계를 숨기는 지시는 [피벗 테이블 옵션]에 있어요.'],
+    ['피벗 스타일', '스타일 이름과 "줄무늬 행", "줄무늬 열" 같은 옵션을 지시대로 골랐는지 확인해요.']])}
+<h2>분석작업의 다른 기능</h2>
+${t([['부분합', '부분합을 넣기 전에 그룹으로 삼을 필드를 먼저 정렬해요. 부분합을 두 번 넣을 때는 두 번째에서 "새로운 값으로 대치"를 해제해요.'],
+    ['데이터 유효성 검사', '제한 대상(목록, 정수, 사용자 지정 등)과 함께 설명 메시지, 오류 메시지의 제목·내용·스타일까지 지시가 있으면 모두 입력해요.'],
+    ['목표값 찾기', '"수식 셀"에는 수식이 들어 있는 셀, "값을 바꿀 셀"에는 숫자가 직접 입력된 셀을 지정해요.'],
+    ['시나리오', '변경 셀과 결과 셀에 이름을 정의하라는 지시가 있으면 먼저 이름부터 정의해요. 시나리오 이름도 지시된 그대로 입력해요.'],
+    ['데이터 표', '행 입력 셀과 열 입력 셀을 서로 바꿔 넣지 않았는지 확인해요. 표의 맨 위 왼쪽 셀에는 수식이 연결되어 있어야 해요.'],
+    ['통합', '"첫 행"과 "왼쪽 열" 사용할 레이블을 지시대로 선택했는지 확인해요.']])}
+<h2>차트 수정에서 자주 놓치는 것</h2>
+${t([['데이터 범위', '계열을 추가하거나 빼라는 지시는 [데이터 선택]에서 처리해요. 지시에 없는 계열이 남아 있지 않은지 확인해요.'],
+    ['차트 종류', '한 계열만 꺾은선형으로 바꾸고 보조 축에 표시하라는 지시가 자주 나와요. [차트 종류 변경]의 혼합(콤보)에서 계열별로 지정해요.'],
+    ['차트 제목', '제목을 특정 셀과 연동하라는 지시는 제목을 선택한 뒤 수식 입력줄에 =을 입력하고 그 셀을 눌러요.'],
+    ['축 눈금', '세로 축의 최소값, 최대값, 기본 단위를 지시한 숫자로 맞춰요.'],
+    ['데이터 레이블', '어느 계열(또는 어느 요소 하나)에 표시하는지, 값·항목 이름·계열 이름 중 무엇을 표시하는지 확인해요.'],
+    ['범례', '위치(위쪽, 아래쪽, 오른쪽 등)와 글꼴, 테두리 지시를 확인해요.'],
+    ['차트 영역 서식', '"둥근 모서리"와 "그림자"는 차트 영역 서식에서 지정해요.']])}
+<h2>매크로 기록에서 자주 놓치는 것</h2>
+${t([['매크로 이름', '지시된 이름을 글자 하나 다르지 않게 입력해요. 이름에는 공백을 쓸 수 없어요.'],
+    ['기록 전 셀 위치', '기록을 시작하기 전에, 매크로와 상관없는 빈 셀을 눌러 둬요. 기록을 시작한 뒤에 대상 범위를 선택해야 그 선택이 매크로에 들어가요.'],
+    ['사용자 지정 서식', '매크로 문제는 셀 서식의 사용자 지정 표시 형식과 함께 나오는 경우가 많아요. [빨강], [>=90] 같은 대괄호 조건과 0, #, @ 기호의 뜻을 알아 두세요.'],
+    ['단추·도형 연결', '지시된 위치와 크기로 단추나 도형을 만들고, 텍스트를 입력한 뒤 매크로를 지정해요. 셀에 맞추려면 Alt 키를 누른 채 끌어요.'],
+    ['잘못 기록했을 때', '고치려 하지 말고 매크로를 삭제한 뒤 같은 이름으로 다시 기록하는 편이 빨라요.']])}
+<h2>연습 순서 추천</h2>
+<p>함수가 손에 익으면 나머지는 순서를 외우는 작업이라 훨씬 빨리 늘어요. 하루에 분석작업 하나, 기타작업 하나씩 직접 눌러 보고, 이동 시간에는 폰으로 함수와 프로시저를 풀어 보세요.</p>
+<p><a href="/silgi/">실기 함수 연습 →</a> · <a href="/silgi/vba/">VBA 프로시저 빈칸 채우기 →</a> · <a href="/silgi/sql/">액세스 쿼리 빈칸 채우기 →</a></p>
+<div class="tip"><b>참고</b> 메뉴 이름과 위치는 MS Office 2021 기준이에요. 실제 문제의 지시사항은 회차마다 다르니, 여기 적힌 것은 "확인할 곳"의 목록으로 써 주세요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기 엑셀 체크리스트', item: url }] };
+  return shell({ title: '컴활 1급 실기 엑셀 체크리스트: 피벗 테이블, 차트, 매크로에서 놓치기 쉬운 것 | 컴활코치',
+    desc: '컴활 1급 실기 엑셀의 분석작업과 기타작업에서 자주 놓치는 지시사항을 정리했습니다. 피벗 테이블 레이아웃과 그룹, 부분합, 목표값 찾기, 차트 수정, 매크로 기록 체크리스트.',
+    url, h1: '실기 엑셀 체크리스트', lead: '피벗 테이블, 차트, 매크로처럼 엑셀에서 직접 연습해야 하는 작업에서 놓치기 쉬운 것만 모았어요.',
+    crumbs: crumb(['홈', '/'], ['실기 엑셀 체크리스트']), body: fold(b), ld });
+}
+
 function quizPage(V, o) {
   const url = `${SITE}${o.path}`;
   const b = `<style>
@@ -564,6 +614,8 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'ai'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'ai', 'index.html'), guideAI());
 fs.mkdirSync(path.join(ROOT, 'guide', 'win11'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'win11', 'index.html'), guideWin11());
+fs.mkdirSync(path.join(ROOT, 'guide', 'silgi'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'silgi', 'index.html'), guideExcel());
 fs.mkdirSync(path.join(ROOT, 'silgi', 'vba'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'silgi', 'vba', 'index.html'), vbaPage());
 fs.mkdirSync(path.join(ROOT, 'silgi', 'sql'), { recursive: true });
@@ -571,7 +623,7 @@ fs.writeFileSync(path.join(ROOT, 'silgi', 'sql', 'index.html'), sqlPage());
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
