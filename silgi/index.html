@@ -81,6 +81,7 @@ button,input{font:inherit;color:inherit}
 .gback{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:8px 13px;box-shadow:var(--shadow);cursor:pointer;margin-right:10px;vertical-align:middle}
 .gback[hidden]{display:none}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
+.cover{margin:18px 0 0;display:grid;gap:10px}.cover[hidden]{display:none}.cover div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.cover b{font-size:14.5px;font-weight:800;color:var(--ink)}.cover p{margin:3px 0 0;font-size:14px;color:var(--mute)}
 body[data-v=list] .shead,body[data-v=list] #vSolve,body[data-v=list] .sfoot,body[data-v=list] #vWeak{display:none}
 body[data-v=solve] .top,body[data-v=solve] #vList,body[data-v=solve] #vWeak{display:none}
 body[data-v=weak] .top,body[data-v=weak] #vList,body[data-v=weak] #vSolve,body[data-v=weak] .sfoot,body[data-v=weak] .pn{display:none}
@@ -225,6 +226,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 <section class="lview" id="vList" aria-label="문제 목록">
   <div class="ltool"><h2><button type="button" class="gback" id="grpBack" hidden>← 유형</button><span id="ltitle">유형을 골라 시작하세요</span></h2><a class="weakbtn" href="#weak">내 약점 보기 →</a></div>
   <div class="plist" id="chips"></div>
+  <div class="cover" id="cover"><div><b>여기서 연습돼요</b><p>계산작업(함수) · 조건부 서식과 고급 필터의 수식 · VBA 프로시저</p></div><div><b>엑셀에서 직접 해 봐야 해요</b><p>차트 · 매크로 기록 · 피벗 테이블 · 액세스 실기</p></div></div>
 </section>
 
 <main class="wrap" id="vSolve">
@@ -315,6 +317,7 @@ function renderChips() {
     + (st.flt === '오답노트' ? '<span class="fnote">맞히면 뺄지 직접 고를 수 있어요</span>' : '');
   const solved = p => st.rec[p.id] && st.rec[p.id].solved;
   const inGroups = st.flt !== '오답노트' && !st.grp;
+  $('cover').hidden = !inGroups;
   $('ltitle').textContent = st.flt === '오답노트' ? '오답노트' : inGroups ? '유형을 골라 시작하세요' : st.grp === '모두' ? `전체 ${PS.length}문제` : st.grp;
   $('grpBack').hidden = st.flt === '오답노트' || inGroups;
   $('chips').classList.toggle('groups', inGroups);
