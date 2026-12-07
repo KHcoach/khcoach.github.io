@@ -62,7 +62,7 @@ function practiceFor(g) {
   return PS.map((p, i) => ({ p, i })).filter(({ p }) => p.need.some(n => g.fns.includes(n)));
 }
 
-const CSS = `:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--green:light-dark(#107c41,#4cc98b);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
+const CSS = `:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#4cc98b);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
@@ -79,7 +79,23 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
 .args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
 .args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-.args th{white-space:nowrap;color:var(--green);font-weight:700;width:1%}
+.args{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden}
+.args th,.args td{padding:12px 14px}.args tr:last-child th,.args tr:last-child td{border-bottom:0}
+.args th{white-space:nowrap;color:var(--ink);font-weight:800;width:1%}.args td{color:var(--txt)}
+@media(max-width:620px){.args,.args tbody{display:block}.args tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.args tr:last-child{border-bottom:0}.args th,.args td{display:block;border:0;padding:0;width:auto;white-space:normal}.args th{font-size:16.5px;margin-bottom:3px}}
+.vs{display:grid;gap:10px}
+.vr{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vr>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vp>div{border-radius:12px;padding:9px 12px 10px;font-weight:700;font-size:15.5px;line-height:1.45}
+.vp small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:2px;opacity:.75}
+.vp .o{background:var(--head);color:var(--txt)}.vp .n{background:var(--btn);color:#fff}.vp .k{background:var(--greenbg);color:var(--ink)}
+.vp .o.gone,.vp .n.gone{font-weight:600}.vp .n.gone{background:var(--penbg);color:var(--pen)}
+.vp>i{align-self:center;font-style:normal;font-weight:800;color:var(--mute);font-size:17px}
+.vr>p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--txt)}
+.vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
+main>p{color:var(--txt)}
 .ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
 .ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
 .sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
@@ -98,7 +114,7 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
 .tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
 details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
-.tip b{color:var(--green)}
+.tip{color:var(--ink);border-left:4px solid var(--green)}.tip b{color:var(--ink);font-weight:800}
 .go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
 .go a:hover{transform:translateY(-2px)}
@@ -126,7 +142,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none}.cs dt a b{color:var(--green)}
 .cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
 @media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
-@media(max-width:600px){.args th{white-space:normal;width:6.5em}}`;
+`;
 
 function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
   return `<!DOCTYPE html>
@@ -280,19 +296,26 @@ function probIndex() {
     ld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기 문제', item: url }] } });
 }
 
+// 비교 블록: [항목, 전, 후, (설명)] 전→후를 나란히. 후가 null이면 "빠짐"
+const vs = (rows, [lo, ln]) => `<div class="vs">${rows.map(([name, o, n, note]) => `<div class="vr"><b>${name}</b><div class="vp"><div class="o"><small>${lo}</small>${o}</div><i>→</i><div class="n${n === null ? ' gone' : ''}"><small>${ln}</small>${n === null ? '없어져요' : n}</div></div>${note ? `<p>${note}</p>` : ''}</div>`).join('')}</div>`;
+const same = rows => `<div class="vs">${rows.map(([name, d]) => `<div class="vr same"><span>그대로</span><div><b>${name}</b>${d}</div></div>`).join('')}</div>`;
+// 헷갈리는 짝: [제목, A이름, A설명, B이름, B설명]
+const duo = rows => `<div class="vs">${rows.map(([name, a, ad, b, bd]) => `<div class="vr"><b>${name}</b><div class="vp"><div class="k"><small>${a}</small>${ad}</div><i>vs</i><div class="o"><small>${b}</small>${bd}</div></div></div>`).join('')}</div>`;
+
 // ---- 안내 페이지: 2027 개정 (/guide/2027/) ----
 function guide2027() {
   const url = `${SITE}/guide/2027/`;
-  const b = `<h2>한눈에 보기</h2>
-<table class="args"><tbody>
-<tr><th>적용 시점</th><td>2027년 1월 1일 시험부터 새 출제기준(2027~2029)이 적용돼요. 2026년 12월 31일까지 응시하면 지금 기준이에요.</td></tr>
-<tr><th>필기 1과목 추가</th><td>컴퓨터 일반에 <b>인공지능(AI) 기초 활용</b>이 새로 생겨요. AI의 이해, 원리와 학습 개념, 데이터와 기계학습, 활용 사례, 한계와 유의사항 다섯 항목이에요. 정보 보안에는 <b>AI 윤리</b>가 추가돼요.</td></tr>
-<tr><th>필기 1과목 축소</th><td>"멀티미디어 활용" 단원(개요, 시스템, 데이터 종류, 하드웨어, 애플리케이션)이 없어지고 "멀티미디어 관련 용어" 한 줄로 줄어요. 대신 "ICT 융합 관련 용어"가 들어가요.</td></tr>
-<tr><th>운영체제</th><td>Windows 10에서 <b>Windows 11</b>로 바뀌어요. Windows 10 기술지원이 2025년 10월에 끝났기 때문이에요. 설정 메뉴 이름도 Windows 11에 맞게 바뀌어요(Bluetooth 및 장치, 개인정보 및 보안, Windows 업데이트).</td></tr>
-<tr><th>오피스</th><td><b>MS Office 2021 그대로</b>예요. 엑셀·액세스 화면은 달라지지 않아요.</td></tr>
-<tr><th>필기 2·3과목</th><td>스프레드시트 일반, 데이터베이스 일반은 현행과 개편안의 항목이 같아요.</td></tr>
-<tr><th>실기</th><td>출제 항목과 함수 목록이 현행과 같아요. VLOOKUP, SUMIFS, INDEX·MATCH, 배열 수식을 지금처럼 연습하면 돼요. 시험 시간도 90분(과목별 45분)으로 같아요.</td></tr>
-</tbody></table>
+  const b = `<h2>바뀌는 것 4가지</h2>
+${vs([['운영체제', 'Windows 10', 'Windows 11', 'Windows 10 기술지원이 2025년 10월에 끝났기 때문이에요.'],
+    ['필기 1과목 · AI', 'AI 단원 없음', '인공지능(AI) 기초 활용 + AI 윤리', 'AI의 이해, 원리와 학습 개념, 데이터와 기계학습, 활용 사례, 한계와 유의사항 다섯 항목이 새로 생겨요.'],
+    ['필기 1과목 · 멀티미디어', '멀티미디어 활용 단원', '"멀티미디어 관련 용어" 한 줄', '개요, 시스템, 데이터 종류, 하드웨어, 애플리케이션 항목이 없어져요. 대신 "ICT 융합 관련 용어"가 들어가요.'],
+    ['필기 1과목 · 설정 메뉴', '장치 / 업데이트 및 보안', 'Bluetooth 및 장치 / Windows 업데이트', 'Windows 11의 설정 이름에 맞게 바뀌어요.']], ['2026년까지', '2027년부터'])}
+<h2>안 바뀌는 것 4가지</h2>
+${same([['오피스 버전', 'MS Office 2021 그대로예요. 엑셀·액세스 화면은 달라지지 않아요.'],
+    ['필기 2·3과목', '스프레드시트 일반, 데이터베이스 일반은 항목이 같아요.'],
+    ['실기', '출제 항목, 함수 목록, 시험 시간(90분, 과목별 45분)이 모두 같아요. VLOOKUP, SUMIFS, INDEX·MATCH, 배열 수식을 지금처럼 연습하면 돼요.'],
+    ['합격 기준', '필기는 과목당 40점 이상·평균 60점 이상, 실기는 과목별 70점 이상이에요.']])}
+<p>적용 시점은 <b>2027년 1월 1일 시험부터</b>예요(2027~2029년 기준). 2026년 12월 31일까지 응시하면 지금 기준이에요.</p>
 <h2>그래서 언제 보는 게 좋을까요?</h2>
 
 <div class="tip"><b>지금 기준으로 공부해 왔다면</b> 2026년 안에 응시하는 편이 안전해요. 새로 추가되는 AI 내용을 따로 공부하지 않아도 돼요.</div>
@@ -364,10 +387,10 @@ ${t([['공정성', '특정 집단을 차별하지 않아야 해요.'],
     ['책임성', 'AI가 낸 결과의 책임이 누구에게 있는지 분명해야 해요.'],
     ['딥페이크', 'AI로 실제 인물의 얼굴이나 목소리를 합성한 가짜 영상·음성이에요. 사기, 명예 훼손에 악용돼요.']])}
 <h2>헷갈리는 짝 4개</h2>
-<div class="tip"><b>지도 vs 비지도</b> 정답(레이블)이 있으면 지도, 없으면 비지도예요. 분류·예측은 지도, 군집은 비지도예요.</div>
-<div class="tip"><b>과대적합 vs 과소적합</b> 학습 데이터만 잘 맞히면 과대적합, 학습 데이터도 못 맞히면 과소적합이에요.</div>
-<div class="tip"><b>할루시네이션 vs 딥페이크</b> AI가 틀린 내용을 사실처럼 말하면 할루시네이션, 사람이 AI로 가짜 영상을 만들면 딥페이크예요.</div>
-<div class="tip"><b>자연어 처리 vs 컴퓨터 비전</b> 글과 말은 자연어 처리, 사진과 영상은 컴퓨터 비전이에요.</div>
+${duo([['학습 방법', '지도 학습', '정답(레이블)이 있어요. 분류, 예측', '비지도 학습', '정답이 없어요. 군집'],
+    ['학습 상태', '과대적합', '학습 데이터만 잘 맞혀요', '과소적합', '학습 데이터도 못 맞혀요'],
+    ['AI의 부작용', '할루시네이션', 'AI가 틀린 내용을 사실처럼 말해요', '딥페이크', '사람이 AI로 가짜 영상·음성을 만들어요'],
+    ['활용 분야', '자연어 처리', '글과 말. 챗봇, 번역, 요약', '컴퓨터 비전', '사진과 영상. 얼굴 인식']])}
 <h2>문제로 확인하기</h2>
 <div class="go">
 <a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 23문항 포함</small></span></a>
@@ -389,11 +412,11 @@ function guideWin11() {
   const b = `<div class="tip"><b>왜 바뀌나요?</b> Windows 10 기술지원이 2025년 10월 14일에 끝나서, 2027년 1월 1일부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀌어요. 오피스는 MS Office 2021 그대로예요.</div>
 <h2>출제기준에서 바뀐 설정 항목</h2>
 <p>공식 현행-개편 대조표에서 "컴퓨터 시스템 설정 변경"의 세세항목이 이렇게 달라졌어요.</p>
-${t([['장치 설정', 'Bluetooth 및 장치 설정'],
-    ['개인정보 설정', '개인정보 및 보안 설정'],
-    ['업데이트 및 보안 설정', 'Windows 업데이트 설정'],
-    ['전화 설정', '(항목에서 빠짐)'],
-    ['검색 설정', '(항목에서 빠짐)']], ['현행 (Windows 10)', '2027년부터 (Windows 11)'])}
+${vs([['장치', '장치 설정', 'Bluetooth 및 장치 설정'],
+    ['개인정보', '개인정보 설정', '개인정보 및 보안 설정'],
+    ['업데이트', '업데이트 및 보안 설정', 'Windows 업데이트 설정'],
+    ['전화', '전화 설정', null],
+    ['검색', '검색 설정', null]], ['Windows 10', 'Windows 11'])}
 <p>시스템, 네트워크 및 인터넷, 개인 설정, 앱, 계정, 시간 및 언어, 게임, 접근성 설정은 그대로예요.</p>
 <h2>Windows 11 설정, 어디에 뭐가 있나요?</h2>
 ${t([['시스템', '디스플레이(해상도·배율), 소리, 알림, 전원, 저장소, 정보(PC 사양)'],
@@ -415,10 +438,13 @@ ${t([['작업 표시줄', '시작 단추와 아이콘이 기본으로 가운데�
 <h2>Windows 11에서 새로 생긴 바로 가기 키</h2>
 ${t([['Win + A', '빠른 설정'], ['Win + N', '알림 센터와 달력'], ['Win + W', '위젯'], ['Win + Z', '스냅 레이아웃'], ['Shift + F10', '바로 가기 메뉴의 전체 메뉴(더 많은 옵션 표시)']])}
 <p>Win+E(파일 탐색기), Win+D(바탕 화면), Win+L(잠금), Win+I(설정), Win+Tab(작업 보기), Alt+Tab(창 전환)처럼 예전부터 있던 키는 그대로예요.</p>
-<h2>헷갈리기 쉬운 3가지</h2>
-<div class="tip"><b>Windows 보안은 어디?</b> Windows 10은 [업데이트 및 보안], Windows 11은 [개인정보 및 보안]이에요.</div>
-<div class="tip"><b>프린터 추가는 어디?</b> Windows 10은 [장치], Windows 11은 [Bluetooth 및 장치]의 프린터 및 스캐너예요.</div>
-<div class="tip"><b>Win+A는 무엇?</b> Windows 10에서는 알림 센터였지만 Windows 11에서는 빠른 설정이에요. 알림 센터는 Win+N으로 바뀌었어요.</div>
+<h2>Windows 10과 헷갈리기 쉬운 6가지</h2>
+${vs([['Windows 보안이 있는 곳', '[업데이트 및 보안]', '[개인정보 및 보안]'],
+    ['프린터를 추가하는 곳', '[장치]', '[Bluetooth 및 장치]'],
+    ['Win + A를 누르면', '알림 센터', '빠른 설정'],
+    ['알림 센터를 여는 키', 'Win + A', 'Win + N'],
+    ['시작 단추의 기본 위치', '작업 표시줄 왼쪽', '작업 표시줄 가운데', '[개인 설정]-[작업 표시줄]에서 왼쪽 맞춤으로 바꿀 수 있어요.'],
+    ['작업 표시줄의 위치', '화면의 네 가장자리로 옮길 수 있음', '화면 아래쪽에 고정']], ['Windows 10', 'Windows 11'])}
 <h2>문제로 확인하기</h2>
 <div class="go">
 <a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>Windows 11 10문항 · AI 23문항 포함</small></span></a>
