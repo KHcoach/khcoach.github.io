@@ -1,8 +1,9 @@
 rules_version = '2';
 // 우리 여행 계획 (trip/) 저장소 규칙
-// - 커플마다 "우리 공간"(22자, 추측 불가 ID)이 있고, 그 안에 여행을 계속 추가해요.
-// - 공간 ID를 아는 사람만 그 공간을 읽고 고칠 수 있어요.
-// - 공간 목록은 누구도 볼 수 없어서 다른 커플의 여행을 찾아낼 수 없어요.
+// - 방마다(연인, 친구들, 가족…) 22자 추측 불가 ID가 있고, 그 안에 여행을 계속 추가해요. 몇 명이든 들어올 수 있어요.
+// - 방 ID를 아는 사람만 그 방을 읽고 고칠 수 있어요.
+// - 방 목록은 누구도 볼 수 없어서 다른 방의 여행을 찾아낼 수 없어요.
+// - 사진은 미리보기(photos)와 큰 사진(pfull)을 나눠 Firestore에 저장해요.
 // - 초대 코드는 7일 동안만 읽을 수 있고, 만든 뒤에는 바꾸거나 지울 수 없어요.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -13,8 +14,9 @@ service cloud.firestore {
 
     match /couples/{cid} {
       function coupleOk(d) {
-        return d.keys().hasOnly(['members', 'created'])
-          && d.members is map && d.members.size() <= 6;
+        return d.keys().hasOnly(['members', 'created', 'name'])
+          && d.members is map && d.members.size() <= 50
+          && d.get('name', '') is string && d.get('name', '').size() <= 30;
       }
       allow get: if cid.matches('^[a-z0-9]{20,40}$');
       allow list: if false;
@@ -43,12 +45,16 @@ service cloud.firestore {
                 || (kind == 'packs' && d.keys().hasOnly(['text', 'done', 'by', 'created'])
                       && d.text is string && d.text.size() <= 80)
                 || (kind == 'costs' && d.keys().hasOnly(['title', 'amount', 'payer', 'by', 'created'])
-                      && d.title is string && d.title.size() <= 60 && d.amount is number);
+                      && d.title is string && d.title.size() <= 60 && d.amount is number)
+                || (kind == 'photos' && d.keys().hasOnly(['item', 'thumb', 'by', 'created'])
+                      && d.thumb is string && d.thumb.size() <= 100000)
+                || (kind == 'pfull' && d.keys().hasOnly(['data'])
+                      && d.data is string && d.data.size() <= 1000000);
           }
-          allow get, list: if kind in ['items', 'packs', 'costs'];
+          allow get, list: if kind in ['items', 'packs', 'costs', 'photos', 'pfull'];
           allow create, update: if shapeOk(request.resource.data)
             && exists(/databases/$(database)/documents/couples/$(cid)/trips/$(tid));
-          allow delete: if kind in ['items', 'packs', 'costs'];
+          allow delete: if kind in ['items', 'packs', 'costs', 'photos', 'pfull'];
         }
       }
     }

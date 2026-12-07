@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 여행 계획</title>
 <meta property="og:title" content="우리 여행 계획">
-<meta property="og:description" content="둘만의 링크로 함께 고치는 실시간 여행 일정">
+<meta property="og:description" content="연인, 친구, 가족과 링크 하나로 함께 고치는 실시간 여행 일정">
 <meta property="og:image" content="https://khcoach.github.io/trip/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,6 +17,7 @@
    COLOUR white ground, a pale sky ticket, sky-blue times and buttons, a peach accent for the partner's live edits
    TYPE Jua for the trip name and times, IBM Plex Sans KR for everything else
    LAYOUT one column up to 760px: ticket header with the couple link, section tabs, day stubs, timeline; a home view to make or join a trip */
+:root{--p1:light-dark(#e0703f,#ffad85);--p2:light-dark(#2e9b6a,#7fdcae);--p3:light-dark(#8a5cd6,#c9a8ff);--p4:light-dark(#c9930c,#ffd36b);--p5:light-dark(#d4508a,#ff9cc6);--p6:light-dark(#178a99,#7fdbe6);--p7:light-dark(#6b7a2a,#cfe08a);--p8:light-dark(#9b4d2e,#f0a98a)}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a22);--ink:light-dark(#1b2b38,#e6f2fa);--mute:light-dark(#5b6f80,#9fb8c9);--sea:light-dark(#1a76b8,#8fd0ff);--seabg:light-dark(#eaf6fd,#16303f);--coral:light-dark(#e0703f,#ffad85);--coralbg:light-dark(#fff1e8,#3a2418);--line:light-dark(#d4e9f6,#23394a);--soft:light-dark(#f6fbff,#13212b);--tk:light-dark(#dcf0fc,#1c3a4f);--tk2:light-dark(#bfe3f9,#24506b);--tkInk:light-dark(#123247,#eaf6fd)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -152,6 +153,15 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 .people li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
 .people li b{flex:1;font-weight:600}
 .people li .btn{height:34px;padding:0 12px;font-size:13px}
+.cmain{flex:1;display:grid;gap:6px}
+.cmain .cb{width:100%}
+.phs{display:flex;gap:6px;flex-wrap:wrap}
+.phs button{width:56px;height:56px;border-radius:8px;border:1px solid var(--line);padding:0;overflow:hidden;cursor:pointer;background:var(--seabg)}
+.phs img{width:100%;height:100%;object-fit:cover;display:block}
+.cam{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--sea);background:var(--bg);color:var(--sea);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;margin-top:4px}
+.phdlg{width:min(720px,96vw)}
+.phdlg img{width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:#000;display:block}
+.rooms a{border-left-color:var(--coral)}
 .mode{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:14px}
 .mode.on{border-color:var(--sea);background:var(--seabg);color:var(--sea)}
 .hours{font-size:13px;display:flex;gap:6px;align-items:baseline;margin-top:3px;color:var(--ink)}
@@ -175,7 +185,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   <div class="wrap">
     <a class="back" href="#" id="back" hidden>‹ 우리 여행 목록</a>
     <div class="trow"><h1 id="tTitle">우리 여행 계획</h1><button class="ib" id="tEdit" hidden>여행 정보</button></div>
-    <p class="sub" id="tSub">둘이 한 번 연결하고, 여행은 계속 추가하며 쓰는 커플 여행 계획</p>
+    <p class="sub" id="tSub">같이 갈 사람과 방을 만들고, 여행은 계속 추가하며 쓰는 여행 계획</p>
     <div class="meta" id="meta" hidden>
       <button class="link" id="linkBtn"></button>
       <span class="pill d" id="dday" hidden></span>
@@ -187,9 +197,10 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 <main class="wrap" id="home" hidden>
   <div class="home">
     <div id="setup" hidden class="banner">아직 저장소가 연결되지 않았어요. <code>trip/firebase-config.js</code>에 Firebase 설정을 넣어 주세요.</div>
+    <div id="roomBox" hidden><h2 style="margin:0 0 8px">내 방</h2><div id="roomList"></div></div>
     <div class="grid2">
-      <button class="btn pri" id="newSpace">우리 공간 만들기</button>
-      <button class="btn" id="joinOpen">초대 코드로 연결하기</button>
+      <button class="btn pri" id="newSpace">새 방 만들기</button>
+      <button class="btn" id="joinOpen">초대 코드로 들어가기</button>
     </div>
     <form id="joinForm" hidden autocomplete="off" style="display:grid;gap:8px">
       <input class="in codein" id="joinCode" maxlength="7" placeholder="ABC123" aria-label="초대 코드 6자리" required>
@@ -198,12 +209,12 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
     </form>
     <h2>이렇게 써요</h2>
     <ol class="steps">
-      <li>한 사람이 <b>우리 공간 만들기</b>를 눌러요.</li>
-      <li>위쪽 <b>상대 초대하기</b>로 6자리 코드나 링크를 카톡으로 보내요.</li>
-      <li>상대가 코드를 넣거나 링크를 열고 이름을 정하면 둘이 연결돼요. 연결은 한 번이면 끝이에요.</li>
-      <li>그다음부터 제주, 강릉, 속초… 여행을 계속 추가하며 같이 고쳐요.</li>
+      <li>한 사람이 <b>새 방 만들기</b>를 눌러요. 연인과 하나, 친구들과 하나… 방은 여러 개 만들 수 있어요.</li>
+      <li>위쪽 <b>초대하기</b>로 6자리 코드나 링크를 카톡으로 보내요. 몇 명이든 초대할 수 있어요.</li>
+      <li>받은 사람이 코드를 넣거나 링크를 열고 이름을 정하면 연결돼요. 연결은 한 번이면 끝이에요.</li>
+      <li>그다음부터 그 방에서 제주, 강릉, 속초… 여행을 계속 추가하며 같이 고쳐요.</li>
     </ol>
-    <p class="note">우리 공간마다 추측할 수 없는 고유 주소가 있어서 다른 커플과 섞이지 않아요. 단, 이 링크를 아는 사람은 누구나 열고 고칠 수 있으니 둘만 간직하세요. 로그인은 필요 없어요.</p>
+    <p class="note">방마다 추측할 수 없는 고유 주소가 있어서 다른 방과 섞이지 않아요. 단, 이 링크를 아는 사람은 누구나 열고 고칠 수 있으니 같이 가는 사람끼리만 나눠 주세요. 로그인은 필요 없어요.</p>
   </div>
 </main>
 
@@ -211,7 +222,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   <div class="home">
     <div id="tripList"></div>
     <button class="btn pri" id="newTrip">새 여행 추가</button>
-    <p class="note">이 기기에서는 다음에 열면 바로 우리 공간으로 들어와요. 다른 기기에서는 같은 링크를 열면 돼요.</p>
+    <p class="note">이 방은 이 기기의 <b>내 방</b> 목록에 저장돼요. 다른 기기에서는 같은 링크를 열면 돼요.</p>
   </div>
 </main>
 
@@ -250,7 +261,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
     </form>
     <ul class="list" id="costList"></ul>
   </section>
-  <div class="foot"><p class="note">둘이 바꾼 내용이 바로 서로에게 보여요. 내 것은 하늘색, 같이 가는 사람 것은 피치색으로 표시되고, 상대가 방금 고친 일정은 잠깐 반짝여요.</p></div>
+  <div class="foot"><p class="note">바꾼 내용이 바로 모두에게 보여요. 내 것은 하늘색, 다른 사람 것은 사람마다 다른 색으로 표시되고, 방금 다른 사람이 고친 일정은 잠깐 반짝여요. 일정의 📷 버튼으로 사진도 붙일 수 있어요.</p></div>
 </main>
 
 <dialog id="evDlg">
@@ -304,15 +315,16 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   <form method="dialog" id="nameForm">
     <p id="nmMsg" style="margin:0"></p>
     <div id="nmPick" class="pick" hidden></div>
-    <label class="f" id="nmLbl">내 이름 (상대에게 이렇게 보여요)<input class="in" id="nmIn" placeholder="예: 지민" maxlength="12" required></label>
+    <label class="f" id="nmRoomL" hidden>방 이름<input class="in" id="nmRoom" placeholder="예: 우리 둘, 대학 친구들, 가족" maxlength="30"></label>
+    <label class="f" id="nmLbl">내 이름 (같이 가는 사람에게 이렇게 보여요)<input class="in" id="nmIn" placeholder="예: 지민" maxlength="12" required></label>
     <div class="acts"><div><button class="btn" value="cancel" formnovalidate>나중에</button><button class="btn pri" value="ok" id="nmOk">연결하기</button></div></div>
   </form>
 </dialog>
 
 <dialog id="invDlg">
-  <h3>상대 초대하기</h3>
+  <h3>같이 갈 사람 초대하기</h3>
   <form method="dialog" style="display:grid;gap:10px">
-    <p style="margin:0">같이 여행할 사람에게 이 코드를 알려 주거나 링크를 보내세요. 한 번 연결하면 앞으로 만드는 여행도 모두 같이 봐요.</p>
+    <p style="margin:0">같이 여행할 사람들에게 이 코드를 알려 주거나 링크를 보내세요. 몇 명이든 들어올 수 있고, 한 번 연결하면 이 방의 여행을 모두 같이 봐요.</p>
     <div class="code" id="invCode">······</div>
     <p class="note" id="invExp" style="margin:0;text-align:center"></p>
     <div class="grid2">
@@ -349,6 +361,27 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
     <div class="acts"><button class="btn danger" type="button" id="mvClear">지우기</button><div><button class="btn" value="cancel" formnovalidate>취소</button><button class="btn pri" value="ok">저장</button></div></div>
   </form>
 </dialog>
+
+<dialog id="roomDlg">
+  <h3>방 설정</h3>
+  <form method="dialog" id="roomForm">
+    <label class="f">방 이름<input class="in" id="rmName" placeholder="예: 우리 둘, 대학 친구들" maxlength="30" required></label>
+    <label class="f">이 방에서 내 이름<input class="in" id="rmMe" maxlength="12" required></label>
+    <div class="acts">
+      <button class="btn danger" type="button" id="rmLeave">방 나가기</button>
+      <div><button class="btn" value="cancel" formnovalidate>취소</button><button class="btn pri" value="ok">저장</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="phDlg" class="phdlg">
+  <form method="dialog">
+    <img id="phImg" alt="">
+    <p class="note" id="phMeta" style="margin:0"></p>
+    <div class="acts"><button class="btn danger" type="button" id="phDel">사진 삭제</button><div><a class="btn" id="phSave" download="photo.jpg" style="display:grid;place-items:center;text-decoration:none">저장</a><button class="btn pri" value="close">닫기</button></div></div>
+  </form>
+</dialog>
+<input type="file" id="phIn" accept="image/*" multiple hidden>
 
 <dialog id="ask">
   <form method="dialog">
@@ -408,7 +441,7 @@ function linkName(u) {
 
 let F = null, db = null;
 const S = { cid: null, couple: null, trips: [], cReady: 0, cUnsubs: [], asked: false,
-  tid: null, trip: null, items: [], packs: [], costs: [], ready: 0, tUnsubs: [],
+  tid: null, trip: null, items: [], packs: [], costs: [], photos: [], ready: 0, tUnsubs: [],
   sec: 'plan', day: null, dayPicked: false, flash: new Set() };
 
 function tripDays(t) {
@@ -422,7 +455,15 @@ const members = () => S.couple?.members || {};
 const others = () => Object.entries(members()).filter(([k]) => k !== me).map(([, v]) => v);
 function nameOf(id) { return id === me ? '나' : (members()[id] ? members()[id] + '님' : '같이 가는 사람'); }
 function subj(id) { return id === me ? '내가' : nameOf(id) + '이'; }
-const whoStyle = id => id === me ? '--who:var(--sea)' : '--who:var(--coral)';
+// 나는 늘 하늘색, 다른 사람은 방 안에서 정해진 순서대로 색이 하나씩
+function colorOf(id) {
+  if (id === me) return 'var(--sea)';
+  const ks = Object.keys(members()).sort();
+  let i = ks.indexOf(id);
+  if (i < 0) i = [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return `var(--p${i % 8 + 1})`;
+}
+const whoStyle = id => '--who:' + colorOf(id);
 function people() {
   const keys = Object.keys(members());
   const ids = new Set(members()[me] || !keys.length ? [me, ...keys] : keys);
@@ -458,8 +499,9 @@ function ask(msg, yes = '확인') {
 }
 // picks: [[memberId, name]] — "나는 OO예요" buttons, so a person opening the link in another app
 // (카톡 안 브라우저, 사파리, 홈 화면 앱은 저장 공간이 따로예요) is the same person, not a new one
-function askName(title, msg, okText, picks = []) {
+function askName(title, msg, okText, picks = [], withRoom = false) {
   const d = $('nameDlg');
+  $('nmRoomL').hidden = !withRoom; $('nmRoom').value = '';
   $('nmH').textContent = title; $('nmMsg').textContent = msg; $('nmOk').textContent = okText;
   $('nmPick').hidden = !picks.length;
   $('nmPick').innerHTML = picks.length ? '<small>이미 연결한 적 있다면 내 이름을 눌러 주세요</small>' + picks.map(([id, n]) => `<button class="btn" type="button" data-pick="${esc(id)}">나는 ${esc(ieyo(n))}</button>`).join('') + '<small>처음이라면 이름을 적어 주세요</small>' : '';
@@ -469,7 +511,7 @@ function askName(title, msg, okText, picks = []) {
   return new Promise(r => d.addEventListener('close', () => {
     const n = $('nmIn').value.trim().slice(0, 12);
     if (d.returnValue === 'pick' && picked) r({ pick: picked });
-    else if (d.returnValue === 'ok' && n) { LS.set('trip.name', n); r(n); } else r(null);
+    else if (d.returnValue === 'ok' && n) { LS.set('trip.name', n); r(withRoom ? { name: n, room: $('nmRoom').value.trim().slice(0, 30) } : n); } else r(null);
   }, { once: true }));
 }
 const ieyo = n => { const c = n.charCodeAt(n.length - 1); return n + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '이에요' : '예요'); };
@@ -477,9 +519,35 @@ function becomeMember(id) {
   if (!/^d[a-z0-9]{12}$/.test(id)) return;
   me = id; LS.set('trip.device', id);
   if (members()[id]) LS.set('trip.name', members()[id]);
-  if (S.cid) LS.set('trip.couple', S.cid);
+  if (S.cid) saveRoom(S.cid, roomInfo());
   render();
 }
+// ---------- rooms kept on this device (내 방 목록)
+function rooms() {
+  const r = LS.get('trip.rooms', null);
+  if (Array.isArray(r)) return r.filter(x => x && CID.test(x.id || ''));
+  const old = LS.get('trip.couple', '');
+  const init = CID.test(old || '') ? [{ id: old, name: '', people: [] }] : [];
+  LS.set('trip.rooms', init); return init;
+}
+function saveRoom(id, info) {
+  const all = rooms(), prev = all.find(x => x.id === id) || {};
+  LS.set('trip.rooms', [{ ...prev, id, ...info }, ...all.filter(x => x.id !== id)].slice(0, 50));
+}
+const dropRoom = id => LS.set('trip.rooms', rooms().filter(x => x.id !== id));
+const roomInfo = () => ({ name: S.couple?.name || '', people: Object.values(members()) });
+const roomName = () => S.couple?.name || '우리 여행';
+function renderRooms() {
+  const r = rooms(); $('roomBox').hidden = !r.length;
+  $('roomList').innerHTML = r.length ? `<ul class="mylist rooms">${r.map(x => { const ppl = Array.isArray(x.people) ? x.people.filter(v => typeof v === 'string') : []; return `<li><a href="#${esc(x.id)}">
+      <span class="tinfo"><b>${esc(x.name || '우리 여행')}</b><span>${esc(ppl.join(', ') || '불러오면 사람이 보여요')}</span></span>
+      <span class="tag">${ppl.length ? ppl.length + '명' : '방'}</span></a><button class="x" data-room="${esc(x.id)}" aria-label="내 방 목록에서 빼기: ${esc(x.name || '우리 여행')}">×</button></li>`; }).join('')}</ul>` : '';
+}
+$('roomList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-room]'); if (!b) return;
+  const x = rooms().find(v => v.id === b.dataset.room); if (!x) return;
+  if (await ask(`"${x.name || '우리 여행'}" 방을 이 기기의 목록에서 뺄까요? 방과 여행은 그대로 있고, 링크로 다시 들어올 수 있어요.`, '빼기')) { dropRoom(x.id); renderRooms(); }
+});
 const coupleRef = () => F.doc(db, 'couples', S.cid);
 const tripsCol = () => F.collection(db, 'couples', S.cid, 'trips');
 const tripRef = (tid = S.tid) => F.doc(db, 'couples', S.cid, 'trips', tid);
@@ -493,9 +561,10 @@ function showHome() {
   stopCouple();
   show('home'); $('meta').hidden = true; $('back').hidden = true; $('tEdit').hidden = true;
   $('tTitle').textContent = '우리 여행 계획';
-  $('tSub').textContent = '둘이 한 번 연결하고, 여행은 계속 추가하며 쓰는 커플 여행 계획';
+  $('tSub').textContent = '같이 갈 사람과 방을 만들고, 여행은 계속 추가하며 쓰는 여행 계획';
   document.title = '우리 여행 계획';
   $('setup').hidden = !!db;
+  renderRooms();
 }
 $('joinOpen').onclick = () => { $('joinForm').hidden = false; $('joinCode').focus(); };
 $('joinForm').onsubmit = async e => {
@@ -509,15 +578,15 @@ $('joinForm').onsubmit = async e => {
     const c = s.exists() && s.data().couple;
     if (!c || !CID.test(c)) throw 0;
     location.hash = c;
-  } catch { $('joinErr').textContent = '코드를 찾을 수 없어요. 7일이 지났다면 상대에게 새 코드를 받아 주세요.'; }
+  } catch { $('joinErr').textContent = '코드를 찾을 수 없어요. 7일이 지났다면 초대한 사람에게 새 코드를 받아 주세요.'; }
 };
 $('newSpace').onclick = async () => {
   if (!db) return;
-  const name = await askName('우리 공간 만들기', '둘만의 여행 공간을 만들어요. 만든 다음 상대를 초대하면 돼요.', '만들기');
-  if (!name) return;
-  const cid = rid(22);
-  if (await write(F.setDoc(F.doc(db, 'couples', cid), { members: { [me]: name }, created: Date.now() }))) {
-    LS.set('trip.couple', cid); location.hash = cid;
+  const r = await askName('새 방 만들기', '연인, 친구들, 가족… 같이 여행할 사람들과 쓸 방을 만들어요. 만든 다음 초대하면 돼요.', '만들기', [], true);
+  if (!r) return;
+  const cid = rid(22), name = r.room || '우리 여행';
+  if (await write(F.setDoc(F.doc(db, 'couples', cid), { members: { [me]: r.name }, name, created: Date.now() }))) {
+    saveRoom(cid, { name, people: [r.name] }); location.hash = cid;
     setTimeout(() => openInvite(false), 700);
   }
 };
@@ -536,17 +605,18 @@ function openCouple(cid) {
     if (!s.exists()) {
       if (s.metadata.fromCache) return;
       clearTimeout(slow);
-      if (LS.get('trip.couple', '') === cid) LS.set('trip.couple', '');
+      dropRoom(cid);
       show('home'); $('meta').hidden = true; $('back').hidden = true; $('tEdit').hidden = true;
-      $('tTitle').textContent = '공간을 찾을 수 없어요'; $('tSub').textContent = '링크가 잘못됐거나 지워진 공간이에요. 새로 만들거나 초대 코드로 연결해 주세요.';
+      $('tTitle').textContent = '방을 찾을 수 없어요'; $('tSub').textContent = '링크가 잘못됐거나 지워진 방이에요. 새로 만들거나 초대 코드로 들어가 주세요.';
+      renderRooms();
       return;
     }
     const d = s.data(), mem = {};
     if (d.members && typeof d.members === 'object') for (const [k, v] of Object.entries(d.members)) if (/^d[a-z0-9]{12}$/.test(k) && typeof v === 'string') mem[k] = v.slice(0, 12);
-    S.couple = { members: mem };
+    S.couple = { members: mem, name: str(d.name, 30) };
     done('couple', s); render();
     if (!mem[me] && !S.asked && !s.metadata.fromCache && !LS.get('trip.later.' + cid, false)) { S.asked = true; join(); }
-    else if (mem[me]) LS.set('trip.couple', cid);
+    else if (mem[me]) saveRoom(cid, roomInfo());
   }, fail));
   S.cUnsubs.push(F.onSnapshot(tripsCol(), s => {
     S.trips = s.docs.map(d => { const v = d.data(); return { id: d.id, title: str(v.title, 40), place: str(v.place, 40), start: isDate(v.start) ? v.start : '', end: isDate(v.end) ? v.end : '', created: +v.created || 0 }; });
@@ -556,14 +626,14 @@ function openCouple(cid) {
 }
 async function join() {
   const o = others(), cid = S.cid;
-  const r = await askName('우리 공간에 함께하기', o.length ? `${o.join(', ')}님의 여행 공간이에요. 연결하면 앞으로의 여행을 모두 같이 봐요.` : '여행 공간에 들어왔어요.', '연결하기', Object.entries(members()));
+  const r = await askName(`"${roomName()}" 방에 들어가기`, o.length ? `${o.join(', ')}님이 있는 방이에요. 연결하면 이 방의 여행을 모두 같이 봐요.` : '여행 방에 들어왔어요.', '연결하기', Object.entries(members()));
   if (!S.cid || S.cid !== cid) return;
   if (!r) { LS.set('trip.later.' + cid, true); toast('나중에 위쪽 이름 버튼을 눌러 연결할 수 있어요.'); return; }
   if (r.pick) { becomeMember(r.pick); toast(`${members()[r.pick]}님으로 들어왔어요.`); return; }
   // same name typed again = same person
   const same = Object.entries(members()).find(([, v]) => v === r);
   if (same) { becomeMember(same[0]); toast(`${r}님으로 들어왔어요.`); return; }
-  if (await write(F.updateDoc(coupleRef(), { ['members.' + me]: r }))) { LS.set('trip.couple', S.cid); toast('연결됐어요! 이제 같이 고칠 수 있어요.'); }
+  if (await write(F.updateDoc(coupleRef(), { ['members.' + me]: r }))) { saveRoom(S.cid, { ...roomInfo(), people: [...Object.values(members()), r] }); toast('연결됐어요! 이제 같이 고칠 수 있어요.'); }
 }
 function renderPeople() {
   const mem = members(), list = Object.entries(mem), joined = !!mem[me];
@@ -576,16 +646,17 @@ $('invPeople').onclick = async e => {
   if (b.dataset.joinnow) { $('invDlg').close(); LS.set('trip.later.' + S.cid, false); join(); return; }
   const id = b.dataset.kick, n = members()[id]; if (!id || !n) return;
   $('invDlg').close();
-  if (!(await ask(`${n}님을 우리 공간에서 뺄까요? 같은 사람이 두 번 들어와 있을 때 쓰세요. 뺀 사람도 링크로 다시 들어올 수 있어요.`, '빼기'))) return;
+  if (!(await ask(`${n}님을 이 방에서 뺄까요? 같은 사람이 두 번 들어와 있을 때 쓰세요. 뺀 사람도 링크로 다시 들어올 수 있어요.`, '빼기'))) return;
   const next = { ...members() }; delete next[id];
   if (await write(F.updateDoc(coupleRef(), { members: next }))) toast(`${n}님을 뺐어요.`);
 };
 function renderSpace() {
   const o = others();
-  $('tTitle').textContent = '우리 여행';
-  document.title = '우리 여행 계획';
+  $('tTitle').textContent = roomName();
+  document.title = roomName() + ' · 우리 여행 계획';
   $('tSub').textContent = S.cReady < 2 ? '불러오는 중…' : S.trips.length ? `함께 계획한 여행 ${S.trips.length}개` : '첫 여행을 추가해 보세요';
-  $('tEdit').hidden = true; $('back').hidden = true; $('dday').hidden = true;
+  $('tEdit').hidden = !S.couple; $('tEdit').textContent = '방 설정';
+  $('back').hidden = false; $('back').href = '#'; $('back').textContent = '‹ 내 방 목록'; $('dday').hidden = true;
   const today = ymd(new Date());
   const list = [...S.trips].sort((a, b) => {
     const ap = a.end && a.end < today, bp = b.end && b.end < today;
@@ -600,10 +671,10 @@ function renderSpace() {
 }
 
 // ---------- one trip
-function stopTrip() { S.tUnsubs.forEach(u => u()); S.tUnsubs = []; S.tid = null; S.trip = null; S.items = []; S.packs = []; S.costs = []; }
+function stopTrip() { S.tUnsubs.forEach(u => u()); S.tUnsubs = []; S.tid = null; S.trip = null; S.items = []; S.packs = []; S.costs = []; S.photos = []; }
 function openTrip(tid) {
   stopTrip();
-  Object.assign(S, { tid, trip: S.trips.find(x => x.id === tid) || null, items: [], packs: [], costs: [], day: null, dayPicked: false, ready: 0, sec: 'plan' });
+  Object.assign(S, { tid, trip: S.trips.find(x => x.id === tid) || null, items: [], packs: [], costs: [], photos: [], day: null, dayPicked: false, ready: 0, sec: 'plan' });
   const slow = setTimeout(() => setLive(false, '연결이 느려요'), 10000);
   const firsts = new Set();
   const done = (k, s) => { if (!firsts.has(k)) { firsts.add(k); S.ready++; } if (S.ready >= 4) { clearTimeout(slow); setLive(!s.metadata.fromCache, s.metadata.fromCache ? '오프라인' : '실시간 함께 보는 중'); } };
@@ -626,6 +697,11 @@ function openTrip(tid) {
     done(name, s); render();
   }, fail));
   watch('items', cleanItem); watch('packs', cleanPack); watch('costs', cleanCost);
+  // 사진: 작은 미리보기만 실시간으로 받고, 큰 사진은 눌렀을 때만 불러와요
+  S.tUnsubs.push(F.onSnapshot(col('photos'), s => {
+    S.photos = s.docs.map(d => { const v = d.data(); return { id: d.id, item: str(v.item, 40), thumb: typeof v.thumb === 'string' && v.thumb.startsWith('data:image/') ? v.thumb : '', by: str(v.by, 20), created: +v.created || 0 }; }).filter(x => x.thumb);
+    render();
+  }, () => {}));
 }
 const cleanItem = d => { const v = d.data(); return { id: d.id, title: str(v.title, 80), date: isDate(v.date) ? v.date : '', time: /^\d{2}:\d{2}$/.test(v.time) ? v.time : '', place: str(v.place, 80), cost: num(v.cost), memo: str(v.memo, 400), link: urlOf(v.link), hours: str(v.hours, 100), subs: cleanSubs(v.subs), payer: str(v.payer, 20), spent: Array.isArray(v.subs) && v.subs.length ? sumSubs(cleanSubs(v.subs)) : num(v.spent), move: Math.min(num(v.move), 1440), mode: MODES[v.mode] ? v.mode : 'car', done: !!v.done, by: str(v.by, 20), eb: str(v.eb, 20), created: +v.created || 0 }; };
 const cleanPack = d => { const v = d.data(); return { id: d.id, text: str(v.text, 80), done: !!v.done, by: str(v.by, 20), created: +v.created || 0 }; };
@@ -671,13 +747,13 @@ function renderLink() {
   const o = others(), lb = $('linkBtn');
   if (o.length && !members()[me]) { lb.className = 'link wait'; lb.textContent = '이 기기 연결하기 ›'; lb.setAttribute('aria-label', '이 기기 연결하기'); return; }
   lb.className = 'link' + (o.length ? '' : ' wait');
-  lb.innerHTML = o.length ? `나 <b>♥</b> ${esc(o.join(', '))}` : '상대 초대하기 ›';
-  lb.setAttribute('aria-label', o.length ? `${o.join(', ')}님과 연결됨. 초대 코드 보기` : '상대 초대하기');
+  lb.innerHTML = !o.length ? '초대하기 ›' : o.length === 1 ? `나 <b>♥</b> ${esc(o[0])}` : `${o.length + 1}명 · 나, ${esc(o.slice(0, 2).join(', '))}${o.length > 2 ? ` 외 ${o.length - 2}명` : ''}`;
+  lb.setAttribute('aria-label', o.length ? `${o.join(', ')}님과 연결됨. 사람 보기와 초대` : '같이 갈 사람 초대하기');
 }
 function renderTripHead() {
   const t = S.trip;
-  $('back').hidden = false; $('back').href = '#' + S.cid;
-  $('tEdit').hidden = !t;
+  $('back').hidden = false; $('back').href = '#' + S.cid; $('back').textContent = '‹ ' + roomName();
+  $('tEdit').hidden = !t; $('tEdit').textContent = '여행 정보';
   if (!t) { $('tTitle').textContent = '불러오는 중…'; $('tSub').textContent = ''; $('dday').hidden = true; return; }
   $('tTitle').textContent = t.title || '이름 없는 여행';
   document.title = (t.title || '여행') + ' · 우리 여행 계획';
@@ -696,6 +772,11 @@ function moveRow(prev, x) {
   const dest = x.place || x.title;
   return `<li class="mv"><span></span><div class="mvb"><button class="mvset${x.move ? ' has' : ''}" data-act="move" data-id="${esc(x.id)}" aria-label="${esc(prev.title)}에서 ${esc(x.title)}까지 이동 시간">${x.move ? '↓ ' : ''}${txt}</button>${warn}<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(dest)}" target="_blank" rel="noopener">길찾기</a></div></li>`;
 }
+const photosOf = id => S.photos.filter(p => p.item === id).sort((a, b) => a.created - b.created);
+function photoStrip(x) {
+  const ps = photosOf(x.id);
+  return ps.length ? `<div class="phs">${ps.map(p => `<button data-act="pview" data-id="${esc(p.id)}" aria-label="${esc(x.title)} 사진 크게 보기"><img src="${esc(p.thumb)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
+}
 function renderPlan() {
   const ds = days();
   if (!S.dayPicked || !S.day || (S.day !== WISH && !ds.includes(S.day))) {
@@ -713,15 +794,15 @@ function renderPlan() {
       <div class="tm${x.time ? '' : ' no'}">${x.time ? esc(x.time) : '언제든'}</div>
       <div class="card${x.done ? ' done' : ''}${S.flash.has(x.id) ? ' flash' : ''}" style="${whoStyle(x.eb || x.by)}">
         <button class="chk" data-act="done" data-id="${esc(x.id)}" aria-label="${x.done ? '완료 취소' : '다녀옴'}: ${esc(x.title)}">${x.done ? '✓' : ''}</button>
-        <button class="cb" data-act="edit" data-id="${esc(x.id)}">
+        <div class="cmain"><button class="cb" data-act="edit" data-id="${esc(x.id)}">
           <span class="tt">${esc(x.title)}</span>
           ${x.place || x.cost || x.spent ? `<span class="dl">${[esc(x.place), x.cost ? '비용 ' + won(x.cost) : '', x.spent && x.spent !== x.cost ? '사용 ' + won(x.spent) : ''].filter(Boolean).join(' · ')}</span>` : ''}
           ${x.subs.length ? `<span class="subs">${x.subs.map(o => `<span>${esc(o.w || '이름 없음')}<i>${won(o.a)}</i></span>`).join('')}</span>` : ''}
           ${x.hours ? `<span class="hours"><em>영업</em>${esc(x.hours)}</span>` : ''}
           ${x.memo ? `<span class="memo">${esc(x.memo)}</span>` : ''}
           <span class="by"><i></i>${esc(subj(x.eb || x.by))} ${x.eb && x.eb !== x.by ? '고침' : '추가'}</span>
-        </button>
-        <span class="links"><button class="plus" data-act="sub" data-id="${esc(x.id)}" aria-label="${esc(x.title)}에서 쓴 돈 추가">＋</button>${x.link ? `<a class="map" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${linkName(x.link)}</a>` : ''}${x.place ? `<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">지도</a>` : ''}</span>
+        </button>${photoStrip(x)}</div>
+        <span class="links"><button class="plus" data-act="sub" data-id="${esc(x.id)}" aria-label="${esc(x.title)}에서 쓴 돈 추가">＋</button><button class="cam" data-act="photo" data-id="${esc(x.id)}" aria-label="${esc(x.title)} 사진 추가">📷</button>${x.link ? `<a class="map" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${linkName(x.link)}</a>` : ''}${x.place ? `<a class="map" href="https://map.naver.com/p/search/${encodeURIComponent(x.place)}" target="_blank" rel="noopener">지도</a>` : ''}</span>
       </div></li>`).join('')
     : `<li class="empty">${S.ready < 4 ? '불러오는 중…' : S.day === WISH ? '날짜는 아직 안 정했지만 가 보고 싶은 곳을 모아 두세요.' : '이 날은 아직 비어 있어요.'}</li>`;
   const dCost = list.reduce((a, x) => a + x.cost, 0), dSpent = list.reduce((a, x) => a + x.spent, 0);
@@ -769,14 +850,22 @@ function renderCost() {
   const paid = id => S.costs.filter(x => x.payer === id).reduce((t, x) => t + x.amount, 0) + items.filter(x => x.payer === id).reduce((t, x) => t + x.cost, 0) + shared / n;
   let html = `<div>이 여행에서 쓴 돈</div><div class="big">${won(total)}</div>`;
   if (total) html += `<p>일정 비용 ${won(planTotal)} · 따로 적은 경비 ${won(extra)}</p>`;
-  if (total && ppl.length === 2) {
-    const [a, b] = ppl, d = paid(a) - total / 2;
-    html += `<p>${esc(nameOf(a))} ${won(paid(a))} · ${esc(nameOf(b))} ${won(paid(b))}${shared ? ' (같이 낸 돈은 반씩)' : ''}</p>`;
-    html += Math.abs(d) < 1 ? '<p><b>딱 반반이에요.</b></p>' : `<p><b>${esc(subj(d > 0 ? b : a))} ${esc(nameOf(d > 0 ? a : b))}에게 ${won(Math.abs(d))} 보내면 반반이에요.</b></p>`;
-  } else if (total && ppl.length > 2) {
-    const share = total / ppl.length;
-    html += ppl.map(id => { const d = paid(id) - share; return `<p>${esc(nameOf(id))}: ${won(paid(id))} 냄 · ${d >= 0 ? won(d) + ' 받을 차례' : won(-d) + ' 더 낼 차례'}</p>`; }).join('');
-  } else if (total) html += '<p>상대가 연결되면 반반 정산을 계산해 줘요.</p>';
+  if (total && ppl.length >= 2) {
+    const share = total / n;
+    html += `<p>${ppl.map(id => `${esc(nameOf(id))} ${won(Math.round(paid(id)))}`).join(' · ')}${shared ? ` (같이 낸 돈은 ${n}명이 똑같이)` : ''}</p>`;
+    html += `<p>한 사람당 ${won(Math.round(share))}</p>`;
+    // 누가 누구에게 보내면 되는지: 덜 낸 사람 → 더 낸 사람, 보내는 횟수가 적게
+    const give = ppl.map(id => [id, share - paid(id)]).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]);
+    const take = ppl.map(id => [id, paid(id) - share]).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]);
+    const moves = [];
+    while (give.length && take.length) {
+      const g = give[0], t = take[0], a = Math.min(g[1], t[1]);
+      if (Math.round(a) >= 1) moves.push(`<p><b>${esc(subj(g[0]))} ${esc(nameOf(t[0]))}에게 ${won(Math.round(a))}</b></p>`);
+      g[1] -= a; t[1] -= a;
+      if (g[1] < 1) give.shift(); if (t[1] < 1) take.shift();
+    }
+    html += moves.length ? moves.join('') + '<p class="note" style="margin:0">이렇게 보내면 모두 똑같이 낸 셈이에요.</p>' : '<p><b>모두 똑같이 냈어요.</b></p>';
+  } else if (total) html += '<p>같이 가는 사람이 연결되면 나눠 낼 돈을 계산해 줘요.</p>';
   $('settle').innerHTML = html;
 }
 function render() {
@@ -798,7 +887,7 @@ function openEv(x) {
   $('eDay').innerHTML = ds.map((d, i) => `<option value="${d}">${i + 1}일차 · ${md(d)}</option>`).join('') + '<option value="">가고 싶은 곳 (날짜 미정)</option>';
   $('eDay').value = x ? x.date : (S.day === WISH ? '' : S.day);
   $('eTitle').value = x?.title || ''; $('eTime').value = x?.time || ''; $('ePlace').value = x?.place || '';
-  $('eCost').value = wonIn(x?.cost); $('ePayer').innerHTML = '<option value="">같이 냄 (반반)</option>' + people().map(id => `<option value="${esc(id)}">${esc(subj(id))} 냄</option>`).join(''); $('ePayer').value = x?.payer || ''; $('eSpent').value = wonIn(x?.spent); $('eSubs').innerHTML = ''; (x?.subs || []).forEach(o => addSubRow(o)); syncSubs(); $('eMemo').value = x?.memo || ''; $('eLink').value = x?.link || ''; $('eHours').value = x?.hours || '';
+  $('eCost').value = wonIn(x?.cost); $('ePayer').innerHTML = '<option value="">같이 냄 (똑같이 나눔)</option>' + people().map(id => `<option value="${esc(id)}">${esc(subj(id))} 냄</option>`).join(''); $('ePayer').value = x?.payer || ''; $('eSpent').value = wonIn(x?.spent); $('eSubs').innerHTML = ''; (x?.subs || []).forEach(o => addSubRow(o)); syncSubs(); $('eMemo').value = x?.memo || ''; $('eLink').value = x?.link || ''; $('eHours').value = x?.hours || '';
   $('eDel').hidden = !x;
   $('evDlg').showModal();
 }
@@ -813,7 +902,10 @@ $('eLink').type = 'text';
 $('eLink').addEventListener('change', () => { const u = urlOf($('eLink').value); if ($('eLink').value.trim() && !u) toast('링크는 https://로 시작해야 해요.'); else $('eLink').value = u; });
 $('eDel').onclick = async () => {
   const x = editing; $('evDlg').close('del');
-  if (x && await ask(`"${x.title}" 일정을 지울까요?`, '삭제')) write(F.deleteDoc(sub('items', x.id)));
+  if (x && await ask(`"${x.title}" 일정을 지울까요?${photosOf(x.id).length ? ' 붙인 사진도 같이 지워져요.' : ''}`, '삭제')) {
+    const ps = photosOf(x.id);
+    if (await write(F.deleteDoc(sub('items', x.id)))) for (const p of ps) { F.deleteDoc(sub('photos', p.id)).catch(() => {}); F.deleteDoc(sub('pfull', p.id)).catch(() => {}); }
+  }
 };
 
 // ---------- spending details
@@ -906,14 +998,33 @@ async function deleteTrip(t) {
   if (!t || !(await ask(`"${t.title || '이름 없는 여행'}" 여행을 지울까요? 일정, 준비물, 경비가 모두 사라지고 되돌릴 수 없어요.`, '여행 삭제'))) return;
   const cid = S.cid, tid = t.id;
   if (S.tid === tid) location.hash = cid;
-  for (const k of ['items', 'packs', 'costs']) {
+  for (const k of ['items', 'packs', 'costs', 'photos', 'pfull']) {
     try { const snap = await F.getDocs(F.collection(db, 'couples', cid, 'trips', tid, k)); for (const d of snap.docs) await F.deleteDoc(d.ref).catch(() => {}); } catch {}
   }
   if (await write(F.deleteDoc(F.doc(db, 'couples', cid, 'trips', tid)))) toast('여행을 지웠어요.');
 }
 $('trDel').onclick = () => { const t = S.trip; $('tripDlg').close('del'); deleteTrip(t); };
 $('tripList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) deleteTrip(S.trips.find(x => x.id === b.dataset.del)); });
-$('tEdit').onclick = () => openTripDlg(false);
+$('tEdit').onclick = () => S.tid ? openTripDlg(false) : openRoomDlg();
+function openRoomDlg() {
+  if (!S.couple) return;
+  $('rmName').value = S.couple.name || '우리 여행';
+  $('rmMe').value = members()[me] || LS.get('trip.name', '');
+  $('rmMe').closest('label').hidden = !members()[me]; $('rmMe').required = !!members()[me];
+  $('roomDlg').returnValue = ''; $('roomDlg').showModal();
+}
+$('roomDlg').addEventListener('close', () => {
+  if ($('roomDlg').returnValue !== 'ok' || !S.cid) return;
+  const name = $('rmName').value.trim().slice(0, 30) || '우리 여행', my = $('rmMe').value.trim().slice(0, 12);
+  const upd = { name }; if (members()[me] && my) { upd['members.' + me] = my; LS.set('trip.name', my); }
+  write(F.updateDoc(coupleRef(), upd));
+});
+$('rmLeave').onclick = async () => {
+  $('roomDlg').close(); const cid = S.cid; if (!cid) return;
+  if (!(await ask(`"${roomName()}" 방에서 나갈까요? 내 방 목록에서 사라지고, 다시 들어오려면 초대 링크가 필요해요. 여행은 다른 사람에게 그대로 남아요.`, '나가기'))) return;
+  if (members()[me]) { const next = { ...members() }; delete next[me]; if (!(await write(F.updateDoc(coupleRef(), { members: next })))) return; }
+  dropRoom(cid); LS.set('trip.later.' + cid, true); location.hash = '';
+};
 $('newTrip').onclick = () => openTripDlg(true);
 $('addEv').onclick = () => openEv();
 
@@ -924,6 +1035,8 @@ $('app').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || !S.tid) return;
   const id = b.dataset.id, a = b.dataset.act;
   if (a === 'sub') { const i = S.items.find(v => v.id === id); if (i) openSub(i); return; }
+  if (a === 'photo') { phFor = id; $('phIn').value = ''; $('phIn').click(); return; }
+  if (a === 'pview') { openPhoto(id); return; }
   if (a === 'move') { const i = S.items.find(v => v.id === id); if (i) openMove(i); return; }
   if (a === 'done' || a === 'edit') {
     const x = S.items.find(i => i.id === id); if (!x) return;
@@ -937,6 +1050,63 @@ $('app').addEventListener('click', async e => {
     if (x && await ask(`"${x.title}" ${won(x.amount)}을 지울까요?`, '삭제')) write(F.deleteDoc(sub('costs', id)));
   }
 });
+// ---------- photos
+let phFor = null, viewing = null;
+const MAX_PHOTOS = 12;
+function loadImg(file) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { res(im); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')); };
+    im.src = u;
+  });
+}
+function shrink(im, max, q) {
+  const w = im.naturalWidth, h = im.naturalHeight, r = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * r)); c.height = Math.max(1, Math.round(h * r));
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
+async function addPhotos(item, files) {
+  const room = MAX_PHOTOS - photosOf(item.id).length;
+  const list = [...files].slice(0, Math.max(0, room));
+  if (!list.length) { toast(`사진은 일정마다 ${MAX_PHOTOS}장까지 붙일 수 있어요.`); return; }
+  if (files.length > list.length) toast(`일정마다 ${MAX_PHOTOS}장까지라 ${list.length}장만 올려요.`);
+  else toast(`사진 ${list.length}장 올리는 중…`);
+  const tid = S.tid; let ok = 0;
+  for (const f of list) {
+    if (S.tid !== tid) break;
+    let im; try { im = await loadImg(f); } catch { toast('열 수 없는 사진이 있어서 건너뛰었어요.'); continue; }
+    let full, max = 1600, q = 0.82;
+    do { full = shrink(im, max, q); max = Math.round(max * 0.8); q = Math.max(0.6, q - 0.06); } while (full.length > 900000 && max > 400);
+    const thumb = shrink(im, 240, 0.7), id = rid(16);
+    if (!(await write(F.setDoc(sub('pfull', id), { data: full })))) break;
+    if (!(await write(F.setDoc(sub('photos', id), { item: item.id, thumb, by: me, created: Date.now() })))) break;
+    ok++;
+  }
+  if (ok) toast(`사진 ${ok}장을 붙였어요.`);
+}
+$('phIn').onchange = () => { const x = S.items.find(i => i.id === phFor); if (x && $('phIn').files.length) addPhotos(x, $('phIn').files); };
+async function openPhoto(id) {
+  const p = S.photos.find(x => x.id === id); if (!p) return;
+  viewing = p;
+  const it = S.items.find(i => i.id === p.item);
+  $('phImg').src = p.thumb; $('phImg').alt = (it?.title || '일정') + ' 사진';
+  $('phMeta').textContent = `${it ? it.title + ' · ' : ''}${subj(p.by)} 올림 · 큰 사진 불러오는 중…`;
+  $('phSave').href = p.thumb; $('phDlg').showModal();
+  try {
+    const s = await F.getDoc(sub('pfull', id)), d = s.exists() && s.data().data;
+    if (viewing === p && typeof d === 'string' && d.startsWith('data:image/')) { $('phImg').src = d; $('phSave').href = d; }
+  } catch {}
+  if (viewing === p) $('phMeta').textContent = `${it ? it.title + ' · ' : ''}${subj(p.by)} 올림`;
+}
+$('phDlg').addEventListener('close', () => { viewing = null; });
+$('phDel').onclick = async () => {
+  const p = viewing; $('phDlg').close();
+  if (!p || !(await ask('이 사진을 지울까요?', '삭제'))) return;
+  if (await write(F.deleteDoc(sub('photos', p.id)))) F.deleteDoc(sub('pfull', p.id)).catch(() => {});
+};
+
 $('packForm').onsubmit = e => {
   e.preventDefault(); const text = $('packIn').value.trim().slice(0, 80); if (!text || !S.tid) return;
   write(F.addDoc(col('packs'), { text, done: false, by: me, created: Date.now() }));
@@ -953,11 +1123,7 @@ $('costForm').onsubmit = e => {
 function route() {
   const [c, t] = location.hash.slice(1).split('/');
   if (!db) return showHome();
-  if (!CID.test(c || '')) {
-    const saved = LS.get('trip.couple', '');
-    if (CID.test(saved || '')) { location.replace('#' + saved); return; }
-    return showHome();
-  }
+  if (!CID.test(c || '')) return showHome();
   if (c !== S.cid) openCouple(c);
   if (TRIP.test(t || '')) { if (t !== S.tid) openTrip(t); }
   else if (S.tid) stopTrip();
