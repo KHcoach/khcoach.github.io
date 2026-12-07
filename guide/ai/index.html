@@ -65,6 +65,17 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
 .vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
 main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
 .ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
 .ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
 .sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
@@ -123,26 +134,26 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </div></header>
 <main>
 <div class="tip"><b>어디서 나오나요?</b> 2027년 1월 1일부터 필기 1과목(컴퓨터 일반)에 "인공지능(AI) 기초 활용" 5개 항목이 새로 들어가고, 정보 보안에 "AI 윤리"가 추가돼요. 아래는 그 항목 순서대로 정리한 핵심 용어예요.</div>
-<h2>1. 인공지능(AI)의 이해</h2>
+<p class="allbar"><button type="button" id="allT" aria-pressed="false">모두 펼치기</button></p><details class="sec"><summary><h2>1. 인공지능(AI)의 이해</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>인공지능(AI)</th><td>사람의 학습·추론·판단 같은 지적 능력을 컴퓨터로 구현한 기술이에요.</td></tr><tr><th>약한 AI (좁은 AI)</th><td>바둑, 번역처럼 정해진 한 분야의 일만 처리하는 AI예요. 지금 쓰이는 AI는 대부분 여기에 속해요.</td></tr><tr><th>강한 AI (범용 AI)</th><td>사람처럼 여러 분야의 문제를 스스로 이해하고 해결하는 AI예요. 아직 연구 단계예요.</td></tr><tr><th>포함 관계</th><td>인공지능 ⊃ 기계학습(머신러닝) ⊃ 딥러닝 순서로 범위가 좁아져요.</td></tr><tr><th>튜링 테스트</th><td>기계가 사람처럼 대화하는지로 지능을 판별하는 시험이에요.</td></tr></tbody></table>
-<h2>2. AI의 원리와 학습 개념</h2>
+</div></details><details class="sec"><summary><h2>2. AI의 원리와 학습 개념</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>기계학습(머신러닝)</th><td>사람이 규칙을 일일이 정해 주지 않고, 데이터에서 규칙을 스스로 배우게 하는 방법이에요.</td></tr><tr><th>지도 학습</th><td>정답(레이블)이 붙은 데이터로 학습해요. 예: 스팸 메일 분류, 집값 예측.</td></tr><tr><th>비지도 학습</th><td>정답 없이 데이터의 구조나 비슷한 묶음(군집)을 스스로 찾아요. 예: 고객 군집화.</td></tr><tr><th>강화 학습</th><td>행동의 결과로 받는 보상이 커지도록 시행착오를 반복하며 배워요. 예: 게임, 로봇 제어.</td></tr><tr><th>딥러닝</th><td>인공 신경망을 여러 층으로 깊게 쌓아 특징을 스스로 학습하는 방법이에요. 이미지·음성 인식에 강해요.</td></tr></tbody></table>
-<h2>3. 데이터와 기계학습의 이해</h2>
+</div></details><details class="sec"><summary><h2>3. 데이터와 기계학습의 이해</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>학습 데이터</th><td>모델을 학습시키는 데 쓰는 데이터예요.</td></tr><tr><th>테스트 데이터</th><td>학습에 쓰지 않고 따로 떼어 둔 데이터예요. 새 데이터에서도 잘 맞는지 성능을 평가할 때 써요.</td></tr><tr><th>레이블</th><td>데이터에 붙인 정답이에요. 지도 학습에 필요해요.</td></tr><tr><th>과대적합(과적합)</th><td>학습 데이터는 지나치게 잘 맞히지만 새 데이터에서는 성능이 떨어지는 현상이에요.</td></tr><tr><th>과소적합</th><td>학습이 부족해서 학습 데이터조차 잘 맞히지 못하는 상태예요.</td></tr><tr><th>데이터 편향</th><td>학습 데이터가 한쪽으로 치우친 것이에요. 결과도 그대로 치우쳐요.</td></tr></tbody></table>
-<h2>4. AI 활용 사례</h2>
+</div></details><details class="sec"><summary><h2>4. AI 활용 사례</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>자연어 처리(NLP)</th><td>사람의 말과 글을 다뤄요. 챗봇, 기계 번역, 문서 요약이 여기에 속해요.</td></tr><tr><th>컴퓨터 비전</th><td>이미지와 영상을 다뤄요. 얼굴 인식, 불량품 검사, 자율주행의 사물 인식이 여기에 속해요.</td></tr><tr><th>음성 인식</th><td>말소리를 글자로 바꿔요. 음성 비서, 자동 자막에 쓰여요.</td></tr><tr><th>추천 시스템</th><td>이용 기록을 바탕으로 상품이나 영상을 추천해요.</td></tr><tr><th>생성형 AI</th><td>글, 그림, 소리, 코드 같은 새 콘텐츠를 만들어 내는 AI예요.</td></tr><tr><th>프롬프트</th><td>생성형 AI에게 주는 지시문이나 질문이에요. 역할·조건·형식을 구체적으로 적을수록 결과가 좋아져요.</td></tr></tbody></table>
-<h2>5. AI의 한계와 활용 시 유의사항</h2>
+</div></details><details class="sec"><summary><h2>5. AI의 한계와 활용 시 유의사항</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>할루시네이션(환각)</th><td>생성형 AI가 사실이 아닌 내용을 그럴듯하게 만들어 내는 현상이에요. 결과는 꼭 사람이 확인해야 해요.</td></tr><tr><th>개인정보·기밀</th><td>AI 서비스에 개인정보나 회사 기밀을 입력하면 밖으로 새어 나갈 수 있어 주의해야 해요.</td></tr><tr><th>저작권</th><td>AI가 만든 결과물을 쓸 때 저작권 문제가 생길 수 있어요.</td></tr><tr><th>편향된 결과</th><td>학습 데이터가 치우쳐 있으면 차별적인 결과가 나올 수 있어요.</td></tr></tbody></table>
-<h2>6. AI 윤리 (정보 보안 단원)</h2>
+</div></details><details class="sec"><summary><h2>6. AI 윤리 (정보 보안 단원)</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>공정성</th><td>특정 집단을 차별하지 않아야 해요.</td></tr><tr><th>설명 가능성(투명성)</th><td>AI가 왜 그런 판단을 내렸는지 사람이 이해하고 확인할 수 있어야 해요.</td></tr><tr><th>책임성</th><td>AI가 낸 결과의 책임이 누구에게 있는지 분명해야 해요.</td></tr><tr><th>딥페이크</th><td>AI로 실제 인물의 얼굴이나 목소리를 합성한 가짜 영상·음성이에요. 사기, 명예 훼손에 악용돼요.</td></tr></tbody></table>
-<h2>헷갈리는 짝 4개</h2>
+</div></details><details class="sec"><summary><h2>헷갈리는 짝 4개</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <div class="vs"><div class="vr"><b>학습 방법</b><div class="vp"><div class="k"><small>지도 학습</small>정답(레이블)이 있어요. 분류, 예측</div><i>vs</i><div class="o"><small>비지도 학습</small>정답이 없어요. 군집</div></div></div><div class="vr"><b>학습 상태</b><div class="vp"><div class="k"><small>과대적합</small>학습 데이터만 잘 맞혀요</div><i>vs</i><div class="o"><small>과소적합</small>학습 데이터도 못 맞혀요</div></div></div><div class="vr"><b>AI의 부작용</b><div class="vp"><div class="k"><small>할루시네이션</small>AI가 틀린 내용을 사실처럼 말해요</div><i>vs</i><div class="o"><small>딥페이크</small>사람이 AI로 가짜 영상·음성을 만들어요</div></div></div><div class="vr"><b>활용 분야</b><div class="vp"><div class="k"><small>자연어 처리</small>글과 말. 챗봇, 번역, 요약</div><i>vs</i><div class="o"><small>컴퓨터 비전</small>사진과 영상. 얼굴 인식</div></div></div></div>
-<h2>문제로 확인하기</h2>
+</div></details><details class="sec"><summary><h2>문제로 확인하기</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <div class="go">
 <a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 23문항 포함</small></span></a>
 <a href="/guide/2027/"><span class="no">개정</span><span>2027 개정에서 바뀌는 점 전체 보기<small>공식 출제기준 대조</small></span></a>
 </div>
-<div class="tip"><b>참고</b> 항목 구성은 대한상공회의소 "2027-2029년 컴퓨터활용능력 출제기준"의 세세항목을 따랐어요. 아직 새 기준으로 치러진 시험이 없어서, 용어 설명은 출제기준 항목에 맞춰 일반적인 내용으로 정리한 것이에요. 실제 출제 범위는 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a>을 확인하세요.</div>
+<div class="tip"><b>참고</b> 항목 구성은 대한상공회의소 "2027-2029년 컴퓨터활용능력 출제기준"의 세세항목을 따랐어요. 아직 새 기준으로 치러진 시험이 없어서, 용어 설명은 출제기준 항목에 맞춰 일반적인 내용으로 정리한 것이에요. 실제 출제 범위는 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a>을 확인하세요.</div></div></details><script>{const b=document.getElementById('allT'),d=[...document.querySelectorAll('details.sec')];b.onclick=()=>{const o=b.getAttribute('aria-pressed')!=='true';d.forEach(x=>x.open=o);b.setAttribute('aria-pressed',o);b.textContent=o?'모두 접기':'모두 펼치기'};if(location.hash){const t=document.querySelector(location.hash);if(t&&t.closest('details'))t.closest('details').open=true}}</script>
 <div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
 </main>
 <footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>

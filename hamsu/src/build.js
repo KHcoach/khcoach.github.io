@@ -96,6 +96,17 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
 .vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
 main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
 .ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
 .ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
 .sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
@@ -302,6 +313,14 @@ const same = rows => `<div class="vs">${rows.map(([name, d]) => `<div class="vr 
 // 헷갈리는 짝: [제목, A이름, A설명, B이름, B설명]
 const duo = rows => `<div class="vs">${rows.map(([name, a, ad, b, bd]) => `<div class="vr"><b>${name}</b><div class="vp"><div class="k"><small>${a}</small>${ad}</div><i>vs</i><div class="o"><small>${b}</small>${bd}</div></div></div>`).join('')}</div>`;
 
+// 접는 문단: <h2> 제목만 보이고 + 를 누르면 내용이 펼쳐진다 (안내 페이지용)
+const fold = body => {
+  const parts = body.split(/<h2>(.*?)<\/h2>/);
+  let out = parts[0] + '<p class="allbar"><button type="button" id="allT" aria-pressed="false">모두 펼치기</button></p>';
+  for (let i = 1; i < parts.length; i += 2) out += `<details class="sec"><summary><h2>${parts[i]}</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">${parts[i + 1]}</div></details>`;
+  return out + `<script>{const b=document.getElementById('allT'),d=[...document.querySelectorAll('details.sec')];b.onclick=()=>{const o=b.getAttribute('aria-pressed')!=='true';d.forEach(x=>x.open=o);b.setAttribute('aria-pressed',o);b.textContent=o?'모두 접기':'모두 펼치기'};if(location.hash){const t=document.querySelector(location.hash);if(t&&t.closest('details'))t.closest('details').open=true}}</script>`;
+};
+
 // ---- 안내 페이지: 2027 개정 (/guide/2027/) ----
 function guide2027() {
   const url = `${SITE}/guide/2027/`;
@@ -342,7 +361,7 @@ ${same([['오피스 버전', 'MS Office 2021 그대로예요. 엑셀·액세스 
   return shell({ title: '2027년 컴활 1급 개정 정리 | 바뀌는 점과 응시 시기 | 컴활코치',
     desc: '2027년 1월 1일부터 적용되는 컴퓨터활용능력 1급 새 출제기준 요약. 필기 1과목 AI 기초 추가, Windows 11 기준, 언제 응시하는 게 유리한지, 합격 기준까지.',
     url, h1: '2027년 컴활 1급, 뭐가 바뀌나요?', lead: '2027년 1월 1일부터 새 출제기준이 적용돼요. 바뀌는 점과 응시 시기를 짧게 정리했어요.',
-    crumbs: crumb(['홈', '/'], ['2027 개정']), body: b, ld });
+    crumbs: crumb(['홈', '/'], ['2027 개정']), body: fold(b), ld });
 }
 
 // ---- 안내 페이지: 필기 AI 기초 핵심 정리 (/guide/ai/) ----
@@ -402,7 +421,7 @@ ${duo([['학습 방법', '지도 학습', '정답(레이블)이 있어요. 분�
   return shell({ title: '컴활 필기 AI 기초 핵심 정리 (2027 신설) | 컴활코치',
     desc: '2027년부터 컴활 필기 1과목에 새로 나오는 인공지능(AI) 기초 활용과 AI 윤리 핵심 용어 정리. 지도·비지도·강화 학습, 딥러닝, 과적합, 할루시네이션, 딥페이크까지.',
     url, h1: '컴활 필기 AI 기초, 이것만 알면 돼요', lead: '2027년부터 필기 1과목에 새로 나오는 AI 단원을 출제기준 항목 순서대로 정리했어요.',
-    crumbs: crumb(['홈', '/'], ['AI 기초 정리']), body: b, ld });
+    crumbs: crumb(['홈', '/'], ['AI 기초 정리']), body: fold(b), ld });
 }
 
 // ---- 안내 페이지: Windows 11 달라지는 점 (/guide/win11/) ----
@@ -457,7 +476,7 @@ ${vs([['Windows 보안이 있는 곳', '[업데이트 및 보안]', '[개인정�
   return shell({ title: '컴활 필기 Windows 11, 뭐가 달라지나요? (2027 기준) | 컴활코치',
     desc: '2027년부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀝니다. 출제기준에서 바뀐 설정 항목, Windows 11 설정 범주, 새 바로 가기 키(Win+A, Win+N, Win+W, Win+Z)를 정리했습니다.',
     url, h1: '컴활 필기 Windows 11, 뭐가 달라지나요?', lead: '2027년부터 필기 1과목의 운영체제 기준이 Windows 11로 바뀌어요. Windows 10과 달라진 부분만 모았어요.',
-    crumbs: crumb(['홈', '/'], ['Windows 11 정리']), body: b, ld });
+    crumbs: crumb(['홈', '/'], ['Windows 11 정리']), body: fold(b), ld });
 }
 
 // ---- 쓰기 ----

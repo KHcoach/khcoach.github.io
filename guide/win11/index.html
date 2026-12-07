@@ -65,6 +65,17 @@ h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spa
 .vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
 .vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
 main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
 .ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
 .ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
 .sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
@@ -123,26 +134,26 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 </div></header>
 <main>
 <div class="tip"><b>왜 바뀌나요?</b> Windows 10 기술지원이 2025년 10월 14일에 끝나서, 2027년 1월 1일부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀌어요. 오피스는 MS Office 2021 그대로예요.</div>
-<h2>출제기준에서 바뀐 설정 항목</h2>
+<p class="allbar"><button type="button" id="allT" aria-pressed="false">모두 펼치기</button></p><details class="sec"><summary><h2>출제기준에서 바뀐 설정 항목</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <p>공식 현행-개편 대조표에서 "컴퓨터 시스템 설정 변경"의 세세항목이 이렇게 달라졌어요.</p>
 <div class="vs"><div class="vr"><b>장치</b><div class="vp"><div class="o"><small>Windows 10</small>장치 설정</div><i>→</i><div class="n"><small>Windows 11</small>Bluetooth 및 장치 설정</div></div></div><div class="vr"><b>개인정보</b><div class="vp"><div class="o"><small>Windows 10</small>개인정보 설정</div><i>→</i><div class="n"><small>Windows 11</small>개인정보 및 보안 설정</div></div></div><div class="vr"><b>업데이트</b><div class="vp"><div class="o"><small>Windows 10</small>업데이트 및 보안 설정</div><i>→</i><div class="n"><small>Windows 11</small>Windows 업데이트 설정</div></div></div><div class="vr"><b>전화</b><div class="vp"><div class="o"><small>Windows 10</small>전화 설정</div><i>→</i><div class="n gone"><small>Windows 11</small>없어져요</div></div></div><div class="vr"><b>검색</b><div class="vp"><div class="o"><small>Windows 10</small>검색 설정</div><i>→</i><div class="n gone"><small>Windows 11</small>없어져요</div></div></div></div>
 <p>시스템, 네트워크 및 인터넷, 개인 설정, 앱, 계정, 시간 및 언어, 게임, 접근성 설정은 그대로예요.</p>
-<h2>Windows 11 설정, 어디에 뭐가 있나요?</h2>
+</div></details><details class="sec"><summary><h2>Windows 11 설정, 어디에 뭐가 있나요?</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>시스템</th><td>디스플레이(해상도·배율), 소리, 알림, 전원, 저장소, 정보(PC 사양)</td></tr><tr><th>Bluetooth 및 장치</th><td>블루투스 기기, 프린터 및 스캐너, 마우스, 터치 패드</td></tr><tr><th>네트워크 및 인터넷</th><td>Wi-Fi, 이더넷, VPN, 프록시</td></tr><tr><th>개인 설정</th><td>배경, 색, 테마, 잠금 화면, 시작, 작업 표시줄</td></tr><tr><th>앱</th><td>설치된 앱(제거), 기본 앱, 시작 프로그램</td></tr><tr><th>계정</th><td>사용자 정보, 로그인 옵션, 다른 사용자 추가</td></tr><tr><th>시간 및 언어</th><td>날짜 및 시간, 언어 및 지역, 입력</td></tr><tr><th>접근성</th><td>텍스트 크기, 돋보기, 대비 테마, 내레이터</td></tr><tr><th>개인정보 및 보안</th><td>Windows 보안(바이러스 및 위협 방지, 방화벽), 앱 사용 권한</td></tr><tr><th>Windows 업데이트</th><td>업데이트 확인, 업데이트 일시 중지, 업데이트 기록</td></tr></tbody></table>
-<h2>화면에서 달라진 점</h2>
+</div></details><details class="sec"><summary><h2>화면에서 달라진 점</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>작업 표시줄</th><td>시작 단추와 아이콘이 기본으로 가운데에 놓여요. [개인 설정]-[작업 표시줄]에서 왼쪽 맞춤으로 바꿀 수 있어요. 작업 표시줄 자체는 화면 아래쪽에 고정돼 있어요.</td></tr><tr><th>스냅 레이아웃</th><td>창의 최대화 단추에 마우스를 올리면 창을 나누어 배치하는 틀이 나와요.</td></tr><tr><th>바로 가기 메뉴</th><td>마우스 오른쪽 단추 메뉴가 간략해졌어요. 전체 메뉴는 [더 많은 옵션 표시]를 눌러요.</td></tr><tr><th>빠른 설정</th><td>작업 표시줄 오른쪽의 네트워크·음량 아이콘을 누르면 Wi-Fi, 블루투스, 음량, 밝기를 한곳에서 바꿔요.</td></tr><tr><th>위젯</th><td>날씨, 뉴스, 일정 같은 정보를 모아 보여 주는 판이에요.</td></tr></tbody></table>
-<h2>Windows 11에서 새로 생긴 바로 가기 키</h2>
+</div></details><details class="sec"><summary><h2>Windows 11에서 새로 생긴 바로 가기 키</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <table class="args"><tbody><tr><th>Win + A</th><td>빠른 설정</td></tr><tr><th>Win + N</th><td>알림 센터와 달력</td></tr><tr><th>Win + W</th><td>위젯</td></tr><tr><th>Win + Z</th><td>스냅 레이아웃</td></tr><tr><th>Shift + F10</th><td>바로 가기 메뉴의 전체 메뉴(더 많은 옵션 표시)</td></tr></tbody></table>
 <p>Win+E(파일 탐색기), Win+D(바탕 화면), Win+L(잠금), Win+I(설정), Win+Tab(작업 보기), Alt+Tab(창 전환)처럼 예전부터 있던 키는 그대로예요.</p>
-<h2>Windows 10과 헷갈리기 쉬운 6가지</h2>
+</div></details><details class="sec"><summary><h2>Windows 10과 헷갈리기 쉬운 6가지</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <div class="vs"><div class="vr"><b>Windows 보안이 있는 곳</b><div class="vp"><div class="o"><small>Windows 10</small>[업데이트 및 보안]</div><i>→</i><div class="n"><small>Windows 11</small>[개인정보 및 보안]</div></div></div><div class="vr"><b>프린터를 추가하는 곳</b><div class="vp"><div class="o"><small>Windows 10</small>[장치]</div><i>→</i><div class="n"><small>Windows 11</small>[Bluetooth 및 장치]</div></div></div><div class="vr"><b>Win + A를 누르면</b><div class="vp"><div class="o"><small>Windows 10</small>알림 센터</div><i>→</i><div class="n"><small>Windows 11</small>빠른 설정</div></div></div><div class="vr"><b>알림 센터를 여는 키</b><div class="vp"><div class="o"><small>Windows 10</small>Win + A</div><i>→</i><div class="n"><small>Windows 11</small>Win + N</div></div></div><div class="vr"><b>시작 단추의 기본 위치</b><div class="vp"><div class="o"><small>Windows 10</small>작업 표시줄 왼쪽</div><i>→</i><div class="n"><small>Windows 11</small>작업 표시줄 가운데</div></div><p>[개인 설정]-[작업 표시줄]에서 왼쪽 맞춤으로 바꿀 수 있어요.</p></div><div class="vr"><b>작업 표시줄의 위치</b><div class="vp"><div class="o"><small>Windows 10</small>화면의 네 가장자리로 옮길 수 있음</div><i>→</i><div class="n"><small>Windows 11</small>화면 아래쪽에 고정</div></div></div></div>
-<h2>문제로 확인하기</h2>
+</div></details><details class="sec"><summary><h2>문제로 확인하기</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
 <div class="go">
 <a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>Windows 11 10문항 · AI 23문항 포함</small></span></a>
 <a href="/guide/ai/"><span class="no">AI</span><span>새로 나오는 AI 기초 핵심 정리<small>지도·비지도 학습, 과적합, 할루시네이션</small></span></a>
 <a href="/guide/2027/"><span class="no">개정</span><span>2027 개정에서 바뀌는 점 전체 보기<small>공식 출제기준 대조</small></span></a>
 </div>
-<div class="tip"><b>참고</b> "출제기준에서 바뀐 설정 항목"은 대한상공회의소 "컴퓨터활용능력 1급 출제기준 현행-개편(안) 대조표"를 그대로 옮긴 것이에요. 나머지는 Windows 11의 일반적인 기능을 정리한 것으로, 새 기준으로 치러진 시험이 아직 없어 실제 출제 내용과 다를 수 있어요. <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a></div>
+<div class="tip"><b>참고</b> "출제기준에서 바뀐 설정 항목"은 대한상공회의소 "컴퓨터활용능력 1급 출제기준 현행-개편(안) 대조표"를 그대로 옮긴 것이에요. 나머지는 Windows 11의 일반적인 기능을 정리한 것으로, 새 기준으로 치러진 시험이 아직 없어 실제 출제 내용과 다를 수 있어요. <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a></div></div></details><script>{const b=document.getElementById('allT'),d=[...document.querySelectorAll('details.sec')];b.onclick=()=>{const o=b.getAttribute('aria-pressed')!=='true';d.forEach(x=>x.open=o);b.setAttribute('aria-pressed',o);b.textContent=o?'모두 접기':'모두 펼치기'};if(location.hash){const t=document.querySelector(location.hash);if(t&&t.closest('details'))t.closest('details').open=true}}</script>
 <div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
 </main>
 <footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
