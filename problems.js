@@ -706,7 +706,8 @@
     'text-day': 2, 'date-discharge': 2, 'count-if-array': 3,
     'email-id': 2, 'rank-asc': 2, 'gender-mod': 3,
     'phone-clean': 2, 'if-and-grade': 3, 'point-rounddown': 2,
-    'xlookup-left': 2, 'xlookup-notfound': 2
+    'xlookup-left': 2, 'xlookup-notfound': 2,
+    'ifs-grade': 2, 'switch-dept': 2, 'choose-rank': 2
   };
   P.forEach(p => { p.freq = FREQ[p.id] || 2; });
   const RANK = { '기본': 0, '중급': 1, '심화': 2 };
@@ -1065,6 +1066,61 @@
     }
   );
   P.slice(-2).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'ifs-grade', level: '기본', title: '점수로 A~D 등급 매기기 (IFS)',
+      tags: ['IFS', '등급'], need: ['IFS'],
+      ask: '점수(B열)가 90 이상이면 "A", 80 이상이면 "B", 70 이상이면 "C", 그 밖에는 "D"를 [C2:C7]에 표시하시오. IFS 함수를 이용하시오.',
+      data: [
+        ['이름', '점수', '등급'],
+        ['김도윤', 92], ['이서준', 78], ['박지호', 85], ['최민재', 64], ['정하린', 90], ['한유진', 70]
+      ],
+      target: 'C2:C7',
+      solution: '=IFS(B2>=90,"A",B2>=80,"B",B2>=70,"C",TRUE,"D")',
+      hints: [
+        'IFS는 (조건, 값)을 짝지어 차례로 적어요. 처음으로 참이 되는 조건의 값이 나와요.',
+        '큰 점수부터 차례로 적어요. "그 밖에는"은 마지막에 TRUE, "D"로 적어요.',
+        '형태: =IFS(B2>=90,"A",B2>=80,"B",B2>=70,"C",TRUE,"D")'
+      ],
+      explain: 'IFS는 IF를 여러 번 겹치지 않고 조건과 값을 나란히 적는 함수입니다. 위에서부터 처음 참인 조건에서 멈추므로 큰 기준부터 적어야 합니다. 마지막 조건을 TRUE로 두면 "나머지 전부"가 됩니다. 이것을 빼면 어느 조건에도 맞지 않을 때 #N/A가 나옵니다.'
+    },
+    {
+      id: 'switch-dept', level: '기본', title: '부서 코드를 부서 이름으로 바꾸기 (SWITCH)',
+      tags: ['SWITCH', '코드 변환'], need: ['SWITCH'],
+      ask: '부서코드(B열)가 "S"이면 "영업", "M"이면 "마케팅", "D"이면 "개발", 그 밖에는 "기타"를 [C2:C7]에 표시하시오. SWITCH 함수를 이용하시오.',
+      data: [
+        ['사번', '부서코드', '부서'],
+        ['A-101', 'S'], ['A-102', 'D'], ['A-103', 'M'], ['A-104', 'X'], ['A-105', 'S'], ['A-106', 'D']
+      ],
+      target: 'C2:C7',
+      solution: '=SWITCH(B2,"S","영업","M","마케팅","D","개발","기타")',
+      hints: [
+        'SWITCH는 맨 앞에 비교할 값을 한 번만 적고, 그 뒤에 (경우, 결과)를 짝지어 적어요.',
+        '짝이 없는 마지막 값 하나가 "그 밖에는"에 해당해요.',
+        '형태: =SWITCH(B2,"S","영업","M","마케팅","D","개발","기타")'
+      ],
+      explain: 'SWITCH는 한 값이 무엇과 같은지에 따라 결과를 고릅니다. IF로 쓰면 B2="S", B2="M"처럼 같은 비교를 반복해야 하지만 SWITCH는 B2를 한 번만 적습니다. 크기 비교(이상, 이하)는 SWITCH가 아니라 IFS로 합니다.'
+    },
+    {
+      id: 'choose-rank', level: '기본', title: '등급 번호를 회원 등급으로 바꾸기 (CHOOSE)',
+      tags: ['CHOOSE', '코드 변환'], need: ['CHOOSE'],
+      ask: '등급번호(B열)가 1이면 "골드", 2이면 "실버", 3이면 "브론즈"를 [C2:C7]에 표시하시오. CHOOSE 함수를 이용하시오.',
+      data: [
+        ['회원', '등급번호', '등급'],
+        ['김도윤', 2], ['이서준', 1], ['박지호', 3], ['최민재', 1], ['정하린', 3], ['한유진', 2]
+      ],
+      target: 'C2:C7',
+      solution: '=CHOOSE(B2,"골드","실버","브론즈")',
+      hints: [
+        'CHOOSE(번호, 값1, 값2, 값3)은 번호가 1이면 값1, 2이면 값2를 돌려줘요.',
+        '번호 자리에 B2를 넣고, 그 뒤에 1번부터 차례로 등급 이름을 적어요.',
+        '형태: =CHOOSE(B2,"골드","실버","브론즈")'
+      ],
+      explain: 'CHOOSE는 첫 인수의 번호(1, 2, 3…)에 해당하는 순서의 값을 돌려줍니다. 번호가 1부터 차례로 이어질 때 가장 짧게 쓸 수 있습니다. 실기에서는 WEEKDAY나 MID로 뽑은 숫자를 번호 자리에 넣어 요일이나 구분을 표시하는 식으로 자주 함께 쓰입니다.'
+    }
+  );
+  P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
+
   const api = { problems: P };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.KHProblems = api;
