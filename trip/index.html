@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="build" content="202612070617">
+<script>
+// 새 버전이 올라갔는데 예전 사본이 보이면 한 번만 새로 불러와요
+(function () {
+  try {
+    var cur = document.querySelector('meta[name=build]').content, k = 'trip.reloaded.' + cur;
+    fetch(location.pathname, { cache: 'reload' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/<meta name="build" content="(\d+)">/);
+      if (m && m[1] !== cur && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); location.reload(); }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 <title>트립메이트</title>
 <meta property="og:title" content="트립메이트">
 <meta property="og:description" content="연인, 친구, 가족과 링크 하나로 함께 고치는 실시간 여행 일정">
