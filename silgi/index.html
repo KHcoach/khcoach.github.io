@@ -226,7 +226,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 <section class="lview" id="vList" aria-label="문제 목록">
   <div class="ltool"><h2><button type="button" class="gback" id="grpBack" hidden>← 유형</button><span id="ltitle">유형을 골라 시작하세요</span></h2><a class="weakbtn" href="#weak">내 약점 보기 →</a></div>
   <div class="plist" id="chips"></div>
-  <div class="cover" id="cover"><div><b>여기서 연습돼요</b><p>계산작업(함수) · 조건부 서식과 고급 필터의 수식 · VBA 프로시저</p></div><div><b>엑셀에서 직접 해 봐야 해요</b><p>차트 · 매크로 기록 · 피벗 테이블 · 액세스 실기</p></div></div>
+  <div class="cover" id="cover"><div><b>여기서 연습돼요</b><p>계산작업(함수) · 조건부 서식과 고급 필터의 수식 · VBA 프로시저 · 액세스 쿼리(SQL)</p></div><div><b>엑셀에서 직접 해 봐야 해요</b><p>차트 · 매크로 기록 · 피벗 테이블 · 액세스 폼과 보고서</p></div></div>
 </section>
 
 <main class="wrap" id="vSolve">
@@ -325,7 +325,8 @@ function renderChips() {
     $('chips').innerHTML = GROUPS.map(([g, ic, sub]) => { const ps = PS.filter(p => groupOf(p) === g), d = ps.filter(solved).length;
       return `<button type="button" class="gc" data-g="${g}"><span class="gi">${ic}</span><span class="pt"><b>${g}</b><small>${sub}</small><span class="gb"><i style="width:${Math.round(d / ps.length * 100)}%"></i></span></span><span class="gn">${d}/${ps.length}</span></button>`; }).join('')
       + `<button type="button" class="gc all" data-g="모두"><span class="gi">📋</span><span class="pt"><b>전체 문제 한 번에 보기</b><small>1번부터 ${PS.length}번까지 순서대로</small></span><span class="gn">›</span></button>`
-      + `<a class="gc all" href="/silgi/vba/" style="text-decoration:none;color:inherit"><span class="gi">⌨️</span><span class="pt"><b>VBA 프로시저 빈칸 채우기</b><small>기타작업 · 26문제</small></span><span class="gn">›</span></a>`;
+      + `<a class="gc all" href="/silgi/vba/" style="text-decoration:none;color:inherit"><span class="gi">⌨️</span><span class="pt"><b>VBA 프로시저 빈칸 채우기</b><small>기타작업 · 26문제</small></span><span class="gn">›</span></a>`
+      + `<a class="gc all" href="/silgi/sql/" style="text-decoration:none;color:inherit"><span class="gi">🗃️</span><span class="pt"><b>액세스 쿼리(SQL) 빈칸 채우기</b><small>필기 3과목 · 실기 액세스 · 21문제</small></span><span class="gn">›</span></a>`;
     $('prog').textContent = `${PS.filter(solved).length} / ${PS.length} 해결`; return;
   }
   const list = shownList();
