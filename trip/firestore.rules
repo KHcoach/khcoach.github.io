@@ -4,6 +4,7 @@ rules_version = '2';
 // - 방 ID를 아는 사람만 그 방을 읽고 고칠 수 있어요.
 // - 방 목록은 누구도 볼 수 없어서 다른 방의 여행을 찾아낼 수 없어요.
 // - 사진은 미리보기(photos)와 큰 사진(pfull)을 나눠 Firestore에 저장해요.
+// - 아이디: accounts/{아이디}는 이미 쓰는 아이디인지만, profiles/{sha256}은 아이디+비밀번호를 알아야 찾을 수 있어요.
 // - 초대 코드는 7일 동안만 읽을 수 있고, 만든 뒤에는 바꾸거나 지울 수 없어요.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -57,6 +58,24 @@ service cloud.firestore {
           allow delete: if kind in ['items', 'packs', 'costs', 'photos', 'pfull'];
         }
       }
+    }
+
+    match /accounts/{uid} {
+      allow get: if uid.matches('^[a-z0-9_]{3,20}$');
+      allow list: if false;
+      allow create: if uid.matches('^[a-z0-9_]{3,20}$')
+        && request.resource.data.keys().hasOnly(['created']);
+      allow update, delete: if false;
+    }
+
+    match /profiles/{h} {
+      allow get: if h.matches('^[a-f0-9]{64}$');
+      allow list: if false;
+      allow create, update: if h.matches('^[a-f0-9]{64}$')
+        && request.resource.data.keys().hasOnly(['uid', 'me', 'name', 'rooms', 'updated'])
+        && request.resource.data.me is string && request.resource.data.me.size() <= 20
+        && request.resource.data.rooms is list && request.resource.data.rooms.size() <= 50;
+      allow delete: if false;
     }
 
     match /invites/{code} {
