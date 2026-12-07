@@ -72,9 +72,19 @@ service cloud.firestore {
       allow get: if h.matches('^[a-f0-9]{64}$');
       allow list: if false;
       allow create, update: if h.matches('^[a-f0-9]{64}$')
-        && request.resource.data.keys().hasOnly(['uid', 'me', 'name', 'rooms', 'updated'])
+        && request.resource.data.keys().hasOnly(['uid', 'me', 'name', 'rooms', 'rec', 'updated'])
         && request.resource.data.me is string && request.resource.data.me.size() <= 20
         && request.resource.data.rooms is list && request.resource.data.rooms.size() <= 50;
+      allow delete: if h.matches('^[a-f0-9]{64}$');
+    }
+
+    // 아이디·비밀번호 찾기: 휴대폰 번호를 바꾼 값으로만 찾아요 (번호 자체는 저장하지 않아요)
+    match /finds/{k} {
+      allow get: if k.matches('^[a-f0-9]{64}$');
+      allow list: if false;
+      allow create, update: if k.matches('^[a-f0-9]{64}$')
+        && ((request.resource.data.keys().hasOnly(['uids']) && request.resource.data.uids is list && request.resource.data.uids.size() <= 10)
+          || (request.resource.data.keys().hasOnly(['h']) && request.resource.data.h is string && request.resource.data.h.matches('^[a-f0-9]{64}$')));
       allow delete: if false;
     }
 
