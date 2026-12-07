@@ -287,11 +287,11 @@ const inNote = p => !!st.note[p.id];
 const GROUPS = [['기본·논리·재무', '🧮', 'IF · ROUND · RANK · PMT'], ['찾기·참조', '🔎', 'VLOOKUP · HLOOKUP · INDEX · MATCH'], ['조건 합계·개수', '➕', 'SUMIFS · COUNTIFS · AVERAGEIFS · D 함수'], ['텍스트', '🔤', 'LEFT · MID · FIND · REPLACE'], ['날짜', '📅', 'DATE · WORKDAY · EOMONTH · TEXT'], ['배열 수식', '🧩', 'SUM(IF) · MAX(IF) · INDEX·MATCH'], ['조건부 서식', '🎨', '규칙 수식으로 행 칠하기'], ['고급 필터', '🧹', '조건 수식으로 행 걸러내기']];
 const hasFn = (p, a) => p.need.some(n => a.includes(n));
 const groupOf = p => p.kind === 'cf' ? '조건부 서식' : p.kind === 'af' ? '고급 필터' : (p.tags || []).includes('배열 수식') ? '배열 수식'
-  : hasFn(p, ['VLOOKUP', 'HLOOKUP', 'INDEX', 'MATCH']) ? '찾기·참조'
+  : hasFn(p, ['VLOOKUP', 'HLOOKUP', 'XLOOKUP', 'INDEX', 'MATCH']) ? '찾기·참조'
   : hasFn(p, ['SUMIF', 'SUMIFS', 'COUNTIF', 'COUNTIFS', 'AVERAGEIF', 'AVERAGEIFS', 'SUMPRODUCT', 'DAVERAGE', 'DCOUNTA', 'DSUM', 'DCOUNT']) ? '조건 합계·개수'
   : hasFn(p, ['PMT', 'FV']) ? '기본·논리·재무'
   : hasFn(p, ['DATE', 'WORKDAY', 'EOMONTH', 'WEEKDAY', 'TEXT', 'YEAR']) ? '날짜'
-  : hasFn(p, ['LEFT', 'MID', 'RIGHT', 'FIND', 'REPLACE', 'REPT', 'VALUE']) ? '텍스트' : '기본·논리·재무';
+  : hasFn(p, ['LEFT', 'MID', 'RIGHT', 'FIND', 'REPLACE', 'SUBSTITUTE', 'REPT', 'VALUE']) ? '텍스트' : '기본·논리·재무';
 if (st.grp && st.grp !== '모두' && !GROUPS.some(g => g[0] === st.grp)) st.grp = null;
 const shownList = () => st.flt === '오답노트' ? PS.map((p, i) => i).filter(i => inNote(PS[i])) : PS.map((p, i) => i).filter(i => !st.grp || st.grp === '모두' || groupOf(PS[i]) === st.grp);
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 저장 불가 환경 */ } }

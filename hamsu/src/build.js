@@ -307,7 +307,9 @@ function guide2027() {
 </tbody></table>
 <h2>2027 기준으로 미리 연습하기</h2>
 <div class="go">
-<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 문항 포함 · 멀티미디어 활용 제외</small></span></a>
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 23문항 · Windows 11 10문항 포함</small></span></a>
+<a href="/guide/ai/"><span class="no">AI</span><span>새로 나오는 AI 기초 핵심 정리<small>지도·비지도 학습, 과적합, 할루시네이션</small></span></a>
+<a href="/guide/win11/"><span class="no">Win</span><span>Windows 11에서 달라지는 점<small>설정 범주 · 새 바로 가기 키</small></span></a>
 <a href="/silgi/p/"><span class="no">실기</span><span>실기 함수 연습 문제 ${PS.length}개<small>수식을 쓰면 바로 채점</small></span></a>
 <a href="/hamsu/"><span class="no">사전</span><span>함수 사전 ${G.length}개<small>형식 · 예제 · 자주 틀리는 실수</small></span></a>
 </div>
@@ -318,6 +320,118 @@ function guide2027() {
     desc: '2027년 1월 1일부터 적용되는 컴퓨터활용능력 1급 새 출제기준 요약. 필기 1과목 AI 기초 추가, Windows 11 기준, 언제 응시하는 게 유리한지, 합격 기준까지.',
     url, h1: '2027년 컴활 1급, 뭐가 바뀌나요?', lead: '2027년 1월 1일부터 새 출제기준이 적용돼요. 바뀌는 점과 응시 시기를 짧게 정리했어요.',
     crumbs: crumb(['홈', '/'], ['2027 개정']), body: b, ld });
+}
+
+// ---- 안내 페이지: 필기 AI 기초 핵심 정리 (/guide/ai/) ----
+function guideAI() {
+  const url = `${SITE}/guide/ai/`;
+  const t = rows => `<table class="args"><tbody>${rows.map(([a, c]) => `<tr><th>${a}</th><td>${c}</td></tr>`).join('')}</tbody></table>`;
+  const b = `<div class="tip"><b>어디서 나오나요?</b> 2027년 1월 1일부터 필기 1과목(컴퓨터 일반)에 "인공지능(AI) 기초 활용" 5개 항목이 새로 들어가고, 정보 보안에 "AI 윤리"가 추가돼요. 아래는 그 항목 순서대로 정리한 핵심 용어예요.</div>
+<h2>1. 인공지능(AI)의 이해</h2>
+${t([['인공지능(AI)', '사람의 학습·추론·판단 같은 지적 능력을 컴퓨터로 구현한 기술이에요.'],
+    ['약한 AI (좁은 AI)', '바둑, 번역처럼 정해진 한 분야의 일만 처리하는 AI예요. 지금 쓰이는 AI는 대부분 여기에 속해요.'],
+    ['강한 AI (범용 AI)', '사람처럼 여러 분야의 문제를 스스로 이해하고 해결하는 AI예요. 아직 연구 단계예요.'],
+    ['포함 관계', '인공지능 ⊃ 기계학습(머신러닝) ⊃ 딥러닝 순서로 범위가 좁아져요.'],
+    ['튜링 테스트', '기계가 사람처럼 대화하는지로 지능을 판별하는 시험이에요.']])}
+<h2>2. AI의 원리와 학습 개념</h2>
+${t([['기계학습(머신러닝)', '사람이 규칙을 일일이 정해 주지 않고, 데이터에서 규칙을 스스로 배우게 하는 방법이에요.'],
+    ['지도 학습', '정답(레이블)이 붙은 데이터로 학습해요. 예: 스팸 메일 분류, 집값 예측.'],
+    ['비지도 학습', '정답 없이 데이터의 구조나 비슷한 묶음(군집)을 스스로 찾아요. 예: 고객 군집화.'],
+    ['강화 학습', '행동의 결과로 받는 보상이 커지도록 시행착오를 반복하며 배워요. 예: 게임, 로봇 제어.'],
+    ['딥러닝', '인공 신경망을 여러 층으로 깊게 쌓아 특징을 스스로 학습하는 방법이에요. 이미지·음성 인식에 강해요.']])}
+<h2>3. 데이터와 기계학습의 이해</h2>
+${t([['학습 데이터', '모델을 학습시키는 데 쓰는 데이터예요.'],
+    ['테스트 데이터', '학습에 쓰지 않고 따로 떼어 둔 데이터예요. 새 데이터에서도 잘 맞는지 성능을 평가할 때 써요.'],
+    ['레이블', '데이터에 붙인 정답이에요. 지도 학습에 필요해요.'],
+    ['과대적합(과적합)', '학습 데이터는 지나치게 잘 맞히지만 새 데이터에서는 성능이 떨어지는 현상이에요.'],
+    ['과소적합', '학습이 부족해서 학습 데이터조차 잘 맞히지 못하는 상태예요.'],
+    ['데이터 편향', '학습 데이터가 한쪽으로 치우친 것이에요. 결과도 그대로 치우쳐요.']])}
+<h2>4. AI 활용 사례</h2>
+${t([['자연어 처리(NLP)', '사람의 말과 글을 다뤄요. 챗봇, 기계 번역, 문서 요약이 여기에 속해요.'],
+    ['컴퓨터 비전', '이미지와 영상을 다뤄요. 얼굴 인식, 불량품 검사, 자율주행의 사물 인식이 여기에 속해요.'],
+    ['음성 인식', '말소리를 글자로 바꿔요. 음성 비서, 자동 자막에 쓰여요.'],
+    ['추천 시스템', '이용 기록을 바탕으로 상품이나 영상을 추천해요.'],
+    ['생성형 AI', '글, 그림, 소리, 코드 같은 새 콘텐츠를 만들어 내는 AI예요.'],
+    ['프롬프트', '생성형 AI에게 주는 지시문이나 질문이에요. 역할·조건·형식을 구체적으로 적을수록 결과가 좋아져요.']])}
+<h2>5. AI의 한계와 활용 시 유의사항</h2>
+${t([['할루시네이션(환각)', '생성형 AI가 사실이 아닌 내용을 그럴듯하게 만들어 내는 현상이에요. 결과는 꼭 사람이 확인해야 해요.'],
+    ['개인정보·기밀', 'AI 서비스에 개인정보나 회사 기밀을 입력하면 밖으로 새어 나갈 수 있어 주의해야 해요.'],
+    ['저작권', 'AI가 만든 결과물을 쓸 때 저작권 문제가 생길 수 있어요.'],
+    ['편향된 결과', '학습 데이터가 치우쳐 있으면 차별적인 결과가 나올 수 있어요.']])}
+<h2>6. AI 윤리 (정보 보안 단원)</h2>
+${t([['공정성', '특정 집단을 차별하지 않아야 해요.'],
+    ['설명 가능성(투명성)', 'AI가 왜 그런 판단을 내렸는지 사람이 이해하고 확인할 수 있어야 해요.'],
+    ['책임성', 'AI가 낸 결과의 책임이 누구에게 있는지 분명해야 해요.'],
+    ['딥페이크', 'AI로 실제 인물의 얼굴이나 목소리를 합성한 가짜 영상·음성이에요. 사기, 명예 훼손에 악용돼요.']])}
+<h2>헷갈리는 짝 4개</h2>
+<div class="tip"><b>지도 vs 비지도</b> 정답(레이블)이 있으면 지도, 없으면 비지도예요. 분류·예측은 지도, 군집은 비지도예요.</div>
+<div class="tip"><b>과대적합 vs 과소적합</b> 학습 데이터만 잘 맞히면 과대적합, 학습 데이터도 못 맞히면 과소적합이에요.</div>
+<div class="tip"><b>할루시네이션 vs 딥페이크</b> AI가 틀린 내용을 사실처럼 말하면 할루시네이션, 사람이 AI로 가짜 영상을 만들면 딥페이크예요.</div>
+<div class="tip"><b>자연어 처리 vs 컴퓨터 비전</b> 글과 말은 자연어 처리, 사진과 영상은 컴퓨터 비전이에요.</div>
+<h2>문제로 확인하기</h2>
+<div class="go">
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 23문항 포함</small></span></a>
+<a href="/guide/2027/"><span class="no">개정</span><span>2027 개정에서 바뀌는 점 전체 보기<small>공식 출제기준 대조</small></span></a>
+</div>
+<div class="tip"><b>참고</b> 항목 구성은 대한상공회의소 "2027-2029년 컴퓨터활용능력 출제기준"의 세세항목을 따랐어요. 아직 새 기준으로 치러진 시험이 없어서, 용어 설명은 출제기준 항목에 맞춰 일반적인 내용으로 정리한 것이에요. 실제 출제 범위는 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a>을 확인하세요.</div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '컴활 필기 AI 기초 정리', item: url }] };
+  return shell({ title: '컴활 필기 AI 기초 핵심 정리 (2027 신설) | 컴활코치',
+    desc: '2027년부터 컴활 필기 1과목에 새로 나오는 인공지능(AI) 기초 활용과 AI 윤리 핵심 용어 정리. 지도·비지도·강화 학습, 딥러닝, 과적합, 할루시네이션, 딥페이크까지.',
+    url, h1: '컴활 필기 AI 기초, 이것만 알면 돼요', lead: '2027년부터 필기 1과목에 새로 나오는 AI 단원을 출제기준 항목 순서대로 정리했어요.',
+    crumbs: crumb(['홈', '/'], ['AI 기초 정리']), body: b, ld });
+}
+
+// ---- 안내 페이지: Windows 11 달라지는 점 (/guide/win11/) ----
+function guideWin11() {
+  const url = `${SITE}/guide/win11/`;
+  const t = (rows, head) => `<table class="args"><tbody>${head ? `<tr><th>${head[0]}</th><td><b>${head[1]}</b></td></tr>` : ''}${rows.map(([a, c]) => `<tr><th>${a}</th><td>${c}</td></tr>`).join('')}</tbody></table>`;
+  const b = `<div class="tip"><b>왜 바뀌나요?</b> Windows 10 기술지원이 2025년 10월 14일에 끝나서, 2027년 1월 1일부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀌어요. 오피스는 MS Office 2021 그대로예요.</div>
+<h2>출제기준에서 바뀐 설정 항목</h2>
+<p>공식 현행-개편 대조표에서 "컴퓨터 시스템 설정 변경"의 세세항목이 이렇게 달라졌어요.</p>
+${t([['장치 설정', 'Bluetooth 및 장치 설정'],
+    ['개인정보 설정', '개인정보 및 보안 설정'],
+    ['업데이트 및 보안 설정', 'Windows 업데이트 설정'],
+    ['전화 설정', '(항목에서 빠짐)'],
+    ['검색 설정', '(항목에서 빠짐)']], ['현행 (Windows 10)', '2027년부터 (Windows 11)'])}
+<p>시스템, 네트워크 및 인터넷, 개인 설정, 앱, 계정, 시간 및 언어, 게임, 접근성 설정은 그대로예요.</p>
+<h2>Windows 11 설정, 어디에 뭐가 있나요?</h2>
+${t([['시스템', '디스플레이(해상도·배율), 소리, 알림, 전원, 저장소, 정보(PC 사양)'],
+    ['Bluetooth 및 장치', '블루투스 기기, 프린터 및 스캐너, 마우스, 터치 패드'],
+    ['네트워크 및 인터넷', 'Wi-Fi, 이더넷, VPN, 프록시'],
+    ['개인 설정', '배경, 색, 테마, 잠금 화면, 시작, 작업 표시줄'],
+    ['앱', '설치된 앱(제거), 기본 앱, 시작 프로그램'],
+    ['계정', '사용자 정보, 로그인 옵션, 다른 사용자 추가'],
+    ['시간 및 언어', '날짜 및 시간, 언어 및 지역, 입력'],
+    ['접근성', '텍스트 크기, 돋보기, 대비 테마, 내레이터'],
+    ['개인정보 및 보안', 'Windows 보안(바이러스 및 위협 방지, 방화벽), 앱 사용 권한'],
+    ['Windows 업데이트', '업데이트 확인, 업데이트 일시 중지, 업데이트 기록']])}
+<h2>화면에서 달라진 점</h2>
+${t([['작업 표시줄', '시작 단추와 아이콘이 기본으로 가운데에 놓여요. [개인 설정]-[작업 표시줄]에서 왼쪽 맞춤으로 바꿀 수 있어요. 작업 표시줄 자체는 화면 아래쪽에 고정돼 있어요.'],
+    ['스냅 레이아웃', '창의 최대화 단추에 마우스를 올리면 창을 나누어 배치하는 틀이 나와요.'],
+    ['바로 가기 메뉴', '마우스 오른쪽 단추 메뉴가 간략해졌어요. 전체 메뉴는 [더 많은 옵션 표시]를 눌러요.'],
+    ['빠른 설정', '작업 표시줄 오른쪽의 네트워크·음량 아이콘을 누르면 Wi-Fi, 블루투스, 음량, 밝기를 한곳에서 바꿔요.'],
+    ['위젯', '날씨, 뉴스, 일정 같은 정보를 모아 보여 주는 판이에요.']])}
+<h2>Windows 11에서 새로 생긴 바로 가기 키</h2>
+${t([['Win + A', '빠른 설정'], ['Win + N', '알림 센터와 달력'], ['Win + W', '위젯'], ['Win + Z', '스냅 레이아웃'], ['Shift + F10', '바로 가기 메뉴의 전체 메뉴(더 많은 옵션 표시)']])}
+<p>Win+E(파일 탐색기), Win+D(바탕 화면), Win+L(잠금), Win+I(설정), Win+Tab(작업 보기), Alt+Tab(창 전환)처럼 예전부터 있던 키는 그대로예요.</p>
+<h2>헷갈리기 쉬운 3가지</h2>
+<div class="tip"><b>Windows 보안은 어디?</b> Windows 10은 [업데이트 및 보안], Windows 11은 [개인정보 및 보안]이에요.</div>
+<div class="tip"><b>프린터 추가는 어디?</b> Windows 10은 [장치], Windows 11은 [Bluetooth 및 장치]의 프린터 및 스캐너예요.</div>
+<div class="tip"><b>Win+A는 무엇?</b> Windows 10에서는 알림 센터였지만 Windows 11에서는 빠른 설정이에요. 알림 센터는 Win+N으로 바뀌었어요.</div>
+<h2>문제로 확인하기</h2>
+<div class="go">
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>Windows 11 10문항 · AI 23문항 포함</small></span></a>
+<a href="/guide/ai/"><span class="no">AI</span><span>새로 나오는 AI 기초 핵심 정리<small>지도·비지도 학습, 과적합, 할루시네이션</small></span></a>
+<a href="/guide/2027/"><span class="no">개정</span><span>2027 개정에서 바뀌는 점 전체 보기<small>공식 출제기준 대조</small></span></a>
+</div>
+<div class="tip"><b>참고</b> "출제기준에서 바뀐 설정 항목"은 대한상공회의소 "컴퓨터활용능력 1급 출제기준 현행-개편(안) 대조표"를 그대로 옮긴 것이에요. 나머지는 Windows 11의 일반적인 기능을 정리한 것으로, 새 기준으로 치러진 시험이 아직 없어 실제 출제 내용과 다를 수 있어요. <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a></div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '컴활 Windows 11 달라지는 점', item: url }] };
+  return shell({ title: '컴활 필기 Windows 11, 뭐가 달라지나요? (2027 기준) | 컴활코치',
+    desc: '2027년부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀝니다. 출제기준에서 바뀐 설정 항목, Windows 11 설정 범주, 새 바로 가기 키(Win+A, Win+N, Win+W, Win+Z)를 정리했습니다.',
+    url, h1: '컴활 필기 Windows 11, 뭐가 달라지나요?', lead: '2027년부터 필기 1과목의 운영체제 기준이 Windows 11로 바뀌어요. Windows 10과 달라진 부분만 모았어요.',
+    crumbs: crumb(['홈', '/'], ['Windows 11 정리']), body: b, ld });
 }
 
 // ---- 쓰기 ----
@@ -334,10 +448,14 @@ const map = {}; G.forEach(g => g.fns.forEach(f => { map[f] = g.slug; }));
 fs.writeFileSync(path.join(outDir, 'map.js'), '/* build.js가 만든 파일: 함수 이름 → 함수 사전 주소 */\nwindow.KHHamsu = ' + JSON.stringify(map) + ';\n');
 fs.mkdirSync(path.join(ROOT, 'guide', '2027'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', '2027', 'index.html'), guide2027());
+fs.mkdirSync(path.join(ROOT, 'guide', 'ai'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'ai', 'index.html'), guideAI());
+fs.mkdirSync(path.join(ROOT, 'guide', 'win11'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'win11', 'index.html'), guideWin11());
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/pilgi/', '/guide/2027/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
