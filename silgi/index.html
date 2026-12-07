@@ -321,7 +321,8 @@ function renderChips() {
   if (inGroups) {
     $('chips').innerHTML = GROUPS.map(([g, ic, sub]) => { const ps = PS.filter(p => groupOf(p) === g), d = ps.filter(solved).length;
       return `<button type="button" class="gc" data-g="${g}"><span class="gi">${ic}</span><span class="pt"><b>${g}</b><small>${sub}</small><span class="gb"><i style="width:${Math.round(d / ps.length * 100)}%"></i></span></span><span class="gn">${d}/${ps.length}</span></button>`; }).join('')
-      + `<button type="button" class="gc all" data-g="모두"><span class="gi">📋</span><span class="pt"><b>전체 문제 한 번에 보기</b><small>1번부터 ${PS.length}번까지 순서대로</small></span><span class="gn">›</span></button>`;
+      + `<button type="button" class="gc all" data-g="모두"><span class="gi">📋</span><span class="pt"><b>전체 문제 한 번에 보기</b><small>1번부터 ${PS.length}번까지 순서대로</small></span><span class="gn">›</span></button>`
+      + `<a class="gc all" href="/silgi/vba/" style="text-decoration:none;color:inherit"><span class="gi">⌨️</span><span class="pt"><b>VBA 프로시저 빈칸 채우기</b><small>기타작업 · 16문제</small></span><span class="gn">›</span></a>`;
     $('prog').textContent = `${PS.filter(solved).length} / ${PS.length} 해결`; return;
   }
   const list = shownList();
@@ -768,7 +769,7 @@ $('hintBtn').addEventListener('click', () => {
 $('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://khcoach.github.io/silgi/#p${st.cur + 1}`, 'silgi'); } });
 $('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b) return; if (b.dataset.f === st.flt) { if (st.flt === '전체' && st.grp) { st.grp = null; save(); renderChips(); } return; } st.flt = b.dataset.f; save(); renderChips(); });
 $('grpBack').addEventListener('click', () => { st.grp = null; save(); renderChips(); scrollTo(0, 0); });
-$('chips').addEventListener('click', e => { const g = e.target.closest('.gc'); if (g) { st.grp = g.dataset.g; save(); renderChips(); scrollTo(0, 0); return; } const b = e.target.closest('.pc'); if (!b) return; const i = +b.dataset.i; if (i === st.cur) location.hash = 'p' + (i + 1); else openProblem(i); });
+$('chips').addEventListener('click', e => { const g = e.target.closest('button.gc'); if (g) { st.grp = g.dataset.g; save(); renderChips(); scrollTo(0, 0); return; } const b = e.target.closest('.pc'); if (!b) return; const i = +b.dataset.i; if (i === st.cur) location.hash = 'p' + (i + 1); else openProblem(i); });
 $('prevP').addEventListener('click', () => { const l = navList(), k = l.indexOf(st.cur); if (k > 0) openProblem(l[k - 1], false, true); });
 $('nextP').addEventListener('click', () => { const l = navList(), k = l.indexOf(st.cur); if (k >= 0 && k < l.length - 1) openProblem(l[k + 1], false, true); });
 addEventListener('hashchange', route);

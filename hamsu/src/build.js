@@ -486,6 +486,56 @@ ${vs([['Windows 보안이 있는 곳', '[업데이트 및 보안]', '[개인정�
     crumbs: crumb(['홈', '/'], ['Windows 11 정리']), body: fold(b), ld });
 }
 
+function vbaPage() {
+  const V = require('./vba.js');
+  const url = `${SITE}/silgi/vba/`;
+  const b = `<style>
+.vq{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.vq h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
+.vq h3 i{font-style:normal;font:500 13px "IBM Plex Mono",monospace;background:var(--head);color:var(--mute);border-radius:8px;padding:2px 8px}
+.vq h3 em{font-style:normal;margin-left:auto;font-size:13px;color:#fff;background:var(--btn);border-radius:999px;padding:2px 10px;display:none}
+.vq.ok h3 em{display:inline}
+.vq p{margin:0 0 10px;color:var(--txt)}
+.vq pre{margin:0 0 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font:500 14.5px/1.65 "IBM Plex Mono",monospace;overflow-x:auto;color:var(--ink);white-space:pre}
+.vq pre mark{background:var(--penbg);color:var(--pen);border-radius:6px;padding:1px 8px;font-weight:700}
+.vq.ok pre mark{background:var(--greenbg);color:var(--ink)}
+.vr2{display:flex;gap:8px}
+.vr2 input{flex:1;font:500 17px "IBM Plex Mono",monospace;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.vr2 input:focus{outline:none;border-color:var(--green)}
+.vr2 button,.vshow{font:800 16px inherit;font-family:inherit;border:0;border-radius:12px;padding:0 18px;min-height:48px;background:var(--btn);color:#fff;cursor:pointer}
+.vshow{background:none;color:var(--mute);font-weight:700;font-size:14px;padding:0;min-height:40px;text-decoration:underline}
+.vfb{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:15.5px;display:none;color:var(--ink)}
+.vfb.g{display:block;background:var(--greenbg)}.vfb.r{display:block;background:var(--penbg)}
+.vfb b{font-weight:800}.vfb code{font:500 15px "IBM Plex Mono",monospace}
+.vbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;font-weight:800;display:flex;gap:10px;align-items:center}
+.vbar span{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.vbar span i{display:block;height:100%;background:var(--btn);width:0}
+</style>
+<div class="tip"><b>이렇게 풀어요</b> 코드의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 실제 시험의 "기타작업 - 프로시저" 유형을 손으로 익히는 연습이에요.</div>
+<div class="vbar"><b id="vcnt">0 / ${V.length}</b><span><i id="vfill"></i></span></div>
+${V.map(([t, ask, code], i) => `<section class="vq" data-i="${i}"><h3><i>${i + 1}</i>${esc(t)}<em>해결</em></h3><p>${esc(ask)}</p><pre>${esc(code).replace(/____/g, '<mark>____</mark>')}</pre><div class="vr2"><input type="text" aria-label="${i + 1}번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>`).join('\n')}
+<div class="tip"><b>참고</b> 모두 새로 만든 연습 문제예요. 컨트롤 이름(cmb부서, txt이름 등)과 셀 위치는 시험마다 달라지니, 낱말을 외우기보다 "어떤 일을 할 때 어떤 낱말을 쓰는지"를 익혀 두세요. 차트·매크로 기록·피벗 테이블은 엑셀에서 직접 눌러 보며 연습해야 해요.</div>
+<script>
+(function(){var V=${JSON.stringify(V.map(v => [v[3], v[4]]))},KEY='khvba.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var norm=function(s){return String(s).replace(/\\s+/g,'').replace(/[−–]/g,'-').toLowerCase()},esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+function bar(){var n=0;for(var k in st)if(st[k])n++;document.getElementById('vcnt').textContent=n+' / '+V.length;document.getElementById('vfill').style.width=(n/V.length*100)+'%'}
+function done(q,i){q.classList.add('ok');q.querySelectorAll('mark').forEach(function(m){m.textContent=V[i][0][0]})}
+document.querySelectorAll('.vq').forEach(function(q){var i=+q.dataset.i,inp=q.querySelector('input'),fb=q.querySelector('.vfb');
+  if(st[i])done(q,i);
+  function check(){var v=norm(inp.value);if(!v){fb.className='vfb r';fb.innerHTML='빈칸에 들어갈 말을 먼저 입력해 주세요.';return}
+    if(V[i][0].some(function(a){return norm(a)===v})){fb.className='vfb g';fb.innerHTML='<b>정답이에요!</b> '+esc(V[i][1]);st[i]=1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}done(q,i);bar()}
+    else{fb.className='vfb r';fb.innerHTML='<b>아직 아니에요.</b> 철자를 다시 확인하거나 정답 보기를 눌러 보세요.'}}
+  q.querySelector('.vr2 button').addEventListener('click',check);inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+  q.querySelector('.vshow').addEventListener('click',function(){fb.className='vfb g';fb.innerHTML='<b>정답</b> <code>'+esc(V[i][0][0])+'</code><br>'+esc(V[i][1])})});
+bar()})();
+</script>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기', item: SITE + '/silgi/' }, { '@type': 'ListItem', position: 3, name: 'VBA 프로시저 빈칸 채우기', item: url }] };
+  return shell({ title: `컴활 1급 실기 VBA 프로시저 빈칸 채우기 ${V.length}문제 (무료) | 컴활코치`,
+    desc: `컴활 1급 실기 기타작업의 프로시저 유형을 빈칸 채우기로 연습합니다. 폼 띄우기(Show), 콤보 상자(RowSource, AddItem), 입력행(CurrentRegion), Cells, Val, Format, 이벤트 프로시저까지 ${V.length}문제, 바로 채점.`,
+    url, h1: 'VBA 프로시저 빈칸 채우기', lead: `기타작업 프로시저에 자주 쓰이는 낱말 ${V.length}개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.`,
+    crumbs: crumb(['홈', '/'], ['실기', '/silgi/'], ['VBA 프로시저']), body: b, ld });
+}
+
 // ---- 쓰기 ----
 const outDir = path.join(ROOT, 'hamsu');
 let n = 0;
@@ -504,10 +554,12 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'ai'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'ai', 'index.html'), guideAI());
 fs.mkdirSync(path.join(ROOT, 'guide', 'win11'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'win11', 'index.html'), guideWin11());
+fs.mkdirSync(path.join(ROOT, 'silgi', 'vba'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'silgi', 'vba', 'index.html'), vbaPage());
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
