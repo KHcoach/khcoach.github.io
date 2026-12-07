@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="build" content="202612070645">
+<meta name="build" content="202612070701">
 <script>
 // 새 버전이 올라갔는데 예전 사본이 보이면 한 번만 새로 불러와요
 (function () {
@@ -193,6 +193,53 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 @keyframes mkDrop{0%{opacity:0;transform:translateY(-14px) scale(.6)}100%{opacity:1;transform:none}}
 @keyframes rise{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.in-en,.mark,.mk-plane,.mk-trail,.mk-pin,.in-t,.in-s,.in-card{animation:none}}
+.recap-cta{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;margin:14px 0 0;background:linear-gradient(135deg,var(--tk),var(--tk2));color:var(--tkInk)}
+.recap-cta p{margin:0;flex:1;font-size:14px}
+.recap-cta b{display:block;font:400 19px/1.3 Jua,sans-serif}
+.recap-cta .btn{flex:none;height:40px}
+.recap-cta .btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.chkrow{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.chkrow input{width:20px;height:20px;accent-color:var(--sea)}
+.rc{max-width:760px;margin:0 auto;padding:0 0 48px}
+.rc-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px max(4vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.rc-brand{font:400 20px/1 Jua,sans-serif;color:var(--sea);text-decoration:none;flex:1}
+.rc-back{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+.rc-share{height:38px;padding:0 14px}
+.rc-hero{position:relative;margin:14px max(4vw,16px) 0;border-radius:22px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#cfeafb,#4aa6e0);animation:rise .7s ease both}
+.rc-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rc-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,25,40,.72))}
+.rc-hero.nophoto::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(10,40,70,.45))}
+.rc-hero div{position:relative;z-index:1;padding:22px;color:#fff}
+.rc-hero small{font-weight:700;letter-spacing:.2em;font-size:12px;opacity:.9}
+.rc-hero h1{font:400 clamp(32px,9vw,48px)/1.1 Jua,sans-serif;margin:4px 0 6px;text-wrap:balance}
+.rc-hero p{margin:0;opacity:.95}
+.rc-sec{padding:0 max(4vw,16px)}
+.rc-who{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.rc-who span{padding:4px 12px;border-radius:999px;background:var(--seabg);color:var(--sea);font-weight:700;font-size:14px}
+.rc-note{margin:16px 0 0;padding:14px 18px;border-left:4px solid var(--coral);background:var(--coralbg);border-radius:0 12px 12px 0;font-size:17px;font-weight:600}
+.rc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0 0}
+.rc-stats div{padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.rc-stats b{display:block;font:400 24px/1.2 Jua,sans-serif;color:var(--sea)}
+.rc-stats span{font-size:13px;color:var(--mute)}
+.rc-day{margin:26px 0 0;animation:rise .6s ease both}
+.rc-day h2{font:400 22px/1.2 Jua,sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rc-day h2 small{font:600 13px/1 "IBM Plex Sans KR",sans-serif;color:var(--mute)}
+.rc-list{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px dashed var(--line);display:grid;gap:14px}
+.rc-list li{position:relative}
+.rc-list li::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--sea)}
+.rc-list .tm{all:unset;font-size:13px;font-weight:700;color:var(--sea)}
+.rc-list h3{margin:0;font-size:17px}
+.rc-list p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.rc-pics{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.rc-pics button{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--seabg)}
+.rc-pics button:only-child{grid-column:1/-1;aspect-ratio:16/10}
+.rc-pics img{width:100%;height:100%;object-fit:cover;display:block}
+.rc-end{margin:34px max(4vw,16px) 0;padding:22px;border-radius:20px;text-align:center;background:linear-gradient(135deg,var(--tk),var(--tk2));color:var(--tkInk);display:grid;gap:10px;justify-items:center}
+.rc-end .mark{width:64px;height:64px;animation:none}
+.rc-end b{font:400 22px/1.3 Jua,sans-serif}
+.rc-end p{margin:0;font-size:14px}
+.rc-end a{text-decoration:none;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.rc-hero,.rc-day{animation:none}}
 .acct{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--seabg);font-size:14px}
 .acct p{margin:0;flex:1 1 200px}
 .acct div{display:flex;gap:8px}
@@ -258,6 +305,11 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
   </div>
 </main>
 
+<main id="recap" class="rc" hidden>
+  <div class="rc-bar"><a class="rc-brand" href="./">✈ 트립메이트</a><a class="rc-back" id="rcBack" href="#" hidden>‹ 여행으로</a><button class="btn pri rc-share" id="rcShare">공유하기</button></div>
+  <div id="rcBody"><p class="empty" style="padding:60px 0;text-align:center">기록을 불러오는 중…</p></div>
+</main>
+
 <header class="ticket">
   <div class="wrap">
     <a class="back" href="#" id="back" hidden>‹ 우리 여행 목록</a>
@@ -311,6 +363,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
     <button class="sec" data-s="cost" role="tab" aria-selected="false">경비</button>
   </div>
   <section id="plan">
+    <div id="recapBox"></div>
     <div id="tripSum"></div>
     <div class="stubs" id="stubs"></div>
     <div class="dayhead"><h2 id="dTitle"></h2><span id="dSum"></span></div>
@@ -476,6 +529,22 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 </dialog>
 <input type="file" id="phIn" accept="image/*" multiple hidden>
 
+<dialog id="recapDlg">
+  <h3>여행 기록 만들기</h3>
+  <form method="dialog" id="recapForm" style="display:grid;gap:10px">
+    <p class="note" style="margin:0">일정과 사진으로 한 장짜리 여행 기록을 만들어요. 링크를 받은 사람은 로그인 없이 볼 수만 있고, 일정은 고칠 수 없어요.</p>
+    <label class="f">한 줄 소감 (선택)<textarea class="in" id="rcNote" rows="2" maxlength="200" placeholder="예: 비 와도 좋았던 강릉, 또 가자!"></textarea></label>
+    <label class="chkrow"><input type="checkbox" id="rcMoney"> 쓴 돈도 보여주기 (1인당 금액)</label>
+    <p class="note" id="rcInfo" style="margin:0"></p>
+    <p class="err" id="rcErr"></p>
+    <div class="acts"><div><button class="btn" value="cancel" formnovalidate>취소</button><button class="btn pri" id="rcMake">기록 만들기</button></div></div>
+  </form>
+</dialog>
+
+<dialog id="rcBox" class="phdlg">
+  <form method="dialog"><img id="rcBoxImg" alt=""><p class="note" id="rcBoxCap" style="margin:0"></p><div class="acts"><div><button class="btn pri" value="close">닫기</button></div></div></form>
+</dialog>
+
 <dialog id="ask">
   <form method="dialog">
     <p id="askMsg" style="margin:0 0 8px"></p>
@@ -535,7 +604,7 @@ function linkName(u) {
 
 let F = null, db = null;
 const S = { cid: null, couple: null, trips: [], cReady: 0, cUnsubs: [], asked: false,
-  tid: null, trip: null, items: [], packs: [], costs: [], photos: [], ready: 0, tUnsubs: [],
+  tid: null, trip: null, items: [], packs: [], costs: [], photos: [], recapId: '', ready: 0, tUnsubs: [],
   sec: 'plan', day: null, dayPicked: false, flash: new Set() };
 
 function tripDays(t) {
@@ -854,8 +923,8 @@ const col = n => F.collection(db, 'couples', S.cid, 'trips', S.tid, n);
 const sub = (n, id) => F.doc(db, 'couples', S.cid, 'trips', S.tid, n, id);
 function setLive(ok, msg) { $('live').className = 'live' + (ok ? '' : ' off'); $('live').lastElementChild.textContent = msg; }
 function show(view) {
-  for (const v of ['intro', 'home', 'space', 'app']) $(v).hidden = v !== view;
-  document.querySelector('header.ticket').hidden = view === 'intro';
+  for (const v of ['intro', 'home', 'space', 'app', 'recap']) $(v).hidden = v !== view;
+  document.querySelector('header.ticket').hidden = view === 'intro' || view === 'recap';
 }
 
 // ---------- home (not connected yet)
@@ -979,7 +1048,7 @@ function renderSpace() {
 }
 
 // ---------- one trip
-function stopTrip() { S.tUnsubs.forEach(u => u()); S.tUnsubs = []; S.tid = null; S.trip = null; S.items = []; S.packs = []; S.costs = []; S.photos = []; }
+function stopTrip() { S.tUnsubs.forEach(u => u()); S.tUnsubs = []; S.tid = null; S.trip = null; S.items = []; S.packs = []; S.costs = []; S.photos = []; S.recapId = ''; }
 function openTrip(tid) {
   stopTrip();
   Object.assign(S, { tid, trip: S.trips.find(x => x.id === tid) || null, items: [], packs: [], costs: [], photos: [], day: null, dayPicked: false, ready: 0, sec: 'plan' });
@@ -1005,6 +1074,7 @@ function openTrip(tid) {
     done(name, s); render();
   }, fail));
   watch('items', cleanItem); watch('packs', cleanPack); watch('costs', cleanCost);
+  S.tUnsubs.push(F.onSnapshot(sub('meta', 'recap'), s => { const r = s.exists() && s.data().rid; S.recapId = typeof r === 'string' && CID.test(r) ? r : ''; render(); }, () => {}));
   // 사진: 작은 미리보기만 실시간으로 받고, 큰 사진은 눌렀을 때만 불러와요
   S.tUnsubs.push(F.onSnapshot(col('photos'), s => {
     S.photos = s.docs.map(d => { const v = d.data(); return { id: d.id, item: str(v.item, 40), thumb: typeof v.thumb === 'string' && v.thumb.startsWith('data:image/') ? v.thumb : '', by: str(v.by, 20), created: +v.created || 0 }; }).filter(x => x.thumb);
@@ -1085,7 +1155,16 @@ function photoStrip(x) {
   const ps = photosOf(x.id);
   return ps.length ? `<div class="phs">${ps.map(p => `<button data-act="pview" data-id="${esc(p.id)}" aria-label="${esc(x.title)} 사진 크게 보기"><img src="${esc(p.thumb)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
 }
+function renderRecapCta() {
+  const st = status(S.trip);
+  if (S.ready < 4 || (!S.photos.length && st.cls === '' ) || !S.items.length) { $('recapBox').innerHTML = ''; return; }
+  $('recapBox').innerHTML = S.recapId
+    ? `<div class="recap-cta"><p><b>✨ 여행 기록이 있어요</b>사진 ${S.photos.length}장과 일정으로 만든 한 장짜리 기록이에요.</p><div class="btns"><a class="btn pri" href="#r/${esc(S.recapId)}" style="display:grid;place-items:center;text-decoration:none">기록 보기</a><button class="btn" data-recap="make">다시 만들기</button></div></div>`
+    : `<div class="recap-cta"><p><b>✨ 여행 기록 만들기</b>${st.cls === 'past' ? '여행 어땠어요? ' : ''}일정과 사진으로 예쁜 한 장짜리 기록을 만들어 카톡으로 공유해요.</p><button class="btn pri" data-recap="make">만들기</button></div>`;
+}
+$('recapBox').addEventListener('click', e => { if (e.target.closest('[data-recap]')) openRecapDlg(); else if (e.target.closest('a[href^="#r/"]')) S.fromTrip = location.hash; });
 function renderPlan() {
+  renderRecapCta();
   const ds = days();
   if (!S.dayPicked || !S.day || (S.day !== WISH && !ds.includes(S.day))) {
     const today = ymd(new Date());
@@ -1306,7 +1385,7 @@ async function deleteTrip(t) {
   if (!t || !(await ask(`"${t.title || '이름 없는 여행'}" 여행을 지울까요? 일정, 준비물, 경비가 모두 사라지고 되돌릴 수 없어요.`, '여행 삭제'))) return;
   const cid = S.cid, tid = t.id;
   if (S.tid === tid) location.hash = cid;
-  for (const k of ['items', 'packs', 'costs', 'photos', 'pfull']) {
+  for (const k of ['items', 'packs', 'costs', 'photos', 'pfull', 'meta']) {
     try { const snap = await F.getDocs(F.collection(db, 'couples', cid, 'trips', tid, k)); for (const d of snap.docs) await F.deleteDoc(d.ref).catch(() => {}); } catch {}
   }
   if (await write(F.deleteDoc(F.doc(db, 'couples', cid, 'trips', tid)))) toast('여행을 지웠어요.');
@@ -1358,6 +1437,113 @@ $('app').addEventListener('click', async e => {
     if (x && await ask(`"${x.title}" ${won(x.amount)}을 지울까요?`, '삭제')) write(F.deleteDoc(sub('costs', id)));
   }
 });
+// ---------- 여행 기록 (공유용 한 장짜리 페이지)
+// recaps/{rid}: 만들 때의 일정·사람·숫자를 그대로 담아요. 방 주소는 들어가지 않아요.
+// recaps/{rid}/pics/{n}: 기록용으로 줄인 사진. 기록과 사진은 한 번에 만들고, 그 뒤에는 바꿀 수 없어요.
+const MAX_RC_PICS = 40;
+const rcItems = () => S.items.filter(x => x.date).sort((a, b) => a.date.localeCompare(b.date) || (a.time || '99').localeCompare(b.time || '99') || a.created - b.created);
+function openRecapDlg() {
+  const its = rcItems(), n = Math.min(MAX_RC_PICS, its.reduce((t, x) => t + photosOf(x.id).length, 0));
+  $('rcNote').value = ''; $('rcMoney').checked = false; $('rcErr').textContent = '';
+  $('rcInfo').textContent = `일정 ${its.length}개${n ? `, 사진 ${n}장` : ''}이 들어가요.${S.recapId ? ' 다시 만들면 새 링크가 생겨요.' : ''}`;
+  $('recapDlg').showModal();
+}
+async function smallFrom(dataUrl, max, cap) {
+  const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = dataUrl; });
+  let out, m = max, q = 0.78;
+  do { out = shrink(im, m, q); m = Math.round(m * 0.85); q = Math.max(0.55, q - 0.06); } while (out.length > cap && m > 300);
+  return out;
+}
+$('recapForm').onsubmit = async e => {
+  if (e.submitter && e.submitter.value === 'cancel') return;
+  e.preventDefault();
+  if (!S.tid || !S.trip) return;
+  $('rcMake').disabled = true; $('rcErr').textContent = ''; const btnTxt = $('rcMake').textContent;
+  try {
+    const its = rcItems(), pics = [], ds = days(), money = $('rcMoney').checked;
+    const byDay = new Map();
+    for (const x of its) {
+      const refs = [];
+      for (const p of photosOf(x.id)) {
+        if (pics.length >= MAX_RC_PICS) break;
+        $('rcMake').textContent = `사진 준비 중 ${pics.length + 1}…`;
+        let src = p.thumb;
+        try { const fs = await F.getDoc(sub('pfull', p.id)); const d = fs.exists() && fs.data().data; if (typeof d === 'string' && d.startsWith('data:image/')) src = d; } catch {}
+        try { pics.push(await smallFrom(src, 1100, 300000)); refs.push(pics.length - 1); } catch {}
+      }
+      if (!byDay.has(x.date)) byDay.set(x.date, []);
+      byDay.get(x.date).push({ t: x.title, tm: x.time, pl: x.place, m: x.memo.slice(0, 200), p: refs, ...(money ? { s: x.spent || x.cost } : {}) });
+    }
+    const ppl = Object.values(members());
+    const total = S.items.reduce((t, x) => t + (x.cost || 0), 0) + S.costs.reduce((t, x) => t + x.amount, 0);
+    const doc = {
+      title: S.trip.title || '우리 여행', place: S.trip.place || '', start: S.trip.start || '', end: S.trip.end || '',
+      people: ppl.slice(0, 50), note: $('rcNote').value.trim().slice(0, 200),
+      days: [...byDay.entries()].map(([d, list]) => ({ d, n: ds.indexOf(d) + 1, items: list })),
+      stats: { days: ds.length, places: its.length, pics: pics.length, ...(money && total ? { per: Math.round(total / Math.max(ppl.length, 1)), total } : {}) },
+      created: Date.now(), v: 1
+    };
+    const rid = rid22();
+    $('rcMake').textContent = '기록 저장 중…';
+    const b = F.writeBatch(db);
+    b.set(F.doc(db, 'recaps', rid), doc);
+    pics.forEach((data, i) => b.set(F.doc(db, 'recaps', rid, 'pics', 'p' + String(i).padStart(2, '0')), { data, n: i }));
+    if (!(await write(b.commit()))) return;
+    await write(F.setDoc(sub('meta', 'recap'), { rid, created: Date.now() }));
+    $('recapDlg').close('done');
+    S.fromTrip = location.hash;
+    location.hash = 'r/' + rid;
+    setTimeout(() => toast('여행 기록을 만들었어요! 공유하기로 카톡에 보내 보세요.'), 600);
+  } catch { $('rcErr').textContent = '만들지 못했어요. 잠시 뒤 다시 해 주세요.'; }
+  finally { $('rcMake').disabled = false; $('rcMake').textContent = btnTxt; }
+};
+const rid22 = () => rid(22);
+let rcLoaded = '';
+async function showRecap(rid) {
+  stopCouple(); show('recap'); scrollTo(0, 0);
+  $('rcBack').hidden = !S.fromTrip; if (S.fromTrip) $('rcBack').href = S.fromTrip;
+  if (!CID.test(rid)) { $('rcBody').innerHTML = '<p class="empty" style="padding:60px 0;text-align:center">잘못된 기록 링크예요.</p>'; return; }
+  if (rcLoaded === rid) return;
+  $('rcBody').innerHTML = '<p class="empty" style="padding:60px 0;text-align:center">기록을 불러오는 중…</p>';
+  try {
+    const s = await F.getDoc(F.doc(db, 'recaps', rid));
+    if (!s.exists()) { $('rcBody').innerHTML = '<p class="empty" style="padding:60px 0;text-align:center">기록을 찾을 수 없어요.</p>'; return; }
+    const r = s.data(), ps = await F.getDocs(F.collection(db, 'recaps', rid, 'pics'));
+    const pics = [];
+    for (const d of ps.docs) { const v = d.data(); if (Number.isInteger(v.n) && typeof v.data === 'string' && v.data.startsWith('data:image/')) pics[v.n] = v.data; }
+    rcLoaded = rid; renderRecap(r, pics);
+  } catch { $('rcBody').innerHTML = '<p class="empty" style="padding:60px 0;text-align:center">기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'; }
+}
+function renderRecap(r, pics) {
+  const title = str(r.title, 40) || '우리 여행', start = isDate(r.start) ? r.start : '', end = isDate(r.end) ? r.end : '';
+  const nd = num(r.stats?.days), people = Array.isArray(r.people) ? r.people.filter(v => typeof v === 'string').map(v => v.slice(0, 12)) : [];
+  const dates = start ? `${md(start)}${end && end !== start ? ' – ' + md(end) : ''}` : '';
+  const cover = pics.find(Boolean);
+  const pic = i => pics[i] ? `<button data-rp="${i}"><img src="${esc(pics[i])}" alt="" loading="lazy"></button>` : '';
+  const stats = [[nd ? (nd > 1 ? `${nd - 1}박 ${nd}일` : '당일') : '', '여행'], [num(r.stats?.places) ? num(r.stats.places) + '곳' : '', '함께 간 곳'], [num(r.stats?.pics) ? num(r.stats.pics) + '장' : '', '남긴 사진'], [num(r.stats?.per) ? won(r.stats.per) : '', '1인당 쓴 돈']].filter(x => x[0]);
+  document.title = title + ' · 트립메이트 여행 기록';
+  $('rcBody').innerHTML = `
+    <section class="rc-hero${cover ? '' : ' nophoto'}">${cover ? `<img src="${esc(cover)}" alt="">` : ''}
+      <div><small>TRIP RECORD</small><h1>${esc(title)}</h1><p>${[esc(str(r.place, 40)), dates].filter(Boolean).join(' · ')}</p></div></section>
+    <div class="rc-sec">
+      ${people.length ? `<div class="rc-who">${people.map(n => `<span>${esc(n)}</span>`).join('')}<span style="background:none;color:var(--mute);font-weight:600">함께</span></div>` : ''}
+      ${str(r.note, 200) ? `<p class="rc-note">“${esc(str(r.note, 200))}”</p>` : ''}
+      ${stats.length ? `<div class="rc-stats">${stats.map(([b, t]) => `<div><b>${esc(b)}</b><span>${t}</span></div>`).join('')}</div>` : ''}
+      ${(Array.isArray(r.days) ? r.days : []).filter(d => d && isDate(d.d) && Array.isArray(d.items)).map((d, k) => `<section class="rc-day" style="animation-delay:${Math.min(k, 6) * 0.08}s">
+        <h2>${num(d.n) ? num(d.n) + '일차' : md(d.d)}<small>${md(d.d)}</small></h2>
+        <ul class="rc-list">${d.items.slice(0, 60).map(x => `<li>${/^\d{2}:\d{2}$/.test(x.tm || '') ? `<span class="tm">${esc(x.tm)}</span>` : ''}<h3>${esc(str(x.t, 80))}</h3>
+          ${str(x.pl, 80) && x.pl !== x.t ? `<p>📍 ${esc(str(x.pl, 80))}</p>` : ''}${str(x.m, 200) ? `<p>${esc(str(x.m, 200))}</p>` : ''}${num(x.s) ? `<p>${won(num(x.s))}</p>` : ''}
+          ${Array.isArray(x.p) && x.p.some(i => pics[i]) ? `<div class="rc-pics">${x.p.map(pic).join('')}</div>` : ''}</li>`).join('')}</ul></section>`).join('')}
+    </div>
+    <div class="rc-end">${document.querySelector('.mark').outerHTML.replace(/mkg/g, 'mkg2')}<b>이 여행 기록은 트립메이트로 만들었어요</b><p>같이 가는 사람과 링크 하나로 일정을 짜고, 끝나면 이렇게 기록으로 남겨요.</p><a class="btn pri" href="./">우리 여행도 같이 짜 보기</a></div>`;
+  $('rcBody').querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { $('rcBoxImg').src = pics[+b.dataset.rp]; $('rcBoxCap').textContent = b.closest('li')?.querySelector('h3')?.textContent || ''; $('rcBox').showModal(); });
+}
+$('rcShare').onclick = async () => {
+  const url = location.origin + location.pathname + location.hash, text = `${document.title.replace(' · 트립메이트 여행 기록', '')} 여행 기록이에요 ✈`;
+  if (navigator.share) { try { await navigator.share({ title: document.title, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('링크를 복사했어요. 카톡에 붙여 넣으세요.'); } catch { toast('복사하지 못했어요.'); }
+};
+
 // ---------- photos
 let phFor = null, viewing = null;
 const MAX_PHOTOS = 12;
@@ -1430,6 +1616,7 @@ $('costForm').onsubmit = e => {
 // ---------- start
 function route() {
   const [c, t] = location.hash.slice(1).split('/');
+  if (c === 'r' && db) return showRecap(t || '');
   if (!db) return showHome();
   if (!entered()) return showIntro();
   if (!CID.test(c || '')) return showHome();

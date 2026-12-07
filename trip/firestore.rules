@@ -50,12 +50,14 @@ service cloud.firestore {
                 || (kind == 'photos' && d.keys().hasOnly(['item', 'thumb', 'by', 'created'])
                       && d.thumb is string && d.thumb.size() <= 100000)
                 || (kind == 'pfull' && d.keys().hasOnly(['data'])
-                      && d.data is string && d.data.size() <= 1000000);
+                      && d.data is string && d.data.size() <= 1000000)
+                || (kind == 'meta' && d.keys().hasOnly(['rid', 'created'])
+                      && d.rid is string && d.rid.matches('^[a-z0-9]{20,40}$'));
           }
-          allow get, list: if kind in ['items', 'packs', 'costs', 'photos', 'pfull'];
+          allow get, list: if kind in ['items', 'packs', 'costs', 'photos', 'pfull', 'meta'];
           allow create, update: if shapeOk(request.resource.data)
             && exists(/databases/$(database)/documents/couples/$(cid)/trips/$(tid));
-          allow delete: if kind in ['items', 'packs', 'costs', 'photos', 'pfull'];
+          allow delete: if kind in ['items', 'packs', 'costs', 'photos', 'pfull', 'meta'];
         }
       }
     }
@@ -86,6 +88,29 @@ service cloud.firestore {
         && ((request.resource.data.keys().hasOnly(['uids']) && request.resource.data.uids is list && request.resource.data.uids.size() <= 10)
           || (request.resource.data.keys().hasOnly(['h']) && request.resource.data.h is string && request.resource.data.h.matches('^[a-f0-9]{64}$')));
       allow delete: if false;
+    }
+
+    // 여행 기록: 누구나 볼 수 있지만, 기록과 사진은 한 번에 만들고 그 뒤에는 바꾸거나 끼워 넣을 수 없어요
+    match /recaps/{rid} {
+      allow get: if rid.matches('^[a-z0-9]{20,40}$');
+      allow list: if false;
+      allow create: if rid.matches('^[a-z0-9]{20,40}$')
+        && request.resource.data.keys().hasOnly(['title', 'place', 'start', 'end', 'people', 'note', 'days', 'stats', 'created', 'v'])
+        && request.resource.data.title is string && request.resource.data.title.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 200
+        && request.resource.data.people is list && request.resource.data.people.size() <= 50
+        && request.resource.data.days is list && request.resource.data.days.size() <= 31;
+      allow update, delete: if false;
+
+      match /pics/{pid} {
+        allow get, list: if true;
+        allow create: if !exists(/databases/$(database)/documents/recaps/$(rid))
+          && existsAfter(/databases/$(database)/documents/recaps/$(rid))
+          && request.resource.data.keys().hasOnly(['data', 'n'])
+          && request.resource.data.data is string && request.resource.data.data.size() <= 400000
+          && request.resource.data.n is int;
+        allow update, delete: if false;
+      }
     }
 
     match /invites/{code} {
