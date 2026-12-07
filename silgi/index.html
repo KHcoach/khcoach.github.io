@@ -325,7 +325,7 @@ function renderChips() {
     $('chips').innerHTML = GROUPS.map(([g, ic, sub]) => { const ps = PS.filter(p => groupOf(p) === g), d = ps.filter(solved).length;
       return `<button type="button" class="gc" data-g="${g}"><span class="gi">${ic}</span><span class="pt"><b>${g}</b><small>${sub}</small><span class="gb"><i style="width:${Math.round(d / ps.length * 100)}%"></i></span></span><span class="gn">${d}/${ps.length}</span></button>`; }).join('')
       + `<button type="button" class="gc all" data-g="모두"><span class="gi">📋</span><span class="pt"><b>전체 문제 한 번에 보기</b><small>1번부터 ${PS.length}번까지 순서대로</small></span><span class="gn">›</span></button>`
-      + `<a class="gc all" href="/silgi/vba/" style="text-decoration:none;color:inherit"><span class="gi">⌨️</span><span class="pt"><b>VBA 프로시저 빈칸 채우기</b><small>기타작업 · 16문제</small></span><span class="gn">›</span></a>`;
+      + `<a class="gc all" href="/silgi/vba/" style="text-decoration:none;color:inherit"><span class="gi">⌨️</span><span class="pt"><b>VBA 프로시저 빈칸 채우기</b><small>기타작업 · 26문제</small></span><span class="gn">›</span></a>`;
     $('prog').textContent = `${PS.filter(solved).length} / ${PS.length} 해결`; return;
   }
   const list = shownList();

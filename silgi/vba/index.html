@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="컴활 1급 실기 기타작업의 프로시저 유형을 빈칸 채우기로 연습합니다. 폼 띄우기(Show), 콤보 상자(RowSource, AddItem), 입력행(CurrentRegion), Cells, Val, Format, 이벤트 프로시저까지 16문제, 바로 채점.">
+<meta name="description" content="컴활 1급 실기 기타작업의 프로시저 유형을 빈칸 채우기로 연습합니다. 폼 띄우기(Show), 콤보 상자(RowSource, AddItem), 입력행(CurrentRegion), Cells, Val, Format, 이벤트 프로시저까지 26문제, 바로 채점.">
 <link rel="canonical" href="https://khcoach.github.io/silgi/vba/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="컴활코치">
-<meta property="og:title" content="컴활 1급 실기 VBA 프로시저 빈칸 채우기 16문제 (무료) | 컴활코치">
-<meta property="og:description" content="컴활 1급 실기 기타작업의 프로시저 유형을 빈칸 채우기로 연습합니다. 폼 띄우기(Show), 콤보 상자(RowSource, AddItem), 입력행(CurrentRegion), Cells, Val, Format, 이벤트 프로시저까지 16문제, 바로 채점.">
+<meta property="og:title" content="컴활 1급 실기 VBA 프로시저 빈칸 채우기 26문제 (무료) | 컴활코치">
+<meta property="og:description" content="컴활 1급 실기 기타작업의 프로시저 유형을 빈칸 채우기로 연습합니다. 폼 띄우기(Show), 콤보 상자(RowSource, AddItem), 입력행(CurrentRegion), Cells, Val, Format, 이벤트 프로시저까지 26문제, 바로 채점.">
 <meta property="og:url" content="https://khcoach.github.io/silgi/vba/">
 <meta property="og:image" content="https://khcoach.github.io/og.png">
 <meta property="og:locale" content="ko_KR">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="컴활코치">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
-<title>컴활 1급 실기 VBA 프로시저 빈칸 채우기 16문제 (무료) | 컴활코치</title>
+<title>컴활 1급 실기 VBA 프로시저 빈칸 채우기 26문제 (무료) | 컴활코치</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
@@ -130,7 +130,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 <header class="top"><div class="in">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/silgi/">실기</a><span aria-hidden="true">›</span><span>VBA 프로시저</span></nav>
   <h1>VBA 프로시저 빈칸 채우기</h1>
-  <p>기타작업 프로시저에 자주 쓰이는 낱말 16개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.</p>
+  <p>기타작업 프로시저에 자주 쓰이는 낱말 26개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.</p>
 </div></header>
 <main>
 <style>
@@ -155,7 +155,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .vbar span{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.vbar span i{display:block;height:100%;background:var(--btn);width:0}
 </style>
 <div class="tip"><b>이렇게 풀어요</b> 코드의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 실제 시험의 "기타작업 - 프로시저" 유형을 손으로 익히는 연습이에요.</div>
-<div class="vbar"><b id="vcnt">0 / 16</b><span><i id="vfill"></i></span></div>
+<div class="vbar"><b id="vcnt">0 / 26</b><span><i id="vfill"></i></span></div>
 <section class="vq" data-i="0"><h3><i>1</i>폼 띄우기<em>해결</em></h3><p>&quot;성적입력&quot; 단추를 누르면 &lt;성적입력&gt; 폼이 화면에 나타나게 하시오.</p><pre>Private Sub cmd성적입력_Click()
     성적입력.<mark>____</mark>
 End Sub</pre><div class="vr2"><input type="text" aria-label="1번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
@@ -201,9 +201,30 @@ End Sub</pre><div class="vr2"><input type="text" aria-label="14번 빈칸에 들
     Case Else
         Cells(입력행, 5) = &quot;보통&quot;
 End Select</pre><div class="vr2"><input type="text" aria-label="16번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="16"><h3><i>17</i>목록 상자의 열 개수<em>해결</em></h3><p>폼이 열릴 때 lst제품 목록 상자가 [A3:B8] 영역을 2열로 보여 주게 하시오.</p><pre>Private Sub UserForm_Initialize()
+    lst제품.RowSource = &quot;A3:B8&quot;
+    lst제품.<mark>____</mark> = 2
+End Sub</pre><div class="vr2"><input type="text" aria-label="17번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="17"><h3><i>18</i>목록 상자에서 고른 값 꺼내기<em>해결</em></h3><p>lst제품에서 선택한 행의 2번째 열 값을 입력행의 2번째 열에 넣으시오.</p><pre>Cells(입력행, 2) = lst제품.<mark>____</mark>(lst제품.ListIndex, 1)</pre><div class="vr2"><input type="text" aria-label="18번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="18"><h3><i>19</i>입력 뒤 커서 옮기기<em>해결</em></h3><p>자료를 입력한 뒤 txt이름을 비우고 커서가 txt이름에 놓이게 하시오.</p><pre>txt이름.Value = &quot;&quot;
+txt이름.<mark>____</mark></pre><div class="vr2"><input type="text" aria-label="19번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="19"><h3><i>20</i>예/아니요 확인<em>해결</em></h3><p>&quot;삭제할까요?&quot;라고 물어 [예]를 눌렀을 때만 [A3:C3] 영역의 내용을 지우시오.</p><pre>If MsgBox(&quot;삭제할까요?&quot;, vbYesNo) = <mark>____</mark> Then
+    Range(&quot;A3:C3&quot;).ClearContents
+End If</pre><div class="vr2"><input type="text" aria-label="20번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="20"><h3><i>21</i>내용만 지우기<em>해결</em></h3><p>[A3:C10] 영역의 서식은 그대로 두고 내용만 지우시오.</p><pre>Range(&quot;A3:C10&quot;).<mark>____</mark></pre><div class="vr2"><input type="text" aria-label="21번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="21"><h3><i>22</i>반복문 닫기<em>해결</em></h3><p>1행부터 5행까지 A열에 번호 1~5를 넣으시오.</p><pre>For i = 1 To 5
+    Cells(i, 1) = i
+<mark>____</mark> i</pre><div class="vr2"><input type="text" aria-label="22번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="22"><h3><i>23</i>현재 날짜와 시간<em>해결</em></h3><p>입력행의 5번째 열에 지금의 날짜와 시간을 함께 넣으시오.</p><pre>Cells(입력행, 5) = <mark>____</mark></pre><div class="vr2"><input type="text" aria-label="23번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="23"><h3><i>24</i>대문자로 바꿔 넣기<em>해결</em></h3><p>txt코드에 입력한 값을 대문자로 바꿔 입력행의 1번째 열에 넣으시오.</p><pre>Cells(입력행, 1) = <mark>____</mark>(txt코드.Value)</pre><div class="vr2"><input type="text" aria-label="24번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="24"><h3><i>25</i>글자 색 바꾸기<em>해결</em></h3><p>[A1] 셀의 글자 색을 빨강으로 바꾸시오.</p><pre>[A1].Font.Color = <mark>____</mark></pre><div class="vr2"><input type="text" aria-label="25번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" data-i="25"><h3><i>26</i>같은 대상 한 번만 적기<em>해결</em></h3><p>[A1] 셀의 글꼴을 굵게, 크기 14로 바꾸되 대상을 한 번만 적으시오.</p><pre><mark>____</mark> [A1].Font
+    .Bold = True
+    .Size = 14
+End With</pre><div class="vr2"><input type="text" aria-label="26번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
 <div class="tip"><b>참고</b> 모두 새로 만든 연습 문제예요. 컨트롤 이름(cmb부서, txt이름 등)과 셀 위치는 시험마다 달라지니, 낱말을 외우기보다 "어떤 일을 할 때 어떤 낱말을 쓰는지"를 익혀 두세요. 차트·매크로 기록·피벗 테이블은 엑셀에서 직접 눌러 보며 연습해야 해요.</div>
 <script>
-(function(){var V=[[["Show"],"폼을 화면에 띄울 때는 \"폼이름.Show\"를 써요. 반대로 닫을 때는 Unload Me예요."],[["Unload Me"],"Unload는 폼을 메모리에서 내리는 명령이고, Me는 \"지금 이 폼\"을 뜻해요. 두 낱말을 띄어 써요."],[["RowSource"],"시트 범위를 목록으로 연결하는 속성은 RowSource예요. 범위 주소는 큰따옴표로 감싼 문자열로 적어요."],[["AddItem"],"시트 범위 없이 항목을 하나씩 넣을 때는 AddItem을 써요. 범위를 연결할 때는 RowSource예요."],[["Initialize"],"폼이 메모리에 올라올 때 UserForm_Initialize가 한 번 실행돼요. 목록 채우기나 기본값 설정은 여기에 적어요."],[["CurrentRegion"],"CurrentRegion은 그 셀과 이어진 데이터 영역 전체예요. 시작 행 번호에 영역의 행 수를 더하면 다음에 입력할 행이 나와요."],[["Cells"],"Cells(행, 열)은 행 번호와 열 번호로 셀을 가리켜요. 행 번호가 변수일 때 주로 써요."],[["Val"],"텍스트 상자의 값은 글자예요. Val로 감싸야 숫자로 들어가서 합계 같은 계산이 돼요."],[["Format"],"Format(값, \"서식\")은 값을 지정한 모양의 글자로 바꿔요. 엑셀의 TEXT 함수와 같은 역할이에요."],[["True"],"옵션 단추와 확인란은 선택되면 Value가 True, 아니면 False예요."],[["-1"],"ListIndex는 고른 항목의 순번이에요. 첫 항목이 0이고, 아무것도 고르지 않았으면 -1이에요."],[["Date"],"VBA에서 Date는 오늘 날짜, Time은 현재 시간, Now는 날짜와 시간을 함께 돌려줘요. 엑셀 함수와 달리 괄호 없이 써요."],[["Activate"],"시트 탭을 눌러 그 시트로 들어올 때 Worksheet_Activate가 실행돼요."],[["Change"],"셀 내용이 바뀔 때 Worksheet_Change가 실행되고, 바뀐 셀이 Target으로 넘어와요."],[["Name"],"글꼴 이름은 Font.Name, 크기는 Font.Size, 굵게는 Font.Bold, 기울임은 Font.Italic이에요."],[["Is"],"Select Case에서 크기를 비교할 때는 \"Case Is >= 90\"처럼 Is를 붙여요."]],KEY='khvba.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+(function(){var V=[[["Show"],"폼을 화면에 띄울 때는 \"폼이름.Show\"를 써요. 반대로 닫을 때는 Unload Me예요."],[["Unload Me"],"Unload는 폼을 메모리에서 내리는 명령이고, Me는 \"지금 이 폼\"을 뜻해요. 두 낱말을 띄어 써요."],[["RowSource"],"시트 범위를 목록으로 연결하는 속성은 RowSource예요. 범위 주소는 큰따옴표로 감싼 문자열로 적어요."],[["AddItem"],"시트 범위 없이 항목을 하나씩 넣을 때는 AddItem을 써요. 범위를 연결할 때는 RowSource예요."],[["Initialize"],"폼이 메모리에 올라올 때 UserForm_Initialize가 한 번 실행돼요. 목록 채우기나 기본값 설정은 여기에 적어요."],[["CurrentRegion"],"CurrentRegion은 그 셀과 이어진 데이터 영역 전체예요. 시작 행 번호에 영역의 행 수를 더하면 다음에 입력할 행이 나와요."],[["Cells"],"Cells(행, 열)은 행 번호와 열 번호로 셀을 가리켜요. 행 번호가 변수일 때 주로 써요."],[["Val"],"텍스트 상자의 값은 글자예요. Val로 감싸야 숫자로 들어가서 합계 같은 계산이 돼요."],[["Format"],"Format(값, \"서식\")은 값을 지정한 모양의 글자로 바꿔요. 엑셀의 TEXT 함수와 같은 역할이에요."],[["True"],"옵션 단추와 확인란은 선택되면 Value가 True, 아니면 False예요."],[["-1"],"ListIndex는 고른 항목의 순번이에요. 첫 항목이 0이고, 아무것도 고르지 않았으면 -1이에요."],[["Date"],"VBA에서 Date는 오늘 날짜, Time은 현재 시간, Now는 날짜와 시간을 함께 돌려줘요. 엑셀 함수와 달리 괄호 없이 써요."],[["Activate"],"시트 탭을 눌러 그 시트로 들어올 때 Worksheet_Activate가 실행돼요."],[["Change"],"셀 내용이 바뀔 때 Worksheet_Change가 실행되고, 바뀐 셀이 Target으로 넘어와요."],[["Name"],"글꼴 이름은 Font.Name, 크기는 Font.Size, 굵게는 Font.Bold, 기울임은 Font.Italic이에요."],[["Is"],"Select Case에서 크기를 비교할 때는 \"Case Is >= 90\"처럼 Is를 붙여요."],[["ColumnCount"],"목록 상자나 콤보 상자에 여러 열을 보여 주려면 ColumnCount에 열 개수를 넣어요. RowSource의 범위가 2열이면 2로 맞춰요."],[["List"],"List(행, 열)로 목록의 값을 꺼내요. 행과 열 모두 0부터 세기 때문에 2번째 열은 1이에요. 선택한 행 번호는 ListIndex예요."],[["SetFocus"],"SetFocus는 그 컨트롤로 커서(포커스)를 옮겨요. 다음 자료를 바로 입력할 수 있게 할 때 써요."],[["vbYes"],"MsgBox에 vbYesNo를 주면 [예], [아니요] 단추가 나오고, 누른 단추에 따라 vbYes 또는 vbNo를 돌려줘요."],[["ClearContents"],"ClearContents는 값과 수식만 지워요. 서식만 지울 때는 ClearFormats, 전부 지울 때는 Clear예요."],[["Next"],"For … Next는 정해진 횟수만큼 반복해요. For로 열고 Next로 닫으며, Next 뒤의 변수 이름은 생략할 수 있어요."],[["Now"],"Now는 날짜와 시간을 함께, Date는 날짜만, Time은 시간만 돌려줘요. VBA에서는 괄호 없이 써요."],[["UCase"],"VBA에서 대문자는 UCase, 소문자는 LCase예요. 엑셀 함수의 UPPER, LOWER와 이름이 달라요."],[["vbRed","RGB(255,0,0)"],"색은 vbRed, vbBlue 같은 상수나 RGB(빨강, 초록, 파랑) 함수로 지정해요. RGB(255, 0, 0)도 빨강이에요."],[["With"],"With … End With 사이에서는 대상을 생략하고 점(.)부터 적을 수 있어요. 같은 대상의 속성을 여러 개 바꿀 때 써요."]],KEY='khvba.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 var norm=function(s){return String(s).replace(/\s+/g,'').replace(/[−–]/g,'-').toLowerCase()},esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
 function bar(){var n=0;for(var k in st)if(st[k])n++;document.getElementById('vcnt').textContent=n+' / '+V.length;document.getElementById('vfill').style.width=(n/V.length*100)+'%'}
 function done(q,i){q.classList.add('ok');q.querySelectorAll('mark').forEach(function(m){m.textContent=V[i][0][0]})}
