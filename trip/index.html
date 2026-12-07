@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우리 여행 계획</title>
-<meta property="og:title" content="우리 여행 계획">
+<title>트립메이트</title>
+<meta property="og:title" content="트립메이트">
 <meta property="og:description" content="연인, 친구, 가족과 링크 하나로 함께 고치는 실시간 여행 일정">
-<meta property="og:image" content="https://khcoach.github.io/trip/thumb.png">
+<meta property="og:image" content="https://khcoach.github.io/trip/thumb.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
@@ -162,6 +162,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 .mk-trail{animation:mkFade 1s .6s ease both}
 .mk-pin{animation:mkDrop .6s .25s cubic-bezier(.2,.9,.3,1.3) both;transform-origin:26px 96px}
 .in-t{font:400 clamp(32px,9vw,42px)/1.1 Jua,"IBM Plex Sans KR",sans-serif;margin:8px 0 0;color:var(--tkInk);animation:rise .7s .7s ease both}
+.in-en{margin:10px 0 -6px;font-size:12px;font-weight:700;letter-spacing:.32em;color:var(--sea);animation:rise .7s .6s ease both}
 .in-s{margin:0;color:var(--mute);animation:rise .7s .85s ease both}
 .in-card{width:min(400px,100%);display:grid;gap:12px;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 36px rgba(18,50,71,.10);animation:rise .8s 1.15s ease both}
 .in-card form{display:grid;gap:10px}
@@ -176,7 +177,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 @keyframes mkFade{0%{opacity:0}100%{opacity:1}}
 @keyframes mkDrop{0%{opacity:0;transform:translateY(-14px) scale(.6)}100%{opacity:1;transform:none}}
 @keyframes rise{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.mark,.mk-plane,.mk-trail,.mk-pin,.in-t,.in-s,.in-card{animation:none}}
+@media (prefers-reduced-motion:reduce){.in-en,.mark,.mk-plane,.mk-trail,.mk-pin,.in-t,.in-s,.in-card{animation:none}}
 .acct{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--seabg);font-size:14px}
 .acct p{margin:0;flex:1 1 200px}
 .acct div{display:flex;gap:8px}
@@ -219,7 +220,8 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
       <g class="mk-pin"><path d="M26 96 c-7-9-10-13-10-18 a10 10 0 0 1 20 0 c0 5-3 9-10 18z" fill="#e0703f"/><circle cx="26" cy="78" r="3.6" fill="#fff"/></g>
       <g class="mk-plane"><g transform="translate(86 40) rotate(38)"><path d="M0-19c2.2 0 3.4 2.6 3.4 5.5V-5l15 8.6v4.6L3.4 3.5v8.6l5.4 4v4L0 17.8l-8.8 2.3v-4l5.4-4V3.5L-18.6 8.2V3.6L-3.4-5v-8.5C-3.4-16.4-2.2-19 0-19z" fill="#fff"/></g></g>
     </svg>
-    <h1 class="in-t">우리 여행 계획</h1>
+    <p class="in-en">TRIPMATE</p>
+    <h1 class="in-t">트립메이트</h1>
     <p class="in-s">같이 가는 사람과 실시간으로 함께 짜는 여행</p>
   </div>
   <div class="in-card">
@@ -244,7 +246,7 @@ button:focus-visible,a:focus-visible,.in:focus-visible{outline:3px solid var(--c
 <header class="ticket">
   <div class="wrap">
     <a class="back" href="#" id="back" hidden>‹ 우리 여행 목록</a>
-    <div class="trow"><h1 id="tTitle">우리 여행 계획</h1><button class="ib" id="tEdit" hidden>여행 정보</button></div>
+    <div class="trow"><h1 id="tTitle">트립메이트</h1><button class="ib" id="tEdit" hidden>여행 정보</button></div>
     <p class="sub" id="tSub">같이 갈 사람과 방을 만들고, 여행은 계속 추가하며 쓰는 여행 계획</p>
     <div class="meta" id="meta" hidden>
       <button class="link" id="linkBtn"></button>
@@ -806,7 +808,7 @@ const entered = () => !!acct() || LS.get('trip.mode', '') === 'guest';
 function showIntro() {
   stopCouple(); show('intro');
   $('inInv').hidden = !CID.test(location.hash.slice(1).split('/')[0] || '');
-  document.title = '우리 여행 계획';
+  document.title = '트립메이트';
 }
 document.querySelector('.in-links').addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (b) openAcct(b.dataset.ac); });
 $('loginForm').onsubmit = async e => {
@@ -845,9 +847,9 @@ function show(view) {
 function showHome() {
   stopCouple();
   show('home'); $('meta').hidden = true; $('back').hidden = true; $('tEdit').hidden = true;
-  $('tTitle').textContent = '우리 여행 계획';
+  $('tTitle').textContent = '트립메이트';
   $('tSub').textContent = '같이 갈 사람과 방을 만들고, 여행은 계속 추가하며 쓰는 여행 계획';
-  document.title = '우리 여행 계획';
+  document.title = '트립메이트';
   $('setup').hidden = !!db;
   renderAcct(); renderRooms();
 }
@@ -944,7 +946,7 @@ $('invPeople').onclick = async e => {
 function renderSpace() {
   const o = others();
   $('tTitle').textContent = roomName();
-  document.title = roomName() + ' · 우리 여행 계획';
+  document.title = roomName() + ' · 트립메이트';
   $('tSub').textContent = S.cReady < 2 ? '불러오는 중…' : S.trips.length ? `함께 계획한 여행 ${S.trips.length}개` : '첫 여행을 추가해 보세요';
   $('tEdit').hidden = !S.couple; $('tEdit').textContent = '방 설정';
   $('back').hidden = false; $('back').href = '#'; $('back').textContent = '‹ 내 방 목록'; $('dday').hidden = true;
@@ -1029,7 +1031,7 @@ $('invCopy').onclick = async () => { try { await navigator.clipboard.writeText($
 $('invShare').onclick = async () => {
   const code = $('invCode').textContent.replace(' ', '');
   const text = `우리 여행 같이 계획하자! 링크를 열거나 초대 코드 ${code}를 넣어 줘.`;
-  if (navigator.share) { try { await navigator.share({ title: '우리 여행 계획', text, url: shareUrl() }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  if (navigator.share) { try { await navigator.share({ title: '트립메이트', text, url: shareUrl() }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(text + '\n' + shareUrl()); toast('초대 문구와 링크를 복사했어요. 카톡에 붙여 넣으세요.'); } catch { toast('복사하지 못했어요.'); }
 };
 
@@ -1047,7 +1049,7 @@ function renderTripHead() {
   $('tEdit').hidden = !t; $('tEdit').textContent = '여행 정보';
   if (!t) { $('tTitle').textContent = '불러오는 중…'; $('tSub').textContent = ''; $('dday').hidden = true; return; }
   $('tTitle').textContent = t.title || '이름 없는 여행';
-  document.title = (t.title || '여행') + ' · 우리 여행 계획';
+  document.title = (t.title || '여행') + ' · 트립메이트';
   const ds = days();
   $('tSub').textContent = [t.place, ds.length ? `${md(ds[0])} – ${md(ds[ds.length - 1])} · ${ds.length - 1}박 ${ds.length}일` : ''].filter(Boolean).join(' · ');
   const st = status(t), dd = $('dday');
