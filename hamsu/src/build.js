@@ -601,6 +601,87 @@ ${TIER.map(([t, c, name, why, ids, slug]) => {
     url, h1: '함수 실수 티어리스트', lead: '실수가 많이 나는 함수부터 연습해요.',
     crumbs: crumb(['홈', '/'], ['함수 실수 티어리스트']), body: b, ld });
 }
+
+// 엑셀 오류별 안내: 검색으로 들어오는 사람을 위한 페이지
+const ERR = [
+  ['na', '#N/A', '찾는 값이 없어요', 'VLOOKUP, HLOOKUP, MATCH, XLOOKUP이 찾는 값을 범위에서 못 찾았을 때 나와요.',
+    [['범위에 $를 안 붙였어요', '수식을 아래로 채우면 찾을 범위도 한 칸씩 내려가서 값이 범위 밖으로 빠져요. <code>$E$2:$F$5</code>처럼 고정해요.'],
+     ['찾는 값이 범위의 첫 열에 없어요', 'VLOOKUP은 범위의 맨 왼쪽 열에서만 찾아요. 찾을 열이 첫 열이 되도록 범위를 다시 잡아요.'],
+     ['숫자와 글자가 섞였어요', '한쪽은 숫자 101, 다른 쪽은 글자 "101"이면 다른 값으로 봐요. 형식을 맞추거나 VALUE, TEXT로 바꿔요.'],
+     ['앞뒤에 빈칸이 있어요', '"서울 "과 "서울"은 달라요. TRIM으로 빈칸을 지워요.'],
+     ['마지막 인수를 빼먹었어요', '정확히 같은 값을 찾을 때는 마지막에 FALSE(또는 0)를 써요. 빼면 구간 찾기가 되어 엉뚱한 값이나 #N/A가 나와요.']],
+    '오류 대신 다른 글자를 보이려면 <code>=IFERROR(VLOOKUP(…),"없음")</code>처럼 IFERROR로 감싸요.', ['vlookup-pay', 'vlookup-iferror', 'vlookup-approx', 'index-2d'], ['vlookup', 'iferror', 'match']],
+  ['value', '#VALUE!', '계산할 수 없는 값이 들어갔어요', '숫자가 와야 할 자리에 글자가 있거나, 인수의 종류가 맞지 않을 때 나와요.',
+    [['숫자 자리에 글자가 있어요', '<code>="10개"+5</code>처럼 글자가 섞인 값은 계산이 안 돼요. LEFT나 SUBSTITUTE로 숫자만 꺼낸 뒤 VALUE로 바꿔요.'],
+     ['빈칸처럼 보이는 공백 문자가 있어요', '셀에 스페이스가 들어 있으면 글자로 봐요. 지우고 다시 계산해요.'],
+     ['날짜가 글자로 입력됐어요', '2026.12.08처럼 마침표로 쓴 날짜는 글자예요. 2026-12-08이나 2026/12/08로 써요.'],
+     ['배열 수식인데 Enter만 눌렀어요', '엑셀 2019 이하와 시험에서는 SUM(IF(…)) 같은 배열 수식을 Ctrl+Shift+Enter로 입력해요.'],
+     ['FIND가 글자를 못 찾았어요', 'FIND와 SEARCH는 찾는 글자가 없으면 #VALUE!를 내요. IFERROR로 감싸요.']],
+    '어느 부분에서 오류가 나는지 모르겠으면 수식의 일부를 선택하고 F9를 눌러 중간 결과를 봐요. 본 뒤에는 Esc로 빠져나와요.', ['left-if', 'sum-if', 'count-both'], ['left-mid-right', 'find-search', 'iferror']],
+  ['ref', '#REF!', '가리키던 셀이 사라졌어요', '수식이 참조하던 셀, 행, 열, 시트가 지워졌거나 범위를 벗어났을 때 나와요.',
+    [['참조하던 행이나 열을 지웠어요', '수식에 쓰인 셀을 삭제하면 그 자리가 #REF!로 바뀌어요. Ctrl+Z로 되돌리거나 참조를 다시 잡아요.'],
+     ['VLOOKUP의 열 번호가 범위보다 커요', '범위가 2열인데 열 번호를 3으로 쓰면 #REF!가 나와요. 열 번호는 범위 안에서 왼쪽부터 세요.'],
+     ['수식을 복사했더니 범위 밖으로 나갔어요', '<code>=A1</code>이 든 셀을 위쪽으로 복사하면 0행을 가리키게 되어 오류가 나요. 필요한 곳에 $를 붙여요.'],
+     ['INDEX의 행·열 번호가 범위를 넘었어요', '3행짜리 범위에 4번째 행을 달라고 하면 #REF!예요. MATCH가 찾는 범위와 INDEX의 범위 크기를 맞춰요.']],
+    '셀 내용만 지우려면 삭제가 아니라 Delete 키를 써요. Delete는 값만 지워서 참조가 깨지지 않아요.', ['index-2d', 'vlookup-pay'], ['vlookup', 'index']],
+  ['div0', '#DIV/0!', '0으로 나눴어요', '나누는 값이 0이거나 빈 셀일 때 나와요. AVERAGE 계열은 평균 낼 값이 하나도 없을 때도 나와요.',
+    [['나누는 셀이 비어 있어요', '아직 값을 안 넣은 셀로 나누면 0으로 나눈 것과 같아요.'],
+     ['AVERAGEIF의 조건에 맞는 값이 없어요', '조건에 맞는 행이 0개면 평균을 낼 수 없어서 #DIV/0!가 나와요.'],
+     ['MOD의 두 번째 인수가 0이에요', '나머지를 구할 때도 0으로는 나눌 수 없어요.']],
+    '<code>=IFERROR(A2/B2,0)</code>이나 <code>=IF(B2=0,"",A2/B2)</code>로 0일 때 보일 값을 정해 둬요.', ['iferror-rate'], ['iferror', 'averageifs', 'mod']],
+  ['name', '#NAME?', '엑셀이 모르는 이름이에요', '함수 이름을 잘못 썼거나, 글자에 따옴표를 안 붙였거나, 없는 이름을 썼을 때 나와요.',
+    [['함수 이름 철자가 틀렸어요', 'VLOKUP, SUMIFS를 SUMIF로 잘못 쓰는 식이에요. 수식 입력 중에 뜨는 목록에서 골라 넣으면 틀리지 않아요.'],
+     ['글자에 큰따옴표를 안 붙였어요', '<code>=IF(A2=합격,…)</code>이 아니라 <code>=IF(A2="합격",…)</code>이에요. 따옴표가 없으면 이름으로 알아요.'],
+     ['범위의 콜론(:)을 빼먹었어요', 'A1A10이 아니라 A1:A10이에요.'],
+     ['이 버전에 없는 함수예요', 'IFS와 SWITCH는 엑셀 2019부터, XLOOKUP은 엑셀 2021부터 쓸 수 있어요. 그보다 예전 버전에서는 #NAME?이 나와요.'],
+     ['정의하지 않은 이름을 썼어요', '이름 정의로 만든 이름의 철자가 다르면 나와요. [수식]-[이름 관리자]에서 확인해요.']],
+    '함수 이름을 소문자로 입력해 보세요. 맞는 이름이면 Enter를 눌렀을 때 대문자로 바뀌어요. 안 바뀌면 철자가 틀린 거예요.', ['ifs-grade', 'xlookup-left'], ['ifs', 'xlookup', 'switch']],
+  ['num', '#NUM!', '숫자가 잘못됐어요', '함수에 쓸 수 없는 숫자를 넣었거나, 결과가 너무 크거나 작을 때 나와요.',
+    [['LARGE·SMALL의 순번이 개수보다 커요', '값이 5개인데 6번째로 큰 값을 달라고 하면 #NUM!이에요.'],
+     ['음수의 제곱근을 구했어요', '<code>=SQRT(-4)</code>는 계산할 수 없어요. ABS로 절댓값을 먼저 구해요.'],
+     ['DGET의 조건에 맞는 값이 여러 개예요', 'DGET은 값이 딱 하나일 때만 돌려줘요. 여러 개면 #NUM!, 없으면 #VALUE!예요.'],
+     ['날짜 계산 결과가 음수예요', '시작일과 끝나는 날의 순서가 바뀌면 나올 수 있어요.']],
+    '배열 수식에서 조건에 맞는 값이 하나도 없을 때도 LARGE, SMALL이 #NUM!을 내요. IFERROR로 감싸면 깔끔해요.', ['large-if'], ['large-small', 'database']],
+  ['null', '#NULL!', '겹치는 범위가 없어요', '두 범위 사이에 쉼표나 콜론 대신 빈칸을 넣었는데, 두 범위가 겹치지 않을 때 나와요.',
+    [['쉼표 대신 빈칸을 넣었어요', '<code>=SUM(A1:A5 C1:C5)</code>는 두 범위가 겹치는 부분을 더하라는 뜻이에요. 겹치는 곳이 없어서 오류가 나요. <code>=SUM(A1:A5,C1:C5)</code>로 고쳐요.'],
+     ['콜론을 빼먹었어요', 'A1 A5가 아니라 A1:A5예요.']],
+    '빈칸은 엑셀에서 "교차 연산자"예요. 일부러 쓸 일은 거의 없으니 수식 안의 빈칸을 먼저 의심해요.', [], []],
+  ['hash', '#####', '칸이 좁아요', '오류가 아니에요. 숫자나 날짜가 열 너비보다 길어서 다 못 보여 줄 때 나와요.',
+    [['열 너비가 좁아요', '열 머리글의 오른쪽 경계선을 두 번 누르면 내용에 맞게 넓어져요.'],
+     ['날짜나 시간이 음수예요', '날짜 형식인 셀에 음수가 들어가면 열을 넓혀도 #####로 보여요. 계산 순서를 확인해요.']],
+    '글자(문자)는 칸이 좁아도 #####로 바뀌지 않고 옆 칸으로 넘쳐 보이거나 잘려요. #####는 숫자와 날짜에서만 나와요.', [], []],
+];
+function errPage(e) {
+  const [slug, code, short, what, causes, tip, pids, slugs] = e;
+  const url = `${SITE}/guide/error/${slug}/`;
+  const idx = id => PS.findIndex(p => p.id === id);
+  const fl = slugs.map(sl => G.find(g => g.slug === sl)).filter(Boolean);
+  const b = `<div class="tip"><b>${code}: ${short}.</b> ${what}</div>
+<h2>자주 나오는 원인과 고치는 법</h2>
+${causes.map(([h, d], i) => `<h3>${i + 1}. ${h}</h3><p>${d}</p>`).join('\n')}
+<h2>알아 두면 좋은 것</h2><p>${tip}</p>
+${pids.filter(id => idx(id) >= 0).length ? `<h2>직접 풀어 보기</h2><p>엑셀 없이 수식을 입력하면 바로 채점해요.</p><ul>${pids.filter(id => idx(id) >= 0).map(id => `<li><a href="/silgi/p/${idx(id) + 1}/">${PS[idx(id)].title} →</a></li>`).join('')}</ul>` : ''}
+${fl.length ? `<h2>관련 함수 사용법</h2><ul>${fl.map(g => `<li><a href="/hamsu/${g.slug}/">${g.name || g.title || g.slug} →</a></li>`).join('')}</ul>` : ''}
+<h2>다른 오류 보기</h2><p>${ERR.filter(x => x[0] !== slug).map(x => `<a href="/guide/error/${x[0]}/">${x[1]}</a>`).join(' · ')}</p>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `엑셀 ${code} 오류는 왜 나오나요?`, acceptedAnswer: { '@type': 'Answer', text: `${what} ${causes.map(c => c[0]).join(', ')} 같은 경우에 나옵니다.` } }] };
+  return shell({ title: `엑셀 ${code} 오류 원인과 해결 방법 ${causes.length}가지 | 컴활코치`,
+    desc: `엑셀 ${code} 오류가 나오는 이유와 고치는 방법을 ${causes.length}가지로 정리했습니다. ${what}`,
+    url, h1: `${code} 오류: ${short}`, lead: what,
+    crumbs: crumb(['홈', '/'], ['엑셀 오류', '/guide/error/'], [code]), body: b, ld });
+}
+function errHub() {
+  const url = `${SITE}/guide/error/`;
+  const b = `<div class="tip"><b>오류는 엑셀이 주는 힌트예요.</b> 오류 이름만 알아도 어디를 고칠지 절반은 보여요.</div>
+${CSTYLE}<div class="cnav">${ERR.map(e => `<a href="/guide/error/${e[0]}/"><b>${e[1]} →</b><small>${e[2]} · ${e[4].map(c => c[0]).slice(0, 2).join(' · ')}</small></a>`).join('')}</div>
+<h2>한눈에 보기</h2>
+${ERR.map(e => `<p><b>${e[1]}</b> ${e[3]}</p>`).join('\n')}`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '엑셀 오류', item: url }] };
+  return shell({ title: '엑셀 오류 8가지 원인과 해결: #N/A, #VALUE!, #REF!, #DIV/0!, #NAME? | 컴활코치',
+    desc: '엑셀 수식 오류 #N/A, #VALUE!, #REF!, #DIV/0!, #NAME?, #NUM!, #NULL!, #####가 나오는 이유와 고치는 방법을 오류별로 정리했습니다.',
+    url, h1: '엑셀 오류, 이름만 알면 고쳐요', lead: '오류 8가지의 원인과 고치는 법을 정리했어요.',
+    crumbs: crumb(['홈', '/'], ['엑셀 오류']), body: b, ld });
+}
 function conceptHub() {
   const url = `${SITE}/guide/pilgi/`;
   const total = CONCEPT.reduce((a, c) => a + c[3].reduce((x, y) => x + y[1].length, 0), 0);
@@ -709,11 +790,13 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', 'index.html'), conceptHub());
 fs.mkdirSync(path.join(ROOT, 'guide', 'tier'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'tier', 'index.html'), tierPage());
+ERR.forEach(e => { fs.mkdirSync(path.join(ROOT, 'guide', 'error', e[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'error', e[0], 'index.html'), errPage(e)); });
+fs.writeFileSync(path.join(ROOT, 'guide', 'error', 'index.html'), errHub());
 CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0])), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', String(c[0]), 'index.html'), conceptPage(c[0])); });
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
