@@ -709,7 +709,8 @@
     'xlookup-left': 2, 'xlookup-notfound': 2,
     'ifs-grade': 2, 'switch-dept': 2, 'choose-rank': 2,
     'rank-basic': 3, 'countif-concat': 3, 'iferror-rate': 2,
-    'vlookup-approx': 3, 'left-if': 2, 'round-avg': 2
+    'vlookup-approx': 3, 'left-if': 2, 'round-avg': 2,
+    'sumifs-score': 3, 'sumifs-rank': 3
   };
   P.forEach(p => { p.freq = FREQ[p.id] || 2; });
   const RANK = { '기본': 0, '중급': 1, '심화': 2 };
@@ -1234,6 +1235,37 @@
     }
   );
   P.slice(-3).forEach(p => { p.freq = FREQ[p.id] || 2; });
+  P.push(
+    {
+      id: 'sumifs-score', level: '중급', title: '소속별, 필기 70점 이상인 사람의 실기 합계 (SUMIFS)',
+      tags: ['SUMIFS', '비교 조건'], need: ['SUMIFS'],
+      ask: '소속별로, 필기 점수가 70점 이상인 사람의 실기 점수 합계를 [B12:B14]에 표시하시오.',
+      data: sheet([], [['소속', '실기 합계'], ['가부대'], ['나부대'], ['다부대']]),
+      target: 'B12:B14',
+      solution: '=SUMIFS($E$2:$E$9,$B$2:$B$9,A12,$D$2:$D$9,">=70")',
+      hints: [
+        'SUMIFS(합계 범위, 조건 범위1, 조건1, 조건 범위2, 조건2) 순서예요. 더할 범위(실기)가 맨 앞이에요.',
+        '"70점 이상"은 큰따옴표로 감싸서 ">=70"이라고 써요. 범위는 아래로 채워도 움직이지 않게 $를 붙여요.',
+        '형태: =SUMIFS($E$2:$E$9, $B$2:$B$9, A12, $D$2:$D$9, ">=70")'
+      ],
+      explain: 'SUMIFS는 조건을 모두 만족하는 행의 값만 더합니다. SUMIF와 달리 합계 범위가 맨 앞에 옵니다. 가부대에서 필기가 70점 이상인 사람은 김도윤(실기 65)과 박지호(실기 88)이므로 153입니다. 비교 조건은 ">=70"처럼 큰따옴표 안에 씁니다.'
+    },
+    {
+      id: 'sumifs-rank', level: '중급', title: '소속별 상병의 실기 합계 (SUMIFS)',
+      tags: ['SUMIFS', '절대참조'], need: ['SUMIFS'],
+      ask: '소속별로 계급이 "상병"인 사람의 실기 점수 합계를 [B12:B14]에 표시하시오.',
+      data: sheet([], [['소속', '상병 실기 합계'], ['가부대'], ['나부대'], ['다부대']]),
+      target: 'B12:B14',
+      solution: '=SUMIFS($E$2:$E$9,$B$2:$B$9,A12,$C$2:$C$9,"상병")',
+      hints: [
+        '조건이 두 개(소속, 계급)라서 SUMIFS를 써요. 합계 범위(실기)를 맨 앞에 적어요.',
+        '조건 범위와 조건은 짝으로 적어요. 소속 범위와 A12, 계급 범위와 "상병".',
+        '형태: =SUMIFS($E$2:$E$9, $B$2:$B$9, A12, $C$2:$C$9, "상병")'
+      ],
+      explain: '조건 범위와 조건을 한 쌍씩 이어 적습니다. 글자 조건은 큰따옴표로 감쌉니다. 범위에 $를 붙이지 않으면 아래로 채울 때 범위가 한 칸씩 내려가 결과가 틀어집니다. 가부대 상병은 김도윤뿐이라 65입니다.'
+    }
+  );
+  P.slice(-2).forEach(p => { p.freq = FREQ[p.id] || 2; });
 
   const api = { problems: P };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
