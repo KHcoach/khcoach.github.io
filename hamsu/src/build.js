@@ -230,6 +230,8 @@ function page(g) {
     '<p class="more">풀기 전에 문제와 해설을 먼저 보고 싶다면 ' + pr.map(({ i }) => `<a href="/silgi/p/${i + 1}/">${i + 1}번</a>`).join(' · ') + ' · <a href="/silgi/p/">전체 목록</a></p>';
   const rel = g.related.map(s => bySlug[s]).filter(Boolean);
   if (rel.length) b += '<h2>함께 보면 좋은 함수</h2><div class="rel">' + rel.map(r => `<a href="/hamsu/${r.slug}/">${esc(r.name)}</a>`).join('') + '</div>';
+  const gl = [...VS.filter(v => v[7].includes(g.slug)).map(v => [`/guide/vs/${v[0]}/`, `${v[1]} 차이`]), ...ERR.filter(e => e[7].includes(g.slug)).map(e => [`/guide/error/${e[0]}/`, `${e[1]} 오류가 날 때`])];
+  if (gl.length) b += '<h2>막힐 때 보는 안내</h2><div class="rel">' + gl.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('') + '</div>';
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: '함수 사전', item: SITE + '/hamsu/' },
