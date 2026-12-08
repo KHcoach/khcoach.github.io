@@ -536,6 +536,59 @@ ${t([['매크로 이름', '지시된 이름을 글자 하나 다르지 않게 �
     crumbs: crumb(['홈', '/'], ['실기 엑셀 체크리스트']), body: fold(b), ld });
 }
 
+// ---- 필기 필수 개념 정리 (/guide/pilgi/, /guide/pilgi/1~3/) ----
+const CONCEPT = require('./concept.js');
+const CSTYLE = `<style>
+.cl{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-top:12px;overflow:hidden}
+.cl div{padding:13px 16px;border-bottom:1px solid var(--line)}.cl div:last-child{border-bottom:0}
+.cl b{display:block;font-weight:800;color:var(--ink);font-size:16px;letter-spacing:-.01em}
+.cl span{display:block;color:var(--txt);font-size:15.5px;line-height:1.6;margin-top:3px}
+.cnav{display:grid;gap:10px;margin:14px 0}
+.cnav a{display:block;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;text-decoration:none;color:var(--ink)}
+.cnav a b{display:block;font-size:18px;font-weight:800}.cnav a small{display:block;color:var(--mute);font-size:14.5px;margin-top:4px;line-height:1.5}
+.cnav a.on{outline:2px solid var(--btn)}
+.cnum{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.cnum a{background:var(--head);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;text-decoration:none}
+.cnum a.on{background:var(--btn);color:#fff}
+</style>`;
+function conceptPage(n) {
+  const [num, name, intro, secs] = CONCEPT.find(c => c[0] === n);
+  const url = `${SITE}/guide/pilgi/${n}/`;
+  const cnt = secs.reduce((a, x) => a + x[1].length, 0);
+  const tabs = `<p class="cnum">${CONCEPT.map(c => `<a${c[0] === n ? ' class="on" aria-current="page"' : ''} href="/guide/pilgi/${c[0]}/">${c[0]}과목 ${c[1]}</a>`).join('')}</p>`;
+  const b = `${CSTYLE}${tabs}<div class="tip"><b>${num}과목 ${name}</b> ${intro} 제목을 누르면 펼쳐져요. 읽은 뒤에는 <a href="/pilgi/">필기 문제</a>로 바로 확인해 보세요.</div>
+${secs.map(([h, rows]) => `<h2>${h}</h2><div class="cl">${rows.map(([a, d]) => `<div><b>${a}</b><span>${d}</span></div>`).join('')}</div>`).join('\n')}
+<h2>다 읽었다면</h2>
+<p>개념은 문제를 풀면서 확인해야 남아요. 틀린 문제는 해설을 읽고, 이 페이지에서 그 단원만 다시 보세요.</p>
+<p><a href="/pilgi/">필기 문제 풀기 →</a>${n < 3 ? ` · <a href="/guide/pilgi/${n + 1}/">${n + 1}과목 개념 보기 →</a>` : ' · <a href="/guide/pilgi/">과목 목록 →</a>'}</p>
+<div class="tip"><b>참고</b> 공개된 기출문제와 출제 기준을 보고, 자주 묻는 내용을 컴활코치가 직접 풀어 쓴 정리예요. 시험에 나오는 모든 내용을 담지는 못해요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '필기 필수 개념', item: SITE + '/guide/pilgi/' }, { '@type': 'ListItem', position: 3, name: `${num}과목 ${name}`, item: url }] };
+  return shell({ title: `컴활 1급 필기 ${num}과목 ${name} 필수 개념 정리 (${cnt}개) | 컴활코치`,
+    desc: `컴활 1급 필기 ${num}과목 ${name}에서 자주 묻는 개념 ${cnt}개를 단원별로 한 줄씩 정리했습니다. ${secs.map(x => x[0]).join(', ')}.`,
+    url, h1: `${num}과목 ${name} 필수 개념`, lead: `자주 묻는 개념 ${cnt}개를 단원별로 한 줄씩 정리했어요.`,
+    crumbs: crumb(['홈', '/'], ['필기 필수 개념', '/guide/pilgi/'], [`${num}과목`]), body: fold(b), ld });
+}
+function conceptHub() {
+  const url = `${SITE}/guide/pilgi/`;
+  const total = CONCEPT.reduce((a, c) => a + c[3].reduce((x, y) => x + y[1].length, 0), 0);
+  const b = `${CSTYLE}<div class="tip"><b>문제만 풀면 구멍이 생겨요.</b> 문제를 풀기 전에, 또는 틀린 뒤에 읽는 개념 정리예요. 과목마다 자주 묻는 것만 한 줄씩 적었어요. 모두 ${total}개예요.</div>
+<div class="cnav">${CONCEPT.map(c => `<a href="/guide/pilgi/${c[0]}/"><b>${c[0]}과목 ${c[1]} →</b><small>${c[3].map(x => x[0]).join(' · ')}</small></a>`).join('')}</div>
+<h2>이렇게 쓰면 좋아요</h2>
+<p>1. 한 과목을 처음부터 끝까지 한 번 읽어요. 외우려 하지 말고 "이런 게 있구나" 정도로 봐요.</p>
+<p>2. <a href="/pilgi/">필기 문제</a>에서 그 과목을 풀어요.</p>
+<p>3. 틀린 문제의 단원만 여기서 다시 읽어요. 이 순서를 두세 번 되풀이하면 대부분 남아요.</p>
+<h2>합격 기준</h2>
+<p>세 과목 모두 40점 이상이고, 평균이 60점 이상이면 합격이에요. 한 과목이라도 40점 아래면 평균이 높아도 불합격이에요.</p>
+<p>2027년부터 1과목에 인공지능(AI) 내용이 들어가요. <a href="/guide/2027/">바뀌는 점 보기 →</a> · <a href="/guide/ai/">AI 단원 정리 →</a></p>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '필기 필수 개념', item: url }] };
+  return shell({ title: `컴활 1급 필기 필수 개념 정리: 과목별 핵심 ${total}개 | 컴활코치`,
+    desc: `컴활 1급 필기 세 과목(컴퓨터 일반, 스프레드시트 일반, 데이터베이스 일반)에서 자주 묻는 개념 ${total}개를 단원별로 한 줄씩 정리했습니다. 무료, 회원가입 없음.`,
+    url, h1: '필기 필수 개념 정리', lead: `세 과목에서 자주 묻는 개념 ${total}개를 한 줄씩 정리했어요.`,
+    crumbs: crumb(['홈', '/'], ['필기 필수 개념']), body: b, ld });
+}
+
 function quizPage(V, o) {
   const url = `${SITE}${o.path}`;
   const b = `<style>
@@ -620,10 +673,13 @@ fs.mkdirSync(path.join(ROOT, 'silgi', 'vba'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'silgi', 'vba', 'index.html'), vbaPage());
 fs.mkdirSync(path.join(ROOT, 'silgi', 'sql'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'silgi', 'sql', 'index.html'), sqlPage());
+fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', 'index.html'), conceptHub());
+CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0])), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', String(c[0]), 'index.html'), conceptPage(c[0])); });
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
