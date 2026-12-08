@@ -547,6 +547,7 @@ const ERR_TIP = {
   '#NAME?': '함수 이름이 틀렸거나, 글자를 큰따옴표 없이 썼어요.',
   '#NUM!': '숫자 범위를 벗어났어요. LARGE·SMALL의 순위가 데이터 개수보다 큰지 확인하세요.'
 };
+const ERR_PAGE = { '#N/A': 'na', '#DIV/0!': 'div0', '#VALUE!': 'value', '#REF!': 'ref', '#NAME?': 'name', '#NUM!': 'num' };
 function grade() {
   const p = prob(), t = parseRange(p.target), src = $('fx').value.trim();
   const items = [];
@@ -604,7 +605,7 @@ function grade() {
       items.push({ html: '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. 복사할 때 움직이면 안 되는 범위가 밀리고 있어요.' + (loose.length ? ` 이렇게 고정하세요: ${loose.join(', ')}. 주소를 누르고 $ 전환(F4) 버튼을 쓰면 돼요.` : ' $ 전환(F4) 버튼으로 표 범위를 절대참조로 고정하세요.') });
       if (t.r2 > t.r1 && t.c2 > t.c1) items.push({ tip: true, html: '행과 열로 모두 채우는 문제예요. 행 머리글은 열만 고정(<code>$A12</code>), 열 머리글은 행만 고정(<code>B$11</code>)하는 혼합 참조를 쓰세요.' });
     }
-    errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류: ${esc(ERR_TIP[c])}` }); });
+    errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류: ${esc(ERR_TIP[c])}${ERR_PAGE[c] ? ` <a href="/guide/error/${ERR_PAGE[c]}/" target="_blank" rel="noopener">원인 더 보기 →</a>` : ''}` }); });
     if (/배열/.test(p.tags.join()) && (info.fns.has('AND') || info.fns.has('OR')) && !solInfo.fns.has('AND')) items.push({ html: '배열 수식 안에서 AND·OR는 범위 전체를 하나의 TRUE/FALSE로 뭉쳐버려요. 조건마다 괄호로 감싸서 그리고는 <code>*</code>, 또는은 <code>+</code>로 연결하세요.' });
     if (firstWrong && typeof firstWrong.u === 'number' && typeof firstWrong.e === 'number' && !K.isErr(firstWrong.u) && Math.abs(firstWrong.u - firstWrong.e) < 1 && firstWrong.u !== firstWrong.e) items.push({ html: '값이 아주 조금 달라요. 반올림 함수나 자릿수(ROUND의 두 번째 인수)를 확인하세요.' });
     if (firstWrong && typeof firstWrong.e === 'string' && typeof firstWrong.u === 'number' && firstWrong.e.startsWith(K.display(firstWrong.u))) items.push({ html: `숫자는 맞아요. 결과 뒤에 ${code('&"' + firstWrong.e.slice(K.display(firstWrong.u).length) + '"')}를 붙여 글자를 이어 주세요.` });
