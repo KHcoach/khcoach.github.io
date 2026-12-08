@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 필기 2과목 스프레드시트 일반에서 자주 묻는 개념 63개를 단원별로 한 줄씩 정리했습니다. 데이터 입력, 셀 서식 (사용자 지정), 수식과 참조, 정렬과 필터, 데이터 분석 도구, 차트, 인쇄와 화면, 매크로와 VBA.">
+<link rel="canonical" href="https://khcoach.github.io/guide/pilgi/2/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="컴활코치">
+<meta property="og:title" content="컴활 1급 필기 2과목 스프레드시트 일반 필수 개념 정리 (63개) | 컴활코치">
+<meta property="og:description" content="컴활 1급 필기 2과목 스프레드시트 일반에서 자주 묻는 개념 63개를 단원별로 한 줄씩 정리했습니다. 데이터 입력, 셀 서식 (사용자 지정), 수식과 참조, 정렬과 필터, 데이터 분석 도구, 차트, 인쇄와 화면, 매크로와 VBA.">
+<meta property="og:url" content="https://khcoach.github.io/guide/pilgi/2/">
+<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#eef8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1410" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="컴활코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>컴활 1급 필기 2과목 스프레드시트 일반 필수 개념 정리 (63개) | 컴활코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#4cc98b);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{color:var(--ink);padding:14px max(5vw,16px) 6px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none}.crumb span{color:var(--mute)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spacing:-.03em}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden}
+.args th,.args td{padding:12px 14px}.args tr:last-child th,.args tr:last-child td{border-bottom:0}
+.args th{white-space:nowrap;color:var(--ink);font-weight:800;width:1%}.args td{color:var(--txt)}
+@media(max-width:620px){.args,.args tbody{display:block}.args tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.args tr:last-child{border-bottom:0}.args th,.args td{display:block;border:0;padding:0;width:auto;white-space:normal}.args th{font-size:16.5px;margin-bottom:3px}}
+.vs{display:grid;gap:10px}.vs+.vs{margin-top:10px}
+.vr{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vr>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vp>div{border-radius:12px;padding:9px 12px 10px;font-weight:700;font-size:15.5px;line-height:1.45}
+.vp small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:2px;opacity:.75}
+.vp .o{background:var(--head);color:var(--txt)}.vp .n{background:var(--btn);color:#fff}.vp .k{background:var(--greenbg);color:var(--ink)}
+.vp .o.gone,.vp .n.gone{font-weight:600}.vp .n.gone{background:var(--penbg);color:var(--pen)}
+.vp>i{align-self:center;font-style:normal;font-weight:800;color:var(--mute);font-size:17px}
+.vr>p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--txt)}
+.vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
+main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
+.ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
+.tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
+.tip{color:var(--ink);border-left:4px solid var(--green)}.tip b{color:var(--ink);font-weight:800}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.go a:hover{transform:translateY(-2px)}
+.go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff;border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(15,132,67,.25)}
+.cta p{margin:0;font-size:17px;font-weight:700}
+.cta a{background:#fff;color:#0b6e3a;border-radius:14px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.list a:hover{transform:translateY(-2px)}
+.list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://khcoach.github.io/"},{"@type":"ListItem","position":2,"name":"필기 필수 개념","item":"https://khcoach.github.io/guide/pilgi/"},{"@type":"ListItem","position":3,"name":"2과목 스프레드시트 일반","item":"https://khcoach.github.io/guide/pilgi/2/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/guide/pilgi/">필기 필수 개념</a><span aria-hidden="true">›</span><span>2과목</span></nav>
+  <h1>2과목 스프레드시트 일반 필수 개념</h1>
+  <p>자주 묻는 개념 63개를 단원별로 한 줄씩 정리했어요.</p>
+</div></header>
+<main>
+<style>
+.cl{background:var(--card);border-radius:16px;box-shadow:var(--shadow);margin-top:12px;overflow:hidden}
+.cl div{padding:13px 16px;border-bottom:1px solid var(--line)}.cl div:last-child{border-bottom:0}
+.cl b{display:block;font-weight:800;color:var(--ink);font-size:16px;letter-spacing:-.01em}
+.cl span{display:block;color:var(--txt);font-size:15.5px;line-height:1.6;margin-top:3px}
+.cnav{display:grid;gap:10px;margin:14px 0}
+.cnav a{display:block;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;text-decoration:none;color:var(--ink)}
+.cnav a b{display:block;font-size:18px;font-weight:800}.cnav a small{display:block;color:var(--mute);font-size:14.5px;margin-top:4px;line-height:1.5}
+.cnav a.on{outline:2px solid var(--btn)}
+.cnum{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.cnum a{background:var(--head);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;text-decoration:none}
+.cnum a.on{background:var(--btn);color:#fff}
+</style><p class="cnum"><a href="/guide/pilgi/1/">1과목 컴퓨터 일반</a><a class="on" aria-current="page" href="/guide/pilgi/2/">2과목 스프레드시트 일반</a><a href="/guide/pilgi/3/">3과목 데이터베이스 일반</a></p><div class="tip"><b>2과목 스프레드시트 일반</b> 엑셀 과목이에요. 실기를 같이 준비하면 절반은 저절로 돼요. 과락이 많이 나오는 과목이라 시간을 넉넉히 쓰세요. 제목을 누르면 펼쳐져요. 읽은 뒤에는 <a href="/pilgi/">필기 문제</a>로 바로 확인해 보세요.</div>
+<p class="allbar"><button type="button" id="allT" aria-pressed="false">모두 펼치기</button></p><details class="sec"><summary><h2>데이터 입력</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b>정렬 기본값</b><span>숫자와 날짜는 오른쪽, 문자는 왼쪽에 맞춰져요. 숫자 앞에 작은따옴표(')를 붙이면 문자가 돼요.</span></div><div><b>입력 단축키</b><span>Alt+Enter는 셀 안에서 줄 바꿈, Ctrl+Enter는 선택한 여러 셀에 한꺼번에 입력, Ctrl+;은 오늘 날짜, Ctrl+Shift+;은 지금 시간이에요.</span></div><div><b>채우기 핸들</b><span>숫자 하나만 끌면 복사되고, Ctrl을 누른 채 끌면 1씩 늘어요. 문자와 숫자가 섞여 있으면 숫자가 1씩 늘고, 날짜는 하루씩 늘어요.</span></div><div><b>두 셀 선택 후 끌기</b><span>두 셀을 선택하고 끌면 두 값의 차이만큼 늘거나 줄어요.</span></div><div><b>메모 · 윗주</b><span>메모는 셀을 지워도 남아 있어요. 윗주는 문자 데이터에만 넣을 수 있어요.</span></div></div>
+</div></details><details class="sec"><summary><h2>셀 서식 (사용자 지정)</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b># · 0</b><span>#은 의미 없는 0을 표시하지 않고, 0은 자릿수를 채워 표시해요. 5를 000으로 표시하면 005가 돼요.</span></div><div><b>쉼표(,)</b><span>숫자 사이에 쓰면 천 단위 구분 기호예요. 맨 끝에 쓰면 천 단위 아래를 버려요. 1234567을 #,##0,로 표시하면 1,235가 돼요.</span></div><div><b>@</b><span>입력한 문자가 들어갈 자리예요. @"님"이면 "홍길동님"이 돼요.</span></div><div><b>구역 순서</b><span>양수;음수;0;문자 순서로 세미콜론으로 나눠요.</span></div><div><b>색과 조건</b><span>[빨강], [파랑]처럼 대괄호에 색을, [>=90]처럼 대괄호에 조건을 써요.</span></div><div><b>날짜 기호</b><span>yy는 연도 두 자리, mmm은 Jan 같은 영문 월, ddd는 Mon 같은 영문 요일, aaa는 "월" 같은 한글 요일, aaaa는 "월요일"이에요.</span></div></div>
+</div></details><details class="sec"><summary><h2>수식과 참조</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b>참조 바꾸기</b><span>F4를 누를 때마다 A1 → $A$1 → A$1 → $A1 순서로 바뀌어요.</span></div><div><b>다른 시트 · 다른 파일</b><span>다른 시트는 시트이름!A1, 다른 통합 문서는 [파일이름.xlsx]시트이름!A1로 써요. 이름에 공백이 있으면 작은따옴표로 감싸요.</span></div><div><b>이름 정의</b><span>첫 글자는 문자나 밑줄(_)이어야 하고, 공백을 쓸 수 없어요. A1 같은 셀 주소 모양도 안 돼요. 이름은 기본으로 절대 참조예요.</span></div><div><b>오류 값</b><span>#DIV/0!은 0으로 나눔, #N/A는 찾는 값이 없음, #NAME?은 함수 이름이나 이름이 틀림, #REF!는 참조한 셀이 없어짐, #VALUE!는 인수의 종류가 틀림, #NUM!은 숫자가 범위를 벗어남, #NULL!은 겹치는 부분이 없음, ####은 칸이 좁음이에요.</span></div><div><b>배열 수식</b><span>Ctrl+Shift+Enter로 입력하면 수식 양쪽에 { }가 붙어요. (조건1)*(조건2)는 둘 다 맞으면 1, 아니면 0이 돼요.</span></div><div><b>F9</b><span>수식 입력줄에서 수식의 일부를 선택하고 F9를 누르면 그 부분이 계산된 값으로 바뀌어요.</span></div><div><b>배열 수식으로 세기 · 더하기</b><span>개수는 =SUM((조건)*1), 합계는 =SUM((조건)*더할범위)예요. =COUNT(IF(조건,1))로도 셀 수 있어요.</span></div><div><b>OFFSET</b><span>=OFFSET(기준 셀, 이동할 행 수, 이동할 열 수, 높이, 너비)예요. 기준에서 그만큼 떨어진 셀이나 범위를 가리켜요.</span></div><div><b>ROW · COLUMN</b><span>ROW(셀)은 행 번호, COLUMN(셀)은 열 번호를 돌려줘요. 괄호를 비우면 수식이 있는 셀의 번호예요.</span></div><div><b>함수는 따로</b><span>함수별 형식과 예제는 <a href="/hamsu/">함수 사전</a>에, 직접 써 보는 문제는 <a href="/silgi/">실기 연습</a>에 있어요.</span></div></div>
+</div></details><details class="sec"><summary><h2>정렬과 필터</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b>정렬</b><span>기준은 최대 64개까지 쓸 수 있어요. 숨겨진 행이나 열은 정렬할 때 움직이지 않아요. 빈 셀은 오름차순이든 내림차순이든 맨 뒤에 와요.</span></div><div><b>행 기준 정렬</b><span>열을 좌우로 정렬하려면 [옵션]에서 "왼쪽에서 오른쪽"을 골라요.</span></div><div><b>오름차순 순서</b><span>숫자 → 문자 → 논리값 → 오류 값 → 빈 셀 순서예요.</span></div><div><b>자동 필터</b><span>한 열에서 조건을 두 개까지 AND나 OR로 쓸 수 있어요. 여러 열에 조건을 걸면 모두 맞는 행만 나와요(AND).</span></div><div><b>고급 필터</b><span>조건을 같은 행에 쓰면 AND, 다른 행에 쓰면 OR이에요. 결과를 다른 곳에 복사할 수 있어요.</span></div><div><b>고급 필터의 수식 조건</b><span>조건을 수식으로 쓸 때는 조건 범위의 제목을 원본의 필드 이름과 다르게 쓰거나 비워 둬요.</span></div></div>
+</div></details><details class="sec"><summary><h2>데이터 분석 도구</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b>부분합</b><span>먼저 그룹으로 삼을 필드를 정렬해야 해요. 부분합을 한 번 더 넣을 때는 "새로운 값으로 대치"를 해제해요.</span></div><div><b>피벗 테이블</b><span>원본 데이터가 바뀌어도 자동으로 바뀌지 않아요. [새로 고침]을 눌러야 반영돼요.</span></div><div><b>피벗 차트</b><span>피벗 테이블을 지우면 피벗 차트는 일반 차트로 바뀌어요. 피벗 차트를 지워도 피벗 테이블은 그대로예요.</span></div><div><b>목표값 찾기</b><span>결과가 정해져 있을 때 입력값을 거꾸로 찾아요. 수식 셀, 찾는 값, 값을 바꿀 셀을 지정하고, 값을 바꿀 셀은 하나만 쓸 수 있어요.</span></div><div><b>시나리오</b><span>여러 입력값 묶음을 저장해 두고 결과를 비교해요. 변경 셀은 최대 32개예요. 시나리오 요약 보고서는 결과 셀이 없어도 만들 수 있지만, 피벗 테이블 보고서는 결과 셀이 꼭 있어야 해요.</span></div><div><b>데이터 표</b><span>입력값이 바뀔 때 결과가 어떻게 달라지는지 표로 보여 줘요. 결과의 일부만 고치거나 지울 수 없어요.</span></div><div><b>시나리오 요약 보고서</b><span>시나리오의 값을 나중에 바꿔도 이미 만든 요약 보고서는 자동으로 바뀌지 않아요. 다시 만들어야 해요.</span></div><div><b>통합</b><span>여러 범위의 데이터를 하나로 합쳐 요약해요. "원본 데이터에 연결"을 선택하면 원본이 바뀔 때 결과도 바뀌어요.</span></div><div><b>데이터 유효성 검사</b><span>셀에 넣을 수 있는 값을 제한해요. 설명 메시지와 오류 메시지를 따로 정할 수 있고, 오류 스타일은 중지, 경고, 정보 세 가지예요.</span></div></div>
+</div></details><details class="sec"><summary><h2>차트</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b>만드는 단축키</b><span>F11은 새 차트 시트에, Alt+F1은 지금 시트에 기본 차트를 만들어요.</span></div><div><b>원본과 연결</b><span>원본 데이터를 바꾸면 차트도 바로 바뀌어요. 원본의 행이나 열을 숨기면 차트에서도 빠져요(기본 설정).</span></div><div><b>원형</b><span>데이터 계열 하나만 표시하고, 축이 없어요. 전체에 대한 비율을 볼 때 써요.</span></div><div><b>분산형</b><span>두 숫자 사이의 관계를 봐요. 가로 축도 값(숫자) 축이에요.</span></div><div><b>방사형 · 주식형</b><span>방사형은 여러 항목을 중심에서 뻗은 축으로 비교하고, 주식형은 고가-저가-종가 순서로 데이터를 넣어요.</span></div><div><b>혼합(콤보)</b><span>계열마다 다른 차트 종류를 쓰고, 값 차이가 크면 보조 축을 써요. 3차원 차트와는 섞을 수 없어요.</span></div><div><b>추세선</b><span>3차원, 원형, 도넛형, 방사형, 표면형 차트에는 추세선을 넣을 수 없어요.</span></div><div><b>[데이터 선택]</b><span>계열을 더하고 빼고, 계열 순서를 바꾸고, 행과 열을 서로 바꿀 수 있어요.</span></div><div><b>간격 너비 · 계열 겹치기</b><span>간격 너비는 막대 묶음 사이의 간격이에요(숫자가 클수록 막대가 가늘어져요). 계열 겹치기는 같은 묶음 안의 막대가 서로 겹치는 정도예요.</span></div><div><b>데이터 테이블 · 오차 막대</b><span>데이터 테이블은 차트 아래에 원본 값을 표로 보여 주고, 오차 막대는 값의 오차 범위를 선으로 보여 줘요.</span></div></div>
+</div></details><details class="sec"><summary><h2>인쇄와 화면</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b>페이지 설정의 네 탭</b><span>[페이지]는 방향과 배율, [여백]은 여백과 가운데 맞춤, [머리글/바닥글], [시트]는 인쇄 영역과 인쇄 제목이에요.</span></div><div><b>인쇄 제목</b><span>여러 쪽에 걸쳐 인쇄할 때 쪽마다 되풀이할 행이나 열을 정해요.</span></div><div><b>[시트] 탭의 옵션</b><span>눈금선, 행/열 머리글을 인쇄할 수 있어요. "간단하게 인쇄"는 그림과 도형, 테두리 같은 그래픽 요소를 빼고 인쇄해요.</span></div><div><b>메모 인쇄</b><span>"시트 끝"이나 "시트에 표시된 대로" 중에서 골라요.</span></div><div><b>미리 보기</b><span>Ctrl+F2로 열어요. [여백 표시]를 켜면 마우스로 여백과 열 너비를 조절할 수 있어요.</span></div><div><b>페이지 나누기 미리 보기</b><span>파란 선을 끌어 페이지가 나뉘는 위치를 바꿔요. 자동은 점선, 직접 넣은 것은 실선이에요.</span></div><div><b>틀 고정</b><span>선택한 셀의 위쪽 행과 왼쪽 열이 고정돼요. 인쇄에는 영향을 주지 않아요.</span></div><div><b>확대/축소</b><span>10%에서 400%까지예요. 지금 시트에만 적용되고, 인쇄 크기는 바뀌지 않아요.</span></div><div><b>상태 표시줄</b><span>범위를 선택하면 평균, 개수, 숫자 셀 수, 최소값, 최대값, 합계를 바로 보여 줘요. 마우스 오른쪽 단추로 항목을 골라요.</span></div></div>
+</div></details><details class="sec"><summary><h2>매크로와 VBA</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb"><div class="cl"><div><b>매크로 이름</b><span>첫 글자는 문자여야 하고, 공백과 특수 문자(밑줄 제외)를 쓸 수 없어요.</span></div><div><b>바로 가기 키</b><span>Ctrl과 영문자를 조합해요. 대문자로 지정하면 Ctrl+Shift+영문자가 돼요. 엑셀의 원래 단축키보다 매크로가 먼저 실행돼요.</span></div><div><b>저장 위치</b><span>현재 통합 문서, 새 통합 문서, 개인용 매크로 통합 문서(PERSONAL.XLSB) 중에서 골라요. 개인용에 저장하면 모든 문서에서 쓸 수 있어요.</span></div><div><b>단축키</b><span>Alt+F8은 매크로 대화 상자, Alt+F11은 VBA 편집기, F5는 실행, F8은 한 줄씩 실행이에요.</span></div><div><b>파일 형식</b><span>매크로가 들어 있는 문서는 xlsm으로 저장해요. xlsx로 저장하면 매크로가 사라져요.</span></div><div><b>양식 컨트롤 · ActiveX 컨트롤</b><span>양식 컨트롤은 매크로를 바로 연결해 쓰고, ActiveX 컨트롤은 속성과 이벤트를 코드로 다뤄요. ActiveX 컨트롤은 디자인 모드에서 고쳐요.</span></div><div><b>For ~ Next</b><span>For i = 1 To 5가 끝난 뒤 i의 값은 6이에요. 끝값에 증가값을 한 번 더한 값이 돼요.</span></div><div><b>직접 써 보기</b><span>프로시저에 자주 나오는 줄은 <a href="/silgi/vba/">VBA 빈칸 채우기</a>로 익혀요.</span></div></div>
+</div></details><details class="sec"><summary><h2>다 읽었다면</h2><span class="pm" aria-hidden="true"></span></summary><div class="secb">
+<p>개념은 문제를 풀면서 확인해야 남아요. 틀린 문제는 해설을 읽고, 이 페이지에서 그 단원만 다시 보세요.</p>
+<p><a href="/pilgi/">필기 문제 풀기 →</a> · <a href="/guide/pilgi/3/">3과목 개념 보기 →</a></p>
+<div class="tip"><b>참고</b> 공개된 기출문제와 출제 기준을 보고, 자주 묻는 내용을 컴활코치가 직접 풀어 쓴 정리예요. 시험에 나오는 모든 내용을 담지는 못해요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</div></div></details><script>{const b=document.getElementById('allT'),d=[...document.querySelectorAll('details.sec')];b.onclick=()=>{const o=b.getAttribute('aria-pressed')!=='true';d.forEach(x=>x.open=o);b.setAttribute('aria-pressed',o);b.textContent=o?'모두 접기':'모두 펼치기'};if(location.hash){const t=document.querySelector(location.hash);if(t&&t.closest('details'))t.closest('details').open=true}}</script>
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
