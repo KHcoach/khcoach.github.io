@@ -682,6 +682,83 @@ ${ERR.map(e => `<p><b>${e[1]}</b> ${e[3]}</p>`).join('\n')}`;
     url, h1: '엑셀 오류, 이름만 알면 고쳐요', lead: '오류 8가지의 원인과 고치는 법을 정리했어요.',
     crumbs: crumb(['홈', '/'], ['엑셀 오류']), body: b, ld });
 }
+
+// 헷갈리는 함수 비교: 검색으로 들어오는 사람을 위한 페이지
+const VS = [
+  ['sumif-sumifs', 'SUMIF와 SUMIFS', '조건이 하나면 SUMIF, 둘 이상이면 SUMIFS. 합계 범위의 자리가 반대예요.',
+    [['', 'SUMIF', 'SUMIFS'], ['조건 개수', '1개', '1개 이상 (여러 개)'], ['합계 범위 자리', '맨 뒤', '맨 앞'], ['모양', '=SUMIF(조건 범위, 조건, 합계 범위)', '=SUMIFS(합계 범위, 조건 범위1, 조건1, 조건 범위2, 조건2)']],
+    [['=SUMIF(B2:B9,"영업",E2:E9)', '부서가 영업인 행의 E열 합계'], ['=SUMIFS(E2:E9,B2:B9,"영업",C2:C9,"대리")', '부서가 영업이면서 직급이 대리인 행의 E열 합계'], ['=SUMIFS(E2:E9,D2:D9,">=70")', '조건이 하나여도 SUMIFS를 쓸 수 있어요']],
+    '헷갈리면 SUMIFS만 쓰는 것도 방법이에요. 조건이 하나일 때도 되니까요. 다만 시험에서는 문제에 적힌 함수를 그대로 써야 해요. AVERAGEIF와 AVERAGEIFS, COUNTIF와 COUNTIFS도 같은 관계예요.',
+    ['sumif-unit', 'sumifs-rank', 'sumifs-score', 'sumifs-cross'], ['sumifs', 'averageifs', 'countifs']],
+  ['vlookup-index-match', 'VLOOKUP과 INDEX+MATCH', 'VLOOKUP은 오른쪽 열만 가져올 수 있고, INDEX+MATCH는 어느 방향이든 가져와요.',
+    [['', 'VLOOKUP', 'INDEX + MATCH'], ['찾는 방향', '찾는 값이 맨 왼쪽 열에 있어야 함', '어느 열에 있어도 됨'], ['가져올 열', '열 번호(숫자)로 지정', '범위로 직접 지정'], ['모양', '=VLOOKUP(찾는 값, 범위, 열 번호, FALSE)', '=INDEX(가져올 범위, MATCH(찾는 값, 찾을 범위, 0))']],
+    [['=VLOOKUP(A2,$E$2:$F$5,2,FALSE)', 'E열에서 A2를 찾아 그 줄의 두 번째 열(F) 값을 가져옴'], ['=INDEX($E$2:$E$5,MATCH(A2,$F$2:$F$5,0))', 'F열에서 A2를 찾아 그 줄의 E열 값을 가져옴. 왼쪽 열도 가져올 수 있어요'], ['=INDEX($B$2:$D$4,MATCH(A8,$A$2:$A$4,0),MATCH(B8,$B$1:$D$1,0))', '행과 열을 둘 다 찾아 교차하는 값을 가져옴']],
+    '둘 다 범위에 $를 붙여야 아래로 채워도 안 틀어져요. MATCH의 마지막 0과 VLOOKUP의 마지막 FALSE는 "정확히 같은 값"이라는 같은 뜻이에요. 엑셀 2021부터는 XLOOKUP 하나로 둘 다 할 수 있어요.',
+    ['vlookup-pay', 'index-2d', 'index-match2', 'xlookup-left'], ['vlookup', 'index', 'match', 'xlookup']],
+  ['count-counta', 'COUNT, COUNTA, COUNTBLANK', 'COUNT는 숫자만, COUNTA는 비어 있지 않은 칸 전부, COUNTBLANK는 빈칸만 세요.',
+    [['', 'COUNT', 'COUNTA', 'COUNTBLANK'], ['세는 것', '숫자(날짜 포함)가 든 칸', '무엇이든 들어 있는 칸', '비어 있는 칸'], ['글자', '안 셈', '셈', '안 셈'], ['모양', '=COUNT(범위)', '=COUNTA(범위)', '=COUNTBLANK(범위)']],
+    [['=COUNT(A1:A5)', 'A1:A5에 10, "결석", 20, 빈칸, 30이 있으면 3'], ['=COUNTA(A1:A5)', '같은 범위에서 4 (빈칸만 빼고 다 셈)'], ['=COUNTBLANK(A1:A5)', '같은 범위에서 1']],
+    '"인원수"를 셀 때 이름 열을 COUNT로 세면 0이 나와요. 이름은 글자라서 COUNTA로 세야 해요. 조건을 붙여 세려면 COUNTIF, COUNTIFS를 써요.',
+    ['count-both', 'count-if-array'], ['count-counta', 'countifs']],
+  ['round-roundup-rounddown', 'ROUND, ROUNDUP, ROUNDDOWN', 'ROUND는 반올림, ROUNDUP은 무조건 올림, ROUNDDOWN은 무조건 내림이에요. 자릿수 쓰는 법은 셋이 같아요.',
+    [['', 'ROUND', 'ROUNDUP', 'ROUNDDOWN'], ['하는 일', '반올림', '올림', '내림(버림)'], ['12.345를 자릿수 2로', '12.35', '12.35', '12.34'], ['1234를 자릿수 -2로', '1200', '1300', '1200']],
+    [['=ROUND(87.666,1)', '소수 첫째 자리까지 남김 → 87.7'], ['=ROUNDUP(1234,-2)', '십의 자리에서 올림 → 1300'], ['=ROUNDDOWN(8654.78,0)', '소수를 버림 → 8654']],
+    '자릿수가 양수면 소수점 아래 자리, 0이면 정수, 음수면 정수 부분의 자리예요. "소수 둘째 자리에서 반올림"은 첫째 자리까지 남긴다는 뜻이라 자릿수는 1이에요. 여기서 가장 많이 틀려요.',
+    ['weighted', 'round-avg'], ['round', 'int-trunc-abs']],
+  ['find-search', 'FIND와 SEARCH', '둘 다 글자의 위치를 찾아요. FIND는 대소문자를 구분하고, SEARCH는 구분하지 않으며 와일드카드를 쓸 수 있어요.',
+    [['', 'FIND', 'SEARCH'], ['대소문자', '구분함', '구분 안 함'], ['와일드카드 (*, ?)', '못 씀', '쓸 수 있음'], ['못 찾으면', '#VALUE!', '#VALUE!']],
+    [['=FIND("a","Banana")', '소문자 a의 첫 위치 → 2'], ['=FIND("B","banana")', '대문자 B가 없어서 #VALUE!'], ['=SEARCH("B","banana")', '대소문자를 안 가려서 1']],
+    '한글에는 대소문자가 없어서 결과가 같아요. 못 찾을 때를 대비해 IFERROR로 감싸거나, ISNUMBER(SEARCH(…))로 "들어 있는지"만 확인하는 식으로 많이 써요. 바이트 단위로 세는 FINDB, SEARCHB도 있어요.',
+    [], ['find-search', 'left-mid-right', 'replace']],
+  ['int-trunc', 'INT와 TRUNC', '양수에서는 같고, 음수에서 달라요. INT는 더 작은 정수로 내리고, TRUNC는 소수를 그냥 잘라요.',
+    [['', 'INT', 'TRUNC'], ['3.7', '3', '3'], ['-3.7', '-4', '-3'], ['자릿수 지정', '못 함', '할 수 있음 (=TRUNC(3.789,2) → 3.78)']],
+    [['=INT(-3.7)', '-3.7보다 크지 않은 가장 큰 정수 → -4'], ['=TRUNC(-3.7)', '소수 부분만 버림 → -3'], ['=INT(A2/7)', '몫을 구할 때 자주 써요']],
+    '필기에서 음수 값으로 자주 물어요. INT는 수직선에서 왼쪽 정수로, TRUNC는 0 쪽으로 간다고 기억하면 돼요.',
+    [], ['int-trunc-abs', 'mod', 'round']],
+  ['rank-eq-avg', 'RANK.EQ와 RANK.AVG', '동점일 때만 달라요. RANK.EQ는 높은 순위를 같이 주고, RANK.AVG는 순위의 평균을 줘요.',
+    [['', 'RANK.EQ', 'RANK.AVG'], ['2등이 두 명일 때', '둘 다 2', '둘 다 2.5'], ['다음 사람', '4', '4'], ['모양', '=RANK.EQ(값, 범위, 방식)', '=RANK.AVG(값, 범위, 방식)']],
+    [['=RANK.EQ(B2,$B$2:$B$9)', '큰 값이 1등 (방식 생략 또는 0)'], ['=RANK.EQ(B2,$B$2:$B$9,1)', '작은 값이 1등. 달리기 기록처럼 작을수록 좋을 때'], ['=RANK.AVG(B2,$B$2:$B$9)', '동점이면 평균 순위']],
+    '범위에 $를 안 붙이면 아래로 채울 때 범위가 밀려서 순위가 다 틀어져요. 예전 함수 RANK는 RANK.EQ와 똑같이 동작해요.',
+    ['rank-basic', 'rank-asc', 'rank-group'], ['rank-eq']],
+  ['if-ifs-switch', 'IF 중첩, IFS, SWITCH', '조건이 여러 개일 때 IF를 겹쳐 쓰는 대신 IFS나 SWITCH를 쓰면 괄호가 줄어요.',
+    [['', 'IF 중첩', 'IFS', 'SWITCH'], ['알맞은 때', '어느 버전에서나', '조건이 여러 개(범위 비교)', '한 값을 여러 경우와 비교'], ['나머지 처리', '마지막 인수', 'TRUE, 값', '마지막 인수'], ['쓸 수 있는 버전', '전부', '2019부터', '2019부터']],
+    [['=IF(A2>=90,"A",IF(A2>=80,"B","C"))', 'IF를 겹쳐 3단계로 나눔'], ['=IFS(A2>=90,"A",A2>=80,"B",TRUE,"C")', '같은 결과. 맨 끝의 TRUE가 "그 밖에"예요'], ['=SWITCH(A2,1,"일반",2,"우수","기타")', 'A2가 1이면 일반, 2면 우수, 그 밖은 기타']],
+    'IF 중첩과 IFS는 위에서부터 차례로 검사해서 처음 맞는 조건에서 멈춰요. 그래서 큰 기준부터 써야 해요. 90 이상을 먼저 묻지 않고 60 이상을 먼저 물으면 95점도 거기서 걸려요.',
+    ['if-and-grade', 'ifs-grade', 'left-if'], ['if', 'ifs', 'switch', 'choose']],
+];
+function vsPage(v) {
+  const [slug, name, one, tb, ex, tip, pids, slugs] = v;
+  const url = `${SITE}/guide/vs/${slug}/`;
+  const idx = id => PS.findIndex(p => p.id === id);
+  const fl = slugs.map(sl => G.find(g => g.slug === sl)).filter(Boolean);
+  const ok = pids.filter(id => idx(id) >= 0);
+  const b = `<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top;word-break:break-all}.vt th{font-weight:800}.vx{margin:10px 0;padding:12px;border:1px solid var(--line,#e1eae4);border-radius:12px}.vx code{display:block;font-size:14px;word-break:break-all;margin-bottom:4px}</style>
+<div class="tip"><b>한 줄 요약.</b> ${one}</div>
+<h2>차이 한눈에 보기</h2>
+<table class="vt"><thead><tr>${tb[0].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${tb.slice(1).map(r => `<tr>${r.map((x, i) => i ? `<td>${x}</td>` : `<th>${x}</th>`).join('')}</tr>`).join('')}</tbody></table>
+<h2>예시</h2>
+${ex.map(([f, d]) => `<div class="vx"><code>${f.replace(/</g, '&lt;')}</code>${d}</div>`).join('\n')}
+<h2>헷갈리지 않는 법</h2><p>${tip}</p>
+${ok.length ? `<h2>직접 풀어 보기</h2><p>엑셀 없이 수식을 입력하면 바로 채점해요.</p><ul>${ok.map(id => `<li><a href="/silgi/p/${idx(id) + 1}/">${PS[idx(id)].title} →</a></li>`).join('')}</ul>` : ''}
+${fl.length ? `<h2>함수 사용법 자세히</h2><ul>${fl.map(g => `<li><a href="/hamsu/${g.slug}/">${g.name || g.title || g.slug} →</a></li>`).join('')}</ul>` : ''}
+<h2>다른 비교 보기</h2><p>${VS.filter(x => x[0] !== slug).map(x => `<a href="/guide/vs/${x[0]}/">${x[1]}</a>`).join(' · ')}</p>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `${name}의 차이는 무엇인가요?`, acceptedAnswer: { '@type': 'Answer', text: one } }] };
+  return shell({ title: `${name} 차이: 언제 무엇을 쓸까 | 컴활코치`,
+    desc: `${name}의 차이를 표와 예시로 정리했습니다. ${one}`,
+    url, h1: `${name}, 뭐가 달라요?`, lead: one,
+    crumbs: crumb(['홈', '/'], ['함수 비교', '/guide/vs/'], [name]), body: b, ld });
+}
+function vsHub() {
+  const url = `${SITE}/guide/vs/`;
+  const b = `<div class="tip"><b>비슷하게 생긴 함수는 차이 하나만 기억하면 돼요.</b> 시험에서 자주 헷갈리는 짝을 모았어요.</div>
+${CSTYLE}<div class="cnav">${VS.map(v => `<a href="/guide/vs/${v[0]}/"><b>${v[1]} →</b><small>${v[2]}</small></a>`).join('')}</div>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 비교', item: url }] };
+  return shell({ title: '헷갈리는 엑셀 함수 비교 8가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치',
+    desc: 'SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.',
+    url, h1: '헷갈리는 함수, 차이만 콕', lead: '비슷한 함수 8쌍의 차이를 표와 예시로 정리했어요.',
+    crumbs: crumb(['홈', '/'], ['함수 비교']), body: b, ld });
+}
 function conceptHub() {
   const url = `${SITE}/guide/pilgi/`;
   const total = CONCEPT.reduce((a, c) => a + c[3].reduce((x, y) => x + y[1].length, 0), 0);
@@ -792,11 +869,13 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'tier'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'tier', 'index.html'), tierPage());
 ERR.forEach(e => { fs.mkdirSync(path.join(ROOT, 'guide', 'error', e[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'error', e[0], 'index.html'), errPage(e)); });
 fs.writeFileSync(path.join(ROOT, 'guide', 'error', 'index.html'), errHub());
+VS.forEach(v => { fs.mkdirSync(path.join(ROOT, 'guide', 'vs', v[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'vs', v[0], 'index.html'), vsPage(v)); });
+fs.writeFileSync(path.join(ROOT, 'guide', 'vs', 'index.html'), vsHub());
 CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0])), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', String(c[0]), 'index.html'), conceptPage(c[0])); });
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
