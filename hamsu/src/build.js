@@ -569,6 +569,38 @@ ${secs.map(([h, rows]) => `<h2>${h}</h2><div class="cl">${rows.map(([a, d]) => `
     url, h1: `${num}과목 ${name} 필수 개념`, lead: `자주 묻는 개념 ${cnt}개를 단원별로 한 줄씩 정리했어요.`,
     crumbs: crumb(['홈', '/'], ['필기 필수 개념', '/guide/pilgi/'], [`${num}과목`]), body: fold(b), ld });
 }
+
+// 함수 실수 티어리스트: 릴스에서 소개한 내용을 실제 연습으로 연결
+const TIER = [
+  ['S', '#ff7a85', 'VLOOKUP', '범위에 $를 안 붙이면 아래로 채울 때 범위가 밀려 #N/A가 나와요. 마지막 인수(FALSE는 정확히 일치, TRUE는 구간 찾기)도 자주 틀려요.', ['vlookup-pay', 'vlookup-iferror', 'vlookup-approx'], 'vlookup'],
+  ['S', '#ff7a85', '배열 수식', 'SUM(IF(조건, 값)) 모양을 떠올리지 못하거나, 조건 여러 개를 곱하기(*)로 잇는 걸 놓쳐요. 시험에서는 Ctrl+Shift+Enter로 입력해요.', ['sum-if', 'max-if', 'count-both', 'large-if', 'index-match2', 'count-if-array', 'avg-if-rank'], null],
+  ['A', '#ffd27a', 'SUMIFS', '합계 범위가 맨 앞이에요. SUMIF(맨 뒤)와 반대라서 순서를 바꿔 쓰는 실수가 많아요.', ['sumifs-rank', 'sumifs-score', 'sumifs-cross', 'sumif-unit'], 'sumifs'],
+  ['A', '#ffd27a', 'INDEX + MATCH', 'INDEX(범위, 행, 열)에서 행과 열 순서를 바꾸거나, MATCH의 마지막 인수 0을 빼먹어요.', ['index-2d', 'index-match2'], 'index'],
+  ['B', '#fff07a', 'RANK.EQ', '순위를 매길 범위에 $를 안 붙이면 아래로 갈수록 순위가 틀어져요. 작은 값이 1위면 세 번째 인수에 1을 써요.', ['rank-basic', 'rank-asc', 'rank-group'], 'rank-eq'],
+  ['B', '#fff07a', 'IF 중첩', '괄호 개수가 안 맞거나, 조건 순서를 잘못 잡아 앞 조건에서 다 걸러져요.', ['if-and-grade', 'ifs-grade', 'grade'], 'if'],
+  ['C', '#a8e67a', 'LEFT · MID', '글자 수만 잘 세면 돼요. 다만 결과가 글자라서 숫자와 비교할 때는 VALUE나 따옴표가 필요해요.', ['left-if'], 'left-mid-right'],
+  ['D', '#7ab8ff', 'SUM', '거의 안 틀려요. 범위만 맞게 잡으면 끝이에요.', [], null],
+];
+function tierPage() {
+  const url = `${SITE}/guide/tier/`;
+  const idx = id => PS.findIndex(p => p.id === id);
+  const b = `<style>.tr{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:14px;border:1px solid var(--line,#e1eae4);border-radius:16px}
+.tr>b{flex:none;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#17211b}
+.tr h3{margin:0 0 6px;font-size:18px}.tr p{margin:0 0 8px}.tr ul{margin:0;padding-left:18px}.tr li{margin:4px 0}</style>
+<div class="tip"><b>통계가 아니라 셀코치 기준이에요.</b> 계산작업을 연습할 때 실수가 많이 나는 순서로 나눴어요. 위에서부터 풀면 돼요.</div>
+${TIER.map(([t, c, name, why, ids, slug]) => {
+    const links = ids.filter(id => idx(id) >= 0).map(id => `<li><a href="/silgi/p/${idx(id) + 1}/">${PS[idx(id)].title} →</a></li>`).join('');
+    return `<div class="tr"><b style="background:${c}">${t}</b><div><h3>${name}</h3><p>${why}</p>${links ? `<ul>${links}</ul>` : ''}${slug ? `<p style="margin-top:8px"><a href="/hamsu/${slug}/">${name} 사용법 보기 →</a></p>` : ''}</div></div>`;
+  }).join('\n')}
+<h2>이렇게 쓰면 좋아요</h2>
+<p>S티어 문제부터 풀어 보세요. 막히면 힌트를 한 개씩 열고, 그래도 어려우면 사용법 페이지를 읽고 다시 풀어요. 전체 문제는 <a href="/silgi/">실기 함수 연습</a>에 있어요.</p>`;
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 실수 티어리스트', item: url }] };
+  return shell({ title: '컴활 1급 실기 함수 실수 티어리스트: 어디서 많이 틀릴까 | 컴활코치',
+    desc: '컴활 1급 실기 계산작업에서 실수가 많이 나는 함수를 S~D 티어로 나누고, 함수마다 바로 풀어 볼 연습 문제를 묶었습니다. 무료, 회원가입 없음.',
+    url, h1: '함수 실수 티어리스트', lead: '실수가 많이 나는 함수부터 연습해요.',
+    crumbs: crumb(['홈', '/'], ['함수 실수 티어리스트']), body: b, ld });
+}
 function conceptHub() {
   const url = `${SITE}/guide/pilgi/`;
   const total = CONCEPT.reduce((a, c) => a + c[3].reduce((x, y) => x + y[1].length, 0), 0);
@@ -675,11 +707,13 @@ fs.mkdirSync(path.join(ROOT, 'silgi', 'sql'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'silgi', 'sql', 'index.html'), sqlPage());
 fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', 'index.html'), conceptHub());
+fs.mkdirSync(path.join(ROOT, 'guide', 'tier'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'tier', 'index.html'), tierPage());
 CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0])), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', String(c[0]), 'index.html'), conceptPage(c[0])); });
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);

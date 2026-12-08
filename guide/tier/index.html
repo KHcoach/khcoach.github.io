@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 실기 계산작업에서 실수가 많이 나는 함수를 S~D 티어로 나누고, 함수마다 바로 풀어 볼 연습 문제를 묶었습니다. 무료, 회원가입 없음.">
+<link rel="canonical" href="https://khcoach.github.io/guide/tier/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="컴활코치">
+<meta property="og:title" content="컴활 1급 실기 함수 실수 티어리스트: 어디서 많이 틀릴까 | 컴활코치">
+<meta property="og:description" content="컴활 1급 실기 계산작업에서 실수가 많이 나는 함수를 S~D 티어로 나누고, 함수마다 바로 풀어 볼 연습 문제를 묶었습니다. 무료, 회원가입 없음.">
+<meta property="og:url" content="https://khcoach.github.io/guide/tier/">
+<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#eef8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1410" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="컴활코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>컴활 1급 실기 함수 실수 티어리스트: 어디서 많이 틀릴까 | 컴활코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#4cc98b);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{color:var(--ink);padding:14px max(5vw,16px) 6px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none}.crumb span{color:var(--mute)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spacing:-.03em}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden}
+.args th,.args td{padding:12px 14px}.args tr:last-child th,.args tr:last-child td{border-bottom:0}
+.args th{white-space:nowrap;color:var(--ink);font-weight:800;width:1%}.args td{color:var(--txt)}
+@media(max-width:620px){.args,.args tbody{display:block}.args tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.args tr:last-child{border-bottom:0}.args th,.args td{display:block;border:0;padding:0;width:auto;white-space:normal}.args th{font-size:16.5px;margin-bottom:3px}}
+.vs{display:grid;gap:10px}.vs+.vs{margin-top:10px}
+.vr{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vr>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vp>div{border-radius:12px;padding:9px 12px 10px;font-weight:700;font-size:15.5px;line-height:1.45}
+.vp small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:2px;opacity:.75}
+.vp .o{background:var(--head);color:var(--txt)}.vp .n{background:var(--btn);color:#fff}.vp .k{background:var(--greenbg);color:var(--ink)}
+.vp .o.gone,.vp .n.gone{font-weight:600}.vp .n.gone{background:var(--penbg);color:var(--pen)}
+.vp>i{align-self:center;font-style:normal;font-weight:800;color:var(--mute);font-size:17px}
+.vr>p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--txt)}
+.vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
+main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
+.ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
+.tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
+.tip{color:var(--ink);border-left:4px solid var(--green)}.tip b{color:var(--ink);font-weight:800}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.go a:hover{transform:translateY(-2px)}
+.go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff;border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(15,132,67,.25)}
+.cta p{margin:0;font-size:17px;font-weight:700}
+.cta a{background:#fff;color:#0b6e3a;border-radius:14px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.list a:hover{transform:translateY(-2px)}
+.list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://khcoach.github.io/"},{"@type":"ListItem","position":2,"name":"함수 실수 티어리스트","item":"https://khcoach.github.io/guide/tier/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><span>함수 실수 티어리스트</span></nav>
+  <h1>함수 실수 티어리스트</h1>
+  <p>실수가 많이 나는 함수부터 연습해요.</p>
+</div></header>
+<main>
+<style>.tr{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:14px;border:1px solid var(--line,#e1eae4);border-radius:16px}
+.tr>b{flex:none;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#17211b}
+.tr h3{margin:0 0 6px;font-size:18px}.tr p{margin:0 0 8px}.tr ul{margin:0;padding-left:18px}.tr li{margin:4px 0}</style>
+<div class="tip"><b>통계가 아니라 셀코치 기준이에요.</b> 계산작업을 연습할 때 실수가 많이 나는 순서로 나눴어요. 위에서부터 풀면 돼요.</div>
+<div class="tr"><b style="background:#ff7a85">S</b><div><h3>VLOOKUP</h3><p>범위에 $를 안 붙이면 아래로 채울 때 범위가 밀려 #N/A가 나와요. 마지막 인수(FALSE는 정확히 일치, TRUE는 구간 찾기)도 자주 틀려요.</p><ul><li><a href="/silgi/p/46/">계급별 수당 찾기 →</a></li><li><a href="/silgi/p/47/">수당표에 없는 계급은 "해당없음" →</a></li><li><a href="/silgi/p/70/">점수 구간으로 등급 찾기 (VLOOKUP 끝자리 TRUE) →</a></li></ul><p style="margin-top:8px"><a href="/hamsu/vlookup/">VLOOKUP 사용법 보기 →</a></p></div></div>
+<div class="tr"><b style="background:#ff7a85">S</b><div><h3>배열 수식</h3><p>SUM(IF(조건, 값)) 모양을 떠올리지 못하거나, 조건 여러 개를 곱하기(*)로 잇는 걸 놓쳐요. 시험에서는 Ctrl+Shift+Enter로 입력해요.</p><ul><li><a href="/silgi/p/35/">소속별 실기 합계 (배열 수식) →</a></li><li><a href="/silgi/p/36/">소속별 실기 최고점 (배열 수식) →</a></li><li><a href="/silgi/p/37/">두 과목 모두 60점 이상 인원 (배열 수식) →</a></li><li><a href="/silgi/p/40/">소속별 실기 2위 점수 (배열 수식) →</a></li><li><a href="/silgi/p/41/">두 조건으로 이름 찾기 (배열 수식) →</a></li><li><a href="/silgi/p/55/">소속별 실기 70점 이상 인원 (배열 수식) →</a></li><li><a href="/silgi/p/52/">계급별 필기 평균 (배열 수식) →</a></li></ul></div></div>
+<div class="tr"><b style="background:#ffd27a">A</b><div><h3>SUMIFS</h3><p>합계 범위가 맨 앞이에요. SUMIF(맨 뒤)와 반대라서 순서를 바꿔 쓰는 실수가 많아요.</p><ul><li><a href="/silgi/p/74/">소속별 상병의 실기 합계 (SUMIFS) →</a></li><li><a href="/silgi/p/73/">소속별, 필기 70점 이상인 사람의 실기 합계 (SUMIFS) →</a></li><li><a href="/silgi/p/49/">소속·계급별 실기 합계 (혼합참조) →</a></li><li><a href="/silgi/p/48/">소속별 실기 합계 (SUMIF) →</a></li></ul><p style="margin-top:8px"><a href="/hamsu/sumifs/">SUMIFS 사용법 보기 →</a></p></div></div>
+<div class="tr"><b style="background:#ffd27a">A</b><div><h3>INDEX + MATCH</h3><p>INDEX(범위, 행, 열)에서 행과 열 순서를 바꾸거나, MATCH의 마지막 인수 0을 빼먹어요.</p><ul><li><a href="/silgi/p/51/">소속·계급으로 수당 찾기 (INDEX·MATCH 2개) →</a></li><li><a href="/silgi/p/41/">두 조건으로 이름 찾기 (배열 수식) →</a></li></ul><p style="margin-top:8px"><a href="/hamsu/index/">INDEX + MATCH 사용법 보기 →</a></p></div></div>
+<div class="tr"><b style="background:#fff07a">B</b><div><h3>RANK.EQ</h3><p>순위를 매길 범위에 $를 안 붙이면 아래로 갈수록 순위가 틀어져요. 작은 값이 1위면 세 번째 인수에 1을 써요.</p><ul><li><a href="/silgi/p/67/">점수 순위 매기기 (RANK와 절대참조) →</a></li><li><a href="/silgi/p/57/">달리기 기록 순위 (짧을수록 1위) →</a></li><li><a href="/silgi/p/44/">소속 안에서 실기 순위 →</a></li></ul><p style="margin-top:8px"><a href="/hamsu/rank-eq/">RANK.EQ 사용법 보기 →</a></p></div></div>
+<div class="tr"><b style="background:#fff07a">B</b><div><h3>IF 중첩</h3><p>괄호 개수가 안 맞거나, 조건 순서를 잘못 잡아 앞 조건에서 다 걸러져요.</p><ul><li><a href="/silgi/p/60/">필기·실기 점수로 3단계 판정 (IF 중첩 + AND) →</a></li><li><a href="/silgi/p/64/">점수로 A~D 등급 매기기 (IFS) →</a></li><li><a href="/silgi/p/9/">평균으로 등급 찾기 →</a></li></ul><p style="margin-top:8px"><a href="/hamsu/if/">IF 중첩 사용법 보기 →</a></p></div></div>
+<div class="tr"><b style="background:#a8e67a">C</b><div><h3>LEFT · MID</h3><p>글자 수만 잘 세면 돼요. 다만 결과가 글자라서 숫자와 비교할 때는 VALUE나 따옴표가 필요해요.</p><ul><li><a href="/silgi/p/71/">코드 첫 글자로 본사·지사 구분 (IF + LEFT) →</a></li></ul><p style="margin-top:8px"><a href="/hamsu/left-mid-right/">LEFT · MID 사용법 보기 →</a></p></div></div>
+<div class="tr"><b style="background:#7ab8ff">D</b><div><h3>SUM</h3><p>거의 안 틀려요. 범위만 맞게 잡으면 끝이에요.</p></div></div>
+<h2>이렇게 쓰면 좋아요</h2>
+<p>S티어 문제부터 풀어 보세요. 막히면 힌트를 한 개씩 열고, 그래도 어려우면 사용법 페이지를 읽고 다시 풀어요. 전체 문제는 <a href="/silgi/">실기 함수 연습</a>에 있어요.</p>
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
