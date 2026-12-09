@@ -133,7 +133,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
   <p>VLOOKUP은 오른쪽 열만 가져올 수 있고, INDEX+MATCH는 어느 방향이든 가져와요.</p>
 </div></header>
 <main>
-<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top;word-break:break-all}.vt th{font-weight:800}.vx{margin:10px 0;padding:12px;border:1px solid var(--line,#e1eae4);border-radius:12px}.vx code{display:block;font-size:14px;word-break:break-all;margin-bottom:4px}</style>
+<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top;word-break:break-all}.vt th{font-weight:800}.vt thead th{word-break:normal;white-space:nowrap;font-size:11.5px;letter-spacing:-.02em;padding:8px 5px}.vt tbody th{width:27%;word-break:keep-all}.vx{margin:10px 0;padding:12px;border:1px solid var(--line,#e1eae4);border-radius:12px}.vx code{display:block;font-size:14px;word-break:break-all;margin-bottom:4px}</style>
 <div class="tip"><b>한 줄 요약.</b> VLOOKUP은 오른쪽 열만 가져올 수 있고, INDEX+MATCH는 어느 방향이든 가져와요.</div>
 <h2>차이 한눈에 보기</h2>
 <table class="vt"><thead><tr><th></th><th>VLOOKUP</th><th>INDEX + MATCH</th></tr></thead><tbody><tr><th>찾는 방향</th><td>찾는 값이 맨 왼쪽 열에 있어야 함</td><td>어느 열에 있어도 됨</td></tr><tr><th>가져올 열</th><td>열 번호(숫자)로 지정</td><td>범위로 직접 지정</td></tr><tr><th>모양</th><td>=VLOOKUP(찾는 값, 범위, 열 번호, FALSE)</td><td>=INDEX(가져올 범위, MATCH(찾는 값, 찾을 범위, 0))</td></tr></tbody></table>
