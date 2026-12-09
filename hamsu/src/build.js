@@ -604,6 +604,43 @@ ${TIER.map(([t, c, name, why, ids, slug]) => {
     crumbs: crumb(['홈', '/'], ['함수 실수 티어리스트']), body: b, ld });
 }
 
+// 자주 묻는 질문: 검색으로 들어오는 사람을 위한 페이지 (/guide/faq/)
+const FAQ = [
+  ['컴활 1급 필기 합격 기준은 몇 점인가요?', '과목마다 40점 이상이고 세 과목 평균이 60점 이상이면 합격이에요. 과목당 20문제(한 문제 5점)라서, 과목마다 8문제 이상 맞히고 전체 60문제 중 36문제 이상 맞히면 돼요.'],
+  ['과락이 뭔가요?', '평균이 60점을 넘어도 한 과목이라도 40점 미만이면 불합격이에요. 이것을 과락이라고 해요. 20문제 중 7문제 이하로 맞힌 과목이 있으면 과락이에요. 그래서 자신 있는 과목만 파지 말고 약한 과목도 8문제는 맞히도록 준비해야 해요.'],
+  ['필기는 몇 과목, 몇 문제, 몇 분인가요?', '컴퓨터 일반, 스프레드시트 일반, 데이터베이스 일반 세 과목이에요. 과목당 20문제씩 모두 60문제이고 시험 시간은 60분이에요. 모두 네 개 중 하나를 고르는 객관식이에요.'],
+  ['실기 합격 기준은요?', '스프레드시트 실무(엑셀)와 데이터베이스 실무(액세스) 두 과목을 보고, 두 과목 모두 70점 이상이어야 합격이에요. 한 과목만 70점을 넘으면 불합격이에요. 시험 시간은 과목별 45분씩 모두 90분이에요.'],
+  ['필기에 합격하면 언제까지 실기를 볼 수 있나요?', '필기 합격은 합격 발표일부터 2년 동안 유효해요. 그 안에는 실기를 여러 번 볼 수 있어요. 2년이 지나면 필기부터 다시 봐야 해요.'],
+  ['시험은 언제 보나요? 접수는 어디서 하나요?', '정해진 회차 없이 상시검정으로 운영돼요. 대한상공회의소 자격평가사업단 누리집에서 원하는 날짜와 시험장을 골라 접수해요. 응시료와 일정은 바뀔 수 있으니 접수할 때 공식 누리집에서 확인하세요.'],
+  ['1급 필기에 합격하면 2급 실기를 볼 수 있나요?', '네. 1급 필기에 합격하면 1급 실기와 2급 실기 가운데 골라서 볼 수 있어요.'],
+  ['2027년에 시험이 바뀐다던데요?', '2027년 1월 1일 시험부터 새 출제기준이 적용돼요. 필기 1과목에 인공지능(AI) 기초가 들어가고 운영체제가 Windows 11 기준으로 바뀌어요. 합격 기준과 실기 내용은 그대로예요. <a href="/guide/2027/">바뀌는 점 자세히 보기 →</a>'],
+  ['독학으로 필기를 준비하려면 어떤 순서가 좋나요?', '셀코치가 권하는 순서예요. 먼저 문제를 풀어 보고, 틀린 문제의 해설만 읽고, 며칠 뒤 틀린 문제만 다시 풀어요. 개념서를 처음부터 끝까지 읽는 것보다 빨라요. 과락을 피하려면 점수가 가장 낮은 과목부터 8문제 이상 맞히는 수준으로 올려 두세요.'],
+  ['실기 계산작업은 어떻게 연습하나요?', '함수는 눈으로 보는 것보다 직접 입력해 봐야 늘어요. 실수가 많이 나는 함수(VLOOKUP, SUMIFS, INDEX와 MATCH, 배열 수식)부터 매일 몇 문제씩 직접 쳐 보세요. 오류가 나면 오류 종류별 원인을 확인하고 다시 풀어요.'],
+];
+function faqPage() {
+  const url = `${SITE}/guide/faq/`;
+  const strip = h => h.replace(/<[^>]+>/g, '').replace(' →', '');
+  const b = `<style>.fq{margin:14px 0;padding:14px 16px;border:1px solid var(--line,#e1eae4);border-radius:16px}.fq h2{margin:0 0 8px;font-size:18px}.fq p{margin:0}</style>
+<div class="tip"><b>합격 기준 한 줄 요약.</b> 필기는 과목당 40점 이상이면서 평균 60점 이상, 실기는 두 과목 모두 70점 이상이에요.</div>
+${FAQ.map(([q, a]) => `<div class="fq"><h2>${q}</h2><p>${a}</p></div>`).join('\n')}
+<h2>바로 연습하기</h2>
+<div class="go">
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제 풀기<small>과목별 · 틀린 문제 다시 풀기</small></span></a>
+<a href="/guide/pilgi/"><span class="no">개념</span><span>필기 필수 개념 정리<small>과목별 핵심만</small></span></a>
+<a href="/silgi/p/"><span class="no">실기</span><span>실기 함수 연습 문제 ${PS.length}개<small>수식을 쓰면 바로 채점</small></span></a>
+<a href="/guide/tier/"><span class="no">티어</span><span>함수 실수 티어리스트<small>실수가 많이 나는 함수부터</small></span></a>
+<a href="/guide/error/"><span class="no">오류</span><span>엑셀 오류 해결<small>#N/A, #VALUE! 등 원인 정리</small></span></a>
+</div>
+<p style="margin-top:14px">시험 제도는 바뀔 수 있어요. 접수하기 전에 대한상공회의소 자격평가사업단의 공지를 확인하세요.</p>`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '자주 묻는 질문', item: url }] }];
+  return shell({ title: '컴활 1급 합격 기준과 과락, 유효 기간, 독학 순서: 자주 묻는 질문 10개 | 컴활코치',
+    desc: '컴활 1급 필기 합격 기준(과목당 40점·평균 60점), 과락, 실기 70점 기준, 필기 합격 유효 기간 2년, 2027 개정, 독학 순서를 질문과 답으로 정리했습니다.',
+    url, h1: '컴활 1급 자주 묻는 질문', lead: '합격 기준, 과락, 유효 기간, 독학 순서를 한 번에 확인해요.',
+    crumbs: crumb(['홈', '/'], ['자주 묻는 질문']), body: b, ld });
+}
+
 // 엑셀 오류별 안내: 검색으로 들어오는 사람을 위한 페이지
 const ERR = [
   ['na', '#N/A', '찾는 값이 없어요', 'VLOOKUP, HLOOKUP, MATCH, XLOOKUP이 찾는 값을 범위에서 못 찾았을 때 나와요.',
@@ -869,6 +906,8 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', 'index.html'), conceptHub());
 fs.mkdirSync(path.join(ROOT, 'guide', 'tier'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'tier', 'index.html'), tierPage());
+fs.mkdirSync(path.join(ROOT, 'guide', 'faq'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'faq', 'index.html'), faqPage());
 ERR.forEach(e => { fs.mkdirSync(path.join(ROOT, 'guide', 'error', e[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'error', e[0], 'index.html'), errPage(e)); });
 fs.writeFileSync(path.join(ROOT, 'guide', 'error', 'index.html'), errHub());
 VS.forEach(v => { fs.mkdirSync(path.join(ROOT, 'guide', 'vs', v[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'vs', v[0], 'index.html'), vsPage(v)); });
@@ -877,7 +916,7 @@ CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
