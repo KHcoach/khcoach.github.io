@@ -646,6 +646,40 @@ ${FAQ.map(([q, a]) => `<div class="fq"><h2>${q}</h2><p>${a}</p></div>`).join('\n
     crumbs: crumb(['홈', '/'], ['자주 묻는 질문']), body: b, ld });
 }
 
+// 필기에서 헷갈리는 개념 짝 (/guide/pair/)
+const PAIR = [
+  ['bitmap', '비트맵', '벡터', '자료 표현·멀티미디어', [['표현 방법', '점(픽셀)', '점을 잇는 선과 곡선'], ['확대하면', '계단처럼 깨져요', '매끄러워요'], ['대표 프로그램', '포토샵, 그림판', '일러스트레이터, 코렐드로'], ['파일 형식', 'BMP, JPG, GIF, PNG', 'WMF, AI, CDR']], '점은 비트맵, 선은 벡터예요.'],
+  ['cache', '캐시 메모리', '가상 메모리', '하드웨어', [['하는 일', 'CPU와 주기억장치의 속도 차이를 줄여요', '보조기억장치의 일부를 주기억장치처럼 써요'], ['목적', '속도를 높여요', '기억 공간을 넓혀요'], ['만드는 것', 'SRAM', '하드디스크 같은 보조기억장치의 공간']], '캐시는 속도, 가상은 공간이에요.'],
+  ['ram', 'RAM', 'ROM', '하드웨어', [['전원을 끄면', '내용이 지워져요(휘발성)', '내용이 남아요(비휘발성)'], ['쓰기', '읽고 쓸 수 있어요', '기본적으로 읽기만 해요'], ['쓰는 곳', '주기억장치', 'BIOS 같은 펌웨어 저장']], 'RAM은 지워지고 ROM은 남아요.'],
+  ['sram', 'SRAM', 'DRAM', '하드웨어', [['재충전', '필요 없어요', '주기적으로 필요해요'], ['속도', '빨라요', '느려요'], ['가격과 집적도', '비싸고 집적도가 낮아요', '싸고 집적도가 높아요'], ['쓰는 곳', '캐시 메모리', '주기억장치']], 'S는 빠르고 비싸서 캐시에, D는 싸서 주기억장치에 써요.'],
+  ['compile', '컴파일러', '인터프리터', '소프트웨어·운영체제', [['번역 단위', '프로그램 전체를 한 번에', '한 줄씩'], ['목적 프로그램', '만들어요', '만들지 않아요'], ['실행 속도', '빨라요', '느려요'], ['번역 속도', '느려요', '빨라요']], '컴파일러는 한꺼번에, 인터프리터는 한 줄씩이에요.'],
+  ['ipv', 'IPv4', 'IPv6', '네트워크·인터넷', [['주소 길이', '32비트', '128비트'], ['구분', '8비트씩 4부분, 점(.)', '16비트씩 8부분, 콜론(:)'], ['표기', '10진수', '16진수']], '4는 32비트와 점, 6은 128비트와 콜론이에요.'],
+  ['key', '대칭키(비밀키) 암호화', '비대칭키(공개키) 암호화', '정보 보안', [['키', '암호화 키와 복호화 키가 같아요', '암호화 키와 복호화 키가 달라요'], ['속도', '빨라요', '느려요'], ['대표 방식', 'DES', 'RSA']], '키가 같으면 대칭(DES), 다르면 비대칭(RSA)이에요.'],
+  ['ref', '상대 참조', '절대 참조', '수식·참조', [['모양', 'A1', '$A$1'], ['수식을 복사하면', '위치에 따라 주소가 바뀌어요', '주소가 그대로예요'], ['쓰는 때', '채우는 위치마다 주소가 달라져야 할 때', '기준 셀이나 표 범위를 고정할 때']], '$가 붙은 쪽은 복사해도 안 움직여요.']
+];
+function pairPage() {
+  const url = `${SITE}/guide/pair/`;
+  const b = `<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top}.vt th{font-weight:800}.vt thead th{font-size:13px}.vt tbody th{width:24%}.pk{margin:6px 0 0;font-weight:700}.cgo{margin:6px 0 0;font-weight:700;font-size:15px}</style>
+<div class="tip"><b>이렇게 쓰면 좋아요.</b> 필기에서는 짝이 되는 개념의 특징을 서로 바꿔 놓은 보기가 자주 보여요. 두 개를 나란히 놓고 차이만 외우면 헷갈리지 않아요.</div>
+${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
+<table class="vt"><thead><tr><th></th><th>${x}</th><th>${y}</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+<p class="pk">한 줄로: ${key}</p>
+<p class="cgo"><a href="/pilgi/#u=${encodeURIComponent(u)}">「${u}」 단원 문제 풀기 →</a></p>`).join('\n')}
+<h2>더 보기</h2>
+<div class="go">
+<a href="/guide/pilgi/"><span class="no">개념</span><span>필기 필수 개념 정리<small>과목별 핵심만</small></span></a>
+<a href="/guide/vs/"><span class="no">함수</span><span>헷갈리는 함수 비교<small>ROUND, SUMIF, VLOOKUP 등</small></span></a>
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제 풀기<small>보기마다 해설</small></span></a>
+</div>
+<p style="margin-top:14px">자주 헷갈리는 내용을 컴활코치가 직접 풀어 쓴 정리예요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</p>`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '헷갈리는 개념 짝', item: url }] }];
+  return shell({ title: '컴활 1급 필기 헷갈리는 개념 비교: 비트맵과 벡터, 캐시와 가상 메모리, RAM과 ROM | 컴활코치',
+    desc: '컴활 1급 필기에서 헷갈리는 개념 짝 8개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, 대칭키와 비대칭키, 상대 참조와 절대 참조.',
+    url, h1: '필기에서 헷갈리는 개념 짝 8개', lead: '둘을 나란히 놓고 차이만 봐요.',
+    crumbs: crumb(['홈', '/'], ['헷갈리는 개념 짝']), body: b, ld });
+}
+
 // 독학 첫날 안내 (/guide/start/)
 const START_DO = [
   ['시험 구조와 합격 기준을 5분만 확인해요', '필기는 세 과목 60문제, 과목마다 40점 이상이면서 평균 60점 이상이에요. 실기는 엑셀과 액세스 두 과목 모두 70점 이상이에요. 목표 점수를 알아야 어디까지 공부할지 정할 수 있어요.', '/guide/faq/', '합격 기준 자세히 보기'],
@@ -956,6 +990,8 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'faq'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'faq', 'index.html'), faqPage());
 fs.mkdirSync(path.join(ROOT, 'guide', 'start'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'start', 'index.html'), startPage());
+fs.mkdirSync(path.join(ROOT, 'guide', 'pair'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'pair', 'index.html'), pairPage());
 ERR.forEach(e => { fs.mkdirSync(path.join(ROOT, 'guide', 'error', e[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'error', e[0], 'index.html'), errPage(e)); });
 fs.writeFileSync(path.join(ROOT, 'guide', 'error', 'index.html'), errHub());
 VS.forEach(v => { fs.mkdirSync(path.join(ROOT, 'guide', 'vs', v[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'vs', v[0], 'index.html'), vsPage(v)); });
@@ -964,7 +1000,7 @@ CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
