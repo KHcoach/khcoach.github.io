@@ -343,10 +343,13 @@ if (st.tab === '빈출 ☆☆☆') { st.tab = '전체'; st.star = 3; }
 if (st.star === undefined) st.star = 0;
 Object.keys(st.ans).forEach(k => { if (st.ans[k] !== Q[k][3]) st.note[k] = st.note[k] || 'wrong'; if (!st.stat[k]) st.stat[k] = { n: 1, ok: st.ans[k] === Q[k][3] ? 1 : 0, last: st.ans[k] === Q[k][3] }; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 저장 불가 */ } };
-const viaHash = location.hash === '#today' || location.hash === '#note';
+let hashUnit = ''; try { if (location.hash.indexOf('#u=') === 0) { const hu = decodeURIComponent(location.hash.slice(3)); if (UNIT[hu]) hashUnit = hu; } } catch (e) { /* 잘못된 주소 */ }
+const viaHash = location.hash === '#today' || location.hash === '#note' || !!hashUnit;
+// 단원 바로가기(/pilgi/#u=단원명): 콘텐츠에서 해당 단원 문제로 바로 연결
+if (hashUnit) { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = 'u:' + hashUnit; st.i = 0; } history.replaceState(null, '', location.pathname + location.search); }
 // 홈의 오답노트 바로가기(/pilgi/#note)
-if (location.hash === '#today') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오늘의 10'; st.i = 0; } history.replaceState(null, '', location.pathname); }
-if (location.hash === '#note') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오답노트'; st.i = 0; } history.replaceState(null, '', location.pathname); }
+if (location.hash === '#today') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오늘의 10'; st.i = 0; } history.replaceState(null, '', location.pathname + location.search); }
+if (location.hash === '#note') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오답노트'; st.i = 0; } history.replaceState(null, '', location.pathname + location.search); }
 const OX = window.KHOX || [];
 const view = { retry: {}, ox: {}, home: !viaHash && !(st.exam && !st.exam.done) };
 
@@ -468,7 +471,7 @@ function renderPractice() {
   if (nSkip && L.length > 1 && !(nSkip === 1 && a === undefined)) h += `<div class="skipbar"><button class="linkbtn" id="goSkip">안 푼 문제 ${nSkip}개 · 다음 안 푼 문제로 가기</button></div>`;
   if (st.tab === '오답노트' && a === q[3]) h += `<div class="keep"><p>맞혔어요. 오답노트에서 뺄까요? 찍었거나 더 풀고 싶으면 그대로 두세요.</p><div class="nav"><button class="btn" id="unnote">빼기</button><button class="btn" id="next2">그대로 두고 다음 문제</button></div></div>`;
   $('card').innerHTML = h;
-  $('sheetTitle').textContent = `답안지 · ${st.tab}`;
+  $('sheetTitle').textContent = `답안지 · ${st.tab.replace(/^u:/, "")}`;
   $('bubs').innerHTML = bubs(L, kk => { const v = isToday ? tAns[kk] : isRetry ? view.retry[kk] : st.ans[kk]; return v === undefined ? '' : v === Q[kk][3] ? 'ok' : 'ng'; }, st.i);
 }
 
