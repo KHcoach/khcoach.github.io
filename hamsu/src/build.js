@@ -771,7 +771,7 @@ function vsPage(v) {
   const idx = id => PS.findIndex(p => p.id === id);
   const fl = slugs.map(sl => G.find(g => g.slug === sl)).filter(Boolean);
   const ok = pids.filter(id => idx(id) >= 0);
-  const b = `<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top;word-break:break-all}.vt th{font-weight:800}.vx{margin:10px 0;padding:12px;border:1px solid var(--line,#e1eae4);border-radius:12px}.vx code{display:block;font-size:14px;word-break:break-all;margin-bottom:4px}</style>
+  const b = `<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top;word-break:break-all}.vt th{font-weight:800}.vt thead th{word-break:normal;white-space:nowrap;font-size:11.5px;letter-spacing:-.02em;padding:8px 5px}.vt tbody th{width:27%;word-break:keep-all}.vx{margin:10px 0;padding:12px;border:1px solid var(--line,#e1eae4);border-radius:12px}.vx code{display:block;font-size:14px;word-break:break-all;margin-bottom:4px}</style>
 <div class="tip"><b>한 줄 요약.</b> ${one}</div>
 <h2>차이 한눈에 보기</h2>
 <table class="vt"><thead><tr>${tb[0].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${tb.slice(1).map(r => `<tr>${r.map((x, i) => i ? `<td>${x}</td>` : `<th>${x}</th>`).join('')}</tr>`).join('')}</tbody></table>
