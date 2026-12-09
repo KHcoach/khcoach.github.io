@@ -552,14 +552,19 @@ const CSTYLE = `<style>
 .cnum{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 .cnum a{background:var(--head);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;text-decoration:none}
 .cnum a.on{background:var(--btn);color:#fff}
+.cgo{margin:10px 2px 0;font-weight:700;font-size:15px}
 </style>`;
+const CUNIT = { '자료의 단위와 문자 코드': '자료 표현·멀티미디어', '하드웨어': '하드웨어', '소프트웨어': '소프트웨어·운영체제', '네트워크와 인터넷': '네트워크·인터넷', '멀티미디어': '자료 표현·멀티미디어', '정보 보안': '정보 보안', 'Windows 사용': '소프트웨어·운영체제',
+  '데이터 입력': '입력·바로 가기 키', '셀 서식 (사용자 지정)': '서식', '수식과 참조': '수식·참조', '데이터 분석 도구': '데이터 분석 도구', '정렬과 필터': '데이터 분석 도구', '차트': '매크로·차트', '매크로와 VBA': '매크로·차트',
+  '데이터베이스의 기본': 'DB 이론·설계', '관계형 데이터베이스': 'DB 이론·설계', '테이블': '액세스 개체·쿼리', '쿼리와 SQL': 'SQL', '폼': '액세스 개체·쿼리', '보고서': '액세스 개체·쿼리' };
+const ulink = h => CUNIT[h] ? `<p class="cgo"><a href="/pilgi/#u=${encodeURIComponent(CUNIT[h])}">「${CUNIT[h]}」 단원 문제 풀기 →</a></p>` : '';
 function conceptPage(n) {
   const [num, name, intro, secs] = CONCEPT.find(c => c[0] === n);
   const url = `${SITE}/guide/pilgi/${n}/`;
   const cnt = secs.reduce((a, x) => a + x[1].length, 0);
   const tabs = `<p class="cnum">${CONCEPT.map(c => `<a${c[0] === n ? ' class="on" aria-current="page"' : ''} href="/guide/pilgi/${c[0]}/">${c[0]}과목 ${c[1]}</a>`).join('')}</p>`;
   const b = `${CSTYLE}${tabs}<div class="tip"><b>${num}과목 ${name}</b> ${intro} 제목을 누르면 펼쳐져요. 읽은 뒤에는 <a href="/pilgi/">필기 문제</a>로 바로 확인해 보세요.</div>
-${secs.map(([h, rows]) => `<h2>${h}</h2><div class="cl">${rows.map(([a, d]) => `<div><b>${a}</b><span>${d}</span></div>`).join('')}</div>`).join('\n')}
+${secs.map(([h, rows]) => `<h2>${h}</h2><div class="cl">${rows.map(([a, d]) => `<div><b>${a}</b><span>${d}</span></div>`).join('')}</div>${ulink(h)}`).join('\n')}
 <h2>다 읽었다면</h2>
 <p>개념은 문제를 풀면서 확인해야 남아요. 틀린 문제는 해설을 읽고, 이 페이지에서 그 단원만 다시 보세요.</p>
 <p><a href="/pilgi/">필기 문제 풀기 →</a>${n < 3 ? ` · <a href="/guide/pilgi/${n + 1}/">${n + 1}과목 개념 보기 →</a>` : ' · <a href="/guide/pilgi/">과목 목록 →</a>'}</p>
