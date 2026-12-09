@@ -614,7 +614,7 @@ const FAQ = [
   ['시험은 언제 보나요? 접수는 어디서 하나요?', '정해진 회차 없이 상시검정으로 운영돼요. 대한상공회의소 자격평가사업단 누리집에서 원하는 날짜와 시험장을 골라 접수해요. 응시료와 일정은 바뀔 수 있으니 접수할 때 공식 누리집에서 확인하세요.'],
   ['1급 필기에 합격하면 2급 실기를 볼 수 있나요?', '네. 1급 필기에 합격하면 1급 실기와 2급 실기 가운데 골라서 볼 수 있어요.'],
   ['2027년에 시험이 바뀐다던데요?', '2027년 1월 1일 시험부터 새 출제기준이 적용돼요. 필기 1과목에 인공지능(AI) 기초가 들어가고 운영체제가 Windows 11 기준으로 바뀌어요. 합격 기준과 실기 내용은 그대로예요. <a href="/guide/2027/">바뀌는 점 자세히 보기 →</a>'],
-  ['독학으로 필기를 준비하려면 어떤 순서가 좋나요?', '셀코치가 권하는 순서예요. 먼저 문제를 풀어 보고, 틀린 문제의 해설만 읽고, 며칠 뒤 틀린 문제만 다시 풀어요. 개념서를 처음부터 끝까지 읽는 것보다 빨라요. 과락을 피하려면 점수가 가장 낮은 과목부터 8문제 이상 맞히는 수준으로 올려 두세요.'],
+  ['독학으로 필기를 준비하려면 어떤 순서가 좋나요?', '셀코치가 권하는 순서예요. 먼저 문제를 풀어 보고, 틀린 문제의 해설만 읽고, 며칠 뒤 틀린 문제만 다시 풀어요. 개념서를 처음부터 끝까지 읽는 것보다 빨라요. 과락을 피하려면 점수가 가장 낮은 과목부터 8문제 이상 맞히는 수준으로 올려 두세요. <a href="/guide/start/">독학 첫날 가이드 보기 →</a>'],
   ['실기 계산작업은 어떻게 연습하나요?', '함수는 눈으로 보는 것보다 직접 입력해 봐야 늘어요. 실수가 많이 나는 함수(VLOOKUP, SUMIFS, INDEX와 MATCH, 배열 수식)부터 매일 몇 문제씩 직접 쳐 보세요. 오류가 나면 오류 종류별 원인을 확인하고 다시 풀어요.'],
 ];
 function faqPage() {
@@ -639,6 +639,47 @@ ${FAQ.map(([q, a]) => `<div class="fq"><h2>${q}</h2><p>${a}</p></div>`).join('\n
     desc: '컴활 1급 필기 합격 기준(과목당 40점·평균 60점), 과락, 실기 70점 기준, 필기 합격 유효 기간 2년, 2027 개정, 독학 순서를 질문과 답으로 정리했습니다.',
     url, h1: '컴활 1급 자주 묻는 질문', lead: '합격 기준, 과락, 유효 기간, 독학 순서를 한 번에 확인해요.',
     crumbs: crumb(['홈', '/'], ['자주 묻는 질문']), body: b, ld });
+}
+
+// 독학 첫날 안내 (/guide/start/)
+const START_DO = [
+  ['시험 구조와 합격 기준을 5분만 확인해요', '필기는 세 과목 60문제, 과목마다 40점 이상이면서 평균 60점 이상이에요. 실기는 엑셀과 액세스 두 과목 모두 70점 이상이에요. 목표 점수를 알아야 어디까지 공부할지 정할 수 있어요.', '/guide/faq/', '합격 기준 자세히 보기'],
+  ['문제 10개를 먼저 풀어 봐요', '개념을 몰라도 괜찮아요. 풀어 봐야 어떤 식으로 묻는지, 내가 뭘 모르는지 보여요. 첫날 점수는 낮은 게 당연해요.', '/pilgi/', '오늘의 10문제 풀기'],
+  ['틀린 문제는 해설을, 맞힌 문제는 나머지 보기를 읽어요', '답만 확인하고 넘어가면 같은 개념을 다른 보기로 물었을 때 또 틀려요. 보기 옆의 +를 누르면 보기마다 해설이 나와요.', '', ''],
+  ['헷갈리는 보기에 별표를 해 둬요', '별표한 보기는 [개념 체크]에 과목과 단원별로 모여요. 며칠 뒤에 이것만 다시 보면 돼요.', '', ''],
+  ['가장 약한 과목을 확인해요', '세 과목을 조금씩 풀어 보면 유난히 낮은 과목이 보여요. 과락(한 과목 40점 미만)을 피하려면 그 과목부터 8문제 이상 맞히는 수준으로 올려요.', '', '']
+];
+const START_DONT = [
+  ['개념서를 1쪽부터 끝까지 읽기', '분량이 많아서 중간에 지치기 쉬워요. 문제를 먼저 풀고, 틀린 부분의 개념만 찾아 읽는 쪽이 빨라요.'],
+  ['필기와 실기를 같이 시작하기', '필기에 합격해야 실기를 볼 수 있고, 필기 합격은 2년 동안 유효해요. 필기부터 끝내도 늦지 않아요.'],
+  ['자신 있는 과목만 풀기', '평균이 60점을 넘어도 한 과목이 40점 미만이면 불합격이에요.'],
+  ['답만 맞히고 해설을 건너뛰기', '맞힌 문제에도 모르는 보기가 섞여 있어요. 그 보기가 다음에 다른 문제로 나올 수 있어요.']
+];
+function startPage() {
+  const url = `${SITE}/guide/start/`;
+  const b = `<style>.st{margin:12px 0;padding:14px 16px;border:1px solid var(--line,#e1eae4);border-radius:16px}.st h3{margin:0 0 6px;font-size:17px}.st p{margin:0}.st a{display:inline-block;margin-top:8px;font-weight:700}.st.no h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}</style>
+<div class="tip"><b>한 줄 요약.</b> 첫날은 개념서를 펴기 전에 문제 10개부터 풀어 봐요. 틀린 문제의 해설을 읽는 것이 첫 공부예요.</div>
+<h2>첫날 할 일 5가지</h2>
+${START_DO.map(([t, d, h, l], i) => `<div class="st"><h3>${i + 1}. ${t}</h3><p>${d}</p>${h ? `<a href="${h}">${l} →</a>` : ''}</div>`).join('\n')}
+<h2>첫날에는 안 해도 되는 것</h2>
+${START_DONT.map(([t, d]) => `<div class="st no"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
+<h2>둘째 날부터는</h2>
+<p>매일 문제를 풀고, 며칠 뒤 틀린 문제만 다시 풀어요. 필기 연습에서 [틀린 문제]와 [개념 체크]를 누르면 따로 모아서 볼 수 있어요. 연습 모의고사를 보면 과목별 점수와 약한 단원이 기록돼요.</p>
+<p>필기 점수가 어느 정도 잡히면 실기 함수를 하루 몇 문제씩 직접 입력해 봐요. 2과목(스프레드시트 일반) 공부에도 도움이 돼요.</p>
+<h2>바로 시작하기</h2>
+<div class="go">
+<a href="/pilgi/"><span class="no">필기</span><span>필기 문제 풀기<small>오늘의 10문제 · 보기마다 해설</small></span></a>
+<a href="/guide/pilgi/"><span class="no">개념</span><span>필기 필수 개념 정리<small>틀린 부분만 찾아 읽기</small></span></a>
+<a href="/guide/faq/"><span class="no">기준</span><span>합격 기준·자주 묻는 질문<small>과락, 유효 기간</small></span></a>
+<a href="/silgi/p/"><span class="no">실기</span><span>실기 함수 연습 문제 ${PS.length}개<small>수식을 쓰면 바로 채점</small></span></a>
+</div>
+<p style="margin-top:14px">여기 적은 순서는 셀코치가 권하는 방법이에요. 사람마다 맞는 방법은 다를 수 있어요. 시험 제도는 바뀔 수 있으니 접수하기 전에 대한상공회의소 자격평가사업단의 공지를 확인하세요.</p>`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '독학 첫날 가이드', item: url }] }];
+  return shell({ title: '컴활 1급 독학 첫날, 무엇부터 할까: 할 일 5가지와 안 해도 되는 것 | 컴활코치',
+    desc: '컴활 1급을 독학으로 시작하는 첫날에 할 일 5가지와 안 해도 되는 것 4가지를 정리했습니다. 문제 10개부터 풀고 틀린 문제의 해설을 읽는 순서를 권합니다.',
+    url, h1: '컴활 1급 독학 첫날 가이드', lead: '개념서를 펴기 전에 문제 10개부터 풀어 봐요.',
+    crumbs: crumb(['홈', '/'], ['독학 첫날 가이드']), body: b, ld });
 }
 
 // 엑셀 오류별 안내: 검색으로 들어오는 사람을 위한 페이지
@@ -908,6 +949,8 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'tier'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'tier', 'index.html'), tierPage());
 fs.mkdirSync(path.join(ROOT, 'guide', 'faq'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'faq', 'index.html'), faqPage());
+fs.mkdirSync(path.join(ROOT, 'guide', 'start'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guide', 'start', 'index.html'), startPage());
 ERR.forEach(e => { fs.mkdirSync(path.join(ROOT, 'guide', 'error', e[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'error', e[0], 'index.html'), errPage(e)); });
 fs.writeFileSync(path.join(ROOT, 'guide', 'error', 'index.html'), errHub());
 VS.forEach(v => { fs.mkdirSync(path.join(ROOT, 'guide', 'vs', v[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'vs', v[0], 'index.html'), vsPage(v)); });
@@ -916,7 +959,7 @@ CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
