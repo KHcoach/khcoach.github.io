@@ -655,6 +655,7 @@
     for (const x of v) { const bin = sorted.find(t => x <= t); if (bin === undefined) over++; else counts.set(bin, counts.get(bin) + 1); }
     return new M([...bins.map(x => [counts.get(x)]), [over]]);
   });
+  def('TRANSPOSE', 1, 1, ([r]) => { const t = asM(r); const out = []; for (let c = 0; c < t.w; c++) { const row = []; for (let k = 0; k < t.h; k++) row.push(t.v[k][c]); out.push(row); } return new M(out); });
   def('COUNTUNIQUE', 1, 1, ([r]) => new Set(flatVals(r).filter(v => v !== null)).size);
 
   // 텍스트
