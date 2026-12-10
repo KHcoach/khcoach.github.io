@@ -29,6 +29,11 @@ for (const f of files) {
 const dup = out.map(x => x[1]).filter((q, i, a) => a.indexOf(q) !== i);
 if (dup.length) throw new Error('중복 문제: ' + dup.join(' / '));
 fs.writeFileSync(path.join(__dirname, '..', 'bank.js'), '/* 자동 생성: pilgi/src/build.js. 직접 고치지 말 것 */\nwindow.KHBANK = ' + JSON.stringify(out).replace(/\],\[/g, '],\n[') + ';\n');
+{ // 홈 화면 필기 진도 막대의 전체 문항 수를 맞춘다
+  const home = path.join(__dirname, '..', '..', 'index.html');
+  const h = fs.readFileSync(home, 'utf8'), h2 = h.replace(/const PILGI_TOTAL = \d+;/, `const PILGI_TOTAL = ${out.length};`);
+  if (h2 !== h) fs.writeFileSync(home, h2);
+}
 fs.writeFileSync(path.join(__dirname, '..', 'ox.js'), '/* 자동 생성: pilgi/src/build.js. 직접 고치지 말 것 */\nwindow.KHOX = ' + JSON.stringify(ox).replace(/\],\[/g, '],\n[').replace(/null,/g, 'null,\n') + ';\n');
 console.log('선지 해설', ox.filter(Boolean).length + '/' + ox.length);
 const cnt = {}; out.forEach(x => { const key = x[0] + ' ☆' + x[6]; cnt[key] = (cnt[key] || 0) + 1; });

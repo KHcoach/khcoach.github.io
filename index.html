@@ -118,6 +118,7 @@ h1 em{font-style:normal;color:var(--green)}
   const read = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
   const PS = (window.KHProblems && window.KHProblems.problems) || [];
   const N = PS.length || 45;
+  const PILGI_TOTAL = 932; // pilgi/src/build.js가 채움
   const s = read('khcoach.v1') || {}, p = read('khpilgi.v1') || {};
   const rec = s.rec || {}, sNote = Object.keys(s.note || {}).filter(id => PS.some(q => q.id === id)), pNote = Object.keys(p.note || {});
   const solved = Object.values(rec).filter(r => r && r.solved).length;
@@ -126,7 +127,7 @@ h1 em{font-style:normal;color:var(--green)}
 
   $('sM').textContent = `${N}문제 · 바로 채점`;
   if (solved) { $('sM').textContent = `${N}문제 중 ${solved}개 해결`; $('sB').style.width = Math.round(solved / N * 100) + '%'; }
-  if (pDone) { $('pM').textContent = `${pDone}문항 풀어 봄`; $('pB').style.width = Math.min(100, Math.round(pDone / 400 * 100)) + '%'; }
+  if (pDone) { $('pM').textContent = `${pDone} / ${PILGI_TOTAL}문항 풀어 봄`; $('pB').style.width = Math.max(2, Math.min(100, Math.round(pDone / PILGI_TOTAL * 100))) + '%'; }
   if (sNote.length || pNote.length) {
     $('nM').textContent = `다시 풀 문제 · 실기 ${sNote.length}개 · 필기 ${pNote.length}개`;
     if (!sNote.length) $('noteL').href = '/pilgi/#note';
