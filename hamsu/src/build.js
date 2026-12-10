@@ -677,11 +677,15 @@ const PAIR = [
   ['having', 'WHERE', 'HAVING', 'SQL', [['거르는 때', '그룹으로 묶기 전', '그룹으로 묶은 뒤'], ['거르는 대상', '레코드', '그룹'], ['쓰는 자리', 'FROM 다음', 'GROUP BY 다음']], 'WHERE는 묶기 전, HAVING은 묶은 뒤예요.'],
   ['ref', '상대 참조', '절대 참조', '수식·참조', [['모양', 'A1', '$A$1'], ['수식을 복사하면', '위치에 따라 주소가 바뀌어요', '주소가 그대로예요'], ['쓰는 때', '채우는 위치마다 주소가 달라져야 할 때', '기준 셀이나 표 범위를 고정할 때']], '$가 붙은 쪽은 복사해도 안 움직여요.']
 ];
+const PAIR_TIER = [['S', '#ff7a85', ['having', 'filter']], ['A', '#ffd27a', ['sram', 'key']], ['B', '#fff07a', ['tcp', 'compile']], ['C', '#a8e67a', ['ipv']], ['D', '#7ab8ff', ['ram']]];
 function pairPage() {
   const url = `${SITE}/guide/pair/`;
-  const b = `<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top}.vt th{font-weight:800}.vt thead th{font-size:13px}.vt tbody th{width:24%}.pk{margin:6px 0 0;font-weight:700}.cgo{margin:6px 0 0;font-weight:700;font-size:15px}</style>
+  const b = `<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top}.vt th{font-weight:800}.vt thead th{font-size:13px}.vt tbody th{width:24%}.pk{margin:6px 0 0;font-weight:700}.cgo{margin:6px 0 0;font-weight:700;font-size:15px}.ptier{border-radius:16px;overflow:hidden;background:#17211b;margin:10px 0 4px}.pr{display:flex;border-bottom:2px solid #2a362f}.pr:last-child{border:0}.pr>b{flex:none;width:52px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#17211b}.pr>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px}.pr a{background:#fff;color:#17211b;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px;text-decoration:none}</style>
 <div class="tip"><b>이렇게 쓰면 좋아요.</b> 필기에서는 짝이 되는 개념의 특징을 서로 바꿔 놓은 보기가 자주 보여요. 두 개를 나란히 놓고 차이만 외우면 헷갈리지 않아요.</div>
 <p class="cnum" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0">${PAIR.map(p => `<a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#${p[0]}">${p[1]} vs ${p[2]}</a>`).join('')}</p>
+<h2 id="tier">헷갈림 티어리스트</h2>
+<p>셀코치 기준으로 헷갈리기 쉬운 순서예요. 통계가 아니에요. 누르면 비교표로 가요.</p>
+<div class="ptier">${PAIR_TIER.map(([t, c, ids]) => `<div class="pr"><b style="background:${c}">${t}</b><div>${ids.map(id => { const p = PAIR.find(q => q[0] === id); return `<a href="#${id}">${p[1]} vs ${p[2]}</a>`; }).join('')}</div></div>`).join('')}</div>
 ${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
 <table class="vt"><thead><tr><th></th><th>${x}</th><th>${y}</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
 <p class="pk">한 줄로: ${key}</p>
