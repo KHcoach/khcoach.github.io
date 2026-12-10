@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="컴활 1급 실기 함수 연습장. 셀에 수식을 직접 쓰면 바로 채점하고, 틀린 수식이 어떻게 계산됐는지와 정답 풀이를 한 단계씩 보여줍니다. 무료, 회원가입 없음.">
-<link rel="canonical" href="https://khcoach.github.io/silgi/">
+<link rel="canonical" href="https://cellcoach.kr/silgi/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="컴활코치">
 <meta property="og:title" content="컴활 1급 실기 함수 연습 · 바로 채점">
 <meta property="og:description" content="컴활 1급 실기 함수 연습장. 셀에 수식을 직접 쓰면 바로 채점하고, 틀린 수식이 어떻게 계산됐는지와 정답 풀이를 한 단계씩 보여줍니다. 무료, 회원가입 없음.">
-<meta property="og:url" content="https://khcoach.github.io/silgi/">
-<meta property="og:image" content="https://khcoach.github.io/og.png">
+<meta property="og:url" content="https://cellcoach.kr/silgi/">
+<meta property="og:image" content="https://cellcoach.kr/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -771,7 +771,7 @@ $('hintBtn').addEventListener('click', () => {
   if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
   save(); renderCoach();
 });
-$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://khcoach.github.io/silgi/#p${st.cur + 1}`, 'silgi'); } });
+$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://cellcoach.kr/silgi/#p${st.cur + 1}`, 'silgi'); } });
 $('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b) return; if (b.dataset.f === st.flt) { if (st.flt === '전체' && st.grp) { st.grp = null; save(); renderChips(); } return; } st.flt = b.dataset.f; save(); renderChips(); });
 $('grpBack').addEventListener('click', () => { st.grp = null; save(); renderChips(); scrollTo(0, 0); });
 $('chips').addEventListener('click', e => { const g = e.target.closest('button.gc'); if (g) { st.grp = g.dataset.g; save(); renderChips(); scrollTo(0, 0); return; } const b = e.target.closest('.pc'); if (!b) return; const i = +b.dataset.i; if (i === st.cur) location.hash = 'p' + (i + 1); else openProblem(i); });

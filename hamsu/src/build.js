@@ -14,7 +14,7 @@ require(path.join(ROOT, 'problems.js'));
 const HELP = require(path.join(ROOT, 'help.js'));
 const PS = global.window.KHProblems.problems;
 const G = require('./data.js');
-const SITE = 'https://khcoach.github.io';
+const SITE = 'https://cellcoach.kr';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
