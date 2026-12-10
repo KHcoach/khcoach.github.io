@@ -557,7 +557,7 @@ const CSTYLE = `<style>
 const CUNIT = { '자료의 단위와 문자 코드': '자료 표현·멀티미디어', '하드웨어': '하드웨어', '소프트웨어': '소프트웨어·운영체제', '네트워크와 인터넷': '네트워크·인터넷', '멀티미디어': '자료 표현·멀티미디어', '정보 보안': '정보 보안', 'Windows 사용': '소프트웨어·운영체제',
   '데이터 입력': '입력·바로 가기 키', '셀 서식 (사용자 지정)': '서식', '수식과 참조': '수식·참조', '데이터 분석 도구': '데이터 분석 도구', '정렬과 필터': '데이터 분석 도구', '차트': '매크로·차트', '매크로와 VBA': '매크로·차트',
   '데이터베이스의 기본': 'DB 이론·설계', '관계형 데이터베이스': 'DB 이론·설계', '테이블': '액세스 개체·쿼리', '쿼리와 SQL': 'SQL', '폼': '액세스 개체·쿼리', '보고서': '액세스 개체·쿼리' };
-const ulink = h => CUNIT[h] ? `<p class="cgo"><a href="/pilgi/#u=${encodeURIComponent(CUNIT[h])}">「${CUNIT[h]}」 단원 문제 풀기 →</a></p>` : '';
+const ulink = h => CUNIT[h] ? `<p class="cgo"><a href="/pilgi/?ref=concept#u=${encodeURIComponent(CUNIT[h])}">「${CUNIT[h]}」 단원 문제 풀기 →</a></p>` : '';
 function conceptPage(n) {
   const [num, name, intro, secs] = CONCEPT.find(c => c[0] === n);
   const url = `${SITE}/guide/pilgi/${n}/`;
@@ -664,7 +664,7 @@ function pairPage() {
 ${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
 <table class="vt"><thead><tr><th></th><th>${x}</th><th>${y}</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
 <p class="pk">한 줄로: ${key}</p>
-<p class="cgo"><a href="/pilgi/#u=${encodeURIComponent(u)}">「${u}」 단원 문제 풀기 →</a></p>`).join('\n')}
+<p class="cgo"><a href="/pilgi/?ref=pair#u=${encodeURIComponent(u)}">「${u}」 단원 문제 풀기 →</a></p>`).join('\n')}
 <h2>더 보기</h2>
 <div class="go">
 <a href="/guide/pilgi/"><span class="no">개념</span><span>필기 필수 개념 정리<small>과목별 핵심만</small></span></a>
@@ -683,7 +683,7 @@ ${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
 // 독학 첫날 안내 (/guide/start/)
 const START_DO = [
   ['시험 구조와 합격 기준을 5분만 확인해요', '필기는 세 과목 60문제, 과목마다 40점 이상이면서 평균 60점 이상이에요. 실기는 엑셀과 액세스 두 과목 모두 70점 이상이에요. 목표 점수를 알아야 어디까지 공부할지 정할 수 있어요.', '/guide/faq/', '합격 기준 자세히 보기'],
-  ['문제 10개를 먼저 풀어 봐요', '개념을 몰라도 괜찮아요. 풀어 봐야 어떤 식으로 묻는지, 내가 뭘 모르는지 보여요. 첫날 점수는 낮은 게 당연해요.', '/pilgi/', '오늘의 10문제 풀기'],
+  ['문제 10개를 먼저 풀어 봐요', '개념을 몰라도 괜찮아요. 풀어 봐야 어떤 식으로 묻는지, 내가 뭘 모르는지 보여요. 첫날 점수는 낮은 게 당연해요.', '/pilgi/?ref=start#today', '오늘의 10문제 풀기'],
   ['틀린 문제는 해설을, 맞힌 문제는 나머지 보기를 읽어요', '답만 확인하고 넘어가면 같은 개념을 다른 보기로 물었을 때 또 틀려요. 보기 옆의 +를 누르면 보기마다 해설이 나와요.', '', ''],
   ['헷갈리는 보기에 별표를 해 둬요', '별표한 보기는 [개념 체크]에 과목과 단원별로 모여요. 며칠 뒤에 이것만 다시 보면 돼요.', '', ''],
   ['가장 약한 과목을 확인해요', '세 과목을 조금씩 풀어 보면 유난히 낮은 과목이 보여요. 과락(한 과목 40점 미만)을 피하려면 그 과목부터 8문제 이상 맞히는 수준으로 올려요.', '', '']
