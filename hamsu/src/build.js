@@ -687,6 +687,36 @@ ${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
     crumbs: crumb(['홈', '/'], ['헷갈리는 개념 짝']), body: b, ld });
 }
 
+// 막혔을 때 바로 찾기 (/guide/): 인스타 프로필 링크가 도착하는 허브
+function stuckHub() {
+  const url = `${SITE}/guide/`;
+  const chip = (h, t) => `<a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="${h}">${t}</a>`;
+  const row = a => `<p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0">${a.join('')}</p>`;
+  const b = `<div class="tip"><b>어디서 막혔나요?</b> 오류가 떴으면 1번, 함수 두 개가 헷갈리면 2번, 필기 개념이 헷갈리면 3번을 눌러요.</div>
+<h2>1. 엑셀 오류가 떴어요</h2>
+${row(ERR.map(e => chip(`/guide/error/${e[0]}/`, e[1])))}
+<p style="margin-top:8px"><a href="/guide/error/">오류 전체 보기 →</a></p>
+<h2>2. 함수 두 개가 헷갈려요</h2>
+${row(VS.map(v => chip(`/guide/vs/${v[0]}/`, v[1])))}
+<p style="margin-top:8px"><a href="/guide/vs/">함수 비교 전체 보기 →</a></p>
+<h2>3. 필기 개념이 헷갈려요</h2>
+${row(PAIR.map(p => chip(`/guide/pair/#${p[0]}`, `${p[1]} vs ${p[2]}`)))}
+<h2>바로 풀어 보기</h2>
+<div class="go">
+<a href="/pilgi/?ref=hub#today"><span class="no">필기</span><span>오늘의 10문제<small>보기마다 해설</small></span></a>
+<a href="/silgi/p/"><span class="no">실기</span><span>실기 함수 연습 문제 ${PS.length}개<small>수식을 쓰면 바로 채점</small></span></a>
+<a href="/guide/tier/"><span class="no">티어</span><span>함수 실수 티어리스트<small>실수가 많이 나는 함수부터</small></span></a>
+<a href="/hamsu/"><span class="no">사전</span><span>함수 사전<small>함수마다 사용법과 예시</small></span></a>
+<a href="/guide/start/"><span class="no">시작</span><span>독학 첫날 가이드<small>무엇부터 할까</small></span></a>
+</div>`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '막혔을 때 바로 찾기', item: url }] }];
+  return shell({ title: '컴활 1급 막혔을 때 바로 찾기: 엑셀 오류, 헷갈리는 함수, 필기 개념 짝 | 컴활코치',
+    desc: '#N/A, #VALUE! 같은 엑셀 오류 해결, ROUND·SUMIF·VLOOKUP 등 헷갈리는 함수 비교, 비트맵과 벡터 같은 필기 개념 짝을 한 곳에 모았습니다. 무료, 회원가입 없음.',
+    url, h1: '막혔을 때 바로 찾기', lead: '오류, 헷갈리는 함수, 필기 개념을 한 곳에서 찾아요.',
+    crumbs: crumb(['홈', '/'], ['막혔을 때 바로 찾기']), body: b, ld });
+}
+
 // 독학 첫날 안내 (/guide/start/)
 const START_DO = [
   ['시험 구조와 합격 기준을 5분만 확인해요', '필기는 세 과목 60문제, 과목마다 40점 이상이면서 평균 60점 이상이에요. 실기는 엑셀과 액세스 두 과목 모두 70점 이상이에요. 목표 점수를 알아야 어디까지 공부할지 정할 수 있어요.', '/guide/faq/', '합격 기준 자세히 보기'],
@@ -1000,6 +1030,7 @@ fs.mkdirSync(path.join(ROOT, 'guide', 'start'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'start', 'index.html'), startPage());
 fs.mkdirSync(path.join(ROOT, 'guide', 'pair'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'pair', 'index.html'), pairPage());
+fs.writeFileSync(path.join(ROOT, 'guide', 'index.html'), stuckHub());
 ERR.forEach(e => { fs.mkdirSync(path.join(ROOT, 'guide', 'error', e[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'error', e[0], 'index.html'), errPage(e)); });
 fs.writeFileSync(path.join(ROOT, 'guide', 'error', 'index.html'), errHub());
 VS.forEach(v => { fs.mkdirSync(path.join(ROOT, 'guide', 'vs', v[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'vs', v[0], 'index.html'), vsPage(v)); });
@@ -1008,7 +1039,7 @@ CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
