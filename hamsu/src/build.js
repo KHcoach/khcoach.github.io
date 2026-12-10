@@ -874,6 +874,11 @@ const VS = [
     [['=COUNT(A1:A5)', 'A1:A5에 10, "결석", 20, 빈칸, 30이 있으면 3'], ['=COUNTA(A1:A5)', '같은 범위에서 4 (빈칸만 빼고 다 셈)'], ['=COUNTBLANK(A1:A5)', '같은 범위에서 1']],
     '"인원수"를 셀 때 이름 열을 COUNT로 세면 0이 나와요. 이름은 글자라서 COUNTA로 세야 해요. 조건을 붙여 세려면 COUNTIF, COUNTIFS를 써요.',
     ['count-both', 'count-if-array'], ['count-counta', 'countifs']],
+  ['countif-countifs', 'COUNTIF와 COUNTIFS', '조건이 하나면 COUNTIF, 둘 이상이면 COUNTIFS. 여러 조건은 모두 만족하는(그리고) 셀만 세요.',
+    [['', 'COUNTIF', 'COUNTIFS'], ['조건 개수', '1개', '1개 이상 (여러 개)'], ['여러 조건의 관계', '-', '모두 만족(그리고)'], ['모양', '=COUNTIF(범위, 조건)', '=COUNTIFS(범위1, 조건1, 범위2, 조건2, …)']],
+    [['=COUNTIF(B2:B5,"가부대")', '소속이 가부대인 사람 수'], ['=COUNTIFS(B2:B5,"가부대",C2:C5,">=70")', '가부대이면서 점수가 70 이상인 사람 수'], ['=COUNTIFS(C2:C5,">=70",C2:C5,"<90")', '같은 열에 조건 두 개: 70 이상 90 미만인 사람 수'], ['=COUNTIF(B2:B5,"가부대")+COUNTIF(B2:B5,"나부대")', '"또는"은 COUNTIF를 더해요. 가부대이거나 나부대인 사람 수']],
+    'COUNTIFS의 조건은 전부 "그리고"예요. "또는"이 필요하면 COUNTIF를 두 번 써서 더해요. 셀 값과 비교할 때는 ">="&D2처럼 기호만 따옴표에 넣고 &로 이어요. COUNTIFS의 범위들은 크기가 모두 같아야 해요.',
+    ['count-unit', 'countifs-cross', 'wild-count', 'countif-concat'], ['countifs', 'count-counta', 'sumifs']],
   ['round-roundup-rounddown', 'ROUND, ROUNDUP, ROUNDDOWN', 'ROUND는 반올림, ROUNDUP은 무조건 올림, ROUNDDOWN은 무조건 내림이에요. 자릿수 쓰는 법은 셋이 같아요.',
     [['', 'ROUND', 'ROUNDUP', 'ROUNDDOWN'], ['하는 일', '반올림', '올림', '내림(버림)'], ['12.345를 자릿수 2로', '12.35', '12.35', '12.34'], ['1234를 자릿수 -2로', '1200', '1300', '1200']],
     [['=ROUND(87.666,1)', '소수 첫째 자리까지 남김 → 87.7'], ['=ROUNDUP(1234,-2)', '십의 자리에서 올림 → 1300'], ['=ROUNDDOWN(8654.78,0)', '소수를 버림 → 8654']],
@@ -928,9 +933,9 @@ function vsHub() {
 ${CSTYLE}<div class="cnav">${VS.map(v => `<a href="/guide/vs/${v[0]}/"><b>${v[1]} →</b><small>${v[2]}</small></a>`).join('')}</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 비교', item: url }] };
-  return shell({ title: '헷갈리는 엑셀 함수 비교 8가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치',
-    desc: 'SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.',
-    url, h1: '헷갈리는 함수, 차이만 콕', lead: '비슷한 함수 8쌍의 차이를 표와 예시로 정리했어요.',
+  return shell({ title: `헷갈리는 엑셀 함수 비교 ${VS.length}가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치`,
+    desc: 'SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, COUNTIF와 COUNTIFS, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.',
+    url, h1: '헷갈리는 함수, 차이만 콕', lead: `비슷한 함수 ${VS.length}쌍의 차이를 표와 예시로 정리했어요.`,
     crumbs: crumb(['홈', '/'], ['함수 비교']), body: b, ld });
 }
 function conceptHub() {

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.">
+<meta name="description" content="SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, COUNTIF와 COUNTIFS, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.">
 <link rel="canonical" href="https://cellcoach.kr/guide/vs/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="컴활코치">
-<meta property="og:title" content="헷갈리는 엑셀 함수 비교 8가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치">
-<meta property="og:description" content="SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.">
+<meta property="og:title" content="헷갈리는 엑셀 함수 비교 9가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치">
+<meta property="og:description" content="SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, COUNTIF와 COUNTIFS, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.">
 <meta property="og:url" content="https://cellcoach.kr/guide/vs/">
 <meta property="og:image" content="https://cellcoach.kr/og.png">
 <meta property="og:locale" content="ko_KR">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="컴활코치">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
-<title>헷갈리는 엑셀 함수 비교 8가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치</title>
+<title>헷갈리는 엑셀 함수 비교 9가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
@@ -130,7 +130,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 <header class="top"><div class="in">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><span>함수 비교</span></nav>
   <h1>헷갈리는 함수, 차이만 콕</h1>
-  <p>비슷한 함수 8쌍의 차이를 표와 예시로 정리했어요.</p>
+  <p>비슷한 함수 9쌍의 차이를 표와 예시로 정리했어요.</p>
 </div></header>
 <main>
 <div class="tip"><b>비슷하게 생긴 함수는 차이 하나만 기억하면 돼요.</b> 시험에서 자주 헷갈리는 짝을 모았어요.</div>
@@ -147,7 +147,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .cnum a{background:var(--head);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;text-decoration:none}
 .cnum a.on{background:var(--btn);color:#fff}
 .cgo{margin:10px 2px 0;font-weight:700;font-size:15px}
-</style><div class="cnav"><a href="/guide/vs/sumif-sumifs/"><b>SUMIF와 SUMIFS →</b><small>조건이 하나면 SUMIF, 둘 이상이면 SUMIFS. 합계 범위의 자리가 반대예요.</small></a><a href="/guide/vs/vlookup-index-match/"><b>VLOOKUP과 INDEX+MATCH →</b><small>VLOOKUP은 오른쪽 열만 가져올 수 있고, INDEX+MATCH는 어느 방향이든 가져와요.</small></a><a href="/guide/vs/count-counta/"><b>COUNT, COUNTA, COUNTBLANK →</b><small>COUNT는 숫자만, COUNTA는 비어 있지 않은 칸 전부, COUNTBLANK는 빈칸만 세요.</small></a><a href="/guide/vs/round-roundup-rounddown/"><b>ROUND, ROUNDUP, ROUNDDOWN →</b><small>ROUND는 반올림, ROUNDUP은 무조건 올림, ROUNDDOWN은 무조건 내림이에요. 자릿수 쓰는 법은 셋이 같아요.</small></a><a href="/guide/vs/find-search/"><b>FIND와 SEARCH →</b><small>둘 다 글자의 위치를 찾아요. FIND는 대소문자를 구분하고, SEARCH는 구분하지 않으며 와일드카드를 쓸 수 있어요.</small></a><a href="/guide/vs/int-trunc/"><b>INT와 TRUNC →</b><small>양수에서는 같고, 음수에서 달라요. INT는 더 작은 정수로 내리고, TRUNC는 소수를 그냥 잘라요.</small></a><a href="/guide/vs/rank-eq-avg/"><b>RANK.EQ와 RANK.AVG →</b><small>동점일 때만 달라요. RANK.EQ는 높은 순위를 같이 주고, RANK.AVG는 순위의 평균을 줘요.</small></a><a href="/guide/vs/if-ifs-switch/"><b>IF 중첩, IFS, SWITCH →</b><small>조건이 여러 개일 때 IF를 겹쳐 쓰는 대신 IFS나 SWITCH를 쓰면 괄호가 줄어요.</small></a></div>
+</style><div class="cnav"><a href="/guide/vs/sumif-sumifs/"><b>SUMIF와 SUMIFS →</b><small>조건이 하나면 SUMIF, 둘 이상이면 SUMIFS. 합계 범위의 자리가 반대예요.</small></a><a href="/guide/vs/vlookup-index-match/"><b>VLOOKUP과 INDEX+MATCH →</b><small>VLOOKUP은 오른쪽 열만 가져올 수 있고, INDEX+MATCH는 어느 방향이든 가져와요.</small></a><a href="/guide/vs/count-counta/"><b>COUNT, COUNTA, COUNTBLANK →</b><small>COUNT는 숫자만, COUNTA는 비어 있지 않은 칸 전부, COUNTBLANK는 빈칸만 세요.</small></a><a href="/guide/vs/countif-countifs/"><b>COUNTIF와 COUNTIFS →</b><small>조건이 하나면 COUNTIF, 둘 이상이면 COUNTIFS. 여러 조건은 모두 만족하는(그리고) 셀만 세요.</small></a><a href="/guide/vs/round-roundup-rounddown/"><b>ROUND, ROUNDUP, ROUNDDOWN →</b><small>ROUND는 반올림, ROUNDUP은 무조건 올림, ROUNDDOWN은 무조건 내림이에요. 자릿수 쓰는 법은 셋이 같아요.</small></a><a href="/guide/vs/find-search/"><b>FIND와 SEARCH →</b><small>둘 다 글자의 위치를 찾아요. FIND는 대소문자를 구분하고, SEARCH는 구분하지 않으며 와일드카드를 쓸 수 있어요.</small></a><a href="/guide/vs/int-trunc/"><b>INT와 TRUNC →</b><small>양수에서는 같고, 음수에서 달라요. INT는 더 작은 정수로 내리고, TRUNC는 소수를 그냥 잘라요.</small></a><a href="/guide/vs/rank-eq-avg/"><b>RANK.EQ와 RANK.AVG →</b><small>동점일 때만 달라요. RANK.EQ는 높은 순위를 같이 주고, RANK.AVG는 순위의 평균을 줘요.</small></a><a href="/guide/vs/if-ifs-switch/"><b>IF 중첩, IFS, SWITCH →</b><small>조건이 여러 개일 때 IF를 겹쳐 쓰는 대신 IFS나 SWITCH를 쓰면 괄호가 줄어요.</small></a></div>
 <div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
 </main>
 <footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
