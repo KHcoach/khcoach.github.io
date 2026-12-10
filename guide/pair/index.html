@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="컴활 1급 필기에서 헷갈리는 개념 짝 8개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, 대칭키와 비대칭키, 상대 참조와 절대 참조.">
+<meta name="description" content="컴활 1급 필기에서 헷갈리는 개념 짝 13개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, TCP와 UDP, 자동 필터와 고급 필터, WHERE와 HAVING 등.">
 <link rel="canonical" href="https://khcoach.github.io/guide/pair/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="컴활코치">
 <meta property="og:title" content="컴활 1급 필기 헷갈리는 개념 비교: 비트맵과 벡터, 캐시와 가상 메모리, RAM과 ROM | 컴활코치">
-<meta property="og:description" content="컴활 1급 필기에서 헷갈리는 개념 짝 8개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, 대칭키와 비대칭키, 상대 참조와 절대 참조.">
+<meta property="og:description" content="컴활 1급 필기에서 헷갈리는 개념 짝 13개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, TCP와 UDP, 자동 필터와 고급 필터, WHERE와 HAVING 등.">
 <meta property="og:url" content="https://khcoach.github.io/guide/pair/">
 <meta property="og:image" content="https://khcoach.github.io/og.png">
 <meta property="og:locale" content="ko_KR">
@@ -129,12 +129,13 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 <body>
 <header class="top"><div class="in">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><span>헷갈리는 개념 짝</span></nav>
-  <h1>필기에서 헷갈리는 개념 짝 8개</h1>
+  <h1>필기에서 헷갈리는 개념 짝 13개</h1>
   <p>둘을 나란히 놓고 차이만 봐요.</p>
 </div></header>
 <main>
 <style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top}.vt th{font-weight:800}.vt thead th{font-size:13px}.vt tbody th{width:24%}.pk{margin:6px 0 0;font-weight:700}.cgo{margin:6px 0 0;font-weight:700;font-size:15px}</style>
 <div class="tip"><b>이렇게 쓰면 좋아요.</b> 필기에서는 짝이 되는 개념의 특징을 서로 바꿔 놓은 보기가 자주 보여요. 두 개를 나란히 놓고 차이만 외우면 헷갈리지 않아요.</div>
+<p class="cnum" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0"><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#bitmap">비트맵 vs 벡터</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#cache">캐시 메모리 vs 가상 메모리</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#ram">RAM vs ROM</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#sram">SRAM vs DRAM</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#compile">컴파일러 vs 인터프리터</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#ipv">IPv4 vs IPv6</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#key">대칭키(비밀키) 암호화 vs 비대칭키(공개키) 암호화</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#tcp">TCP vs UDP</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#mail">SMTP vs POP3 · IMAP</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#filter">자동 필터 vs 고급 필터</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#goal">목표값 찾기 vs 시나리오</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#having">WHERE vs HAVING</a><a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#ref">상대 참조 vs 절대 참조</a></p>
 <h2 id="bitmap">비트맵 vs 벡터</h2>
 <table class="vt"><thead><tr><th></th><th>비트맵</th><th>벡터</th></tr></thead><tbody><tr><th>표현 방법</th><td>점(픽셀)</td><td>점을 잇는 선과 곡선</td></tr><tr><th>확대하면</th><td>계단처럼 깨져요</td><td>매끄러워요</td></tr><tr><th>대표 프로그램</th><td>포토샵, 그림판</td><td>일러스트레이터, 코렐드로</td></tr><tr><th>파일 형식</th><td>BMP, JPG, GIF, PNG</td><td>WMF, AI, CDR</td></tr></tbody></table>
 <p class="pk">한 줄로: 점은 비트맵, 선은 벡터예요.</p>
@@ -163,6 +164,26 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 <table class="vt"><thead><tr><th></th><th>대칭키(비밀키) 암호화</th><th>비대칭키(공개키) 암호화</th></tr></thead><tbody><tr><th>키</th><td>암호화 키와 복호화 키가 같아요</td><td>암호화 키와 복호화 키가 달라요</td></tr><tr><th>속도</th><td>빨라요</td><td>느려요</td></tr><tr><th>대표 방식</th><td>DES</td><td>RSA</td></tr></tbody></table>
 <p class="pk">한 줄로: 키가 같으면 대칭(DES), 다르면 비대칭(RSA)이에요.</p>
 <p class="cgo"><a href="/pilgi/?ref=pair#u=%EC%A0%95%EB%B3%B4%20%EB%B3%B4%EC%95%88">「정보 보안」 단원 문제 풀기 →</a></p>
+<h2 id="tcp">TCP vs UDP</h2>
+<table class="vt"><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><th>연결</th><td>연결을 맺고 보내요</td><td>연결 없이 보내요</td></tr><tr><th>믿을 수 있나</th><td>순서와 오류를 검사해요</td><td>전송을 보장하지 않아요</td></tr><tr><th>속도</th><td>느려요</td><td>빨라요</td></tr></tbody></table>
+<p class="pk">한 줄로: TCP는 꼼꼼하게, UDP는 빠르게 보내요.</p>
+<p class="cgo"><a href="/pilgi/?ref=pair#u=%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%C2%B7%EC%9D%B8%ED%84%B0%EB%84%B7">「네트워크·인터넷」 단원 문제 풀기 →</a></p>
+<h2 id="mail">SMTP vs POP3 · IMAP</h2>
+<table class="vt"><thead><tr><th></th><th>SMTP</th><th>POP3 · IMAP</th></tr></thead><tbody><tr><th>하는 일</th><td>메일을 보내요</td><td>메일을 받아요</td></tr><tr><th>함께 외울 것</th><td>MIME은 메일에 그림이나 파일을 실어요</td><td>POP3와 IMAP 둘 다 받는 쪽이에요</td></tr></tbody></table>
+<p class="pk">한 줄로: 보낼 때 SMTP, 받을 때 POP3나 IMAP이에요.</p>
+<p class="cgo"><a href="/pilgi/?ref=pair#u=%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC%C2%B7%EC%9D%B8%ED%84%B0%EB%84%B7">「네트워크·인터넷」 단원 문제 풀기 →</a></p>
+<h2 id="filter">자동 필터 vs 고급 필터</h2>
+<table class="vt"><thead><tr><th></th><th>자동 필터</th><th>고급 필터</th></tr></thead><tbody><tr><th>조건 쓰는 곳</th><td>열 제목의 단추에서 골라요</td><td>시트에 조건 범위를 따로 만들어요</td></tr><tr><th>AND와 OR</th><td>한 열에서 조건 두 개까지 AND나 OR, 여러 열은 AND</td><td>같은 행에 쓰면 AND, 다른 행에 쓰면 OR</td></tr><tr><th>결과 위치</th><td>원래 자리에서 걸러요</td><td>다른 곳에 복사할 수 있어요</td></tr></tbody></table>
+<p class="pk">한 줄로: 결과를 다른 곳에 복사하려면 고급 필터예요.</p>
+<p class="cgo"><a href="/pilgi/?ref=pair#u=%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%B6%84%EC%84%9D%20%EB%8F%84%EA%B5%AC">「데이터 분석 도구」 단원 문제 풀기 →</a></p>
+<h2 id="goal">목표값 찾기 vs 시나리오</h2>
+<table class="vt"><thead><tr><th></th><th>목표값 찾기</th><th>시나리오</th></tr></thead><tbody><tr><th>하는 일</th><td>정해진 결과가 나오게 입력값을 거꾸로 찾아요</td><td>여러 입력값 묶음을 저장해 두고 결과를 비교해요</td></tr><tr><th>바꾸는 셀</th><td>하나만</td><td>최대 32개</td></tr></tbody></table>
+<p class="pk">한 줄로: 목표값 찾기는 셀 하나, 시나리오는 여러 셀이에요.</p>
+<p class="cgo"><a href="/pilgi/?ref=pair#u=%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%B6%84%EC%84%9D%20%EB%8F%84%EA%B5%AC">「데이터 분석 도구」 단원 문제 풀기 →</a></p>
+<h2 id="having">WHERE vs HAVING</h2>
+<table class="vt"><thead><tr><th></th><th>WHERE</th><th>HAVING</th></tr></thead><tbody><tr><th>거르는 때</th><td>그룹으로 묶기 전</td><td>그룹으로 묶은 뒤</td></tr><tr><th>거르는 대상</th><td>레코드</td><td>그룹</td></tr><tr><th>쓰는 자리</th><td>FROM 다음</td><td>GROUP BY 다음</td></tr></tbody></table>
+<p class="pk">한 줄로: WHERE는 묶기 전, HAVING은 묶은 뒤예요.</p>
+<p class="cgo"><a href="/pilgi/?ref=pair#u=SQL">「SQL」 단원 문제 풀기 →</a></p>
 <h2 id="ref">상대 참조 vs 절대 참조</h2>
 <table class="vt"><thead><tr><th></th><th>상대 참조</th><th>절대 참조</th></tr></thead><tbody><tr><th>모양</th><td>A1</td><td>$A$1</td></tr><tr><th>수식을 복사하면</th><td>위치에 따라 주소가 바뀌어요</td><td>주소가 그대로예요</td></tr><tr><th>쓰는 때</th><td>채우는 위치마다 주소가 달라져야 할 때</td><td>기준 셀이나 표 범위를 고정할 때</td></tr></tbody></table>
 <p class="pk">한 줄로: $가 붙은 쪽은 복사해도 안 움직여요.</p>

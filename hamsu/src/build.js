@@ -655,12 +655,18 @@ const PAIR = [
   ['compile', '컴파일러', '인터프리터', '소프트웨어·운영체제', [['번역 단위', '프로그램 전체를 한 번에', '한 줄씩'], ['목적 프로그램', '만들어요', '만들지 않아요'], ['실행 속도', '빨라요', '느려요'], ['번역 속도', '느려요', '빨라요']], '컴파일러는 한꺼번에, 인터프리터는 한 줄씩이에요.'],
   ['ipv', 'IPv4', 'IPv6', '네트워크·인터넷', [['주소 길이', '32비트', '128비트'], ['구분', '8비트씩 4부분, 점(.)', '16비트씩 8부분, 콜론(:)'], ['표기', '10진수', '16진수']], '4는 32비트와 점, 6은 128비트와 콜론이에요.'],
   ['key', '대칭키(비밀키) 암호화', '비대칭키(공개키) 암호화', '정보 보안', [['키', '암호화 키와 복호화 키가 같아요', '암호화 키와 복호화 키가 달라요'], ['속도', '빨라요', '느려요'], ['대표 방식', 'DES', 'RSA']], '키가 같으면 대칭(DES), 다르면 비대칭(RSA)이에요.'],
+  ['tcp', 'TCP', 'UDP', '네트워크·인터넷', [['연결', '연결을 맺고 보내요', '연결 없이 보내요'], ['믿을 수 있나', '순서와 오류를 검사해요', '전송을 보장하지 않아요'], ['속도', '느려요', '빨라요']], 'TCP는 꼼꼼하게, UDP는 빠르게 보내요.'],
+  ['mail', 'SMTP', 'POP3 · IMAP', '네트워크·인터넷', [['하는 일', '메일을 보내요', '메일을 받아요'], ['함께 외울 것', 'MIME은 메일에 그림이나 파일을 실어요', 'POP3와 IMAP 둘 다 받는 쪽이에요']], '보낼 때 SMTP, 받을 때 POP3나 IMAP이에요.'],
+  ['filter', '자동 필터', '고급 필터', '데이터 분석 도구', [['조건 쓰는 곳', '열 제목의 단추에서 골라요', '시트에 조건 범위를 따로 만들어요'], ['AND와 OR', '한 열에서 조건 두 개까지 AND나 OR, 여러 열은 AND', '같은 행에 쓰면 AND, 다른 행에 쓰면 OR'], ['결과 위치', '원래 자리에서 걸러요', '다른 곳에 복사할 수 있어요']], '결과를 다른 곳에 복사하려면 고급 필터예요.'],
+  ['goal', '목표값 찾기', '시나리오', '데이터 분석 도구', [['하는 일', '정해진 결과가 나오게 입력값을 거꾸로 찾아요', '여러 입력값 묶음을 저장해 두고 결과를 비교해요'], ['바꾸는 셀', '하나만', '최대 32개']], '목표값 찾기는 셀 하나, 시나리오는 여러 셀이에요.'],
+  ['having', 'WHERE', 'HAVING', 'SQL', [['거르는 때', '그룹으로 묶기 전', '그룹으로 묶은 뒤'], ['거르는 대상', '레코드', '그룹'], ['쓰는 자리', 'FROM 다음', 'GROUP BY 다음']], 'WHERE는 묶기 전, HAVING은 묶은 뒤예요.'],
   ['ref', '상대 참조', '절대 참조', '수식·참조', [['모양', 'A1', '$A$1'], ['수식을 복사하면', '위치에 따라 주소가 바뀌어요', '주소가 그대로예요'], ['쓰는 때', '채우는 위치마다 주소가 달라져야 할 때', '기준 셀이나 표 범위를 고정할 때']], '$가 붙은 쪽은 복사해도 안 움직여요.']
 ];
 function pairPage() {
   const url = `${SITE}/guide/pair/`;
   const b = `<style>.vt{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 4px}.vt th,.vt td{border:1px solid var(--line,#e1eae4);padding:8px;text-align:left;vertical-align:top}.vt th{font-weight:800}.vt thead th{font-size:13px}.vt tbody th{width:24%}.pk{margin:6px 0 0;font-weight:700}.cgo{margin:6px 0 0;font-weight:700;font-size:15px}</style>
 <div class="tip"><b>이렇게 쓰면 좋아요.</b> 필기에서는 짝이 되는 개념의 특징을 서로 바꿔 놓은 보기가 자주 보여요. 두 개를 나란히 놓고 차이만 외우면 헷갈리지 않아요.</div>
+<p class="cnum" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0">${PAIR.map(p => `<a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="#${p[0]}">${p[1]} vs ${p[2]}</a>`).join('')}</p>
 ${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
 <table class="vt"><thead><tr><th></th><th>${x}</th><th>${y}</th></tr></thead><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
 <p class="pk">한 줄로: ${key}</p>
@@ -675,8 +681,8 @@ ${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '헷갈리는 개념 짝', item: url }] }];
   return shell({ title: '컴활 1급 필기 헷갈리는 개념 비교: 비트맵과 벡터, 캐시와 가상 메모리, RAM과 ROM | 컴활코치',
-    desc: '컴활 1급 필기에서 헷갈리는 개념 짝 8개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, 대칭키와 비대칭키, 상대 참조와 절대 참조.',
-    url, h1: '필기에서 헷갈리는 개념 짝 8개', lead: '둘을 나란히 놓고 차이만 봐요.',
+    desc: `컴활 1급 필기에서 헷갈리는 개념 짝 ${PAIR.length}개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, TCP와 UDP, 자동 필터와 고급 필터, WHERE와 HAVING 등.`,
+    url, h1: `필기에서 헷갈리는 개념 짝 ${PAIR.length}개`, lead: '둘을 나란히 놓고 차이만 봐요.',
     crumbs: crumb(['홈', '/'], ['헷갈리는 개념 짝']), body: b, ld });
 }
 
