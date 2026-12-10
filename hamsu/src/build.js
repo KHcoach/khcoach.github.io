@@ -588,17 +588,31 @@ const TIER = [
   ['C', '#a8e67a', 'LEFT · MID', '글자 수만 잘 세면 돼요. 다만 결과가 글자라서 숫자와 비교할 때는 VALUE나 따옴표가 필요해요.', ['left-if'], 'left-mid-right'],
   ['D', '#7ab8ff', 'SUM', '거의 안 틀려요. 범위만 맞게 잡으면 끝이에요.', [], null],
 ];
+const TIER2 = [
+  ['S', '#ff7a85', 'D 함수', 'DSUM, DAVERAGE, DCOUNTA 같은 D 함수는 조건 범위에 필드명(열 제목)까지 같이 잡아야 해요. 필드명 없이 조건 값만 잡으면 결과가 틀려요. 같은 행에 쓰면 AND, 다른 행에 쓰면 OR이에요.', ['davg', 'dcounta-or'], 'database'],
+  ['S', '#ff7a85', 'FREQUENCY', '구간별 개수를 배열로 한 번에 돌려줘요. 결과 칸을 먼저 모두 선택하고 배열 수식으로 입력해야 해요. 시험에서는 Ctrl+Shift+Enter예요.', [], 'frequency'],
+  ['A', '#ffd27a', 'HLOOKUP', 'VLOOKUP과 달리 표를 가로로 찾아요. 세 번째 인수는 열 번호가 아니라 행 번호예요.', ['hlookup'], 'hlookup'],
+  ['B', '#fff07a', 'WEEKDAY', '두 번째 인수를 빼면 일요일이 1이에요. 월요일을 1로 세려면 2를 써요. CHOOSE와 같이 쓸 때 요일이 하루씩 밀리는 실수가 많아요.', ['return-day', 'text-day'], 'weekday'],
+  ['B', '#fff07a', 'ROUNDDOWN', '자릿수가 0이면 정수, 1이면 소수 첫째 자리, -1이면 십의 자리까지 남겨요. 음수 자릿수를 헷갈려요.', ['point-rounddown'], 'round'],
+  ['C', '#a8e67a', 'CHOOSE', '첫 번째 인수가 1이면 첫 번째 값, 2면 두 번째 값을 돌려줘요. 순서만 맞추면 돼요.', ['medal', 'choose-rank'], 'choose'],
+  ['C', '#a8e67a', 'YEAR · MONTH', '날짜에서 연도와 월을 꺼내요. 나이를 구할 때 현재 연도에서 빼는 순서만 조심해요.', ['date-discharge'], 'date-parts'],
+  ['D', '#7ab8ff', 'MAX · MIN', '범위만 맞게 잡으면 끝이에요.', [], 'max-min-median'],
+];
 function tierPage() {
   const url = `${SITE}/guide/tier/`;
   const idx = id => PS.findIndex(p => p.id === id);
+  const tierRow = ([t, c, name, why, ids, slug]) => {
+    const links = ids.filter(id => idx(id) >= 0).map(id => `<li><a href="/silgi/p/${idx(id) + 1}/">${PS[idx(id)].title} →</a></li>`).join('');
+    return `<div class="tr"><b style="background:${c}">${t}</b><div><h3>${name}</h3><p>${why}</p>${links ? `<ul>${links}</ul>` : ''}${slug ? `<p style="margin-top:8px"><a href="/hamsu/${slug}/">${name} 사용법 보기 →</a></p>` : ''}</div></div>`;
+  };
   const b = `<style>.tr{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:14px;border:1px solid var(--line,#e1eae4);border-radius:16px}
 .tr>b{flex:none;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#17211b}
 .tr h3{margin:0 0 6px;font-size:18px}.tr p{margin:0 0 8px}.tr ul{margin:0;padding-left:18px}.tr li{margin:4px 0}</style>
 <div class="tip"><b>통계가 아니라 셀코치 기준이에요.</b> 계산작업을 연습할 때 실수가 많이 나는 순서로 나눴어요. 위에서부터 풀면 돼요.</div>
-${TIER.map(([t, c, name, why, ids, slug]) => {
-    const links = ids.filter(id => idx(id) >= 0).map(id => `<li><a href="/silgi/p/${idx(id) + 1}/">${PS[idx(id)].title} →</a></li>`).join('');
-    return `<div class="tr"><b style="background:${c}">${t}</b><div><h3>${name}</h3><p>${why}</p>${links ? `<ul>${links}</ul>` : ''}${slug ? `<p style="margin-top:8px"><a href="/hamsu/${slug}/">${name} 사용법 보기 →</a></p>` : ''}</div></div>`;
-  }).join('\n')}
+${TIER.map(tierRow).join('\n')}
+<h2 id="2">2탄: 실수 티어리스트 두 번째</h2>
+<p>1탄에 없던 함수를 같은 기준으로 나눴어요.</p>
+${TIER2.map(tierRow).join('\n')}
 <h2>이렇게 쓰면 좋아요</h2>
 <p>S티어 문제부터 풀어 보세요. 막히면 힌트를 한 개씩 열고, 그래도 어려우면 사용법 페이지를 읽고 다시 풀어요. 전체 문제는 <a href="/silgi/">실기 함수 연습</a>에 있어요.</p>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
