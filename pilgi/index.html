@@ -56,7 +56,7 @@ button{font:inherit;color:inherit}
 .dlab input{font:inherit;font-size:13px;color:var(--ink);background:var(--head);border:0;border-radius:8px;padding:2px 4px;min-height:30px}
 .main{max-width:720px;margin:0 auto;padding:16px max(4vw,16px) 32px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px}
-.stars{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.stars[hidden]{display:none}
+.stars{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.sfn{flex-basis:100%;font-size:12.5px;color:var(--mute)}.stars[hidden]{display:none}
 .sf{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:13px;cursor:pointer}.sf.on{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:700}
 .tab{flex:none;height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px}
 .tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -446,7 +446,7 @@ function renderPractice() {
   const tabs = ['오늘의 10', '전체', '1과목', '2과목', '3과목', '약점 집중', '오답노트'];
   const useStar = !['오늘의 10', '약점 집중', '오답노트'].includes(st.tab);
   $('stars').hidden = !useStar;
-  if (useStar) { const base = allK().filter(k => st.tab === '전체' || SNO(Q[k][0]) === parseInt(st.tab, 10)); $('stars').innerHTML = [[0, '모든 빈도'], [3, '☆☆☆ 상'], [2, '☆☆ 중'], [1, '☆ 하']].map(([v, t]) => `<button class="sf ${st.star === v ? 'on' : ''}" data-s="${v}">${t} ${v ? base.filter(k => FREQ[k] === v).length : base.length}</button>`).join(''); }
+  if (useStar) { const base = allK().filter(k => st.tab === '전체' || SNO(Q[k][0]) === parseInt(st.tab, 10)); $('stars').innerHTML = [[0, '모든 빈도'], [3, '☆☆☆ 상'], [2, '☆☆ 중'], [1, '☆ 하']].map(([v, t]) => `<button class="sf ${st.star === v ? 'on' : ''}" data-s="${v}">${t} ${v ? base.filter(k => FREQ[k] === v).length : base.length}</button>`).join('') + '<small class="sfn">☆는 공개 문제와 출제 기준을 대조해 매긴 추정치예요. 공식 통계가 아니에요.</small>'; }
   $('tabs').innerHTML = tabs.map(t => `<button class="tab ${t === st.tab ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}${t === '오답노트' && nNote ? ` ${nNote}` : t === '약점 집중' && nWeak ? ` ${nWeak}` : t === '오늘의 10' ? ` ${(today10(), Object.keys(st.today.ans || {}).length)}/10` : ''}</button>`).join('');
   const L = list();
   if (st.i >= L.length) st.i = Math.max(0, L.length - 1);
@@ -572,7 +572,7 @@ function renderExam() {
     if (!scopes.includes(st.scope) || !n(st.scope)) st.scope = '전체';
     const hist = st.hist.map((r, i) => ({ r, i })).slice(-10).reverse();
     $('card').innerHTML = `<h2 class="h">모의고사</h2>
-      <p>범위를 고르고 시작하세요. 푸는 동안에는 정답을 보여주지 않고, 제출하면 한 번에 채점해요. 전체·과목별 시험은 문제 은행에서 과목당 20문항을 ☆ 비율(상 10 · 중 6 · 하 4)대로 무작위로 뽑아서, 볼 때마다 문제가 달라요.</p>
+      <p>범위를 고르고 시작하세요. 푸는 동안에는 정답을 보여주지 않고, 제출하면 한 번에 채점해요. 전체·과목별 시험은 문제 은행에서 과목당 20문항을 ☆ 비율(상 10 · 중 6 · 하 4)대로 무작위로 뽑아서(☆는 공개 문제와 출제 기준을 대조해 매긴 추정치예요), 볼 때마다 문제가 달라요.</p>
       <div class="scopes">${scopes.map(sc => `<button class="scope ${sc === st.scope ? 'on' : ''}" data-sc="${sc}" ${n(sc) ? '' : 'disabled'}>${sc}<small>${n(sc)}문항</small></button>`).join('')}</div>
       <label class="sw"><input type="checkbox" id="useLimit" ${st.useLimit ? 'checked' : ''}> 제한시간 사용 (${n(st.scope)}분 · 문항당 1분)</label>
       <div class="nav"><button class="btn main" id="start">${esc(st.scope)} ${n(st.scope)}문항 시작</button></div>
