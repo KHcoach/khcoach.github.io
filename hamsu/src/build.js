@@ -568,12 +568,12 @@ ${secs.map(([h, rows]) => `<h2>${h}</h2><div class="cl">${rows.map(([a, d]) => `
 <h2>다 읽었다면</h2>
 <p>개념은 문제를 풀면서 확인해야 남아요. 틀린 문제는 해설을 읽고, 이 페이지에서 그 단원만 다시 보세요.</p>
 <p><a href="/pilgi/">필기 문제 풀기 →</a>${n < 3 ? ` · <a href="/guide/pilgi/${n + 1}/">${n + 1}과목 개념 보기 →</a>` : ' · <a href="/guide/pilgi/">과목 목록 →</a>'}</p>
-<div class="tip"><b>참고</b> 공개된 기출문제와 출제 기준을 보고, 자주 묻는 내용을 컴활코치가 직접 풀어 쓴 정리예요. 시험에 나오는 모든 내용을 담지는 못해요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</div>`;
+<div class="tip"><b>참고</b> 공개된 기출문제와 출제 기준을 보고, 꼭 알아 둘 내용을 컴활코치가 직접 풀어 쓴 정리예요. 시험에 나오는 모든 내용을 담지는 못해요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '필기 필수 개념', item: SITE + '/guide/pilgi/' }, { '@type': 'ListItem', position: 3, name: `${num}과목 ${name}`, item: url }] };
   return shell({ title: `컴활 1급 필기 ${num}과목 ${name} 필수 개념 정리 (${cnt}개) | 컴활코치`,
-    desc: `컴활 1급 필기 ${num}과목 ${name}에서 자주 묻는 개념 ${cnt}개를 단원별로 한 줄씩 정리했습니다. ${secs.map(x => x[0]).join(', ')}.`,
-    url, h1: `${num}과목 ${name} 필수 개념`, lead: `자주 묻는 개념 ${cnt}개를 단원별로 한 줄씩 정리했어요.`,
+    desc: `컴활 1급 필기 ${num}과목 ${name}에서 꼭 알아 둘 개념 ${cnt}개를 단원별로 한 줄씩 정리했습니다. ${secs.map(x => x[0]).join(', ')}.`,
+    url, h1: `${num}과목 ${name} 필수 개념`, lead: `꼭 알아 둘 개념 ${cnt}개를 단원별로 한 줄씩 정리했어요.`,
     crumbs: crumb(['홈', '/'], ['필기 필수 개념', '/guide/pilgi/'], [`${num}과목`]), body: fold(b), ld });
 }
 
@@ -945,7 +945,7 @@ ${CSTYLE}<div class="cnav">${VS.map(v => `<a href="/guide/vs/${v[0]}/"><b>${v[1]
 function conceptHub() {
   const url = `${SITE}/guide/pilgi/`;
   const total = CONCEPT.reduce((a, c) => a + c[3].reduce((x, y) => x + y[1].length, 0), 0);
-  const b = `${CSTYLE}<div class="tip"><b>문제만 풀면 구멍이 생겨요.</b> 문제를 풀기 전에, 또는 틀린 뒤에 읽는 개념 정리예요. 과목마다 자주 묻는 것만 한 줄씩 적었어요. 모두 ${total}개예요.</div>
+  const b = `${CSTYLE}<div class="tip"><b>문제만 풀면 구멍이 생겨요.</b> 문제를 풀기 전에, 또는 틀린 뒤에 읽는 개념 정리예요. 과목마다 꼭 알아 둘 것만 한 줄씩 적었어요. 모두 ${total}개예요.</div>
 <div class="cnav">${CONCEPT.map(c => `<a href="/guide/pilgi/${c[0]}/"><b>${c[0]}과목 ${c[1]} →</b><small>${c[3].map(x => x[0]).join(' · ')}</small></a>`).join('')}</div>
 <h2>이렇게 쓰면 좋아요</h2>
 <p>1. 한 과목을 처음부터 끝까지 한 번 읽어요. 외우려 하지 말고 "이런 게 있구나" 정도로 봐요.</p>
@@ -958,8 +958,8 @@ function conceptHub() {
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '필기 필수 개념', item: url }] };
   return shell({ title: `컴활 1급 필기 필수 개념 정리: 과목별 핵심 ${total}개 | 컴활코치`,
-    desc: `컴활 1급 필기 세 과목(컴퓨터 일반, 스프레드시트 일반, 데이터베이스 일반)에서 자주 묻는 개념 ${total}개를 단원별로 한 줄씩 정리했습니다. 무료, 회원가입 없음.`,
-    url, h1: '필기 필수 개념 정리', lead: `세 과목에서 자주 묻는 개념 ${total}개를 한 줄씩 정리했어요.`,
+    desc: `컴활 1급 필기 세 과목(컴퓨터 일반, 스프레드시트 일반, 데이터베이스 일반)에서 꼭 알아 둘 개념 ${total}개를 단원별로 한 줄씩 정리했습니다. 무료, 회원가입 없음.`,
+    url, h1: '필기 필수 개념 정리', lead: `세 과목에서 꼭 알아 둘 개념 ${total}개를 한 줄씩 정리했어요.`,
     crumbs: crumb(['홈', '/'], ['필기 필수 개념']), body: b, ld });
 }
 
