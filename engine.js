@@ -410,6 +410,11 @@
     }
     return out;
   }
+  // SUMIF·AVERAGEIF: 엑셀은 합계 범위 크기가 달라도 왼쪽 위 셀부터 조건 범위와 같은 크기로 늘려 계산해요
+  function fitRange(s, r, ctx) {
+    if (!isM(s) || !s.ref || !isM(r) || (s.h === r.h && s.w === r.w)) return s;
+    return rangeM(s.ref.r1, s.ref.c1, s.ref.r1 + r.h - 1, s.ref.c1 + r.w - 1, ctx);
+  }
   const onlyNums = arr => arr.filter(v => typeof v === 'number');
   const sum = a => a.reduce((s, x) => s + x, 0);
 
@@ -562,7 +567,7 @@
     }
     return s;
   });
-  def('SUMIF', 2, 3, ([r, c, s]) => { const v = ifsPick(s === undefined ? r : s, [r, c]); return isErr(v) ? v : sum(onlyNums(v)); });
+  def('SUMIF', 2, 3, ([r, c, s], ctx) => { const v = ifsPick(s === undefined ? r : fitRange(s, r, ctx), [r, c]); return isErr(v) ? v : sum(onlyNums(v)); });
   def('SUMIFS', 3, 255, ([s, ...p]) => { if (p.length % 2) return E.VALUE; const v = ifsPick(s, p); return isErr(v) ? v : sum(onlyNums(v)); });
   S('ROUND', 2, 2, ([x, d]) => { x = toNum(x); d = toNum(d); if (isErr(x)) return x; if (isErr(d)) return d; return d >= 0 ? roundHalf(x, Math.trunc(d)) : Math.sign(x) * Math.round(fix(x / Math.pow(10, -d))) * Math.pow(10, -d); });
   S('ROUNDUP', 2, 2, ([x, d]) => { x = toNum(x); d = toNum(d); if (isErr(x)) return x; if (isErr(d)) return d; const p = Math.pow(10, Math.trunc(d)); return Math.sign(x) * Math.ceil(fix(x * p)) / p; });
@@ -590,7 +595,7 @@
     const v = []; for (const x of a) { if (x === undefined) continue; for (const y of isM(x) ? flatVals(x) : [x]) { if (isErr(y)) return y; if (y === null) continue; v.push(typeof y === 'number' ? y : typeof y === 'boolean' ? (y ? 1 : 0) : 0); } }
     return v.length ? sum(v) / v.length : E.DIV0;
   });
-  def('AVERAGEIF', 2, 3, ([r, c, s]) => { const v = ifsPick(s === undefined ? r : s, [r, c]); if (isErr(v)) return v; const n = onlyNums(v); return n.length ? sum(n) / n.length : E.DIV0; });
+  def('AVERAGEIF', 2, 3, ([r, c, s], ctx) => { const v = ifsPick(s === undefined ? r : fitRange(s, r, ctx), [r, c]); if (isErr(v)) return v; const n = onlyNums(v); return n.length ? sum(n) / n.length : E.DIV0; });
   def('AVERAGEIFS', 3, 255, ([s, ...p]) => { if (p.length % 2) return E.VALUE; const v = ifsPick(s, p); if (isErr(v)) return v; const n = onlyNums(v); return n.length ? sum(n) / n.length : E.DIV0; });
   def('COUNT', 1, 255, a => {
     let c = 0;
