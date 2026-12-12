@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 실기 배열 수식을 Ctrl+Shift+Enter로 입력하는 법, 수식 입력줄에 붙는 중괄호, Enter만 눌렀을 때 #VALUE!나 엉뚱한 값이 나오는 이유를 직접 계산한 결과표로 정리했습니다.">
+<link rel="canonical" href="https://cellcoach.kr/guide/array-formula/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="컴활코치">
+<meta property="og:title" content="배열 수식 Ctrl+Shift+Enter 입력법과 중괄호 { }: Enter만 누르면 어떻게 될까 | 컴활코치">
+<meta property="og:description" content="컴활 1급 실기 배열 수식을 Ctrl+Shift+Enter로 입력하는 법, 수식 입력줄에 붙는 중괄호, Enter만 눌렀을 때 #VALUE!나 엉뚱한 값이 나오는 이유를 직접 계산한 결과표로 정리했습니다.">
+<meta property="og:url" content="https://cellcoach.kr/guide/array-formula/">
+<meta property="og:image" content="https://cellcoach.kr/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="컴활코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>배열 수식 Ctrl+Shift+Enter 입력법과 중괄호 { }: Enter만 누르면 어떻게 될까 | 컴활코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0d120f);--card:light-dark(#ffffff,#151c18);--ink:light-dark(#17211b,#e6ede8);--mute:light-dark(#5f6b63,#97a69d);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#5fd197);--btn:light-dark(#107c41,#1f7a4d);--greenbg:light-dark(#e7f3ec,#173226);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#dde3de,#26302a);--head:light-dark(#f0f2ef,#1b231e);--soft:light-dark(#f9faf8,#121914);--shadow:0 0 0 1px var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{color:var(--ink);padding:14px max(5vw,16px) 6px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none;padding:10px 4px;margin:-10px -4px}html{touch-action:manipulation;-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.crumb span{color:var(--mute)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spacing:-.03em}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden}
+.args th,.args td{padding:12px 14px}.args tr:last-child th,.args tr:last-child td{border-bottom:0}
+.args th{white-space:nowrap;color:var(--ink);font-weight:800;width:1%}.args td{color:var(--txt)}
+@media(max-width:620px){.args,.args tbody{display:block}.args tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.args tr:last-child{border-bottom:0}.args th,.args td{display:block;border:0;padding:0;width:auto;white-space:normal}.args th{font-size:16.5px;margin-bottom:3px}}
+.vs{display:grid;gap:10px}.vs+.vs{margin-top:10px}
+.vr{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vr>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vp>div{border-radius:12px;padding:9px 12px 10px;font-weight:700;font-size:15.5px;line-height:1.45}
+.vp small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:2px;opacity:.75}
+.vp .o{background:var(--head);color:var(--txt)}.vp .n{background:var(--btn);color:#fff}.vp .k{background:var(--greenbg);color:var(--ink)}
+.vp .o.gone,.vp .n.gone{font-weight:600}.vp .n.gone{background:var(--penbg);color:var(--pen)}
+.vp>i{align-self:center;font-style:normal;font-weight:800;color:var(--mute);font-size:17px}
+.vr>p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--txt)}
+.vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
+main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
+.ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
+.tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
+.tip{color:var(--ink);border-left:4px solid var(--green)}.tip b{color:var(--ink);font-weight:800}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.go a:hover{box-shadow:0 0 0 1.5px var(--green)}
+.go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;position:relative;background:var(--greenbg);color:var(--ink);border:2px solid var(--green);border-radius:4px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.cta::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--green);border:1.5px solid var(--bg)}
+.cta p{margin:0;font-size:17px;font-weight:700}
+.cta a{background:var(--green);color:light-dark(#fff,#0d120f);border-radius:10px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.list a:hover{box-shadow:0 0 0 1.5px var(--green)}
+.list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none;display:inline-block;padding:7px 0;margin:-7px 0}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://cellcoach.kr/"},{"@type":"ListItem","position":2,"name":"막혔을 때 바로 찾기","item":"https://cellcoach.kr/guide/"},{"@type":"ListItem","position":3,"name":"배열 수식","item":"https://cellcoach.kr/guide/array-formula/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/guide/">막혔을 때 바로 찾기</a><span aria-hidden="true">›</span><span>배열 수식</span></nav>
+  <h1>배열 수식 입력법 (Ctrl+Shift+Enter)</h1>
+  <p>중괄호가 붙는 모습과, Enter만 눌렀을 때 결과가 어떻게 달라지는지 확인해요.</p>
+</div></header>
+<main>
+<style>
+.gw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.gt{border-collapse:collapse;width:100%;font-size:15px}
+.gt th,.gt td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.gt tr:last-child td{border-bottom:0}
+.gt th{background:var(--head);color:var(--ink);font-weight:800;font-size:14px;white-space:nowrap}
+.gt td.c,.gt code{font:500 14.5px "IBM Plex Mono",monospace;white-space:nowrap}
+.gt td.r{color:var(--green);font-weight:700}.gt td.x{color:var(--pen);font-weight:700}
+.qt{background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:16px;margin:14px 0}
+.qt h2{margin:0 0 6px;font-size:19px}.qt p{margin:0 0 8px}.qt pre{margin:8px 0;white-space:pre-wrap;word-break:break-all;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:500 14.5px/1.6 "IBM Plex Mono",monospace}
+.gt small{display:block;font:400 12.5px/1.4 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:0;color:var(--mute);white-space:normal;margin-top:2px}
+.gt td.f{background:var(--soft);font:500 14px "IBM Plex Mono",monospace;word-break:break-all}.gt td.f small{font-family:"Pretendard Variable",Pretendard,sans-serif}
+.qt .cl{background:var(--greenbg);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15.5px}
+.qt .cl b{color:var(--green)}
+</style><div class="tip"><b>한 줄 요약</b> 범위 전체를 한 번에 계산하는 수식은 Enter 대신 <b>Ctrl+Shift+Enter</b>로 입력해요. 그러면 수식 입력줄에 <code style="display:inline">{=…}</code>처럼 중괄호가 붙어요.</div>
+<h2>입력하는 법</h2>
+<ol>
+<li>결과를 넣을 셀을 고르고 수식을 써요. 예: <code style="display:inline">=SUM((A2:A6="영업")*B2:B6)</code></li>
+<li>Enter 대신 <b>Ctrl과 Shift를 누른 채 Enter</b>를 눌러요.</li>
+<li>수식 입력줄에 <code style="display:inline">{=SUM((A2:A6="영업")*B2:B6)}</code>처럼 양 끝에 중괄호가 붙으면 배열 수식으로 들어간 거예요.</li>
+</ol>
+<p><b>중괄호를 직접 쳐서 넣으면 안 돼요.</b> 키보드로 <code style="display:inline">{</code> <code style="display:inline">}</code>를 입력하면 수식이 아니라 글자로 들어가요. 수식을 고친 뒤에도 다시 Ctrl+Shift+Enter로 마무리해요.</p>
+<h2>Enter만 누르면 어떻게 될까</h2>
+<p>아래 데이터로 같은 수식을 두 가지 방법으로 입력해 봤어요.</p>
+<div class="gw"><table class="gt"><thead><tr><th></th><th>A (부서)</th><th>B (실적)</th></tr></thead><tbody><tr><td>1</td><td>부서</td><td>실적</td></tr><tr><td>2</td><td>영업</td><td>10</td></tr><tr><td>3</td><td>기획</td><td>20</td></tr><tr><td>4</td><td>영업</td><td>30</td></tr><tr><td>5</td><td>총무</td><td>40</td></tr><tr><td>6</td><td>영업</td><td>50</td></tr></tbody></table></div>
+<div class="gw"><table class="gt"><thead><tr><th>Ctrl+Shift+Enter</th><th>Enter만<br>(다른 행에 입력)</th><th>Enter만<br>(3행에 입력)</th></tr></thead><tbody><tr><td class="f" colspan="3">=SUM((A2:A6=&quot;영업&quot;)*B2:B6)<small>영업 실적 합계</small></td></tr><tr><td class="r">90</td><td class="x">#VALUE!</td><td class="x">0</td></tr><tr><td class="f" colspan="3">=SUM(IF(A2:A6=&quot;영업&quot;,B2:B6))<small>영업 실적 합계</small></td></tr><tr><td class="r">90</td><td class="x">#VALUE!</td><td class="x">0</td></tr><tr><td class="f" colspan="3">=MAX((A2:A6=&quot;영업&quot;)*B2:B6)<small>영업 실적 최댓값</small></td></tr><tr><td class="r">50</td><td class="x">#VALUE!</td><td class="x">0</td></tr><tr><td class="f" colspan="3">=SUM(B2:B6*2)<small>실적을 두 배 해서 합계</small></td></tr><tr><td class="r">300</td><td class="x">#VALUE!</td><td class="x">40</td></tr></tbody></table></div>
+<p><b>Ctrl+Shift+Enter</b>로 넣으면 범위 전체를 계산해서 원하는 값이 나와요. <b>Enter만</b> 누르면 범위 가운데 수식과 같은 행에 있는 값 하나만 계산에 쓰여요. 그래서 데이터와 다른 행에 입력하면 <code style="display:inline">#VALUE!</code>가 나오고, 3행에 입력하면 3행(기획, 20)만 보고 계산해서 엉뚱한 값이 나와요. 오류 없이 숫자가 나와도 틀린 값일 수 있다는 점이 함정이에요.</p>
+<h2>여러 셀에 한꺼번에 넣는 배열 수식</h2>
+<p>FREQUENCY처럼 결과가 여러 칸인 함수는, 결과가 들어갈 칸을 <b>먼저 모두 선택</b>한 다음 수식을 쓰고 Ctrl+Shift+Enter를 눌러요. 위 데이터에서 구간 20, 40으로 <code style="display:inline">=FREQUENCY(B2:B6,구간)</code>을 세 칸에 넣으면 2, 2, 1이 나와요. 한 칸만 선택하고 넣으면 첫 번째 값(2)만 보여요.</p>
+<div class="tip"><b>확인한 환경</b> 위 결과는 LibreOffice Calc 24.2로 직접 계산한 값이에요. 마이크로소프트 365와 엑셀 2021은 동적 배열을 지원해서, 같은 수식을 Enter만 눌러도 범위 전체로 계산해요. 프로그램과 버전에 따라 Enter만 눌렀을 때의 결과가 다를 수 있으니, 배열 계산이 필요한 수식은 Ctrl+Shift+Enter로 입력하면 어느 쪽에서든 같은 결과가 나와요.</div>
+<h2>배열 수식으로 연습하기</h2>
+<div class="go">
+<a href="/silgi/p/35/"><span class="no">35</span><span>소속별 실기 합계<small>배열 수식</small></span></a>
+<a href="/silgi/p/52/"><span class="no">52</span><span>계급별 필기 평균<small>배열 수식</small></span></a>
+<a href="/silgi/p/55/"><span class="no">55</span><span>소속별 실기 70점 이상 인원<small>배열 수식</small></span></a>
+<a href="/hamsu/frequency/"><span class="no">함수</span><span>FREQUENCY 사용법<small>여러 칸에 한꺼번에 넣기</small></span></a>
+<a href="/hamsu/sumproduct/"><span class="no">함수</span><span>SUMPRODUCT 사용법<small>Ctrl+Shift+Enter 없이 배열 계산</small></span></a>
+</div>
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

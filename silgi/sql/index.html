@@ -154,62 +154,62 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .vbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;font-weight:800;display:flex;gap:10px;align-items:center}
 .vbar span{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.vbar span i{display:block;height:100%;background:var(--btn);width:0}
 </style>
-<div class="tip"><b>이렇게 풀어요</b> SQL 문의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 필기 3과목(데이터베이스)의 SQL 문제와 실기 액세스의 쿼리 작성에 모두 쓰이는 내용이에요.</div>
+<div class="tip"><b>이렇게 풀어요</b> SQL 문의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 필기 3과목(데이터베이스)의 SQL 문제와 실기 액세스의 쿼리 작성에 모두 쓰이는 내용이에요. 쿼리 종류부터 헷갈리면 <a href="/guide/access-query/">액세스 쿼리 종류별 가이드</a>를 먼저 보세요.</div>
 <div class="vbar"><b id="vcnt">0 / 21</b><span><i id="vfill"></i></span></div>
-<section class="vq" data-i="0"><h3><i>1</i>어느 테이블에서 가져올지<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 이름과 부서를 조회하시오.</p><pre>SELECT 이름, 부서
+<section class="vq" id="q1" data-i="0"><h3><i>1</i>어느 테이블에서 가져올지<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 이름과 부서를 조회하시오.</p><pre>SELECT 이름, 부서
 <mark>____</mark> 사원;</pre><div class="vr2"><input type="text" aria-label="1번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="1"><h3><i>2</i>조건에 맞는 레코드만<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 부서가 &quot;영업&quot;인 레코드만 조회하시오.</p><pre>SELECT *
+<section class="vq" id="q2" data-i="1"><h3><i>2</i>조건에 맞는 레코드만<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 부서가 &quot;영업&quot;인 레코드만 조회하시오.</p><pre>SELECT *
 FROM 사원
 <mark>____</mark> 부서 = &quot;영업&quot;;</pre><div class="vr2"><input type="text" aria-label="2번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="2"><h3><i>3</i>정렬하기<em>해결</em></h3><p>&lt;사원&gt; 테이블을 급여 순으로 정렬해 조회하시오.</p><pre>SELECT *
+<section class="vq" id="q3" data-i="2"><h3><i>3</i>정렬하기<em>해결</em></h3><p>&lt;사원&gt; 테이블을 급여 순으로 정렬해 조회하시오.</p><pre>SELECT *
 FROM 사원
 <mark>____</mark> 급여;</pre><div class="vr2"><input type="text" aria-label="3번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="3"><h3><i>4</i>큰 값부터 정렬<em>해결</em></h3><p>&lt;사원&gt; 테이블을 급여가 많은 순으로 정렬해 조회하시오.</p><pre>SELECT *
+<section class="vq" id="q4" data-i="3"><h3><i>4</i>큰 값부터 정렬<em>해결</em></h3><p>&lt;사원&gt; 테이블을 급여가 많은 순으로 정렬해 조회하시오.</p><pre>SELECT *
 FROM 사원
 ORDER BY 급여 <mark>____</mark>;</pre><div class="vr2"><input type="text" aria-label="4번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="4"><h3><i>5</i>묶어서 계산하기<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 부서별 급여 평균을 조회하시오.</p><pre>SELECT 부서, Avg(급여)
+<section class="vq" id="q5" data-i="4"><h3><i>5</i>묶어서 계산하기<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 부서별 급여 평균을 조회하시오.</p><pre>SELECT 부서, Avg(급여)
 FROM 사원
 <mark>____</mark> 부서;</pre><div class="vr2"><input type="text" aria-label="5번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="5"><h3><i>6</i>묶은 결과에 조건 걸기<em>해결</em></h3><p>부서별 급여 평균이 300 이상인 부서만 조회하시오.</p><pre>SELECT 부서, Avg(급여)
+<section class="vq" id="q6" data-i="5"><h3><i>6</i>묶은 결과에 조건 걸기<em>해결</em></h3><p>부서별 급여 평균이 300 이상인 부서만 조회하시오.</p><pre>SELECT 부서, Avg(급여)
 FROM 사원
 GROUP BY 부서
 <mark>____</mark> Avg(급여) &gt;= 300;</pre><div class="vr2"><input type="text" aria-label="6번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="6"><h3><i>7</i>특정 글자로 시작하는 값<em>해결</em></h3><p>이름이 &quot;김&quot;으로 시작하는 사원을 조회하시오.</p><pre>SELECT *
+<section class="vq" id="q7" data-i="6"><h3><i>7</i>특정 글자로 시작하는 값<em>해결</em></h3><p>이름이 &quot;김&quot;으로 시작하는 사원을 조회하시오.</p><pre>SELECT *
 FROM 사원
 WHERE 이름 <mark>____</mark> &quot;김*&quot;;</pre><div class="vr2"><input type="text" aria-label="7번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="7"><h3><i>8</i>두 값 사이<em>해결</em></h3><p>급여가 200 이상 300 이하인 사원을 조회하시오.</p><pre>SELECT *
+<section class="vq" id="q8" data-i="7"><h3><i>8</i>두 값 사이<em>해결</em></h3><p>급여가 200 이상 300 이하인 사원을 조회하시오.</p><pre>SELECT *
 FROM 사원
 WHERE 급여 <mark>____</mark> 200 And 300;</pre><div class="vr2"><input type="text" aria-label="8번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="8"><h3><i>9</i>여러 값 중 하나<em>해결</em></h3><p>부서가 &quot;영업&quot; 또는 &quot;기획&quot;인 사원을 조회하시오.</p><pre>SELECT *
+<section class="vq" id="q9" data-i="8"><h3><i>9</i>여러 값 중 하나<em>해결</em></h3><p>부서가 &quot;영업&quot; 또는 &quot;기획&quot;인 사원을 조회하시오.</p><pre>SELECT *
 FROM 사원
 WHERE 부서 <mark>____</mark> (&quot;영업&quot;, &quot;기획&quot;);</pre><div class="vr2"><input type="text" aria-label="9번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="9"><h3><i>10</i>비어 있는 값 찾기<em>해결</em></h3><p>전화번호가 입력되지 않은 사원을 조회하시오.</p><pre>SELECT *
+<section class="vq" id="q10" data-i="9"><h3><i>10</i>비어 있는 값 찾기<em>해결</em></h3><p>전화번호가 입력되지 않은 사원을 조회하시오.</p><pre>SELECT *
 FROM 사원
 WHERE 전화번호 Is <mark>____</mark>;</pre><div class="vr2"><input type="text" aria-label="10번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="10"><h3><i>11</i>중복 없애기<em>해결</em></h3><p>&lt;사원&gt; 테이블에 어떤 부서들이 있는지 중복 없이 조회하시오.</p><pre>SELECT <mark>____</mark> 부서
+<section class="vq" id="q11" data-i="10"><h3><i>11</i>중복 없애기<em>해결</em></h3><p>&lt;사원&gt; 테이블에 어떤 부서들이 있는지 중복 없이 조회하시오.</p><pre>SELECT <mark>____</mark> 부서
 FROM 사원;</pre><div class="vr2"><input type="text" aria-label="11번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="11"><h3><i>12</i>위에서 몇 개만<em>해결</em></h3><p>급여가 많은 순으로 3명만 조회하시오.</p><pre>SELECT <mark>____</mark> 3 *
+<section class="vq" id="q12" data-i="11"><h3><i>12</i>위에서 몇 개만<em>해결</em></h3><p>급여가 많은 순으로 3명만 조회하시오.</p><pre>SELECT <mark>____</mark> 3 *
 FROM 사원
 ORDER BY 급여 DESC;</pre><div class="vr2"><input type="text" aria-label="12번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="12"><h3><i>13</i>필드에 새 이름 붙이기<em>해결</em></h3><p>급여 평균을 &quot;평균급여&quot;라는 이름으로 조회하시오.</p><pre>SELECT Avg(급여) <mark>____</mark> 평균급여
+<section class="vq" id="q13" data-i="12"><h3><i>13</i>필드에 새 이름 붙이기<em>해결</em></h3><p>급여 평균을 &quot;평균급여&quot;라는 이름으로 조회하시오.</p><pre>SELECT Avg(급여) <mark>____</mark> 평균급여
 FROM 사원;</pre><div class="vr2"><input type="text" aria-label="13번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="13"><h3><i>14</i>레코드 개수 세기<em>해결</em></h3><p>&lt;사원&gt; 테이블의 전체 레코드 수를 조회하시오.</p><pre>SELECT <mark>____</mark>(*)
+<section class="vq" id="q14" data-i="13"><h3><i>14</i>레코드 개수 세기<em>해결</em></h3><p>&lt;사원&gt; 테이블의 전체 레코드 수를 조회하시오.</p><pre>SELECT <mark>____</mark>(*)
 FROM 사원;</pre><div class="vr2"><input type="text" aria-label="14번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="14"><h3><i>15</i>값 고치기<em>해결</em></h3><p>영업 부서 사원의 급여를 10% 올리시오.</p><pre><mark>____</mark> 사원
+<section class="vq" id="q15" data-i="14"><h3><i>15</i>값 고치기<em>해결</em></h3><p>영업 부서 사원의 급여를 10% 올리시오.</p><pre><mark>____</mark> 사원
 SET 급여 = 급여 * 1.1
 WHERE 부서 = &quot;영업&quot;;</pre><div class="vr2"><input type="text" aria-label="15번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="15"><h3><i>16</i>레코드 지우기<em>해결</em></h3><p>퇴사한 사원의 레코드를 삭제하시오.</p><pre><mark>____</mark> FROM 사원
+<section class="vq" id="q16" data-i="15"><h3><i>16</i>레코드 지우기<em>해결</em></h3><p>퇴사한 사원의 레코드를 삭제하시오.</p><pre><mark>____</mark> FROM 사원
 WHERE 퇴사 = True;</pre><div class="vr2"><input type="text" aria-label="16번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="16"><h3><i>17</i>레코드 추가하기<em>해결</em></h3><p>&lt;사원&gt; 테이블에 사번 101, 이름 &quot;김도윤&quot;인 레코드를 추가하시오.</p><pre>INSERT <mark>____</mark> 사원(사번, 이름)
+<section class="vq" id="q17" data-i="16"><h3><i>17</i>레코드 추가하기<em>해결</em></h3><p>&lt;사원&gt; 테이블에 사번 101, 이름 &quot;김도윤&quot;인 레코드를 추가하시오.</p><pre>INSERT <mark>____</mark> 사원(사번, 이름)
 VALUES (101, &quot;김도윤&quot;);</pre><div class="vr2"><input type="text" aria-label="17번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="17"><h3><i>18</i>두 테이블 잇기<em>해결</em></h3><p>&lt;사원&gt;과 &lt;부서&gt; 테이블을 부서코드가 같은 것끼리 연결해 조회하시오.</p><pre>SELECT 사원.이름, 부서.부서명
+<section class="vq" id="q18" data-i="17"><h3><i>18</i>두 테이블 잇기<em>해결</em></h3><p>&lt;사원&gt;과 &lt;부서&gt; 테이블을 부서코드가 같은 것끼리 연결해 조회하시오.</p><pre>SELECT 사원.이름, 부서.부서명
 FROM 사원 INNER JOIN 부서
 <mark>____</mark> 사원.부서코드 = 부서.부서코드;</pre><div class="vr2"><input type="text" aria-label="18번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="18"><h3><i>19</i>날짜 값 적기<em>해결</em></h3><p>입사일이 2026년 1월 1일 이후인 사원을 조회하시오. (같은 기호가 두 번 들어가요)</p><pre>SELECT *
+<section class="vq" id="q19" data-i="18"><h3><i>19</i>날짜 값 적기<em>해결</em></h3><p>입사일이 2026년 1월 1일 이후인 사원을 조회하시오. (같은 기호가 두 번 들어가요)</p><pre>SELECT *
 FROM 사원
 WHERE 입사일 &gt;= <mark>____</mark>2026-01-01<mark>____</mark>;</pre><div class="vr2"><input type="text" aria-label="19번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="19"><h3><i>20</i>조건에 따라 다른 값<em>해결</em></h3><p>점수가 60 이상이면 &quot;합격&quot;, 아니면 &quot;불합격&quot;을 표시하는 식을 완성하시오.</p><pre>판정: <mark>____</mark>([점수] &gt;= 60, &quot;합격&quot;, &quot;불합격&quot;)</pre><div class="vr2"><input type="text" aria-label="20번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
-<section class="vq" data-i="20"><h3><i>21</i>조건에 맞는 합계 (도메인 함수)<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 영업 부서의 급여 합계를 구하는 식을 완성하시오.</p><pre>=<mark>____</mark>(&quot;급여&quot;, &quot;사원&quot;, &quot;부서=&#39;영업&#39;&quot;)</pre><div class="vr2"><input type="text" aria-label="21번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q20" data-i="19"><h3><i>20</i>조건에 따라 다른 값<em>해결</em></h3><p>점수가 60 이상이면 &quot;합격&quot;, 아니면 &quot;불합격&quot;을 표시하는 식을 완성하시오.</p><pre>판정: <mark>____</mark>([점수] &gt;= 60, &quot;합격&quot;, &quot;불합격&quot;)</pre><div class="vr2"><input type="text" aria-label="20번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q21" data-i="20"><h3><i>21</i>조건에 맞는 합계 (도메인 함수)<em>해결</em></h3><p>&lt;사원&gt; 테이블에서 영업 부서의 급여 합계를 구하는 식을 완성하시오.</p><pre>=<mark>____</mark>(&quot;급여&quot;, &quot;사원&quot;, &quot;부서=&#39;영업&#39;&quot;)</pre><div class="vr2"><input type="text" aria-label="21번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
 <div class="tip"><b>참고</b> 모두 새로 만든 연습 문제예요. 테이블과 필드 이름은 시험마다 달라져요. 실기에서는 쿼리 디자인 화면에서 만드는 경우가 많지만, 조건식과 SQL 낱말의 뜻을 알아야 디자인 화면의 "조건", "정렬", "요약" 칸도 채울 수 있어요. 폼·보고서 만들기는 액세스에서 직접 연습해야 해요.</div>
 <script>
 (function(){var V=[[["FROM"],"SELECT 뒤에는 가져올 필드, FROM 뒤에는 테이블 이름을 적어요."],[["WHERE"],"WHERE 뒤에 조건을 적으면 그 조건에 맞는 레코드만 나와요. *는 모든 필드를 뜻해요."],[["ORDER BY"],"ORDER BY 뒤에 정렬 기준 필드를 적어요. 두 낱말을 띄어 써요."],[["DESC"],"DESC는 내림차순(큰 값부터), ASC는 오름차순(작은 값부터)이에요. 아무것도 적지 않으면 오름차순이에요."],[["GROUP BY"],"GROUP BY는 같은 값끼리 묶어 줘요. 묶음마다 Sum, Avg, Count 같은 계산을 할 수 있어요."],[["HAVING"],"묶기 전의 레코드를 거를 때는 WHERE, 묶은 뒤의 결과를 거를 때는 HAVING을 써요."],[["Like"],"Like는 만능 문자와 함께 써요. 액세스에서 *는 글자 여러 개, ?는 글자 하나를 대신해요."],[["Between"],"Between A And B는 A 이상 B 이하예요. 양 끝 값도 포함돼요."],[["In"],"In(값1, 값2, …)은 목록의 값 중 하나와 같으면 참이에요. Or를 여러 번 쓰는 것과 같아요."],[["Null"],"빈 값은 = 로 비교하지 않고 Is Null로 찾아요. 값이 있는 것만 찾을 때는 Is Not Null이에요."],[["DISTINCT"],"DISTINCT는 결과에서 같은 값이 여러 번 나오지 않게 해요."],[["TOP"],"TOP n은 정렬된 결과의 위에서 n개만 가져와요. 그래서 ORDER BY와 함께 써요."],[["AS"],"AS 뒤에 적은 이름이 결과의 필드 이름(별명)이 돼요."],[["Count"],"Count(*)는 Null이 있든 없든 레코드 수를 세요. Count(필드)는 그 필드가 Null이 아닌 것만 세요."],[["UPDATE"],"값을 고치는 문장은 UPDATE 테이블 SET 필드 = 값 WHERE 조건 순서예요. WHERE를 빼면 모든 레코드가 바뀌어요."],[["DELETE"],"레코드를 지우는 문장은 DELETE FROM 테이블 WHERE 조건이에요. 필드가 아니라 레코드 전체가 지워져요."],[["INTO"],"레코드를 추가하는 문장은 INSERT INTO 테이블(필드들) VALUES (값들)이에요. 필드와 값의 순서를 맞춰요."],[["ON"],"INNER JOIN은 두 테이블에서 조건이 맞는 레코드만 이어 줘요. 잇는 조건은 ON 뒤에 적어요."],[["#"],"액세스에서 날짜는 # 기호로 감싸요. 문자는 큰따옴표로 감싸고, 숫자는 그대로 적어요."],[["IIf"],"IIf(조건, 참일 때, 거짓일 때)는 엑셀의 IF와 같은 역할이에요. 액세스에서는 I가 두 개예요."],[["DSum"],"도메인 함수는 (\"필드\", \"테이블\", \"조건\") 순서로 적어요. 합계는 DSum, 평균은 DAvg, 개수는 DCount, 한 값 찾기는 DLookup이에요."]],KEY='khsql.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}

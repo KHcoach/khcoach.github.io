@@ -714,14 +714,16 @@ function stuckHub() {
   const url = `${SITE}/guide/`;
   const chip = (h, t) => `<a style="background:var(--head);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none" href="${h}">${t}</a>`;
   const row = a => `<p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0">${a.join('')}</p>`;
-  const b = `<div class="tip"><b>어디서 막혔나요?</b> 오류가 떴으면 1번, 함수 두 개가 헷갈리면 2번, 필기 개념이 헷갈리면 3번을 눌러요.</div>
+  const b = `<div class="tip"><b>어디서 막혔나요?</b> 오류가 떴으면 1번, 함수 두 개가 헷갈리면 2번, 실기 작업이 헷갈리면 3번, 필기 개념이 헷갈리면 4번을 눌러요.</div>
 <h2>1. 엑셀 오류가 떴어요</h2>
 ${row(ERR.map(e => chip(`/guide/error/${e[0]}/`, e[1])))}
 <p style="margin-top:8px"><a href="/guide/error/">오류 전체 보기 →</a></p>
 <h2>2. 함수 두 개가 헷갈려요</h2>
 ${row(VS.map(v => chip(`/guide/vs/${v[0]}/`, v[1])))}
 <p style="margin-top:8px"><a href="/guide/vs/">함수 비교 전체 보기 →</a></p>
-<h2>3. 필기 개념이 헷갈려요</h2>
+<h2>3. 실기에서 헷갈려요</h2>
+${row([chip('/guide/access-query/', '액세스 쿼리 종류 고르기'), chip('/guide/array-formula/', '배열 수식 Ctrl+Shift+Enter'), chip('/guide/format-m-mm/', '서식 m과 mm 차이')])}
+<h2>4. 필기 개념이 헷갈려요</h2>
 ${row(PAIR.map(p => chip(`/guide/pair/#${p[0]}`, `${p[1]} vs ${p[2]}`)))}
 <h2>바로 풀어 보기</h2>
 <div class="go">
@@ -988,7 +990,7 @@ function quizPage(V, o) {
 </style>
 <div class="tip"><b>이렇게 풀어요</b> ${o.how}</div>
 <div class="vbar"><b id="vcnt">0 / ${V.length}</b><span><i id="vfill"></i></span></div>
-${V.map(([t, ask, code], i) => `<section class="vq" data-i="${i}"><h3><i>${i + 1}</i>${esc(t)}<em>해결</em></h3><p>${esc(ask)}</p><pre>${esc(code).replace(/____/g, '<mark>____</mark>')}</pre><div class="vr2"><input type="text" aria-label="${i + 1}번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>`).join('\n')}
+${V.map(([t, ask, code], i) => `<section class="vq" id="q${i + 1}" data-i="${i}"><h3><i>${i + 1}</i>${esc(t)}<em>해결</em></h3><p>${esc(ask)}</p><pre>${esc(code).replace(/____/g, '<mark>____</mark>')}</pre><div class="vr2"><input type="text" aria-label="${i + 1}번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>`).join('\n')}
 <div class="tip"><b>참고</b> ${o.note}</div>
 <script>
 (function(){var V=${JSON.stringify(V.map(v => [v[3], v[4]]))},KEY='${o.key}',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -1017,7 +1019,7 @@ const vbaPage = () => quizPage(require('./vba.js'), { path: '/silgi/vba/', key: 
   desc: n => `컴활 1급 실기 기타작업의 프로시저 유형을 빈칸 채우기로 연습합니다. 폼 띄우기(Show), 콤보 상자(RowSource, AddItem), 입력행(CurrentRegion), Cells, Val, Format, 이벤트 프로시저까지 ${n}문제, 바로 채점.`,
   lead: n => `기타작업 프로시저에 자주 쓰이는 낱말 ${n}개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.` });
 const sqlPage = () => quizPage(require('./sql.js'), { path: '/silgi/sql/', key: 'khsql.v1', h1: '액세스 쿼리(SQL) 빈칸 채우기', crumb: '액세스 쿼리',
-  how: 'SQL 문의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 필기 3과목(데이터베이스)의 SQL 문제와 실기 액세스의 쿼리 작성에 모두 쓰이는 내용이에요.',
+  how: 'SQL 문의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 필기 3과목(데이터베이스)의 SQL 문제와 실기 액세스의 쿼리 작성에 모두 쓰이는 내용이에요. 쿼리 종류부터 헷갈리면 <a href="/guide/access-query/">액세스 쿼리 종류별 가이드</a>를 먼저 보세요.',
   note: '모두 새로 만든 연습 문제예요. 테이블과 필드 이름은 시험마다 달라져요. 실기에서는 쿼리 디자인 화면에서 만드는 경우가 많지만, 조건식과 SQL 낱말의 뜻을 알아야 디자인 화면의 "조건", "정렬", "요약" 칸도 채울 수 있어요. 폼·보고서 만들기는 액세스에서 직접 연습해야 해요.',
   title: n => `컴활 1급 액세스 쿼리(SQL) 빈칸 채우기 ${n}문제 (무료) | 컴활코치`,
   desc: n => `컴활 1급 필기 3과목과 실기 액세스에 나오는 SQL을 빈칸 채우기로 연습합니다. SELECT, WHERE, ORDER BY, GROUP BY, HAVING, Like, Between, In, UPDATE, DELETE, INSERT, INNER JOIN까지 ${n}문제, 바로 채점.`,
@@ -1058,6 +1060,8 @@ fs.writeFileSync(path.join(ROOT, 'guide', 'start', 'index.html'), startPage());
 fs.mkdirSync(path.join(ROOT, 'guide', 'pair'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'pair', 'index.html'), pairPage());
 fs.writeFileSync(path.join(ROOT, 'guide', 'index.html'), stuckHub());
+const GD = require('./guides.js')({ shell, crumb, esc, SITE });
+[['access-query', GD.accessQueryPage], ['array-formula', GD.arrayFormulaPage], ['format-m-mm', GD.formatPage]].forEach(([d, f]) => { fs.mkdirSync(path.join(ROOT, 'guide', d), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', d, 'index.html'), f()); });
 ERR.forEach(e => { fs.mkdirSync(path.join(ROOT, 'guide', 'error', e[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'error', e[0], 'index.html'), errPage(e)); });
 fs.writeFileSync(path.join(ROOT, 'guide', 'error', 'index.html'), errHub());
 VS.forEach(v => { fs.mkdirSync(path.join(ROOT, 'guide', 'vs', v[0]), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'guide', 'vs', v[0], 'index.html'), vsPage(v)); });
@@ -1066,7 +1070,7 @@ CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/access-query/', '/guide/array-formula/', '/guide/format-m-mm/', '/guide/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
