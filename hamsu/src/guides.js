@@ -11,7 +11,7 @@ module.exports = ({ shell, crumb, esc, SITE }) => {
 li code,p code{word-break:break-all}
 .gt td.c,.gt code{font:500 14.5px "IBM Plex Mono",monospace;white-space:nowrap}
 .gt td.r{color:var(--green);font-weight:700}.gt td.x{color:var(--pen);font-weight:700}
-.qt{background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:16px;margin:14px 0}
+.qt{border-top:1px solid var(--line);padding:22px 0 8px;margin:0}.qt:first-of-type{margin-top:18px}
 .qt h2{margin:0 0 6px;font-size:19px}.qt p{margin:0 0 8px}.qt pre{margin:8px 0;white-space:pre-wrap;word-break:break-all;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:500 14.5px/1.6 "IBM Plex Mono",monospace}
 .gt small{display:block;font:400 12.5px/1.4 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:0;color:var(--mute);white-space:normal;margin-top:2px}
 .gt td.f{background:var(--soft);font:500 14px "IBM Plex Mono",monospace;word-break:break-all}.gt td.f small{font-family:"Pretendard Variable",Pretendard,sans-serif}
