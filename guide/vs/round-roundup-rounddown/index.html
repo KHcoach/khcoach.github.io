@@ -141,6 +141,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 <div class="vx"><code>=ROUND(87.666,1)</code>소수 첫째 자리까지 남김 → 87.7</div>
 <div class="vx"><code>=ROUNDUP(1234,-2)</code>십의 자리에서 올림 → 1300</div>
 <div class="vx"><code>=ROUNDDOWN(8654.78,0)</code>소수를 버림 → 8654</div>
+<div class="vx"><code>=ROUNDUP(-3.2,0)</code>음수는 0에서 먼 쪽이 올림이에요 → -4. =ROUNDDOWN(-3.7,0)은 0에 가까운 쪽으로 내려서 -3이에요.</div>
 <h2>헷갈리지 않는 법</h2><p>자릿수가 양수면 소수점 아래 자리, 0이면 정수, 음수면 정수 부분의 자리예요. "소수 둘째 자리에서 반올림"은 첫째 자리까지 남긴다는 뜻이라 자릿수는 1이에요. 여기서 가장 많이 틀려요.</p>
 <h2>직접 풀어 보기</h2><p>엑셀 없이 수식을 입력하면 바로 채점해요.</p><ul><li><a href="/silgi/p/1/">환산 점수 구하기 →</a></li><li><a href="/silgi/p/72/">세 번의 점수 평균을 소수 첫째 자리까지 (ROUND + AVERAGE) →</a></li></ul>
 <h2>함수 사용법 자세히</h2><ul><li><a href="/hamsu/round/">ROUND · ROUNDUP · ROUNDDOWN →</a></li><li><a href="/hamsu/int-trunc-abs/">INT · TRUNC · ABS →</a></li></ul>
