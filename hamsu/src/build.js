@@ -888,7 +888,7 @@ const VS = [
     ['count-unit', 'countifs-cross', 'wild-count', 'countif-concat'], ['countifs', 'count-counta', 'sumifs']],
   ['round-roundup-rounddown', 'ROUND, ROUNDUP, ROUNDDOWN', 'ROUND는 반올림, ROUNDUP은 무조건 올림, ROUNDDOWN은 무조건 내림이에요. 자릿수 쓰는 법은 셋이 같아요.',
     [['', 'ROUND', 'ROUNDUP', 'ROUNDDOWN'], ['하는 일', '반올림', '올림', '내림(버림)'], ['12.345를 자릿수 2로', '12.35', '12.35', '12.34'], ['1234를 자릿수 -2로', '1200', '1300', '1200']],
-    [['=ROUND(87.666,1)', '소수 첫째 자리까지 남김 → 87.7'], ['=ROUNDUP(1234,-2)', '십의 자리에서 올림 → 1300'], ['=ROUNDDOWN(8654.78,0)', '소수를 버림 → 8654']],
+    [['=ROUND(87.666,1)', '소수 첫째 자리까지 남김 → 87.7'], ['=ROUNDUP(1234,-2)', '십의 자리에서 올림 → 1300'], ['=ROUNDDOWN(8654.78,0)', '소수를 버림 → 8654'], ['=ROUNDUP(-3.2,0)', '음수는 0에서 먼 쪽이 올림이에요 → -4. =ROUNDDOWN(-3.7,0)은 0에 가까운 쪽으로 내려서 -3이에요.']],
     '자릿수가 양수면 소수점 아래 자리, 0이면 정수, 음수면 정수 부분의 자리예요. "소수 둘째 자리에서 반올림"은 첫째 자리까지 남긴다는 뜻이라 자릿수는 1이에요. 여기서 가장 많이 틀려요.',
     ['weighted', 'round-avg'], ['round', 'int-trunc-abs']],
   ['find-search', 'FIND와 SEARCH', '둘 다 글자의 위치를 찾아요. FIND는 대소문자를 구분하고, SEARCH는 구분하지 않으며 와일드카드를 쓸 수 있어요.',
