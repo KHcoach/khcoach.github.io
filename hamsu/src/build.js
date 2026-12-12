@@ -568,7 +568,7 @@ ${secs.map(([h, rows]) => `<h2>${h}</h2><div class="cl">${rows.map(([a, d]) => `
 <h2>다 읽었다면</h2>
 <p>개념은 문제를 풀면서 확인해야 남아요. 틀린 문제는 해설을 읽고, 이 페이지에서 그 단원만 다시 보세요.</p>
 <p><a href="/pilgi/">필기 문제 풀기 →</a>${n < 3 ? ` · <a href="/guide/pilgi/${n + 1}/">${n + 1}과목 개념 보기 →</a>` : ' · <a href="/guide/pilgi/">과목 목록 →</a>'}</p>
-<div class="tip"><b>참고</b> 공개된 기출문제와 출제 기준을 보고, 꼭 알아 둘 내용을 컴활코치가 직접 풀어 쓴 정리예요. 시험에 나오는 모든 내용을 담지는 못해요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</div>`;
+<div class="tip"><b>참고</b> 공개 문제와 출제 기준을 보고, 꼭 알아 둘 내용을 직접 풀어 쓴 정리예요. 시험에 나오는 모든 내용을 담지는 못해요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '필기 필수 개념', item: SITE + '/guide/pilgi/' }, { '@type': 'ListItem', position: 3, name: `${num}과목 ${name}`, item: url }] };
   return shell({ title: `컴활 1급 필기 ${num}과목 ${name} 필수 개념 정리 (${cnt}개) | 컴활코치`,
