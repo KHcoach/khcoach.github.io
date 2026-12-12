@@ -6,12 +6,12 @@
 <meta name="google-site-verification" content="-y34BRY7FAVlI6jZO7l0Vbh4gJ9RuUEy-s7eHSsQJi0">
 <meta name="google-site-verification" content="UHJ9_-bVGvPr3fIouvVGDWW4DZUNK5zvC32FflissZI">
 <meta name="naver-site-verification" content="f627aeba8ed114cfda5b17b6838af77ae597e32c">
-<meta name="description" content="컴활 1급 무료 연습. 실기 함수는 셀에 수식을 직접 쓰면 바로 채점하고 틀린 이유를 단계별로 보여줍니다. 필기는 과목별 900여 문항, 모의고사, 오답노트, 약점 분석. 회원가입 없음.">
+<meta name="description" content="컴활 1급 무료 연습. 실기 함수는 셀에 수식을 직접 쓰면 바로 채점하고 틀린 이유를 단계별로 보여줍니다. 필기는 과목별 960여 문항, 모의고사, 오답노트, 약점 분석. 회원가입 없음.">
 <link rel="canonical" href="https://cellcoach.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="컴활코치">
 <meta property="og:title" content="컴활코치 · 컴활 1급 무료 연습">
-<meta property="og:description" content="실기 수식은 바로 채점, 필기는 900여 문항 모의고사·오답노트. 회원가입 없이 무료.">
+<meta property="og:description" content="실기 수식은 바로 채점, 필기는 960여 문항 모의고사·오답노트. 회원가입 없이 무료.">
 <meta property="og:url" content="https://cellcoach.kr/">
 <meta property="og:image" content="https://cellcoach.kr/og.png?v=1206">
 <meta property="og:image:width" content="1200">
@@ -30,54 +30,70 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE friendly study app: short, warm, one clear next step
-   IDEA a study planner that opens to "today": continue where you stopped, then everything else
-   PICTURE a gradient "continue" card, rounded tiles with icon chips and progress bars
-   COLOUR mint ground, Excel green gradient for the main action, orange for 필기, violet for 사전, pink for 오답
-   TYPE Pretendard throughout, heavy headline
-   LAYOUT phone: greeting, continue card, 2x tiles, wide rows; laptop: greeting + continue left, tiles right */
-:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--green:light-dark(#107c41,#4cc98b);--fill:light-dark(#12a150,#3dbb7c);--track:light-dark(#edf1ee,#26332b);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35));--pen:light-dark(#d23a2a,#ff7a66)}
+   IDEA open to "today": continue where you stopped, then everything else
+   PICTURE clean neutral ground with a soft green glow, an ink "continue" card with a mesh glow, bento tiles with hairline borders and big numbers
+   COLOUR near-white ground, ink card, Excel green accent; orange for 필기, violet for 사전, pink for 오답
+   TYPE Pretendard throughout, tight heavy headline, tabular numbers
+   LAYOUT phone: greeting, goal, continue card, bento; laptop: greeting + continue left, bento right */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0a0f0c);--card:light-dark(#ffffff,#121915);--ink:light-dark(#0f1712,#e8efea);--mute:light-dark(#647068,#93a49a);--line:light-dark(rgba(15,23,18,.08),rgba(255,255,255,.08));--green:light-dark(#0e7a40,#4fd08f);--fill:light-dark(#16a34a,#4fd08f);--track:light-dark(#eef1ef,#1f2924);--shadow:0 1px 2px light-dark(rgba(15,23,18,.04),rgba(0,0,0,.3)),0 8px 24px light-dark(rgba(15,23,18,.05),rgba(0,0,0,.25));--pen:light-dark(#d23a2a,#ff7a66)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all;font-feature-settings:"tnum"}
+body::before{content:"";position:fixed;inset:-20vh -10vw auto;height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(60% 60% at 20% 30%,light-dark(rgba(22,163,74,.13),rgba(79,208,143,.10)),transparent 70%),radial-gradient(40% 50% at 85% 10%,light-dark(rgba(14,165,233,.08),rgba(56,189,248,.06)),transparent 70%)}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.wrap{width:min(1040px,100% - 36px);margin:0 auto;padding:18px 0 32px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;letter-spacing:-.02em}
+.wrap{width:min(1040px,100% - 36px);margin:0 auto;padding:0 0 40px}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;margin:0 -18px;padding-inline:18px;background:light-dark(rgba(246,248,246,.72),rgba(10,15,12,.72));-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+.logo{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;letter-spacing:-.03em}
 .logo img{display:block}
 .tr{display:flex;gap:8px;align-items:center}
-.dd{background:var(--card);border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px;color:var(--green);box-shadow:var(--shadow);white-space:nowrap}
+.dd{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;font-weight:800;font-size:12.5px;color:var(--green);white-space:nowrap}
 .dd:empty{display:none}
-.help{background:var(--card);border:0;border-radius:99px;padding:0 14px;min-height:36px;font:inherit;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
-.main{display:grid;gap:14px;margin-top:8px}
+.help{background:var(--ink);border:0;border-radius:99px;padding:0 15px;min-height:36px;font:inherit;font-weight:700;font-size:13px;color:var(--bg);cursor:pointer}
+.main{display:grid;gap:14px;margin-top:4px}
 @media(min-width:860px){.main{grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:28px}}
-h1{font-size:clamp(28px,7.6vw,40px);line-height:1.25;font-weight:800;letter-spacing:-.035em;margin:22px 0 6px}
-h1 em{font-style:normal;color:var(--green)}
-.sub{color:var(--mute);font-size:15.5px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:18px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px 5px 8px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--fill);box-shadow:0 0 0 4px light-dark(rgba(22,163,74,.15),rgba(79,208,143,.15))}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.15;font-weight:850;letter-spacing:-.045em;margin:14px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(100deg,#16a34a,#0ea5a4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:15.5px;margin:0;letter-spacing:-.01em}
 .sub b{color:var(--ink)}
-.today{display:block;margin-top:20px;background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(15,132,67,.25);transition:transform .15s}
+.goal{display:flex;align-items:center;gap:10px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;font-size:14.5px}
+.goal .dots{display:flex;gap:4px}.goal .dots i{width:20px;height:6px;border-radius:9px;background:var(--track)}.goal .dots i.on{background:var(--fill)}
+.goal b{font-weight:800}.goal .st{margin-left:auto;color:var(--mute);font-weight:700;white-space:nowrap;font-size:13.5px}.goal .st.hot{color:light-dark(#c2410c,#ff9f5a)}
+.today{display:block;margin-top:12px;background:#0d1511;color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 18px 40px -12px rgba(13,21,17,.45);transition:transform .2s}
+.today::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 120% at 100% 100%,rgba(22,163,74,.55),transparent 60%),radial-gradient(60% 80% at 0% 0%,rgba(14,165,233,.22),transparent 60%)}
+.today::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:28px 22px;-webkit-mask-image:linear-gradient(120deg,transparent 35%,#000);mask-image:linear-gradient(120deg,transparent 35%,#000)}
 .today:hover{transform:translateY(-2px)}
-.today small{font-size:13px;font-weight:700;opacity:.9}
-.today b{display:block;font-size:21px;line-height:1.3;margin:4px 0 14px;letter-spacing:-.02em;padding-right:70px}
-.today .go{display:inline-flex;background:#fff;color:#0b6e3a;font-weight:800;border-radius:14px;padding:11px 16px;font-size:15px}
-.today .cell{position:absolute;right:-8px;bottom:-14px;width:120px;height:96px;border-radius:16px;background:rgba(255,255,255,.14);transform:rotate(-10deg)}
-.today .cell::after{content:"fx";position:absolute;left:18px;top:14px;font-weight:800;font-size:30px;opacity:.8}
-.goal{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:14.5px}
-.goal .dots{display:flex;gap:5px}.goal .dots i{width:22px;height:8px;border-radius:9px;background:var(--track)}.goal .dots i.on{background:var(--fill)}
-.goal b{font-weight:800}.goal .st{margin-left:auto;color:var(--mute);font-weight:700;white-space:nowrap}.goal .st.hot{color:light-dark(#c2410c,#ff9f5a)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.c{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow);transition:transform .15s}
-.c:hover{transform:translateY(-2px)}
-.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
-.c b{font-size:17px;display:block;letter-spacing:-.02em;line-height:1.3}
+.today small{font-size:12.5px;font-weight:700;color:#86efac;letter-spacing:.02em}
+.today b{display:block;font-size:22px;line-height:1.3;margin:6px 0 18px;letter-spacing:-.03em;padding-right:76px}
+.today .go{display:inline-flex;background:#fff;color:#0d1511;font-weight:800;border-radius:999px;padding:11px 18px;font-size:15px}
+.today .cell{position:absolute;right:18px;top:18px;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.today .cell::after{content:"fx";position:absolute;inset:0;display:grid;place-items:center;font:italic 800 22px/1 Georgia,serif;color:#86efac}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;transition:transform .2s,box-shadow .2s}
+.c:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c b{font-size:16.5px;display:block;letter-spacing:-.025em;line-height:1.3}
 .c small{color:var(--mute);font-size:13px;display:block;margin-top:2px}
-.bar{height:7px;border-radius:9px;background:var(--track);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;min-width:7px}
-.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px}.wide .ic{margin:0;flex:none}.wide .ar{margin-left:auto;color:var(--mute);font-size:22px;flex:none}
-.g1{background:light-dark(#e3f6ea,#173a29)}.g2{background:light-dark(#fff0e3,#3a2a1a)}.g3{background:light-dark(#efeaff,#2a2540)}.g4{background:light-dark(#ffe9ec,#3d1f25)}
-.sh[hidden]{display:none}.sh{width:100%;margin-top:14px;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.g5{background:light-dark(#fff7c2,#3a3416)}
-.foot{margin-top:26px;font-size:13px;color:var(--mute)}
-.foot p{margin:3px 0}.foot .fl{margin:0 0 12px;font-size:14px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px}.foot .fl b{flex-basis:100%;font-size:13px;color:var(--mute);font-weight:700}.foot .fl a{color:var(--ink);text-decoration:none;background:var(--card);border-radius:999px;padding:8px 13px;box-shadow:var(--shadow)}
+.num{font-size:30px;font-weight:850;letter-spacing:-.04em;line-height:1;margin:2px 0 4px;display:block}
+.num span{font-size:14px;font-weight:700;color:var(--mute);margin-left:2px;letter-spacing:0}
+.bar{height:6px;border-radius:9px;background:var(--track);margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;min-width:6px}
+.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:14px 16px}.wide .ic{margin:0;flex:none}.wide .ar{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--track);color:var(--mute);font-size:17px;font-weight:700}
+.g1{background:light-dark(#dcfce7,#12321f);color:light-dark(#15803d,#4fd08f)}.g2{background:light-dark(#ffedd5,#3a2512);color:light-dark(#c2410c,#fdba74)}.g3{background:light-dark(#ede9fe,#2a2445);color:light-dark(#6d28d9,#c4b5fd)}.g4{background:light-dark(#ffe4e6,#3d1a22);color:light-dark(#be123c,#fda4af)}.g5{background:light-dark(#fef9c3,#38330f);color:light-dark(#a16207,#fde047)}
+.sh[hidden]{display:none}.sh{width:100%;margin-top:10px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.more{margin-top:30px}
+.more h2{font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.04em;margin:0 0 10px}
+.mg{display:grid;gap:10px}@media(min-width:700px){.mg{grid-template-columns:repeat(3,1fr)}}
+.mg div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px}
+.mg h3{font-size:12.5px;font-weight:800;color:var(--green);margin:8px 10px 4px}
+.mg a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:12px;font-weight:700;font-size:14.5px;letter-spacing:-.02em}
+.mg a::after{content:"›";color:var(--mute);font-weight:700}
+.mg a:hover{background:var(--track)}
+.foot{margin-top:22px;font-size:12.5px;color:var(--mute)}
+.foot p{margin:3px 0}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -90,22 +106,30 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
   </header>
   <div class="main">
     <section>
+      <span class="pill"><i aria-hidden="true"></i>컴활 1급 · 무료 · 회원가입 없음</span>
       <h1 id="hi">어서와!<br>오늘은 <em>3문제</em>만 풀자</h1>
-      <p class="sub" id="sub">실기는 수식을 직접 써서 채점받고, 필기는 문제로 점검해. 무료, 회원가입 없음.</p>
+      <p class="sub" id="sub">실기는 수식을 직접 써서 채점받고, 필기는 문제로 점검해.</p>
       <div class="goal" id="goal" aria-label="오늘의 목표"><span class="dots" id="gD" aria-hidden="true"><i></i><i></i><i></i></span><b id="gT">오늘 0 / 3문제</b><span class="st" id="gS">첫 문제부터!</span></div>
       <a class="today" id="today" href="/silgi/#p1"><small id="tdK">처음이라면 여기부터</small><b id="tdT">1번 · 환산 점수 구하기</b><span class="go" id="tdG">첫 문제 풀기 →</span><span class="cell" aria-hidden="true"></span></a>
     </section>
     <nav class="grid" aria-label="메뉴">
-      <a class="c" href="/silgi/"><div class="ic g1" aria-hidden="true">📊</div><b>실기 함수</b><small id="sM">74문제 · 바로 채점</small><div class="bar"><i id="sB" style="background:#12a150"></i></div></a>
-      <a class="c" href="/pilgi/"><div class="ic g2" aria-hidden="true">📝</div><b>필기 문제</b><small id="pM">900여 문항 · 모의고사</small><div class="bar"><i id="pB" style="background:#ff8a3d"></i></div></a>
-      <a class="c wide" href="/hamsu/"><div class="ic g3" aria-hidden="true">📖</div><div><b>함수 사전</b><small>VLOOKUP, SUMIFS 등 34개 · 인쇄용 한 장 정리</small></div><span class="ar" aria-hidden="true">›</span></a>
-      <a class="c wide" id="noteL" href="/silgi/#note"><div class="ic g4" aria-hidden="true">🎯</div><div><b>오답노트</b><small id="nM">틀린 문제가 여기에 모여요</small></div><span class="ar" aria-hidden="true">›</span></a>
+      <a class="c" href="/silgi/"><div class="ic g1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/></svg></div><b>실기 함수</b><span class="num" id="sN">74<span>문제</span></span><small id="sM">바로 채점 · 단계별 해설</small><div class="bar"><i id="sB" style="background:#16a34a"></i></div></a>
+      <a class="c" href="/pilgi/"><div class="ic g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg></div><b>필기 문제</b><span class="num">960<span>여 문항</span></span><small id="pM">모의고사 · 오답노트</small><div class="bar"><i id="pB" style="background:#f97316"></i></div></a>
+      <a class="c wide" href="/hamsu/"><div class="ic g3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></div><div><b>함수 사전</b><small>VLOOKUP, SUMIFS 등 45개 · 인쇄용 한 장 정리</small></div><span class="ar" aria-hidden="true">›</span></a>
+      <a class="c wide" id="noteL" href="/silgi/#note"><div class="ic g4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><div><b>오답노트</b><small id="nM">틀린 문제가 여기에 모여요</small></div><span class="ar" aria-hidden="true">›</span></a>
     </nav>
   </div>
-  <button type="button" class="c wide sh" id="shareHub"><div class="ic g5" aria-hidden="true">💬</div><div><b>같이 준비하는 친구에게 알려주기</b><small>링크를 보내면 바로 써 볼 수 있어요</small></div><span class="ar" aria-hidden="true">›</span></button>
-  <button type="button" class="c wide sh" id="install" hidden><div class="ic g1" aria-hidden="true">📲</div><div><b>홈 화면에 앱으로 추가</b><small>아이콘 한 번 누르면 바로 열려요. 인터넷이 없어도 돼요</small></div><span class="ar" aria-hidden="true">›</span></button>
+  <button type="button" class="c wide sh" id="shareHub"><div class="ic g5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><b>같이 준비하는 친구에게 알려주기</b><small>링크를 보내면 바로 써 볼 수 있어요</small></div><span class="ar" aria-hidden="true">›</span></button>
+  <button type="button" class="c wide sh" id="install" hidden><div class="ic g1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><b>홈 화면에 앱으로 추가</b><small>아이콘 한 번 누르면 바로 열려요. 인터넷이 없어도 돼요</small></div><span class="ar" aria-hidden="true">›</span></button>
+  <section class="more" aria-label="더 보기">
+    <h2>더 보기</h2>
+    <div class="mg">
+      <div><h3>실기</h3><a href="/silgi/p/">실기 문제 목록·해설</a><a href="/hamsu/cheatsheet/">함수 한 장 정리</a><a href="/guide/tier/?ref=home">함수 실수 티어</a><a href="/guide/vs/">헷갈리는 함수 비교</a><a href="/guide/error/">엑셀 오류 해결</a><a href="/guide/silgi/">실기 엑셀 체크리스트</a><a href="/silgi/vba/">VBA 프로시저 연습</a><a href="/silgi/sql/">액세스 쿼리 연습</a></div>
+      <div><h3>필기</h3><a href="/guide/pilgi/">필기 필수 개념</a><a href="/guide/pair/">헷갈리는 개념 짝</a><a href="/guide/2027/">2027 개정 정리</a><a href="/guide/ai/">AI 기초 정리</a><a href="/guide/win11/">Windows 11 정리</a></div>
+      <div><h3>처음이라면</h3><a href="/guide/start/">독학 첫날 가이드</a><a href="/guide/">막혔을 때 바로 찾기</a><a href="/guide/faq/">합격 기준·자주 묻는 질문</a><a href="/hamsu/">함수 사전</a></div>
+    </div>
+  </section>
   <footer class="foot">
-    <p class="fl"><b>더 보기</b><a href="/guide/">막혔을 때 바로 찾기</a><a href="/guide/start/">독학 첫날 가이드</a><a href="/guide/faq/">합격 기준·자주 묻는 질문</a><a href="/guide/pilgi/">필기 필수 개념</a><a href="/guide/pair/">헷갈리는 개념 짝</a><a href="/guide/tier/?ref=home">함수 실수 티어</a><a href="/guide/error/">엑셀 오류 해결</a><a href="/guide/vs/">헷갈리는 함수 비교</a><a href="/guide/2027/">2027 개정 정리</a><a href="/guide/ai/">AI 기초 정리</a><a href="/guide/win11/">Windows 11 정리</a><a href="/silgi/vba/">VBA 프로시저 연습</a><a href="/silgi/sql/">액세스 쿼리 연습</a><a href="/guide/silgi/">실기 엑셀 체크리스트</a><a href="/silgi/p/">실기 문제 목록·해설</a><a href="/hamsu/">함수 사전</a><a href="/hamsu/cheatsheet/">함수 한 장 정리</a></p>
     <p>문제는 모두 새로 만든 연습 문제이며 기출 복원이 아니에요. ☆ 출제빈도는 추정치예요.</p>
     <p>푼 기록은 이 기기의 브라우저에만 저장돼요. 사이트 방문 수만 개인정보 없이 셉니다.</p>
   </footer>
@@ -127,7 +151,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
   const pDone = Object.keys(p.stat || {}).length;
   const used = Object.keys(rec).length > 0 || pDone > 0;
 
-  $('sM').textContent = `${N}문제 · 바로 채점`;
+  $('sN').firstChild.textContent = N;
   if (solved) { $('sM').textContent = `${N}문제 중 ${solved}개 해결`; $('sB').style.width = Math.round(solved / N * 100) + '%'; }
   if (pDone) { $('pM').textContent = `${pDone} / ${PILGI_TOTAL}문항 풀어 봄`; $('pB').style.width = Math.max(2, Math.min(100, Math.round(pDone / PILGI_TOTAL * 100))) + '%'; }
   if (sNote.length || pNote.length) {
