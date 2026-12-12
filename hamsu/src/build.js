@@ -835,7 +835,7 @@ function errPage(e) {
   const idx = id => PS.findIndex(p => p.id === id);
   const fl = slugs.map(sl => G.find(g => g.slug === sl)).filter(Boolean);
   const b = `<div class="tip"><b>${code}: ${short}.</b> ${what}</div>
-<h2>자주 나오는 원인과 고치는 법</h2>
+<h2>원인과 고치는 법</h2>
 ${causes.map(([h, d], i) => `<h3>${i + 1}. ${h}</h3><p>${d}</p>`).join('\n')}
 <h2>알아 두면 좋은 것</h2><p>${tip}</p>
 ${pids.filter(id => idx(id) >= 0).length ? `<h2>직접 풀어 보기</h2><p>엑셀 없이 수식을 입력하면 바로 채점해요.</p><ul>${pids.filter(id => idx(id) >= 0).map(id => `<li><a href="/silgi/p/${idx(id) + 1}/">${PS[idx(id)].title} →</a></li>`).join('')}</ul>` : ''}
