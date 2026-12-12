@@ -73,8 +73,8 @@ ${table(['', '업데이트 쿼리', '추가 쿼리'], [
 <a href="/silgi/sql/"><span class="no">SQL</span><span>액세스 쿼리 빈칸 채우기<small>SQL 문장의 빈칸을 직접 써 보기</small></span></a>
 <a href="/guide/pair/#having"><span class="no">비교</span><span>WHERE vs HAVING<small>묶기 전과 묶은 뒤의 조건</small></span></a>
 </div>
-<div class="tip"><b>참고</b> 쿼리 종류와 SQL 문법을 컴활코치가 직접 풀어 쓴 정리예요. 예시 문장은 이해를 돕기 위해 새로 만든 거예요.</div>`;
-    return shell({ title: '컴활 1급 실기 액세스 쿼리 종류 7가지: 문제 문장으로 고르는 법 | 컴활코치',
+<div class="tip"><b>참고</b> 쿼리 종류와 SQL 문법을 셀코치가 직접 풀어 쓴 정리예요. 예시 문장은 이해를 돕기 위해 새로 만든 거예요.</div>`;
+    return shell({ title: '컴활 1급 실기 액세스 쿼리 종류 7가지: 문제 문장으로 고르는 법 | 셀코치',
       desc: '선택·매개 변수·크로스탭·업데이트·삭제·추가·테이블 만들기 쿼리를 언제 쓰는지, 문제 문장의 지시어로 구별하는 법, SQL 한 줄 예시로 정리했습니다. ‘추가’라고 써 있어도 업데이트 쿼리인 경우까지.',
       url, h1: '액세스 쿼리 종류별 가이드', lead: '문제 문장의 지시어로 쿼리 종류를 고르는 법을 정리했어요.',
       crumbs: crumb(['홈', '/'], ['막혔을 때 바로 찾기', '/guide/'], ['액세스 쿼리 종류']), body: b, ld: ld(url, '액세스 쿼리 종류') });
@@ -113,7 +113,7 @@ ${table(['Ctrl+Shift+Enter', 'Enter만<br>(다른 행에 입력)', 'Enter만<br>
 <a href="/hamsu/frequency/"><span class="no">함수</span><span>FREQUENCY 사용법<small>여러 칸에 한꺼번에 넣기</small></span></a>
 <a href="/hamsu/sumproduct/"><span class="no">함수</span><span>SUMPRODUCT 사용법<small>Ctrl+Shift+Enter 없이 배열 계산</small></span></a>
 </div>`;
-    return shell({ title: '배열 수식 Ctrl+Shift+Enter 입력법과 중괄호 { }: Enter만 누르면 어떻게 될까 | 컴활코치',
+    return shell({ title: '배열 수식 Ctrl+Shift+Enter 입력법과 중괄호 { }: Enter만 누르면 어떻게 될까 | 셀코치',
       desc: '컴활 1급 실기 배열 수식을 Ctrl+Shift+Enter로 입력하는 법, 수식 입력줄에 붙는 중괄호, Enter만 눌렀을 때 #VALUE!나 엉뚱한 값이 나오는 이유를 직접 계산한 결과표로 정리했습니다.',
       url, h1: '배열 수식 입력법 (Ctrl+Shift+Enter)', lead: '중괄호가 붙는 모습과, Enter만 눌렀을 때 결과가 어떻게 달라지는지 확인해요.',
       crumbs: crumb(['홈', '/'], ['막혔을 때 바로 찾기', '/guide/'], ['배열 수식']), body: b, ld: ld(url, '배열 수식') });
@@ -159,7 +159,7 @@ ${table(['서식 코드', '결과'], [
 <a href="/hamsu/date-parts/"><span class="no">함수</span><span>YEAR · MONTH · DAY<small>날짜에서 연·월·일 꺼내기</small></span></a>
 <a href="/hamsu/hour-minute-second/"><span class="no">함수</span><span>HOUR · MINUTE · SECOND<small>시간에서 시·분·초 꺼내기</small></span></a>
 </div>`;
-    return shell({ title: '사용자 지정 서식 m과 mm 차이, d·dd·yy·yyyy 결과 비교표: 월의 m과 분의 m | 컴활코치',
+    return shell({ title: '사용자 지정 서식 m과 mm 차이, d·dd·yy·yyyy 결과 비교표: 월의 m과 분의 m | 셀코치',
       desc: '엑셀 사용자 지정 서식 m, mm, mmm, d, dd, ddd, yy, yyyy를 같은 날짜에 입혀 본 결과표와, 월의 m과 분의 m을 구별하는 법, 24시간을 넘는 [h]:mm까지 정리했습니다.',
       url, h1: '사용자 지정 서식 m과 mm 차이', lead: '같은 날짜에 서식만 바꿔 입힌 결과로 비교해요.',
       crumbs: crumb(['홈', '/'], ['막혔을 때 바로 찾기', '/guide/'], ['서식 m과 mm']), body: b, ld: ld(url, '사용자 지정 서식 m과 mm') });

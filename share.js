@@ -14,7 +14,7 @@
   }
   window.KHShare = function (text, url, tag) {
     count(tag || 'etc');
-    if (navigator.share) { navigator.share({ title: '컴활코치', text: text, url: url }).catch(function () { /* 취소 */ }); return; }
+    if (navigator.share) { navigator.share({ title: '셀코치', text: text, url: url }).catch(function () { /* 취소 */ }); return; }
     copy(text + '\n' + url).then(function () { toast('복사했어요. 카톡에 붙여넣어 보내 보세요!'); }, function () { toast(url); });
   };
 })();

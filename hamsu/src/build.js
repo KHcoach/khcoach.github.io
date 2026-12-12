@@ -156,6 +156,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 `;
 
 function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
+  { const base = title.replace(/ \| 셀코치$/, ''); if (base !== title && !/컴활/.test(base)) title = base + ' | 셀코치 · 컴활 1급 무료 연습'; }
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -164,7 +165,7 @@ function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="컴활코치">
+<meta property="og:site_name" content="셀코치">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -176,7 +177,7 @@ function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
 <meta name="theme-color" content="#0d120f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="컴활코치">
+<meta name="apple-mobile-web-app-title" content="셀코치">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
 <title>${esc(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,7 +217,7 @@ function crumb(...items) {
 
 function page(g) {
   const url = `${SITE}/hamsu/${g.slug}/`;
-  const title = `${g.name} 함수 사용법 · 컴활 1급 실기 | 컴활코치`;
+  const title = `${g.name} 함수 사용법 · 컴활 1급 실기 | 셀코치`;
   const exs = g.ex.map(ex => ({ cap: ex.cap, ...evalExample(ex, g.slug) }));
   let b = `<h2>형식</h2><div class="syn">${esc(g.syntax)}</div>`;
   b += '<table class="args"><tbody>' + g.args.map(([a, d]) => `<tr><th>${esc(a)}</th><td>${esc(d)}</td></tr>`).join('') + '</tbody></table>';
@@ -249,7 +250,7 @@ function indexPage() {
   }
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 사전', item: url }] };
-  return shell({ title: '컴활 1급 실기 함수 사전 · 형식과 예제, 자주 틀리는 실수 | 컴활코치',
+  return shell({ title: '컴활 1급 실기 함수 사전 · 형식과 예제, 자주 틀리는 실수 | 셀코치',
     desc: `컴활 1급 실기 계산작업에 나오는 함수 ${G.length}개를 정리했어요. 함수마다 형식, 시트 예제, 자주 틀리는 실수, 바로 풀어 볼 연습 문제가 있어요.`,
     url, h1: '실기 함수 사전', lead: `컴활 1급 계산작업에 나오는 함수를 정리했어요. 함수마다 형식, 예제, 자주 틀리는 실수, 연습 문제가 있어요.`,
     crumbs: crumb(['홈', '/'], ['함수 사전']), body: '<a class="cs-link" href="/hamsu/cheatsheet/"><span><b>📄 한 장 정리 (인쇄용)</b><small>함수 '+G.length+'개 형식을 A4 한 장에. 시험 전날 보기 좋아요.</small></span><span class="ar">보기 →</span></a>' + b, ld });
@@ -265,7 +266,7 @@ function cheatPage() {
   b += '</div><div class="cta noprint"><p>외웠으면 바로 써 볼 차례예요. 수식을 쓰면 바로 채점해요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>';
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 사전', item: SITE + '/hamsu/' }, { '@type': 'ListItem', position: 3, name: '한 장 정리', item: url }] };
-  return shell({ title: `컴활 1급 실기 함수 한 장 정리 (${G.length}개, 인쇄용) | 컴활코치`,
+  return shell({ title: `컴활 1급 실기 함수 한 장 정리 (${G.length}개, 인쇄용) | 셀코치`,
     desc: `컴활 1급 실기 계산작업 함수 ${G.length}개의 형식과 뜻을 A4 한 장에 정리했어요. 인쇄하거나 PDF로 저장해서 시험 직전에 보세요.`,
     url, h1: '실기 함수 한 장 정리', lead: `계산작업 함수 ${G.length}개의 형식과 뜻을 한 장에 모았어요. 함수 이름을 누르면 예제와 자주 틀리는 실수를 볼 수 있어요.`,
     crumbs: crumb(['홈', '/'], ['함수 사전', '/hamsu/'], ['한 장 정리']), body: b, ld, noCta: true });
@@ -295,7 +296,7 @@ function probPage(p, i) {
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: '실기 문제', item: SITE + '/silgi/p/' },
     { '@type': 'ListItem', position: 3, name: `${N}번 ${p.title}`, item: url }] };
-  return shell({ title: `${p.title} | 컴활 1급 실기 ${N}번${p.need.length ? ` (${p.need.join('·')})` : ''} | 컴활코치`,
+  return shell({ title: `${p.title} | 컴활 1급 실기 ${N}번${p.need.length ? ` (${p.need.join('·')})` : ''} | 셀코치`,
     desc: `컴활 1급 실기 연습 ${N}번. ${p.ask} 힌트와 정답 수식, 해설, 바로 채점.`, url,
     h1: `${N}번 · ${p.title}`, lead: `컴활 1급 실기 ${kind} 연습 문제 · ${[p.level, ...p.need].join(' · ')}`,
     crumbs: crumb(['홈', '/'], ['실기 문제', '/silgi/p/'], [`${N}번`]), body: b, ld, noCta: true });
@@ -303,7 +304,7 @@ function probPage(p, i) {
 function probIndex() {
   const url = `${SITE}/silgi/p/`;
   const b = '<div class="go">' + PS.map((p, i) => `<a href="/silgi/p/${i + 1}/"><span class="no">${i + 1}</span><span>${esc(p.title)}<small>${esc([p.level, ...p.need].join(' · '))}</small></span></a>`).join('') + '</div>';
-  return shell({ title: `컴활 1급 실기 함수 연습 문제 ${PS.length}개 | 컴활코치`, desc: `VLOOKUP, SUMIFS, INDEX·MATCH, 배열 수식, 조건부 서식, 고급 필터까지 컴활 1급 실기 연습 문제 ${PS.length}개. 힌트·정답·해설과 바로 채점.`,
+  return shell({ title: `컴활 1급 실기 함수 연습 문제 ${PS.length}개 | 셀코치`, desc: `VLOOKUP, SUMIFS, INDEX·MATCH, 배열 수식, 조건부 서식, 고급 필터까지 컴활 1급 실기 연습 문제 ${PS.length}개. 힌트·정답·해설과 바로 채점.`,
     url, h1: `실기 연습 문제 ${PS.length}개`, lead: '문제를 고르면 힌트와 해설을 볼 수 있고, 직접 풀면 바로 채점해 줘요.',
     crumbs: crumb(['홈', '/'], ['실기 문제']), body: b,
     ld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기 문제', item: url }] } });
@@ -367,7 +368,7 @@ ${same([['실기 프로그램', '한글 2022, MS Office Word 2021 그대로예�
 <div class="tip"><b>확인하고 응시하세요</b> 이 페이지는 대한상공회의소가 2026년 6월 29일에 올린 "2027-2029년 컴퓨터활용능력 출제기준"과 1급 현행-개편(안) 대조표를 직접 대조해 정리했어요(2026년 12월 확인). 응시료와 시험 일정은 바뀔 수 있으니 접수 전에 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">대한상공회의소 자격평가사업단 공지 원문</a>을 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '2027 컴활 1급 개정', item: url }] };
-  return shell({ title: '2027년 컴활 1급 개정 정리 | 바뀌는 점과 응시 시기 | 컴활코치',
+  return shell({ title: '2027년 컴활 1급 개정 정리 | 바뀌는 점과 응시 시기 | 셀코치',
     desc: '2027년 1월 1일부터 적용되는 컴퓨터활용능력 1급 새 출제기준 요약. 필기 1과목 AI 기초 추가, Windows 11 기준, 언제 응시하는 게 유리한지, 합격 기준까지.',
     url, h1: '2027년 컴활 1급, 뭐가 바뀌나요?', lead: '2027년 1월 1일부터 새 출제기준이 적용돼요. 바뀌는 점과 응시 시기를 짧게 정리했어요.',
     crumbs: crumb(['홈', '/'], ['2027 개정']), body: fold(b), ld });
@@ -427,7 +428,7 @@ ${duo([['학습 방법', '지도 학습', '정답(레이블)이 있어요. 분�
 <div class="tip"><b>참고</b> 항목 구성은 대한상공회의소 "2027-2029년 컴퓨터활용능력 출제기준"의 세세항목을 따랐어요. 아직 새 기준으로 치러진 시험이 없어서, 용어 설명은 출제기준 항목에 맞춰 일반적인 내용으로 정리한 것이에요. 실제 출제 범위는 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a>을 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '컴활 필기 AI 기초 정리', item: url }] };
-  return shell({ title: '컴활 필기 AI 기초 핵심 정리 (2027 신설) | 컴활코치',
+  return shell({ title: '컴활 필기 AI 기초 핵심 정리 (2027 신설) | 셀코치',
     desc: '2027년부터 컴활 필기 1과목에 새로 나오는 인공지능(AI) 기초 활용과 AI 윤리 핵심 용어 정리. 지도·비지도·강화 학습, 딥러닝, 과적합, 할루시네이션, 딥페이크까지.',
     url, h1: '컴활 필기 AI 기초, 이것만 알면 돼요', lead: '2027년부터 필기 1과목에 새로 나오는 AI 단원을 출제기준 항목 순서대로 정리했어요.',
     crumbs: crumb(['홈', '/'], ['AI 기초 정리']), body: fold(b), ld });
@@ -482,7 +483,7 @@ ${vs([['Windows 보안이 있는 곳', '[업데이트 및 보안]', '[개인정�
 <div class="tip"><b>참고</b> "출제기준에서 바뀐 설정 항목"은 대한상공회의소 "컴퓨터활용능력 1급 출제기준 현행-개편(안) 대조표"를 그대로 옮긴 것이에요. 나머지는 Windows 11의 일반적인 기능을 정리한 것으로, 새 기준으로 치러진 시험이 아직 없어 실제 출제 내용과 다를 수 있어요. <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a></div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '컴활 Windows 11 달라지는 점', item: url }] };
-  return shell({ title: '컴활 필기 Windows 11, 뭐가 달라지나요? (2027 기준) | 컴활코치',
+  return shell({ title: '컴활 필기 Windows 11, 뭐가 달라지나요? (2027 기준) | 셀코치',
     desc: '2027년부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀝니다. 출제기준에서 바뀐 설정 항목, Windows 11 설정 범주, 새 바로 가기 키(Win+A, Win+N, Win+W, Win+Z)를 정리했습니다.',
     url, h1: '컴활 필기 Windows 11, 뭐가 달라지나요?', lead: '2027년부터 필기 1과목의 운영체제 기준이 Windows 11로 바뀌어요. Windows 10과 달라진 부분만 모았어요.',
     crumbs: crumb(['홈', '/'], ['Windows 11 정리']), body: fold(b), ld });
@@ -491,7 +492,7 @@ ${vs([['Windows 보안이 있는 곳', '[업데이트 및 보안]', '[개인정�
 function guideExcel() {
   const url = `${SITE}/guide/silgi/`;
   const t = rows => `<table class="args"><tbody>${rows.map(([a, c]) => `<tr><th>${a}</th><td>${c}</td></tr>`).join('')}</tbody></table>`;
-  const b = `<div class="tip"><b>이 페이지는</b> 컴활코치에서 연습할 수 없는 부분, 곧 엑셀을 켜고 직접 눌러 봐야 하는 작업의 체크리스트예요. 연습할 때 옆에 두고 하나씩 확인해 보세요. 함수(계산작업)와 프로시저는 <a href="/silgi/">실기 연습</a>에서 풀 수 있어요.</div>
+  const b = `<div class="tip"><b>이 페이지는</b> 셀코치에서 연습할 수 없는 부분, 곧 엑셀을 켜고 직접 눌러 봐야 하는 작업의 체크리스트예요. 연습할 때 옆에 두고 하나씩 확인해 보세요. 함수(계산작업)와 프로시저는 <a href="/silgi/">실기 연습</a>에서 풀 수 있어요.</div>
 <h2>먼저, 실기 엑셀은 이렇게 나뉘어요</h2>
 ${t([['기본작업', '고급 필터, 조건부 서식, 페이지 레이아웃, 시트 보호 등. 수식을 쓰는 부분은 <a href="/silgi/">여기서 연습</a>할 수 있어요.'],
     ['계산작업', '함수와 배열 수식, 사용자 정의 함수. <a href="/silgi/">여기서 연습</a>할 수 있어요.'],
@@ -532,7 +533,7 @@ ${t([['매크로 이름', '지시된 이름을 글자 하나 다르지 않게 �
 <div class="tip"><b>참고</b> 메뉴 이름과 위치는 MS Office 2021 기준이에요. 실제 문제의 지시사항은 회차마다 다르니, 여기 적힌 것은 "확인할 곳"의 목록으로 써 주세요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기 엑셀 체크리스트', item: url }] };
-  return shell({ title: '컴활 1급 실기 엑셀 체크리스트: 피벗 테이블, 차트, 매크로에서 놓치기 쉬운 것 | 컴활코치',
+  return shell({ title: '컴활 1급 실기 엑셀 체크리스트: 피벗 테이블, 차트, 매크로에서 놓치기 쉬운 것 | 셀코치',
     desc: '컴활 1급 실기 엑셀의 분석작업과 기타작업에서 자주 놓치는 지시사항을 정리했습니다. 피벗 테이블 레이아웃과 그룹, 부분합, 목표값 찾기, 차트 수정, 매크로 기록 체크리스트.',
     url, h1: '실기 엑셀 체크리스트', lead: '피벗 테이블, 차트, 매크로처럼 엑셀에서 직접 연습해야 하는 작업에서 놓치기 쉬운 것만 모았어요.',
     crumbs: crumb(['홈', '/'], ['실기 엑셀 체크리스트']), body: fold(b), ld });
@@ -571,7 +572,7 @@ ${secs.map(([h, rows]) => `<h2>${h}</h2><div class="cl">${rows.map(([a, d]) => `
 <div class="tip"><b>참고</b> 공개 문제와 출제 기준을 보고, 꼭 알아 둘 내용을 직접 풀어 쓴 정리예요. 시험에 나오는 모든 내용을 담지는 못해요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '필기 필수 개념', item: SITE + '/guide/pilgi/' }, { '@type': 'ListItem', position: 3, name: `${num}과목 ${name}`, item: url }] };
-  return shell({ title: `컴활 1급 필기 ${num}과목 ${name} 필수 개념 정리 (${cnt}개) | 컴활코치`,
+  return shell({ title: `컴활 1급 필기 ${num}과목 ${name} 필수 개념 정리 (${cnt}개) | 셀코치`,
     desc: `컴활 1급 필기 ${num}과목 ${name}에서 꼭 알아 둘 개념 ${cnt}개를 단원별로 한 줄씩 정리했습니다. ${secs.map(x => x[0]).join(', ')}.`,
     url, h1: `${num}과목 ${name} 필수 개념`, lead: `꼭 알아 둘 개념 ${cnt}개를 단원별로 한 줄씩 정리했어요.`,
     crumbs: crumb(['홈', '/'], ['필기 필수 개념', '/guide/pilgi/'], [`${num}과목`]), body: fold(b), ld });
@@ -617,7 +618,7 @@ ${TIER2.map(tierRow).join('\n')}
 <p>S티어 문제부터 풀어 보세요. 막히면 힌트를 한 개씩 열고, 그래도 어려우면 사용법 페이지를 읽고 다시 풀어요. 전체 문제는 <a href="/silgi/">실기 함수 연습</a>에 있어요.</p>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 실수 티어리스트', item: url }] };
-  return shell({ title: '컴활 1급 실기 함수 실수 티어리스트: 어디서 많이 틀릴까 | 컴활코치',
+  return shell({ title: '컴활 1급 실기 함수 실수 티어리스트: 어디서 많이 틀릴까 | 셀코치',
     desc: '컴활 1급 실기 계산작업에서 실수가 많이 나는 함수를 S~D 티어로 나누고, 함수마다 바로 풀어 볼 연습 문제를 묶었습니다. 무료, 회원가입 없음.',
     url, h1: '함수 실수 티어리스트', lead: '실수가 많이 나는 함수부터 연습해요.',
     crumbs: crumb(['홈', '/'], ['함수 실수 티어리스트']), body: b, ld });
@@ -654,7 +655,7 @@ ${FAQ.map(([q, a]) => `<div class="fq"><h2>${q}</h2><p>${a}</p></div>`).join('\n
   const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '자주 묻는 질문', item: url }] }];
-  return shell({ title: '컴활 1급 합격 기준과 과락, 유효 기간, 독학 순서: 자주 묻는 질문 10개 | 컴활코치',
+  return shell({ title: '컴활 1급 합격 기준과 과락, 유효 기간, 독학 순서: 자주 묻는 질문 10개 | 셀코치',
     desc: '컴활 1급 필기 합격 기준(과목당 40점·평균 60점), 과락, 실기 70점 기준, 필기 합격 유효 기간 2년, 2027 개정, 독학 순서를 질문과 답으로 정리했습니다.',
     url, h1: '컴활 1급 자주 묻는 질문', lead: '합격 기준, 과락, 유효 기간, 독학 순서를 한 번에 확인해요.',
     crumbs: crumb(['홈', '/'], ['자주 묻는 질문']), body: b, ld });
@@ -700,10 +701,10 @@ ${PAIR.map(([id, x, y, u, rows, key]) => `<h2 id="${id}">${x} vs ${y}</h2>
 <a href="/guide/vs/"><span class="no">함수</span><span>헷갈리는 함수 비교<small>ROUND, SUMIF, VLOOKUP 등</small></span></a>
 <a href="/pilgi/"><span class="no">필기</span><span>필기 문제 풀기<small>보기마다 해설</small></span></a>
 </div>
-<p style="margin-top:14px">자주 헷갈리는 내용을 컴활코치가 직접 풀어 쓴 정리예요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</p>`;
+<p style="margin-top:14px">자주 헷갈리는 내용을 셀코치가 직접 풀어 쓴 정리예요. 정확한 범위는 대한상공회의소 자격평가사업단의 출제 기준을 확인하세요.</p>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '헷갈리는 개념 짝', item: url }] }];
-  return shell({ title: '컴활 1급 필기 헷갈리는 개념 비교: 비트맵과 벡터, 캐시와 가상 메모리, RAM과 ROM | 컴활코치',
+  return shell({ title: '컴활 1급 필기 헷갈리는 개념 비교: 비트맵과 벡터, 캐시와 가상 메모리, RAM과 ROM | 셀코치',
     desc: `컴활 1급 필기에서 헷갈리는 개념 짝 ${PAIR.length}개를 표로 비교했습니다. 비트맵과 벡터, 캐시 메모리와 가상 메모리, RAM과 ROM, SRAM과 DRAM, 컴파일러와 인터프리터, IPv4와 IPv6, TCP와 UDP, 자동 필터와 고급 필터, WHERE와 HAVING 등.`,
     url, h1: `필기에서 헷갈리는 개념 짝 ${PAIR.length}개`, lead: '둘을 나란히 놓고 차이만 봐요.',
     crumbs: crumb(['홈', '/'], ['헷갈리는 개념 짝']), body: b, ld });
@@ -735,7 +736,7 @@ ${row(PAIR.map(p => chip(`/guide/pair/#${p[0]}`, `${p[1]} vs ${p[2]}`)))}
 </div>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '막혔을 때 바로 찾기', item: url }] }];
-  return shell({ title: '컴활 1급 막혔을 때 바로 찾기: 엑셀 오류, 헷갈리는 함수, 필기 개념 짝 | 컴활코치',
+  return shell({ title: '컴활 1급 막혔을 때 바로 찾기: 엑셀 오류, 헷갈리는 함수, 필기 개념 짝 | 셀코치',
     desc: '#N/A, #VALUE! 같은 엑셀 오류 해결, ROUND·SUMIF·VLOOKUP 등 헷갈리는 함수 비교, 비트맵과 벡터 같은 필기 개념 짝을 한 곳에 모았습니다. 무료, 회원가입 없음.',
     url, h1: '막혔을 때 바로 찾기', lead: '오류, 헷갈리는 함수, 필기 개념을 한 곳에서 찾아요.',
     crumbs: crumb(['홈', '/'], ['막혔을 때 바로 찾기']), body: b, ld });
@@ -776,7 +777,7 @@ ${START_DONT.map(([t, d]) => `<div class="st no"><h3>${t}</h3><p>${d}</p></div>`
 <p style="margin-top:14px">여기 적은 순서는 셀코치가 권하는 방법이에요. 사람마다 맞는 방법은 다를 수 있어요. 시험 제도는 바뀔 수 있으니 접수하기 전에 대한상공회의소 자격평가사업단의 공지를 확인하세요.</p>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '독학 첫날 가이드', item: url }] }];
-  return shell({ title: '컴활 1급 독학 첫날, 무엇부터 할까: 할 일 5가지와 안 해도 되는 것 | 컴활코치',
+  return shell({ title: '컴활 1급 독학 첫날, 무엇부터 할까: 할 일 5가지와 안 해도 되는 것 | 셀코치',
     desc: '컴활 1급을 독학으로 시작하는 첫날에 할 일 5가지와 안 해도 되는 것 4가지를 정리했습니다. 문제 10개부터 풀고 틀린 문제의 해설을 읽는 순서를 권합니다.',
     url, h1: '컴활 1급 독학 첫날 가이드', lead: '개념서를 펴기 전에 문제 10개부터 풀어 봐요.',
     crumbs: crumb(['홈', '/'], ['독학 첫날 가이드']), body: b, ld });
@@ -844,7 +845,7 @@ ${pids.filter(id => idx(id) >= 0).length ? `<h2>직접 풀어 보기</h2><p>엑�
 ${fl.length ? `<h2>관련 함수 사용법</h2><ul>${fl.map(g => `<li><a href="/hamsu/${g.slug}/">${g.name || g.title || g.slug} →</a></li>`).join('')}</ul>` : ''}
 <h2>다른 오류 보기</h2><p>${ERR.filter(x => x[0] !== slug).map(x => `<a href="/guide/error/${x[0]}/">${x[1]}</a>`).join(' · ')}</p>`;
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `엑셀 ${code} 오류는 왜 나오나요?`, acceptedAnswer: { '@type': 'Answer', text: `${what} ${causes.map(c => c[0]).join(', ')} 같은 경우에 나옵니다.` } }] };
-  return shell({ title: `엑셀 ${code} 오류 원인과 해결 방법 ${causes.length}가지 | 컴활코치`,
+  return shell({ title: `엑셀 ${code} 오류 원인과 해결 방법 ${causes.length}가지 | 셀코치`,
     desc: `엑셀 ${code} 오류가 나오는 이유와 고치는 방법을 ${causes.length}가지로 정리했습니다. ${what}`,
     url, h1: `${code} 오류: ${short}`, lead: what,
     crumbs: crumb(['홈', '/'], ['엑셀 오류', '/guide/error/'], [code]), body: b, ld });
@@ -857,7 +858,7 @@ ${CSTYLE}<div class="cnav">${ERR.map(e => `<a href="/guide/error/${e[0]}/"><b>${
 ${ERR.map(e => `<p><b>${e[1]}</b> ${e[3]}</p>`).join('\n')}`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '엑셀 오류', item: url }] };
-  return shell({ title: '엑셀 오류 8가지 원인과 해결: #N/A, #VALUE!, #REF!, #DIV/0!, #NAME? | 컴활코치',
+  return shell({ title: '엑셀 오류 8가지 원인과 해결: #N/A, #VALUE!, #REF!, #DIV/0!, #NAME? | 셀코치',
     desc: '엑셀 수식 오류 #N/A, #VALUE!, #REF!, #DIV/0!, #NAME?, #NUM!, #NULL!, #####가 나오는 이유와 고치는 방법을 오류별로 정리했습니다.',
     url, h1: '엑셀 오류, 이름만 알면 고쳐요', lead: '오류 8가지의 원인과 고치는 법을 정리했어요.',
     crumbs: crumb(['홈', '/'], ['엑셀 오류']), body: b, ld });
@@ -928,7 +929,7 @@ ${ok.length ? `<h2>직접 풀어 보기</h2><p>엑셀 없이 수식을 입력하
 ${fl.length ? `<h2>함수 사용법 자세히</h2><ul>${fl.map(g => `<li><a href="/hamsu/${g.slug}/">${g.name || g.title || g.slug} →</a></li>`).join('')}</ul>` : ''}
 <h2>다른 비교 보기</h2><p>${VS.filter(x => x[0] !== slug).map(x => `<a href="/guide/vs/${x[0]}/">${x[1]}</a>`).join(' · ')}</p>`;
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `${name}의 차이는 무엇인가요?`, acceptedAnswer: { '@type': 'Answer', text: one } }] };
-  return shell({ title: `${name} 차이: 언제 무엇을 쓸까 | 컴활코치`,
+  return shell({ title: `${name} 차이: 언제 무엇을 쓸까 | 셀코치`,
     desc: `${name}의 차이를 표와 예시로 정리했습니다. ${one}`,
     url, h1: `${name}, 뭐가 달라요?`, lead: one,
     crumbs: crumb(['홈', '/'], ['함수 비교', '/guide/vs/'], [name]), body: b, ld });
@@ -939,7 +940,7 @@ function vsHub() {
 ${CSTYLE}<div class="cnav">${VS.map(v => `<a href="/guide/vs/${v[0]}/"><b>${v[1]} →</b><small>${v[2]}</small></a>`).join('')}</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '함수 비교', item: url }] };
-  return shell({ title: `헷갈리는 엑셀 함수 비교 ${VS.length}가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 컴활코치`,
+  return shell({ title: `헷갈리는 엑셀 함수 비교 ${VS.length}가지: SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH | 셀코치`,
     desc: 'SUMIF와 SUMIFS, VLOOKUP과 INDEX MATCH, COUNT와 COUNTA, COUNTIF와 COUNTIFS, ROUND 계열, FIND와 SEARCH, INT와 TRUNC 등 헷갈리는 엑셀 함수의 차이를 표와 예시로 정리했습니다.',
     url, h1: '헷갈리는 함수, 차이만 콕', lead: `비슷한 함수 ${VS.length}쌍의 차이를 표와 예시로 정리했어요.`,
     crumbs: crumb(['홈', '/'], ['함수 비교']), body: b, ld });
@@ -959,7 +960,7 @@ function conceptHub() {
 <p>2027년부터 1과목에 인공지능(AI) 내용이 들어가요. <a href="/guide/2027/">바뀌는 점 보기 →</a> · <a href="/guide/ai/">AI 단원 정리 →</a></p>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '필기 필수 개념', item: url }] };
-  return shell({ title: `컴활 1급 필기 필수 개념 정리: 과목별 핵심 ${total}개 | 컴활코치`,
+  return shell({ title: `컴활 1급 필기 필수 개념 정리: 과목별 핵심 ${total}개 | 셀코치`,
     desc: `컴활 1급 필기 세 과목(컴퓨터 일반, 스프레드시트 일반, 데이터베이스 일반)에서 꼭 알아 둘 개념 ${total}개를 단원별로 한 줄씩 정리했습니다. 무료, 회원가입 없음.`,
     url, h1: '필기 필수 개념 정리', lead: `세 과목에서 꼭 알아 둘 개념 ${total}개를 한 줄씩 정리했어요.`,
     crumbs: crumb(['홈', '/'], ['필기 필수 개념']), body: b, ld });
@@ -1015,13 +1016,13 @@ bar()})();
 const vbaPage = () => quizPage(require('./vba.js'), { path: '/silgi/vba/', key: 'khvba.v1', h1: 'VBA 프로시저 빈칸 채우기', crumb: 'VBA 프로시저',
   how: '코드의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 실제 시험의 "기타작업 - 프로시저" 유형을 손으로 익히는 연습이에요.',
   note: '모두 새로 만든 연습 문제예요. 컨트롤 이름(cmb부서, txt이름 등)과 셀 위치는 시험마다 달라지니, 낱말을 외우기보다 "어떤 일을 할 때 어떤 낱말을 쓰는지"를 익혀 두세요. 차트·매크로 기록·피벗 테이블은 엑셀에서 직접 눌러 보며 연습해야 해요.',
-  title: n => `컴활 1급 실기 VBA 프로시저 빈칸 채우기 ${n}문제 (무료) | 컴활코치`,
+  title: n => `컴활 1급 실기 VBA 프로시저 빈칸 채우기 ${n}문제 (무료) | 셀코치`,
   desc: n => `컴활 1급 실기 기타작업의 프로시저 유형을 빈칸 채우기로 연습합니다. 폼 띄우기(Show), 콤보 상자(RowSource, AddItem), 입력행(CurrentRegion), Cells, Val, Format, 이벤트 프로시저까지 ${n}문제, 바로 채점.`,
   lead: n => `기타작업 프로시저에 자주 쓰이는 낱말 ${n}개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.` });
 const sqlPage = () => quizPage(require('./sql.js'), { path: '/silgi/sql/', key: 'khsql.v1', h1: '액세스 쿼리(SQL) 빈칸 채우기', crumb: '액세스 쿼리',
   how: 'SQL 문의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 필기 3과목(데이터베이스)의 SQL 문제와 실기 액세스의 쿼리 작성에 모두 쓰이는 내용이에요. 쿼리 종류부터 헷갈리면 <a href="/guide/access-query/">액세스 쿼리 종류별 가이드</a>를 먼저 보세요.',
   note: '모두 새로 만든 연습 문제예요. 테이블과 필드 이름은 시험마다 달라져요. 실기에서는 쿼리 디자인 화면에서 만드는 경우가 많지만, 조건식과 SQL 낱말의 뜻을 알아야 디자인 화면의 "조건", "정렬", "요약" 칸도 채울 수 있어요. 폼·보고서 만들기는 액세스에서 직접 연습해야 해요.',
-  title: n => `컴활 1급 액세스 쿼리(SQL) 빈칸 채우기 ${n}문제 (무료) | 컴활코치`,
+  title: n => `컴활 1급 액세스 쿼리(SQL) 빈칸 채우기 ${n}문제 (무료) | 셀코치`,
   desc: n => `컴활 1급 필기 3과목과 실기 액세스에 나오는 SQL을 빈칸 채우기로 연습합니다. SELECT, WHERE, ORDER BY, GROUP BY, HAVING, Like, Between, In, UPDATE, DELETE, INSERT, INNER JOIN까지 ${n}문제, 바로 채점.`,
   lead: n => `쿼리에 쓰이는 SQL 낱말과 조건식 ${n}개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.` });
 
