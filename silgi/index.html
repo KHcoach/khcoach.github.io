@@ -73,7 +73,7 @@ button,input{font:inherit;color:inherit}
 .pc.on{box-shadow:inset 0 0 0 2px var(--fill),var(--shadow)}
 .gc{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:16px;border:0;border-radius:20px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);font:inherit}
 .gc:focus-visible,.gback:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.gc .gi{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:var(--greenbg)}
+.gc .gi{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:var(--greenbg);color:var(--green)}.gi svg,.mi .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .gc .pt{flex:1;display:grid;gap:3px}.gc .pt b{font-size:17px;letter-spacing:-.02em}.gc .pt small{font:500 12.5px "IBM Plex Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
 .gc .gb{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.gc .gb i{display:block;height:100%;background:var(--fill);border-radius:9px}
 .gc .gn{flex:none;font-weight:800;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -288,7 +288,9 @@ if (!st.note) { st.note = {}; for (const id in st.rec) if (st.rec[id].first === 
 if (!st.flt) st.flt = '전체';
 const inNote = p => !!st.note[p.id];
 // 유형별 묶음: 목록을 폴더처럼 고르고 들어간다
-const GROUPS = [['기본·논리·재무', '🧮', 'IF · ROUND · RANK · PMT'], ['찾기·참조', '🔎', 'VLOOKUP · HLOOKUP · INDEX · MATCH'], ['조건 합계·개수', '➕', 'SUMIFS · COUNTIFS · AVERAGEIFS · D 함수'], ['텍스트', '🔤', 'LEFT · MID · FIND · REPLACE'], ['날짜', '📅', 'DATE · WORKDAY · EOMONTH · TEXT'], ['배열 수식', '🧩', 'SUM(IF) · MAX(IF) · INDEX·MATCH'], ['조건부 서식', '🎨', '규칙 수식으로 행 칠하기'], ['고급 필터', '🧹', '조건 수식으로 행 걸러내기']];
+const ICO = {"calc": "<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2\"/><path d=\"M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20.5 20.5l-4.6-4.6\"/>", "sigma": "<path d=\"M18 4H6l6.5 8L6 20h12\"/>", "text": "<path d=\"M4 7V5h16v2M12 5v14M9 19h6\"/>", "cal": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"16\" rx=\"2\"/><path d=\"M8 2.5v4M16 2.5v4M3.5 10h17\"/>", "grid": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\"/><path d=\"M3.5 9.5h17M3.5 14.5h17M9.5 3.5v17M14.5 3.5v17\"/>", "paint": "<path d=\"M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/>", "filter": "<path d=\"M3.5 4.5h17l-6.5 8v6l-4 2v-8z\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01\"/>", "kbd": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><path d=\"M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9\"/>", "db": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"7.5\" ry=\"3\"/><path d=\"M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3\"/>", "laptop": "<rect x=\"4.5\" y=\"5\" width=\"15\" height=\"10.5\" rx=\"1.5\"/><path d=\"M2.5 19h19\"/>", "chart": "<path d=\"M3.5 20.5h17M6.5 17v-5M11 17V7M15.5 17v-8M20 17V4\"/>", "pencil": "<path d=\"M16.5 3.5l4 4L8 20H4v-4z\"/><path d=\"M13.5 6.5l4 4\"/>", "book": "<path d=\"M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5V3H7a2.5 2.5 0 0 0-2.5 2.5z\"/><path d=\"M4.5 19.5A2.5 2.5 0 0 0 7 22h12.5v-5\"/>", "timer": "<circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 9.5v4l2.5 2M9.5 2.5h5\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\".8\"/>", "star": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>", "trend": "<path d=\"M3.5 3.5v17h17M7.5 15l4-4.5 3 3 5-6\"/>"};
+const svgI = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const GROUPS = [['기본·논리·재무', 'calc', 'IF · ROUND · RANK · PMT'], ['찾기·참조', 'search', 'VLOOKUP · HLOOKUP · INDEX · MATCH'], ['조건 합계·개수', 'sigma', 'SUMIFS · COUNTIFS · AVERAGEIFS · D 함수'], ['텍스트', 'text', 'LEFT · MID · FIND · REPLACE'], ['날짜', 'cal', 'DATE · WORKDAY · EOMONTH · TEXT'], ['배열 수식', 'grid', 'SUM(IF) · MAX(IF) · INDEX·MATCH'], ['조건부 서식', 'paint', '규칙 수식으로 행 칠하기'], ['고급 필터', 'filter', '조건 수식으로 행 걸러내기']];
 const hasFn = (p, a) => p.need.some(n => a.includes(n));
 const groupOf = p => p.kind === 'cf' ? '조건부 서식' : p.kind === 'af' ? '고급 필터' : (p.tags || []).includes('배열 수식') ? '배열 수식'
   : hasFn(p, ['VLOOKUP', 'HLOOKUP', 'XLOOKUP', 'INDEX', 'MATCH']) ? '찾기·참조'
@@ -325,10 +327,10 @@ function renderChips() {
   $('chips').classList.toggle('groups', inGroups);
   if (inGroups) {
     $('chips').innerHTML = GROUPS.map(([g, ic, sub]) => { const ps = PS.filter(p => groupOf(p) === g), d = ps.filter(solved).length;
-      return `<button type="button" class="gc" data-g="${g}"><span class="gi">${ic}</span><span class="pt"><b>${g}</b><small>${sub}</small><span class="gb"><i style="width:${Math.round(d / ps.length * 100)}%"></i></span></span><span class="gn">${d}/${ps.length}</span></button>`; }).join('')
-      + `<button type="button" class="gc all" data-g="모두"><span class="gi">📋</span><span class="pt"><b>전체 문제 한 번에 보기</b><small>1번부터 ${PS.length}번까지 순서대로</small></span><span class="gn">›</span></button>`
-      + `<a class="gc all" href="/silgi/vba/" style="text-decoration:none;color:inherit"><span class="gi">⌨️</span><span class="pt"><b>VBA 프로시저 빈칸 채우기</b><small>기타작업 · 26문제</small></span><span class="gn">›</span></a>`
-      + `<a class="gc all" href="/silgi/sql/" style="text-decoration:none;color:inherit"><span class="gi">🗃️</span><span class="pt"><b>액세스 쿼리(SQL) 빈칸 채우기</b><small>필기 3과목 · 실기 액세스 · 21문제</small></span><span class="gn">›</span></a>`;
+      return `<button type="button" class="gc" data-g="${g}"><span class="gi">${svgI(ic)}</span><span class="pt"><b>${g}</b><small>${sub}</small><span class="gb"><i style="width:${Math.round(d / ps.length * 100)}%"></i></span></span><span class="gn">${d}/${ps.length}</span></button>`; }).join('')
+      + `<button type="button" class="gc all" data-g="모두"><span class="gi">${svgI('list')}</span><span class="pt"><b>전체 문제 한 번에 보기</b><small>1번부터 ${PS.length}번까지 순서대로</small></span><span class="gn">›</span></button>`
+      + `<a class="gc all" href="/silgi/vba/" style="text-decoration:none;color:inherit"><span class="gi">${svgI('kbd')}</span><span class="pt"><b>VBA 프로시저 빈칸 채우기</b><small>기타작업 · 26문제</small></span><span class="gn">›</span></a>`
+      + `<a class="gc all" href="/silgi/sql/" style="text-decoration:none;color:inherit"><span class="gi">${svgI('db')}</span><span class="pt"><b>액세스 쿼리(SQL) 빈칸 채우기</b><small>필기 3과목 · 실기 액세스 · 21문제</small></span><span class="gn">›</span></a>`;
     $('prog').textContent = `${PS.filter(solved).length} / ${PS.length} 해결`; return;
   }
   const list = shownList();
