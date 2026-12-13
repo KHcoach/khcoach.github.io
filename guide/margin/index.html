@@ -166,7 +166,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 <body>
 <header class="top"><div class="in">
   <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/guide/">가이드</a><span aria-hidden="true">›</span><span>합격 여유 점수 계산기</span></nav>
-  <h1>실기 엑셀, 실수 몇 점까지 버틸 수 있을까</h1>
+  <h1>실기 엑셀, 몇 점까지 틀려도 합격할까</h1>
   <p>문제마다 확실 · 반반 · 버림만 고르면, 예상 점수와 실수 여유 점수가 나와요.</p>
 </div></header>
 <main>
@@ -294,7 +294,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
     $('mBar').style.width = Math.max(2, Math.min(100, real)) + '%';
     const lvl = mg >= 10 ? 'ok' : mg >= 0 ? 'warn' : 'bad';
     $('res').dataset.lvl = lvl;
-    $('rVerdict').textContent = lvl === 'ok' ? '여유가 있어요. 지금 고른 대로만 풀면 실수 몇 개는 버틸 수 있어요.'
+    $('rVerdict').textContent = lvl === 'ok' ? '여유가 있어요. 지금 고른 대로만 풀면 실수 몇 개는 해도 괜찮아요.'
       : lvl === 'warn' ? `아슬아슬해요. 실수가 ${mg + 1}점만 나와도 불합격이에요.`
       : '지금 상태로는 불합격 쪽에 가까워요. 반반인 문제를 확실로 올리는 게 먼저예요.';
 
@@ -328,7 +328,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
   $('shareBtn').addEventListener('click', () => {
     const m = last.mg > 0 ? `+${last.mg}점` : `${last.mg}점`;
-    KHShare(`컴활 1급 실기 엑셀 예상 ${last.real}점, 실수 여유 ${m}… 너는 몇 점까지 버틸 수 있어? 👉`, 'https://cellcoach.kr/70/', 'margin');
+    KHShare(`컴활 1급 실기 엑셀 예상 ${last.real}점, 실수 여유 ${m}… 너는 몇 점까지 틀려도 돼? 👉`, 'https://cellcoach.kr/70/', 'margin');
   });
 
   // 어느 코스가 더 필요한지: 위치 편향을 줄이려고 순서를 섞는다
