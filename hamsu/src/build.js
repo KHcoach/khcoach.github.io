@@ -328,7 +328,7 @@ const fold = body => {
 function guide2027() {
   const url = `${SITE}/guide/2027/`;
   const b = `<h2>바뀌는 것 4가지</h2>
-${vs([['운영체제', 'Windows 10', 'Windows 11', 'Windows 10 기술지원이 2025년 10월에 끝났기 때문이에요.'],
+${vs([['운영체제', 'Windows 10', 'Windows 11', 'Windows 10 기술지원이 2025년 10월에 끝났기 때문이에요. 출제기준 원문에는 "2027년부터 Windows 11 적용 예정"으로 적혀 있어요.'],
     ['필기 1과목 · AI', 'AI 단원 없음', '인공지능(AI) 기초 활용 + AI 윤리', 'AI의 이해, 원리와 학습 개념, 데이터와 기계학습, 활용 사례, 한계와 유의사항 다섯 항목이 새로 생겨요.'],
     ['필기 1과목 · 멀티미디어', '멀티미디어 활용 단원', '"멀티미디어 관련 용어" 한 줄', '개요, 시스템, 데이터 종류, 하드웨어, 애플리케이션 항목이 없어져요. 대신 "ICT 융합 관련 용어"가 들어가요.'],
     ['필기 1과목 · 설정 메뉴', '장치 / 업데이트 및 보안', 'Bluetooth 및 장치 / Windows 업데이트', 'Windows 11의 설정 이름에 맞게 바뀌어요.']], ['2026년까지', '2027년부터'])}
@@ -342,7 +342,7 @@ ${same([['오피스 버전', 'MS Office 2021 그대로예요. 엑셀·액세스 
 
 <div class="tip"><b>지금 기준으로 공부해 왔다면</b> 2026년 안에 응시하는 편이 안전해요. 새로 추가되는 AI 내용을 따로 공부하지 않아도 돼요.</div>
 <div class="tip"><b>2027년에 응시한다면</b> 1과목에서 AI 기초와 Windows 11 관련 내용을 추가로 봐야 해요. 2·3과목과 실기 함수는 지금 공부한 내용을 그대로 쓸 수 있어요.</div>
-<div class="tip">필기에 합격한 뒤 실기를 2027년에 보더라도 엑셀·액세스 내용은 같아요. 시험장 컴퓨터가 Windows 11이라는 점만 달라요.</div>
+<div class="tip">필기에 합격한 뒤 실기를 2027년에 보더라도 엑셀·액세스 내용은 같아요. 시험장 운영체제가 Windows 11로 적용될 예정이라는 점만 달라요.</div>
 
 <h2>합격 기준은 그대로예요</h2>
 <table class="args"><tbody>
@@ -356,7 +356,7 @@ ${vs([['운영체제', 'Windows 10', 'Windows 11'],
     ['필기 · AI', 'AI 항목 없음', '인공지능(AI) 기초 활용', '컴활과 같은 다섯 항목이에요. 두 시험을 같이 준비하면 한 번만 공부해도 돼요.']], ['2026년까지', '2027년부터'])}
 ${same([['실기 프로그램', '한글 2022, MS Office Word 2021 그대로예요.'],
     ['시험 시간·합격 기준', '필기 60문항 60분(과목당 40점·평균 60점 이상), 실기 30분(80점 이상)으로 같아요.']])}
-<p>출처: 대한상공회의소 "2027-2029년 워드프로세서 출제기준"과 현행-개편(안) 대조표(2026년 6월 29일 공지).</p>
+<p>출처: 대한상공회의소 "2027-2029년 워드프로세서 출제기준"과 현행-개편(안) 대조표(2026년 6월 29일 관련자료 게시).</p>
 <h2>2027 기준으로 미리 연습하기</h2>
 <div class="go">
 <a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 23문항 · Windows 11 10문항 포함</small></span></a>
@@ -365,7 +365,7 @@ ${same([['실기 프로그램', '한글 2022, MS Office Word 2021 그대로예�
 <a href="/silgi/p/"><span class="no">실기</span><span>실기 함수 연습 문제 ${PS.length}개<small>수식을 쓰면 바로 채점</small></span></a>
 <a href="/hamsu/"><span class="no">사전</span><span>함수 사전 ${G.length}개<small>형식 · 예제 · 자주 틀리는 실수</small></span></a>
 </div>
-<div class="tip"><b>확인하고 응시하세요</b> 이 페이지는 대한상공회의소가 2026년 6월 29일에 올린 "2027-2029년 컴퓨터활용능력 출제기준"과 1급 현행-개편(안) 대조표를 직접 대조해 정리했어요(2026년 12월 확인). 응시료와 시험 일정은 바뀔 수 있으니 접수 전에 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">대한상공회의소 자격평가사업단 공지 원문</a>을 확인하세요.</div>`;
+<div class="tip"><b>확인하고 응시하세요</b> 이 페이지는 대한상공회의소가 2026년 6월 29일에 올린 "2027-2029년 컴퓨터활용능력 출제기준"과 1급 현행-개편(안) 대조표를 직접 대조해 정리했어요(2026년 12월 확인). 응시료와 시험 일정은 바뀔 수 있으니 접수 전에 대한상공회의소 자격평가사업단의 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">출제기준 원문(관련자료, 첨부 PDF)</a>과 공지를 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '2027 컴활 1급 개정', item: url }] };
   return shell({ title: '2027년 컴활 1급 개정 정리 | 바뀌는 점과 응시 시기 | 셀코치',
@@ -425,7 +425,7 @@ ${duo([['학습 방법', '지도 학습', '정답(레이블)이 있어요. 분�
 <a href="/pilgi/"><span class="no">필기</span><span>필기 문제에서 "2027년부터" 기준 고르기<small>AI 기초·AI 윤리 23문항 포함</small></span></a>
 <a href="/guide/2027/"><span class="no">개정</span><span>2027 개정에서 바뀌는 점 전체 보기<small>공식 출제기준 대조</small></span></a>
 </div>
-<div class="tip"><b>참고</b> 항목 구성은 대한상공회의소 "2027-2029년 컴퓨터활용능력 출제기준"의 세세항목을 따랐어요. 아직 새 기준으로 치러진 시험이 없어서, 용어 설명은 출제기준 항목에 맞춰 일반적인 내용으로 정리한 것이에요. 실제 출제 범위는 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a>을 확인하세요.</div>`;
+<div class="tip"><b>참고</b> 항목 구성은 대한상공회의소 "2027-2029년 컴퓨터활용능력 출제기준"의 세세항목을 따랐어요. 아직 새 기준으로 치러진 시험이 없어서, 용어 설명은 출제기준 항목에 맞춰 일반적인 내용으로 정리한 것이에요. 실제 출제 범위는 <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">출제기준 원문(관련자료, 첨부 PDF)</a>을 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '컴활 필기 AI 기초 정리', item: url }] };
   return shell({ title: '컴활 필기 AI 기초 핵심 정리 (2027 신설) | 셀코치',
@@ -438,7 +438,7 @@ ${duo([['학습 방법', '지도 학습', '정답(레이블)이 있어요. 분�
 function guideWin11() {
   const url = `${SITE}/guide/win11/`;
   const t = (rows, head) => `<table class="args"><tbody>${head ? `<tr><th>${head[0]}</th><td><b>${head[1]}</b></td></tr>` : ''}${rows.map(([a, c]) => `<tr><th>${a}</th><td>${c}</td></tr>`).join('')}</tbody></table>`;
-  const b = `<div class="tip"><b>왜 바뀌나요?</b> Windows 10 기술지원이 2025년 10월 14일에 끝나서, 2027년 1월 1일부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀌어요. 오피스는 MS Office 2021 그대로예요.</div>
+  const b = `<div class="tip"><b>왜 바뀌나요?</b> Windows 10 기술지원이 2025년 10월 14일에 끝나서, 출제기준 원문에 "2027년부터 Windows 11 적용 예정"으로 적혀 있어요. 오피스는 MS Office 2021 그대로예요.</div>
 <h2>출제기준에서 바뀐 설정 항목</h2>
 <p>공식 현행-개편 대조표에서 "컴퓨터 시스템 설정 변경"의 세세항목이 이렇게 달라졌어요.</p>
 ${vs([['장치', '장치 설정', 'Bluetooth 및 장치 설정'],
@@ -480,12 +480,12 @@ ${vs([['Windows 보안이 있는 곳', '[업데이트 및 보안]', '[개인정�
 <a href="/guide/ai/"><span class="no">AI</span><span>새로 나오는 AI 기초 핵심 정리<small>지도·비지도 학습, 과적합, 할루시네이션</small></span></a>
 <a href="/guide/2027/"><span class="no">개정</span><span>2027 개정에서 바뀌는 점 전체 보기<small>공식 출제기준 대조</small></span></a>
 </div>
-<div class="tip"><b>참고</b> "출제기준에서 바뀐 설정 항목"은 대한상공회의소 "컴퓨터활용능력 1급 출제기준 현행-개편(안) 대조표"를 그대로 옮긴 것이에요. 나머지는 Windows 11의 일반적인 기능을 정리한 것으로, 새 기준으로 치러진 시험이 아직 없어 실제 출제 내용과 다를 수 있어요. <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">공지 원문</a></div>`;
+<div class="tip"><b>참고</b> "출제기준에서 바뀐 설정 항목"은 대한상공회의소 "컴퓨터활용능력 1급 출제기준 현행-개편(안) 대조표"를 그대로 옮긴 것이에요. 나머지는 Windows 11의 일반적인 기능을 정리한 것으로, 새 기준으로 치러진 시험이 아직 없어 실제 출제 내용과 다를 수 있어요. <a href="https://license.korcham.net/co/examguide04Sub.do?cd=0103&mm=21&no=320236&pg=1" rel="noopener">출제기준 원문(관련자료, 첨부 PDF)</a></div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '컴활 Windows 11 달라지는 점', item: url }] };
   return shell({ title: '컴활 필기 Windows 11, 뭐가 달라지나요? (2027 기준) | 셀코치',
-    desc: '2027년부터 컴활 시험의 운영체제 기준이 Windows 11로 바뀝니다. 출제기준에서 바뀐 설정 항목, Windows 11 설정 범주, 새 바로 가기 키(Win+A, Win+N, Win+W, Win+Z)를 정리했습니다.',
-    url, h1: '컴활 필기 Windows 11, 뭐가 달라지나요?', lead: '2027년부터 필기 1과목의 운영체제 기준이 Windows 11로 바뀌어요. Windows 10과 달라진 부분만 모았어요.',
+    desc: '2027년부터 컴활 시험에 Windows 11이 적용될 예정입니다. 출제기준에서 바뀐 설정 항목, Windows 11 설정 범주, 새 바로 가기 키(Win+A, Win+N, Win+W, Win+Z)를 정리했습니다.',
+    url, h1: '컴활 필기 Windows 11, 뭐가 달라지나요?', lead: '2027년부터 컴활 시험에 Windows 11이 적용될 예정이에요. Windows 10과 달라진 부분만 모았어요.',
     crumbs: crumb(['홈', '/'], ['Windows 11 정리']), body: fold(b), ld });
 }
 
@@ -633,7 +633,7 @@ const FAQ = [
   ['필기에 합격하면 언제까지 실기를 볼 수 있나요?', '필기 합격은 합격 발표일부터 2년 동안 유효해요. 그 안에는 실기를 여러 번 볼 수 있어요. 2년이 지나면 필기부터 다시 봐야 해요.'],
   ['시험은 언제 보나요? 접수는 어디서 하나요?', '정해진 회차 없이 상시검정으로 운영돼요. 대한상공회의소 자격평가사업단 누리집에서 원하는 날짜와 시험장을 골라 접수해요. 응시료와 일정은 바뀔 수 있으니 접수할 때 공식 누리집에서 확인하세요.'],
   ['1급 필기에 합격하면 2급 실기를 볼 수 있나요?', '네. 1급 필기에 합격하면 1급 실기와 2급 실기 가운데 골라서 볼 수 있어요.'],
-  ['2027년에 시험이 바뀐다던데요?', '2027년 1월 1일 시험부터 새 출제기준이 적용돼요. 필기 1과목에 인공지능(AI) 기초가 들어가고 운영체제가 Windows 11 기준으로 바뀌어요. 합격 기준과 실기 내용은 그대로예요. <a href="/guide/2027/">바뀌는 점 자세히 보기 →</a>'],
+  ['2027년에 시험이 바뀐다던데요?', '2027년 1월 1일 시험부터 새 출제기준이 적용돼요. 필기 1과목에 인공지능(AI) 기초가 들어가고, 운영체제는 Windows 11이 적용될 예정이에요. 합격 기준과 시험 시간은 그대로예요. <a href="/guide/2027/">바뀌는 점 자세히 보기 →</a>'],
   ['독학으로 필기를 준비하려면 어떤 순서가 좋나요?', '셀코치가 권하는 순서예요. 먼저 문제를 풀어 보고, 틀린 문제의 해설만 읽고, 며칠 뒤 틀린 문제만 다시 풀어요. 개념서를 처음부터 끝까지 읽는 것보다 빨라요. 과락을 피하려면 점수가 가장 낮은 과목부터 8문제 이상 맞히는 수준으로 올려 두세요. <a href="/guide/start/">독학 첫날 가이드 보기 →</a>'],
   ['실기 계산작업은 어떻게 연습하나요?', '함수는 눈으로 보는 것보다 직접 입력해 봐야 늘어요. 실수가 많이 나는 함수(VLOOKUP, SUMIFS, INDEX와 MATCH, 배열 수식)부터 매일 몇 문제씩 직접 쳐 보세요. 오류가 나면 오류 종류별 원인을 확인하고 다시 풀어요.'],
 ];
