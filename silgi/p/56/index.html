@@ -6,21 +6,21 @@
 <meta name="description" content="컴활 1급 실기 연습 56번. [B2:B6]의 이메일 주소에서 &quot;@&quot; 앞부분만 [C2:C6]에 표시하시오. LEFT와 FIND 함수를 이용하시오. 힌트와 정답 수식, 해설, 바로 채점.">
 <link rel="canonical" href="https://cellcoach.kr/silgi/p/56/">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="컴활코치">
-<meta property="og:title" content="이메일에서 아이디만 뽑기 (FIND) | 컴활 1급 실기 56번 (LEFT·FIND) | 컴활코치">
+<meta property="og:site_name" content="셀코치">
+<meta property="og:title" content="이메일에서 아이디만 뽑기 (FIND) | 컴활 1급 실기 56번 (LEFT·FIND) | 셀코치">
 <meta property="og:description" content="컴활 1급 실기 연습 56번. [B2:B6]의 이메일 주소에서 &quot;@&quot; 앞부분만 [C2:C6]에 표시하시오. LEFT와 FIND 함수를 이용하시오. 힌트와 정답 수식, 해설, 바로 채점.">
 <meta property="og:url" content="https://cellcoach.kr/silgi/p/56/">
 <meta property="og:image" content="https://cellcoach.kr/og.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#eef8f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1410" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d120f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="컴활코치">
+<meta name="apple-mobile-web-app-title" content="셀코치">
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
-<title>이메일에서 아이디만 뽑기 (FIND) | 컴활 1급 실기 56번 (LEFT·FIND) | 컴활코치</title>
+<title>이메일에서 아이디만 뽑기 (FIND) | 컴활 1급 실기 56번 (LEFT·FIND) | 셀코치</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
@@ -31,7 +31,7 @@
    COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
    TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
    LAYOUT one reading column: syntax, examples, mistakes, practice links */
-:root{color-scheme:light dark;--bg:light-dark(#eef8f1,#0c1410);--card:light-dark(#ffffff,#16201a);--ink:light-dark(#17211b,#e3ece6);--mute:light-dark(#5d6b62,#a3b4aa);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#4cc98b);--btn:#0f8443;--greenbg:light-dark(#e3f6ea,#173a29);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#e1eae4,#2a3830);--head:light-dark(#f3f8f5,#1c2822);--soft:light-dark(#f7fbf8,#131d17);--shadow:0 4px 16px light-dark(rgba(23,33,27,.06),rgba(0,0,0,.35))}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0d120f);--card:light-dark(#ffffff,#151c18);--ink:light-dark(#17211b,#e6ede8);--mute:light-dark(#5f6b63,#97a69d);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#5fd197);--btn:light-dark(#107c41,#1f7a4d);--greenbg:light-dark(#e7f3ec,#173226);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#dde3de,#26302a);--head:light-dark(#f0f2ef,#1b231e);--soft:light-dark(#f9faf8,#121914);--shadow:0 0 0 1px var(--line)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
@@ -39,7 +39,7 @@ a{color:var(--green)}
 .top{color:var(--ink);padding:14px max(5vw,16px) 6px}
 .in{max-width:860px;margin:0 auto}
 .crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
-.crumb a{color:var(--green);font-weight:700;text-decoration:none}.crumb span{color:var(--mute)}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none;padding:10px 4px;margin:-10px -4px}html{touch-action:manipulation;-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.crumb span{color:var(--mute)}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
 .top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
 main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
@@ -94,21 +94,21 @@ details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,detai
 .mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
 .tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
 details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
-.tip{color:var(--ink);border-left:4px solid var(--green)}.tip b{color:var(--ink);font-weight:800}
+.tip{color:var(--ink)}.tip b{color:var(--ink);font-weight:800}
 .go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
-.go a:hover{transform:translateY(-2px)}
+.go a:hover{box-shadow:0 0 0 1.5px var(--green)}
 .go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
 .go small{display:block;color:var(--mute);font-size:13px}
 .rel{display:flex;flex-wrap:wrap;gap:8px}
 .rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
-.cta{margin-top:36px;background:linear-gradient(135deg,#0f8443,#0b7360);color:#fff;border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 10px 24px rgba(15,132,67,.25)}
+.cta{margin-top:36px;position:relative;background:var(--greenbg);color:var(--ink);border:2px solid var(--green);border-radius:4px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.cta::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--green);border:1.5px solid var(--bg)}
 .cta p{margin:0;font-size:17px;font-weight:700}
-.cta a{background:#fff;color:#0b6e3a;border-radius:14px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cta a{background:var(--green);color:light-dark(#fff,#0d120f);border-radius:10px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
 .cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
 .list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
-.list a:hover{transform:translateY(-2px)}
+.list a:hover{box-shadow:0 0 0 1.5px var(--green)}
 .list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
 footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
 a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
@@ -119,7 +119,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .cs{columns:2 340px;column-gap:16px;margin-top:8px}
 .cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
 .cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
-.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none}.cs dt a b{color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none;display:inline-block;padding:7px 0;margin:-7px 0}.cs dt a b{color:var(--green)}
 .cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
 @media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
 
@@ -133,10 +133,10 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
   <p>컴활 1급 실기 계산작업 연습 문제 · 기본 · LEFT · FIND</p>
 </div></header>
 <main>
-<h2>문제</h2><p class="ask">[B2:B6]의 이메일 주소에서 &quot;@&quot; 앞부분만 [C2:C6]에 표시하시오. LEFT와 FIND 함수를 이용하시오.</p><div class="ex"><h3>계산작업 · 결과를 넣을 칸은 ?로 표시했어요</h3><div class="sheet"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr class="hd"><th>1</th><td>성명</td><td>이메일</td><td>아이디</td></tr><tr><th>2</th><td>김도윤</td><td>doyun92@mail.kr</td><td class="res">?</td></tr><tr><th>3</th><td>이서준</td><td>sj.lee@school.ac.kr</td><td class="res">?</td></tr><tr><th>4</th><td>박지호</td><td>jiho_park@mail.kr</td><td class="res">?</td></tr><tr><th>5</th><td>최민재</td><td>mj7@corp.co.kr</td><td class="res">?</td></tr><tr><th>6</th><td>정우진</td><td>woojin.jung@mail.kr</td><td class="res">?</td></tr></tbody></table></div></div><h2>쓰는 함수</h2><div class="rel"><a href="/hamsu/left-mid-right/">LEFT</a><a href="/hamsu/find-search/">FIND</a></div><div class="cta"><p>정답을 보기 전에 직접 써 보세요. 수식을 입력하면 바로 채점하고, 틀린 칸과 이유를 알려줘요.</p><a href="/silgi/#p56">56번 직접 풀고 채점받기 →</a></div><h2>힌트</h2><details class="tip"><summary><b>힌트 1</b></summary>FIND(&quot;@&quot;,B2)는 @가 몇 번째 글자인지 알려줘요.</details><details class="tip"><summary><b>힌트 2</b></summary>아이디는 @ 바로 앞까지라서 그 위치에서 1을 빼요.</details><details class="tip"><summary><b>힌트 3</b></summary>형태: =LEFT(B2,FIND(&quot;@&quot;,B2)-1)</details><h2>정답과 해설</h2><details class="tip"><summary><b>정답 수식 보기</b></summary><div class="syn">=LEFT(B2,FIND(&quot;@&quot;,B2)-1)</div><p>아이디 길이가 사람마다 달라서 LEFT(B2,7)처럼 숫자를 고정하면 틀립니다. FIND로 @ 위치를 찾고 1을 빼면 @ 앞 글자 수가 됩니다. doyun92@...는 @가 8번째라 왼쪽 7글자를 가져옵니다.</p></details><h2>다른 문제</h2><div class="rel"><a href="/silgi/p/55/">← 55번 소속별 실기 70점 이상 인원 (배열 수식)</a><a href="/silgi/p/57/">57번 달리기 기록 순위 (짧을수록 1위) →</a><a href="/silgi/p/">전체 74문제 목록</a></div>
+<h2>문제</h2><p class="ask">[B2:B6]의 이메일 주소에서 &quot;@&quot; 앞부분만 [C2:C6]에 표시하시오. LEFT와 FIND 함수를 이용하시오.</p><div class="ex"><h3>계산작업 · 결과를 넣을 칸은 ?로 표시했어요</h3><div class="sheet"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr class="hd"><th>1</th><td>성명</td><td>이메일</td><td>아이디</td></tr><tr><th>2</th><td>김도윤</td><td>doyun92@mail.kr</td><td class="res">?</td></tr><tr><th>3</th><td>이서준</td><td>sj.lee@school.ac.kr</td><td class="res">?</td></tr><tr><th>4</th><td>박지호</td><td>jiho_park@mail.kr</td><td class="res">?</td></tr><tr><th>5</th><td>최민재</td><td>mj7@corp.co.kr</td><td class="res">?</td></tr><tr><th>6</th><td>정우진</td><td>woojin.jung@mail.kr</td><td class="res">?</td></tr></tbody></table></div></div><h2>쓰는 함수</h2><div class="rel"><a href="/hamsu/left-mid-right/">LEFT</a><a href="/hamsu/find-search/">FIND</a></div><div class="cta"><p>정답을 보기 전에 직접 써 보세요. 수식을 입력하면 바로 채점하고, 틀린 칸과 이유를 알려줘요.</p><a href="/silgi/#p56">56번 직접 풀고 채점받기 →</a></div><h2>힌트</h2><details class="tip"><summary><b>힌트 1</b></summary>FIND(&quot;@&quot;,B2)는 @가 몇 번째 글자인지 알려줘요.</details><details class="tip"><summary><b>힌트 2</b></summary>아이디는 @ 바로 앞까지라서 그 위치에서 1을 빼요.</details><details class="tip"><summary><b>힌트 3</b></summary>형태: =LEFT(B2,FIND(&quot;@&quot;,B2)-1)</details><h2>정답과 해설</h2><details class="tip"><summary><b>정답 수식 보기</b></summary><div class="syn">=LEFT(B2,FIND(&quot;@&quot;,B2)-1)</div><p>아이디 길이가 사람마다 달라서 LEFT(B2,7)처럼 숫자를 고정하면 틀립니다. FIND로 @ 위치를 찾고 1을 빼면 @ 앞 글자 수가 됩니다. doyun92@...는 @가 8번째라 왼쪽 7글자를 가져옵니다.</p></details><h2>다른 문제</h2><div class="rel"><a href="/silgi/p/55/">← 55번 소속별 실기 70점 이상 인원 (배열 수식)</a><a href="/silgi/p/57/">57번 달리기 기록 순위 (짧을수록 1위) →</a><a href="/silgi/p/">전체 82문제 목록</a></div>
 
 </main>
-<footer>문제와 예제는 모두 새로 만든 연습용이며 기출 복원이 아니에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<footer>문제와 예제는 모두 셀코치가 새로 만든 연습용이에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
 <script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
