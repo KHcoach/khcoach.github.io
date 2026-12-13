@@ -263,6 +263,10 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
   ITEMS.forEach(it => { if (!RATE.hasOwnProperty(pick[it.id])) pick[it.id] = 'half'; });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ pick, voted: st.voted })); } catch (e) { /* 무시 */ } };
   const gc = (path, title) => { try { window.goatcounter && goatcounter.count && goatcounter.count({ path, title, event: true }); } catch (e) { /* 무시 */ } };
+  // 유입 ref를 이 탭에 보관해 두고, 사용·관심 이벤트 이름 뒤에 --ref로 붙인다 (ref가 없으면 원래 이름)
+  const REF = (() => { let r = ''; try { r = new URLSearchParams(location.search).get('ref') || sessionStorage.getItem('margin-ref') || ''; } catch (e) { /* 무시 */ }
+    r = String(r).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30); try { if (r) sessionStorage.setItem('margin-ref', r); } catch (e) { /* 무시 */ } return r; })();
+  const gcR = (path, title) => gc(REF ? `${path}--${REF}` : path, REF ? `${title} (유입: ${REF})` : title);
 
   // 문제 목록 그리기
   const LBL = { sure: '확실', half: '반반', skip: '버림' };
@@ -275,7 +279,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
   $('calc').addEventListener('change', e => {
     if (!e.target.name) return;
     pick[e.target.name] = e.target.value; save(); draw();
-    if (!used) { used = true; gc('margin-use', '여유 계산기 사용'); }
+    if (!used) { used = true; gcR('margin-use', '여유 계산기 사용'); }
   });
 
   let last = null;
@@ -341,12 +345,12 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     vote = b.dataset.v;
     ab.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    gc('margin-want-' + vote, '코스 관심: ' + vote);
+    gcR('margin-want-' + vote, '코스 관심: ' + vote);
     $('ask').hidden = false;
   });
   $('opts').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !vote) return;
-    gc(`margin-want-${vote}-${b.dataset.b}`, `코스 관심: ${vote} · 지난 점수 ${b.textContent}`);
+    gcR(`margin-want-${vote}-${b.dataset.b}`, `코스 관심: ${vote} · 지난 점수 ${b.textContent}`);
     st.voted = vote; save(); done();
   });
   $('notifyBtn').addEventListener('click', () => gc('margin-insta-' + vote, '인스타 팔로우 클릭'));
