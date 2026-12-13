@@ -157,7 +157,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .ab button:hover:not(:disabled),.opts button:hover{border-color:var(--green)}.ab button.on{border-color:var(--green);background:var(--greenbg)}.ab button:disabled:not(.on){opacity:.5;cursor:default}
 .ask,.thanks{margin-top:14px}.ask p,.thanks p{margin:0 0 8px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{padding:10px 14px;font-weight:700;font-size:15px}
-.thanks .pbtn{display:inline-flex;align-items:center;text-decoration:none}
+.thanks .pbtn{display:inline-flex;align-items:center;text-decoration:none}.pbtn.insta{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}.thanks .pbtn[hidden]{display:none}
 .mini{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;gap:6px;align-items:center;background:#17211b;color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}.mini span{margin-left:auto;opacity:.8;font-size:14px}.mini[hidden]{display:none}@media(min-width:820px){.mini{display:none!important}}
 .how{padding-left:20px;color:var(--txt)}.how li{margin:6px 0}
 </style>
@@ -208,7 +208,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
   <div class="thanks" id="thanks" hidden>
     <p><b>고마워요!</b> 아직 만들고 있는 코스예요. 결제 같은 건 없어요.</p>
     <p id="notifyTxt">오픈하면 컴활코치 홈과 이 페이지에 가장 먼저 올릴게요.</p>
-    <a class="pbtn" id="notifyBtn" href="#" hidden>오픈 알림 받기</a>
+    <a class="pbtn insta" id="notifyBtn" href="#" target="_blank" rel="noopener" hidden>인스타 팔로우하고 오픈 소식 받기</a>
   </div>
 </section>
 
@@ -230,8 +230,8 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 <script src="/share.js"></script>
 <script>
 {
-  // 오픈 알림을 받을 카카오톡 채널이나 신청서 주소. 비어 있으면 버튼을 숨긴다.
-  const NOTIFY_URL = '';
+  // 오픈 소식을 올릴 인스타그램 계정 주소 (예: https://www.instagram.com/계정이름/). 비어 있으면 버튼을 숨긴다.
+  const INSTA_URL = '';
   const PASS = 70, RATE = { sure: .9, half: .5, skip: 0 };
   const LINK = { fn: '/silgi/?ref=margin', vba: '/silgi/vba/?ref=margin', chk: '/guide/silgi/?ref=margin' };
   // 배점은 추정치. 계산작업은 1급 문항당 6점, 5문항.
@@ -334,7 +334,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
   const done = () => {
     ab.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.toggle('on', b.dataset.v === vote); });
     $('ask').hidden = true; $('thanks').hidden = false;
-    if (NOTIFY_URL) { $('notifyBtn').href = NOTIFY_URL; $('notifyBtn').hidden = false; $('notifyTxt').textContent = '오픈하면 바로 알려 드릴게요.'; }
+    if (INSTA_URL) { $('notifyBtn').href = INSTA_URL; $('notifyBtn').hidden = false; $('notifyTxt').textContent = '오픈 소식은 인스타그램에 가장 먼저 올려요. 실기 팁 영상도 거기서 볼 수 있어요.'; }
   };
   if (st.voted) { vote = st.voted; done(); }
   ab.addEventListener('click', e => {
@@ -349,7 +349,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
     gc(`margin-want-${vote}-${b.dataset.b}`, `코스 관심: ${vote} · 지난 점수 ${b.textContent}`);
     st.voted = vote; save(); done();
   });
-  $('notifyBtn').addEventListener('click', () => gc('margin-notify-' + vote, '오픈 알림 클릭'));
+  $('notifyBtn').addEventListener('click', () => gc('margin-insta-' + vote, '인스타 팔로우 클릭'));
 }
 </script>
 <script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
