@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 실기 엑셀에서 문제마다 확실·반반·버림을 고르면 예상 점수와 실수 여유 점수를 계산해 줍니다. 계산작업을 버리고 가도 괜찮은지 확인해 보세요.">
+<link rel="canonical" href="https://cellcoach.kr/guide/margin/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="셀코치">
+<meta property="og:title" content="컴활 1급 실기 합격 여유 점수 계산기: 계산작업 버려도 될까 | 셀코치">
+<meta property="og:description" content="컴활 1급 실기 엑셀에서 문제마다 확실·반반·버림을 고르면 예상 점수와 실수 여유 점수를 계산해 줍니다. 계산작업을 버리고 가도 괜찮은지 확인해 보세요.">
+<meta property="og:url" content="https://cellcoach.kr/guide/margin/">
+<meta property="og:image" content="https://cellcoach.kr/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="셀코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>컴활 1급 실기 합격 여유 점수 계산기: 계산작업 버려도 될까 | 셀코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0d120f);--card:light-dark(#ffffff,#151c18);--ink:light-dark(#17211b,#e6ede8);--mute:light-dark(#5f6b63,#97a69d);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#5fd197);--btn:light-dark(#107c41,#1f7a4d);--greenbg:light-dark(#e7f3ec,#173226);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#dde3de,#26302a);--head:light-dark(#f0f2ef,#1b231e);--soft:light-dark(#f9faf8,#121914);--shadow:0 0 0 1px var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{color:var(--ink);padding:14px max(5vw,16px) 6px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none;padding:10px 4px;margin:-10px -4px}html{touch-action:manipulation;-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.crumb span{color:var(--mute)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spacing:-.03em}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden}
+.args th,.args td{padding:12px 14px}.args tr:last-child th,.args tr:last-child td{border-bottom:0}
+.args th{white-space:nowrap;color:var(--ink);font-weight:800;width:1%}.args td{color:var(--txt)}
+@media(max-width:620px){.args,.args tbody{display:block}.args tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.args tr:last-child{border-bottom:0}.args th,.args td{display:block;border:0;padding:0;width:auto;white-space:normal}.args th{font-size:16.5px;margin-bottom:3px}}
+.vs{display:grid;gap:10px}.vs+.vs{margin-top:10px}
+.vr{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vr>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vp>div{border-radius:12px;padding:9px 12px 10px;font-weight:700;font-size:15.5px;line-height:1.45}
+.vp small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:2px;opacity:.75}
+.vp .o{background:var(--head);color:var(--txt)}.vp .n{background:var(--btn);color:#fff}.vp .k{background:var(--greenbg);color:var(--ink)}
+.vp .o.gone,.vp .n.gone{font-weight:600}.vp .n.gone{background:var(--penbg);color:var(--pen)}
+.vp>i{align-self:center;font-style:normal;font-weight:800;color:var(--mute);font-size:17px}
+.vr>p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--txt)}
+.vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
+main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
+.ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
+.tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
+.tip{color:var(--ink)}.tip b{color:var(--ink);font-weight:800}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.go a:hover{box-shadow:0 0 0 1.5px var(--green)}
+.go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;position:relative;background:var(--greenbg);color:var(--ink);border:2px solid var(--green);border-radius:4px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.cta::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--green);border:1.5px solid var(--bg)}
+.cta p{margin:0;font-size:17px;font-weight:700}
+.cta a{background:var(--green);color:light-dark(#fff,#0d120f);border-radius:10px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.list a:hover{box-shadow:0 0 0 1.5px var(--green)}
+.list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none;display:inline-block;padding:7px 0;margin:-7px 0}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
+
+.calc{display:grid;gap:12px;margin-top:18px}
+.grp{border:0;margin:0;padding:12px 14px 6px;background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+.grp legend{float:left;width:100%;padding:0;margin-bottom:4px;font-weight:800;font-size:17px;letter-spacing:-.02em}.grp legend small{color:var(--mute);font-weight:700;font-size:13.5px;margin-left:4px}
+.row{clear:both;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 0;border-top:1px solid var(--line)}
+.nm{font-weight:600;font-size:15.5px}.nm small{color:var(--mute);font-weight:700;font-size:13px;margin-left:2px}
+.seg{display:inline-flex;background:var(--head);border-radius:12px;padding:3px;gap:2px}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;min-width:54px;text-align:center;padding:7px 10px;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--mute)}
+.seg input:focus-visible+span{outline:3px solid var(--green);outline-offset:1px}
+.seg .sure input:checked+span{background:var(--btn);color:#fff}.seg .half input:checked+span{background:light-dark(#ffe2b8,#4a3518);color:light-dark(#8a4b00,#ffc37a)}.seg .skip input:checked+span{background:var(--penbg);color:var(--pen)}
+.two{display:grid;gap:16px;margin-top:18px;align-items:start}.two .calc{margin-top:0}
+@media(min-width:820px){.two{grid-template-columns:1fr 330px}.res{position:sticky;top:12px}}
+.res{background:var(--card);border-radius:22px;padding:16px;border:2px solid var(--line)}
+.res[data-lvl=ok]{border-color:var(--green)}.res[data-lvl=warn]{border-color:light-dark(#f0a23a,#c98a2e)}.res[data-lvl=bad]{border-color:var(--pen)}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.score small{display:block;color:var(--mute);font-weight:700;font-size:13px}.score b{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score span{font-weight:700;color:var(--mute);margin-left:1px}
+.res[data-lvl=ok] .mg b{color:var(--green)}.res[data-lvl=warn] .mg b{color:light-dark(#c2410c,#ff9f5a)}.res[data-lvl=bad] .mg b{color:var(--pen)}
+.meter{position:relative;height:10px;border-radius:9px;background:var(--track,var(--head));margin:10px 0 4px}.meter i{display:block;height:100%;border-radius:9px;background:var(--fill,#12a150);transition:width .25s}
+.res[data-lvl=warn] .meter i{background:#f0a23a}.res[data-lvl=bad] .meter i{background:var(--pen)}
+.meter em{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.verdict{margin:10px 0 0;font-weight:800;font-size:16.5px}
+.notes{margin:8px 0 0;padding-left:20px;color:var(--txt);font-size:15px}.notes li{margin:3px 0}
+.best{margin-top:12px;display:grid;gap:6px}.best>b{font-size:14.5px}.best p{margin:0;font-size:15px}
+.best a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--greenbg);color:var(--ink);text-decoration:none;font-weight:700}
+.best a small{color:var(--mute);font-weight:700;margin-left:4px}.best a em{font-style:normal;color:var(--green);font-weight:800;white-space:nowrap}
+.pbtn.ghost{margin-top:12px;background:var(--head);color:var(--ink)}
+.want{margin-top:30px;background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.want h2{margin:0 0 6px;font-size:20px}.want>p{margin:0;color:var(--txt)}
+.ab{display:grid;gap:10px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.ab button,.opts button{font:inherit;text-align:left;cursor:pointer;border:2px solid var(--line);background:var(--soft);color:var(--ink);border-radius:16px;padding:14px}
+.ab button b{display:block;font-size:17px;font-weight:800}.ab button small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.ab button:hover:not(:disabled),.opts button:hover{border-color:var(--green)}.ab button.on{border-color:var(--green);background:var(--greenbg)}.ab button:disabled:not(.on){opacity:.5;cursor:default}
+.ask,.thanks{margin-top:14px}.ask p,.thanks p{margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{padding:10px 14px;font-weight:700;font-size:15px}
+.thanks .pbtn{display:inline-flex;align-items:center;text-decoration:none}.pbtn.insta{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}.thanks .pbtn[hidden]{display:none}
+.mini{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;gap:6px;align-items:center;background:#17211b;color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}.mini span{margin-left:auto;opacity:.8;font-size:14px}.mini[hidden]{display:none}@media(min-width:820px){.mini{display:none!important}}
+.how{padding-left:20px;color:var(--txt)}.how li{margin:6px 0}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://cellcoach.kr/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://cellcoach.kr/guide/"},{"@type":"ListItem","position":3,"name":"합격 여유 점수 계산기","item":"https://cellcoach.kr/guide/margin/"}]}]</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/guide/">가이드</a><span aria-hidden="true">›</span><span>합격 여유 점수 계산기</span></nav>
+  <h1>실기 엑셀, 실수 몇 점까지 버틸 수 있을까</h1>
+  <p>문제마다 확실 · 반반 · 버림만 고르면, 예상 점수와 실수 여유 점수가 나와요.</p>
+</div></header>
+<main>
+<div class="tip"><b>왜 계산하나요?</b> 계산작업 몇 문제를 버리고 가는 건 흔한 전략이에요. 대신 버린 만큼 나머지에서 실수할 여유가 줄어요. 내 여유가 몇 점인지 먼저 확인해 봐요.</div>
+
+<div class="two">
+<form id="calc" class="calc" onsubmit="return false"></form>
+
+<section class="res" id="res" aria-live="polite">
+  <div class="score">
+    <div><small>현실적인 예상 점수</small><b id="rReal">0</b><span>점</span></div>
+    <div><small>합격선</small><b>70</b><span>점</span></div>
+    <div class="mg" id="mgBox"><small>실수 여유</small><b id="rMg">0</b><span>점</span></div>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="mBar"></i><em style="left:70%"></em></div>
+  <p class="verdict" id="rVerdict"></p>
+  <ul class="notes" id="rNotes"></ul>
+  <div class="best" id="rBest"></div>
+  <button type="button" class="pbtn ghost" id="shareBtn">결과 친구에게 보내기</button>
+</section>
+</div>
+
+<section class="want" id="want">
+  <h2>여유 점수를 늘리는 집중 코스, 준비하고 있어요</h2>
+  <p>어떤 쪽이 더 필요하세요? 하나만 골라 주세요. 많이 고른 쪽부터 만들어요.</p>
+  <div class="ab" id="ab">
+    <button type="button" data-v="A"><b>70점 안전하게 넘기기</b><small>맞힐 수 있는 문제에서 실수 줄이기. 버릴 문제는 그대로 버려요.</small></button>
+    <button type="button" data-v="B"><b>버리던 문제 1개 건지기</b><small>배열 수식, 사용자 정의 함수 중 하나만 확실하게. +6점</small></button>
+  </div>
+  <div class="ask" id="ask" hidden>
+    <p><b>하나만 더요.</b> 지난 실기 엑셀 점수는 몇 점이었나요?</p>
+    <div class="opts" id="opts">
+      <button type="button" data-b="first">아직 안 봤어요</button>
+      <button type="button" data-b="u50">50점 미만</button>
+      <button type="button" data-b="50-69">50~69점</button>
+      <button type="button" data-b="70up">70점 이상 (액세스에서 떨어짐)</button>
+    </div>
+  </div>
+  <div class="thanks" id="thanks" hidden>
+    <p><b>고마워요!</b> 아직 만들고 있는 코스예요. 결제 같은 건 없어요.</p>
+    <p id="notifyTxt">오픈하면 셀코치 홈과 이 페이지에 가장 먼저 올릴게요.</p>
+    <a class="pbtn insta" id="notifyBtn" href="#" target="_blank" rel="noopener" hidden>인스타 팔로우하고 오픈 소식 받기</a>
+  </div>
+</section>
+
+<h2>점수는 이렇게 계산해요</h2>
+<ul class="how">
+<li><b>확실</b>은 90%, <b>반반</b>은 50%, <b>버림</b>은 0%로 계산해요. 확실하다고 생각한 문제도 시험장에서는 실수가 나와서, 100%로 잡지 않았어요.</li>
+<li><b>실수 여유</b>는 예상 점수에서 합격선 70점을 뺀 값이에요. 0보다 작으면 지금 상태로는 불합격 쪽에 가까워요.</li>
+<li>문제별 배점은 수험생들 사이에 널리 알려진 값을 쓴 <b>추정치</b>예요. 공식 배점표는 공개되어 있지 않고, 자료마다 조금씩 달라요.</li>
+<li>엑셀만 계산해요. 실기는 액세스도 70점 이상이어야 합격이에요.</li>
+</ul>
+<div class="go">
+<a href="/silgi/?ref=margin"><span class="no">함수</span><span>계산작업 함수 연습<small>수식을 쓰면 바로 채점</small></span></a>
+<a href="/silgi/vba/?ref=margin"><span class="no">VBA</span><span>프로시저 빈칸 채우기<small>기타작업 대비</small></span></a>
+<a href="/guide/silgi/?ref=margin"><span class="no">체크</span><span>실기 엑셀 체크리스트<small>시험 전 실수 점검</small></span></a>
+</div>
+</main>
+<a class="mini" id="mini" href="#res" hidden>예상 <b id="miR">0</b>점 · 여유 <b id="miM">0</b>점 <span>결과 보기 ↓</span></a>
+<footer>배점은 추정치이며 실제 시험과 다를 수 있어요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요. 고른 값은 이 기기의 브라우저에만 저장돼요.</footer>
+<script src="/share.js"></script>
+<script>
+{
+  // 오픈 소식을 올릴 인스타그램 계정 주소 (예: https://www.instagram.com/계정이름/). 비어 있으면 버튼을 숨긴다.
+  const INSTA_URL = 'https://www.instagram.com/cell_coach.kr/';
+  const PASS = 70, RATE = { sure: .9, half: .5, skip: 0 };
+  const LINK = { fn: '/silgi/?ref=margin', vba: '/silgi/vba/?ref=margin', chk: '/guide/silgi/?ref=margin' };
+  // 배점은 추정치. 계산작업은 1급 문항당 6점, 5문항.
+  const GROUPS = [
+    { g: '기본작업', sub: '15점', items: [
+      { id: 'b1', n: '기본작업 1 (고급 필터 등)', p: 5, l: 'chk' },
+      { id: 'b2', n: '기본작업 2 (조건부 서식 등)', p: 5, l: 'chk' },
+      { id: 'b3', n: '기본작업 3 (페이지 설정·보호 등)', p: 5, l: 'chk' } ] },
+    { g: '계산작업', sub: '30점 · 부분 점수 없음', items: [
+      { id: 'c1', n: '일반 함수 1', p: 6, l: 'fn' },
+      { id: 'c2', n: '일반 함수 2', p: 6, l: 'fn' },
+      { id: 'c3', n: '배열 수식 1', p: 6, l: 'fn', hard: 1 },
+      { id: 'c4', n: '배열 수식 2', p: 6, l: 'fn', hard: 1 },
+      { id: 'c5', n: '사용자 정의 함수', p: 6, l: 'vba', hard: 1 } ] },
+    { g: '분석작업', sub: '20점', items: [
+      { id: 'a1', n: '피벗 테이블', p: 10, l: 'chk' },
+      { id: 'a2', n: '데이터 분석 (데이터 표·시나리오·통합 등)', p: 10, l: 'chk' } ] },
+    { g: '기타작업', sub: '35점', items: [
+      { id: 'e1', n: '차트', p: 10, l: 'chk' },
+      { id: 'e2', n: '매크로', p: 10, l: 'chk' },
+      { id: 'e3', n: 'VBA 프로시저', p: 15, l: 'vba' } ] }
+  ];
+  const ITEMS = GROUPS.flatMap(g => g.items.map(it => ({ ...it, g: g.g })));
+  const KEY = 'khmargin.v1';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  const pick = st.pick || {};
+  ITEMS.forEach(it => { if (!RATE.hasOwnProperty(pick[it.id])) pick[it.id] = 'half'; });
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ pick, voted: st.voted })); } catch (e) { /* 무시 */ } };
+  const gc = (path, title) => { try { window.goatcounter && goatcounter.count && goatcounter.count({ path, title, event: true }); } catch (e) { /* 무시 */ } };
+
+  // 문제 목록 그리기
+  const LBL = { sure: '확실', half: '반반', skip: '버림' };
+  $('calc').innerHTML = GROUPS.map(g => `<fieldset class="grp"><legend>${g.g} <small>${g.sub}</small></legend>${g.items.map(it =>
+    `<div class="row"><span class="nm">${esc(it.n)} <small>${it.p}점</small></span><span class="seg" role="radiogroup" aria-label="${esc(it.n)}">${
+      Object.keys(LBL).map(v => `<label class="${v}"><input type="radio" name="${it.id}" value="${v}"${pick[it.id] === v ? ' checked' : ''}><span>${LBL[v]}</span></label>`).join('')
+    }</span></div>`).join('')}</fieldset>`).join('');
+
+  let used = false;
+  $('calc').addEventListener('change', e => {
+    if (!e.target.name) return;
+    pick[e.target.name] = e.target.value; save(); draw();
+    if (!used) { used = true; gc('margin-use', '여유 계산기 사용'); }
+  });
+
+  let last = null;
+  function draw() {
+    const real = Math.round(ITEMS.reduce((s, it) => s + it.p * RATE[pick[it.id]], 0));
+    const best = ITEMS.reduce((s, it) => s + (pick[it.id] === 'skip' ? 0 : it.p), 0);
+    const mg = real - PASS;
+    last = { real, mg };
+    $('rReal').textContent = real;
+    $('rMg').textContent = (mg > 0 ? '+' : '') + mg;
+    $('miR').textContent = real; $('miM').textContent = (mg > 0 ? '+' : '') + mg;
+    $('mBar').style.width = Math.max(2, Math.min(100, real)) + '%';
+    const lvl = mg >= 10 ? 'ok' : mg >= 0 ? 'warn' : 'bad';
+    $('res').dataset.lvl = lvl;
+    $('rVerdict').textContent = lvl === 'ok' ? '여유가 있어요. 지금 고른 대로만 풀면 실수 몇 개는 버틸 수 있어요.'
+      : lvl === 'warn' ? `아슬아슬해요. 실수가 ${mg + 1}점만 나와도 불합격이에요.`
+      : '지금 상태로는 불합격 쪽에 가까워요. 반반인 문제를 확실로 올리는 게 먼저예요.';
+
+    const notes = [];
+    const sureMax = ITEMS.filter(it => pick[it.id] === 'sure').sort((a, b) => b.p - a.p)[0];
+    if (sureMax && mg < sureMax.p) notes.push(`확실하다고 고른 <b>${esc(sureMax.n)}</b> 하나만 실수해도 ${sureMax.p}점이 날아가요. 지금 여유로는 못 버텨요.`);
+    const skipC = ITEMS.filter(it => it.g === '계산작업' && pick[it.id] === 'skip').length;
+    if (skipC) notes.push(`계산작업에서 ${skipC}문제를 버려서 <b>${skipC * 6}점</b>을 먼저 잃고 시작해요. 모두 잘 풀려도 최고 ${best}점이에요.`);
+    if (best < PASS) notes.push(`버림을 뺀 나머지를 <b>모두 맞혀도 ${best}점</b>이라 합격선에 못 미쳐요.`);
+    $('rNotes').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+
+    // 가장 적은 노력으로 점수가 오르는 곳: 반반→확실은 쉬움, 버림→반반은 어려운 문제일수록 덜 추천
+    const cand = ITEMS.filter(it => pick[it.id] !== 'sure').map(it => {
+      const up = pick[it.id] === 'half' ? 'sure' : 'half';
+      const gain = it.p * (RATE[up] - RATE[pick[it.id]]);
+      return { it, up, gain, w: gain * (pick[it.id] === 'half' ? 1 : it.hard ? .6 : .8) };
+    }).sort((a, b) => b.w - a.w).slice(0, 2);
+    $('rBest').innerHTML = cand.length ? `<b>여기부터 올리면 효율이 좋아요</b>` + cand.map(c =>
+      `<a href="${LINK[c.it.l]}"><span>${esc(c.it.n)} <small>${LBL[pick[c.it.id]]} → ${LBL[c.up]}</small></span><em>+${Math.round(c.gain * 10) / 10}점</em></a>`).join('')
+      : '<b>모두 확실로 골랐어요.</b><p>그래도 실수 대비로 시험 전 체크리스트를 한 번 훑어보세요. <a href="' + LINK.chk + '">체크리스트 보기 →</a></p>';
+  }
+  draw();
+  // 휴대폰: 문제를 고르는 동안 아래에 점수를 띄우고, 결과가 보이면 숨긴다
+  if ('IntersectionObserver' in window) {
+    let calcIn = false, resIn = false;
+    const upd = () => { $('mini').hidden = !(used && calcIn && !resIn); };
+    new IntersectionObserver(es => { es.forEach(e => { if (e.target.id === 'res') resIn = e.isIntersecting; else calcIn = e.isIntersecting; }); upd(); }).observe($('res'));
+    new IntersectionObserver(es => { calcIn = es[0].isIntersecting; upd(); }).observe($('calc'));
+    $('calc').addEventListener('change', upd);
+  }
+
+  $('shareBtn').addEventListener('click', () => {
+    const m = last.mg > 0 ? `+${last.mg}점` : `${last.mg}점`;
+    KHShare(`컴활 1급 실기 엑셀 예상 ${last.real}점, 실수 여유 ${m}… 너는 몇 점까지 버틸 수 있어? 👉`, 'https://cellcoach.kr/70/', 'margin');
+  });
+
+  // 어느 코스가 더 필요한지: 위치 편향을 줄이려고 순서를 섞는다
+  const ab = $('ab');
+  if (Math.random() < .5) ab.appendChild(ab.firstElementChild);
+  let vote = null;
+  const done = () => {
+    ab.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.toggle('on', b.dataset.v === vote); });
+    $('ask').hidden = true; $('thanks').hidden = false;
+    if (INSTA_URL) { $('notifyBtn').href = INSTA_URL; $('notifyBtn').hidden = false; $('notifyTxt').textContent = '오픈 소식은 인스타그램에 가장 먼저 올려요. 실기 팁 영상도 거기서 볼 수 있어요.'; }
+  };
+  if (st.voted) { vote = st.voted; done(); }
+  ab.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    vote = b.dataset.v;
+    ab.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    gc('margin-want-' + vote, '코스 관심: ' + vote);
+    $('ask').hidden = false;
+  });
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !vote) return;
+    gc(`margin-want-${vote}-${b.dataset.b}`, `코스 관심: ${vote} · 지난 점수 ${b.textContent}`);
+    st.voted = vote; save(); done();
+  });
+  $('notifyBtn').addEventListener('click', () => gc('margin-insta-' + vote, '인스타 팔로우 클릭'));
+}
+</script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
