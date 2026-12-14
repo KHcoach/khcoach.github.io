@@ -300,7 +300,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
     const notes = [];
     const sureMax = ITEMS.filter(it => pick[it.id] === 'sure').sort((a, b) => b.p - a.p)[0];
-    if (sureMax && mg < sureMax.p) notes.push(`확실하다고 고른 <b>${esc(sureMax.n)}</b> 하나만 실수해도 ${sureMax.p}점이 날아가요. 지금 여유로는 못 버텨요.`);
+    if (sureMax && mg < sureMax.p) notes.push(`확실하다고 고른 <b>${esc(sureMax.n)}</b> 하나만 실수해도 ${sureMax.p}점이 날아가요. 지금 여유로는 불합격이에요.`);
     const skipC = ITEMS.filter(it => it.g === '계산작업' && pick[it.id] === 'skip').length;
     if (skipC) notes.push(`계산작업에서 ${skipC}문제를 버려서 <b>${skipC * 6}점</b>을 먼저 잃고 시작해요. 모두 잘 풀려도 최고 ${best}점이에요.`);
     if (best < PASS) notes.push(`버림을 뺀 나머지를 <b>모두 맞혀도 ${best}점</b>이라 합격선에 못 미쳐요.`);
