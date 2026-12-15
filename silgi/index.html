@@ -81,6 +81,11 @@ button,input{font:inherit;color:inherit}
 .gback{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:8px 13px;box-shadow:var(--shadow);cursor:pointer;margin-right:10px;vertical-align:middle}
 .gback[hidden]{display:none}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
+.exm{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.exm[hidden]{display:none}
+.exm p{margin:0;flex:1 1 100%;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.exm p span{flex:1}
+.exm select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;padding:0 10px;flex:1 1 160px}
+.exm .btn{min-height:44px}.exm .x{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}.exm .ok{color:var(--green);font-weight:700;font-size:15px}
+.exm select:focus-visible,.exm .x:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .cover{margin:18px 0 0;display:grid;gap:10px}.cover[hidden]{display:none}.cover div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.cover b{font-size:14.5px;font-weight:800;color:var(--ink)}.cover p{margin:3px 0 0;font-size:14px;color:var(--mute)}
 body[data-v=list] .shead,body[data-v=list] #vSolve,body[data-v=list] .sfoot,body[data-v=list] #vWeak{display:none}
 body[data-v=solve] .top,body[data-v=solve] #vList,body[data-v=solve] #vWeak{display:none}
@@ -229,6 +234,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 <section class="lview" id="vList" aria-label="문제 목록">
   <div class="ltool"><h2><button type="button" class="gback" id="grpBack" hidden>← 유형</button><span id="ltitle">유형을 골라 시작하세요</span></h2><a class="weakbtn" href="#weak">내 약점 보기 →</a></div>
   <div class="plist" id="chips"></div>
+  <div class="exm" id="exm" hidden></div>
   <div class="cover" id="cover"><div><b>여기서 연습돼요</b><p>계산작업(함수) · 조건부 서식과 고급 필터의 수식 · VBA 프로시저 · 액세스 쿼리(SQL)</p></div><div><b>엑셀에서 직접 해 봐야 해요</b><p>차트 · 매크로 기록 · 피벗 테이블 · 액세스 폼과 보고서</p><p><a href="/guide/silgi/" style="color:var(--green);font-weight:700;text-decoration:none">놓치기 쉬운 것 체크리스트 →</a></p></div></div>
 </section>
 
@@ -800,6 +806,28 @@ $('resetYes').addEventListener('click', () => { st.rec = {}; st.drafts = {}; st.
 view.wasNote = inNote(prob());
 fx.value = st.drafts[prob().id] || '=';
 renderAll();
+// 다음 실기 응시 예정 월 (한 번만 묻는다. 답하거나 닫으면 다시 안 뜸. 개인정보 없이 월만 이벤트로 남김)
+{
+  const EK = 'kh-exammonth-v1', box = $('exm');
+  let done = false; try { done = !!localStorage.getItem(EK); } catch (e) { done = true; }
+  if (box && !done) {
+    const now = new Date(), opts = [];
+    for (let i = 0; i <= 12; i++) { const d = new Date(now.getFullYear(), now.getMonth() + i, 1); opts.push([d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0'), `${d.getFullYear()}년 ${d.getMonth() + 1}월`]); }
+    box.innerHTML = `<p><span id="exmQ">다음 실기 시험, 언제 볼 예정이에요?</span><button type="button" class="x" id="exmX" aria-label="닫기">×</button></p>` +
+      `<select id="exmS" aria-labelledby="exmQ"><option value="">고르세요</option>${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}<option value="unknown">아직 모르겠어요</option></select>` +
+      `<button type="button" class="btn" id="exmGo">보내기</button>`;
+    box.hidden = false;
+    const close = v => { try { localStorage.setItem(EK, v); } catch (e) { /* 무시 */ } };
+    $('exmX').addEventListener('click', () => { close('closed'); box.hidden = true; });
+    $('exmGo').addEventListener('click', () => {
+      const v = $('exmS').value; if (!v) { $('exmS').focus(); return; }
+      close(v);
+      if (window.KHMetric) KHMetric.once('exam-month--' + v);
+      box.innerHTML = '<span class="ok">답해 줘서 고마워요.</span>';
+      setTimeout(() => { box.hidden = true; }, 2500);
+    });
+  }
+}
 route();
 }
 </script>
