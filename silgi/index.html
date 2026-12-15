@@ -413,7 +413,7 @@ function renderCoach() {
     h += `<div class="ex"><b>모범 답안</b><div class="sol">${esc(p.solution)}</div>${richExplain(p, `<div class="exs"><b>왜 이렇게 쓰나요?</b><p>${esc(p.explain)}</p></div>`)}`;
     const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
     if (view.diag && view.diag.ok && window.KHShare) h += `<button class="btn share" id="share">친구에게 공유하기</button>`;
-    if (view.diag && view.diag.ok) h += `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">새 실기 문제 알림 받기<small>카카오톡 채널, 무료</small></a>`;
+    if (view.diag && view.diag.ok) h += `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">실기 함수 1문제, 매주 카톡으로<small>카카오톡 채널, 무료</small></a>`;
     h += '</div>';
   }
   if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
