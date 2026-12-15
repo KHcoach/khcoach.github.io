@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 실기 계산작업 실전 세트. 실제 시험처럼 30행 표 하나에 문제를 모았어요. 수식을 쓰면 바로 채점하고, 틀린 칸과 풀이를 보여줍니다. 무료, 회원가입 없음.">
+<link rel="canonical" href="https://cellcoach.kr/silgi/set/1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="셀코치">
+<meta property="og:title" content="계산작업 실전 세트 1 · 셀코치">
+<meta property="og:description" content="실제 시험처럼 30행 표 하나에 문제를 모았어요. 수식을 쓰면 바로 채점해요.">
+<meta property="og:url" content="https://cellcoach.kr/silgi/set/1/">
+<meta property="og:image" content="https://cellcoach.kr/og.png?v=1215">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>계산작업 실전 세트 1 | 셀코치 · 컴활 1급 무료 연습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0d120f);--card:light-dark(#ffffff,#151c18);--ink:light-dark(#17211b,#e6ede8);--mute:light-dark(#5f6b63,#97a69d);--green:light-dark(#107c41,#5fd197);--btn:light-dark(#107c41,#1f7a4d);--greenbg:light-dark(#e7f3ec,#173226);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#dde3de,#26302a);--head:light-dark(#f0f2ef,#1b231e);--soft:light-dark(#f9faf8,#121914)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+.wrap{max-width:1180px;margin:0 auto;padding:16px max(4vw,14px) 56px}
+.crumb{font-size:14px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap}.crumb a{color:var(--mute);text-decoration:none}
+h1{font-size:clamp(24px,5.4vw,34px);line-height:1.25;letter-spacing:-.03em;margin:6px 0 6px}
+.lead{margin:0 0 12px;color:var(--mute)}
+.pc-note{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--greenbg);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.pc-note b{color:var(--green)}
+.pc-note button{margin-left:auto;min-height:40px;border-radius:10px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font:inherit;font-weight:700;padding:0 14px;cursor:pointer}
+@media (max-width:820px){.pc-note{display:flex}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px}
+.tab{flex:none;min-height:44px;min-width:64px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green) inset;color:var(--green)}
+.tab .st{font-size:13px;font-weight:700}.tab .st.o{color:var(--green)}.tab .st.x{color:var(--pen)}
+.tab:disabled{opacity:.55;cursor:default}
+.tab:focus-visible,.btn:focus-visible,.pc-note button:focus-visible,.sheet td.c:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.lay{display:grid;gap:14px;grid-template-areas:'q' 's' 'c'}
+.qpanel{grid-area:q}.sheetbox{grid-area:s}.coachbox{grid-area:c}
+@media (min-width:1000px){.lay{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:'s q' 's c';grid-template-rows:auto 1fr;align-items:start}}
+.sheetbox{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:min(62vh,640px);-webkit-overflow-scrolling:touch}
+@media (min-width:1000px){.sheetbox{max-height:calc(100vh - 140px)}}
+table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-space:nowrap}
+.sheet th,.sheet td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 8px;height:30px}
+.sheet thead th{position:sticky;top:0;z-index:2;background:var(--head);color:var(--mute);font-weight:600;font-size:12px;text-align:center}
+.sheet tbody th{position:sticky;left:0;z-index:1;background:var(--head);color:var(--mute);font-weight:600;font-size:12px;text-align:center;min-width:34px}
+.sheet thead th:first-child{left:0;z-index:3}
+.sheet td{background:var(--card);min-width:56px;cursor:pointer}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet td.ttl{font-weight:800;font-size:15px}
+.sheet td.h{background:var(--soft);font-weight:700}
+.sheet td.t{outline:2px dashed var(--green);outline-offset:-3px;background:var(--greenbg)}
+.sheet td.right{color:var(--green);font-weight:700}
+.sheet td.wrong{color:var(--pen);font-weight:700;background:var(--penbg)}
+.sheet td.sel{box-shadow:inset 0 0 0 2px var(--green)}
+.qpanel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.qpanel h2{font-size:18px;margin:0 0 6px;letter-spacing:-.02em}
+.qpanel .ask{margin:0 0 6px}
+.qpanel .note{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.fxrow{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--soft)}
+.fxrow:focus-within{border-color:var(--green)}
+.fxrow b{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:14px}
+#fx{flex:1;border:0;background:transparent;color:var(--ink);font:500 15px "IBM Plex Mono",ui-monospace,monospace;min-height:48px;outline:none}
+.row2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{min-height:46px;border-radius:12px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+.btn.main{background:var(--btn);border-color:var(--btn);color:#fff;flex:1;min-width:120px}
+.coachbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.coachbox:empty{display:none}
+.verdict{font-weight:800;font-size:17px}.verdict.ok{color:var(--green)}.verdict.no{color:var(--pen)}
+.diag{margin:8px 0 0;padding-left:20px}.diag li{margin:4px 0}
+.hint{margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.ex{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sol{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px;word-break:break-all;margin:6px 0 10px}
+.walk ol,.mine{margin:6px 0;padding-left:20px;font-size:14.5px}.walk .calc,.mine .calc{font-family:"IBM Plex Mono",monospace;font-size:13px;word-break:break-all}
+.mute{color:var(--mute);font-size:14px}
+.sum{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sum h2{font-size:18px;margin:0 0 8px}
+.sum ul{margin:0;padding-left:20px}
+.pending{color:var(--mute)}
+</style>
+<script src="/motion.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb" aria-label="위치"><a href="/">셀코치</a><span aria-hidden="true">›</span><a href="/silgi/">실기</a><span aria-hidden="true">›</span><span>실전 세트 1</span></nav>
+  <h1>계산작업 실전 세트 1</h1>
+  <p class="lead">실제 시험처럼 30행 표 하나에 문제를 모았어요. 예상 풀이 시간 약 35분. 표의 셀을 누르면 수식에 주소가 들어가요. 자료는 모두 연습용 가상 자료예요.</p>
+  <div class="pc-note" id="pcNote"><span>표가 커서 <b>PC에서 풀면 더 편해요.</b></span><button type="button" id="copyLink">링크 복사</button></div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="문제"></div>
+  <div class="lay">
+    <div class="sheetbox" id="sheetbox"><table class="sheet" id="sheet"></table></div>
+    <section class="qpanel" id="qpanel"></section>
+    <section class="coachbox" id="coach" aria-live="polite"></section>
+  </div>
+  <section class="sum" id="sum" hidden></section>
+</div>
+<script src="/engine.js"></script>
+<script src="/help.js"></script>
+<script src="/walk.js"></script>
+<script src="/day.js"></script>
+<script src="/silgi/set/set1.js"></script>
+<script>
+(() => {
+  const K = window.KHEngine, SET = window.KHSet1, HELP = window.KHHelp || { FN: {}, TIP: {} };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const code = s => `<code>${esc(s)}</code>`;
+  const D = SET.data, Q = SET.questions;
+  const KEY = 'khset.v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const store = load(); store[SET.id] = store[SET.id] || { q: {} };
+  const ST = store[SET.id];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 저장 불가 */ } };
+  const qs = no => (ST.q[no] = ST.q[no] || { src: '', ok: false, tries: 0, shown: false, hint: 0, firstOk: null });
+  let cur = 1, results = null, diag = null;
+  try { const h = /^#q(\d)$/.exec(location.hash); if (h && Q.some(q => q.no === +h[1])) cur = +h[1]; } catch (e) { /* 무시 */ }
+
+  // 범위 읽기
+  const cellOf = a1 => { const m = /([A-Z]+)(\d+)/.exec(a1); return { r: +m[2] - 1, c: K.colToNum(m[1]) }; };
+  const rangeOf = t => { const [a, b] = t.split(':'); const A = cellOf(a), B = b ? cellOf(b) : A; return { r1: A.r, c1: A.c, r2: B.r, c2: B.c }; };
+  // 풀이 단계에는 천 단위 쉼표를 빼고 보여 준다(쉼표가 인수 구분처럼 보이지 않게)
+  const WALK_FMT = Object.fromEntries(Object.entries(SET.fmt).filter(([, v]) => v === 'date'));
+  const asProblem = q => ({ id: q.id, title: q.title, data: D, fmt: WALK_FMT, target: q.target, solution: q.solution, need: q.need, tags: q.tags || [] });
+
+  // 표 그리기
+  const W = Math.max(...D.map(r => r.length)), H = D.length;
+  function renderSheet() {
+    const q = Q.find(x => x.no === cur), t = q ? rangeOf(q.target) : null;
+    let h = '<thead><tr><th scope="col"></th>';
+    for (let c = 0; c < W; c++) h += `<th scope="col">${K.numToCol(c)}</th>`;
+    h += '</tr></thead><tbody>';
+    for (let r = 0; r < H; r++) {
+      h += `<tr><th scope="row">${r + 1}</th>`;
+      for (let c = 0; c < W; c++) {
+        if (r === 0 && c === 0) { let span = 1; while (c + span < W && (D[0][c + span] === null || D[0][c + span] === undefined)) span++; span = Math.min(span, 8);
+          h += `<td class="c ttl" colspan="${span}" data-a="A1">${esc(D[0][0])}</td>`; c += span - 1; continue; }
+        const inT = t && r >= t.r1 && r <= t.r2 && c >= t.c1 && c <= t.c2;
+        const cls = ['c'];
+        let v = D[r][c], txt;
+        if (inT && results) {
+          const res = results[r - t.r1][c - t.c1];
+          txt = K.display(res.v, SET.fmt[c]); cls.push(res.ok ? 'right' : 'wrong');
+          if (typeof res.v === 'number') cls.push('n');
+        } else {
+          txt = K.display(v, SET.fmt[c]);
+          if (typeof v === 'number') cls.push('n');
+          if (r === 1 || (typeof v === 'string' && /^(부서코드|부서명|1위 사원|기준일|[1-4]분기)$/.test(v))) cls.push('h');
+        }
+        if (inT) cls.push('t');
+        h += `<td class="${cls.join(' ')}" data-a="${K.toA1(r, c)}">${esc(txt)}</td>`;
+      }
+      h += '</tr>';
+    }
+    $('sheet').innerHTML = h + '</tbody>';
+  }
+  function scrollToTarget() {
+    const q = Q.find(x => x.no === cur); if (!q) return;
+    const first = q.target.split(':')[0], td = $('sheet').querySelector(`td[data-a="${first}"]`), box = $('sheetbox');
+    if (!td) return;
+    box.scrollTo({ left: Math.max(0, td.offsetLeft - 60), top: Math.max(0, td.offsetTop - 60), behavior: 'smooth' });
+  }
+
+  // 탭
+  function renderTabs() {
+    let h = '';
+    for (const q of Q) {
+      const s = ST.q[q.no];
+      const mark = s && s.ok ? '<span class="st o" aria-label="맞힘">O</span>' : s && s.tries ? '<span class="st x" aria-label="아직">X</span>' : '';
+      h += `<button type="button" class="tab" role="tab" aria-selected="${q.no === cur}" data-no="${q.no}">${q.no}번 ${mark}</button>`;
+    }
+    for (const p of SET.pending || []) h += `<button type="button" class="tab" disabled title="${esc(p.ask)}">${p.no}번 <span class="st">준비 중</span></button>`;
+    $('tabs').innerHTML = h;
+  }
+
+  // 채점 (기존 실기 채점과 같은 기준: 칸마다 값 비교 + 지정 함수 사용 여부)
+  const truthy = v => v === true || (typeof v === 'number' && v !== 0);
+  function refsOf(ast) {
+    const out = [];
+    (function w(n) { if (!n) return;
+      if (n.k === 'range') { out.push({ key: [n.a.row, n.a.col, n.b.row, n.b.col].join(), txt: K.toA1(n.a.row, n.a.col, n.a.absR, n.a.absC) + ':' + K.toA1(n.b.row, n.b.col, n.b.absR, n.b.absC), abs: [n.a.absR, n.a.absC, n.b.absR, n.b.absC] }); return; }
+      if (n.k === 'ref') { out.push({ key: [n.row, n.col].join(), txt: K.toA1(n.row, n.col, n.absR, n.absC), abs: [n.absR, n.absC] }); return; }
+      w(n.a); w(n.b); (n.args || []).forEach(w); })(ast);
+    return out;
+  }
+  function looseRefs(ast, solAst) {
+    const sol = refsOf(solAst), out = [];
+    for (const u of refsOf(ast)) { const s = sol.find(x => x.key === u.key && x.abs.length === u.abs.length); if (s && s.abs.some((a, i) => a && !u.abs[i])) out.push(code(u.txt) + ' → ' + code(s.txt)); }
+    return [...new Set(out)];
+  }
+  function myWalk(q, src, at) {
+    try { const w = window.KHWalk.walk(asProblem(q), src, at); if (!w.steps.length) return '';
+      return `<b>내 수식은 ${esc(w.where)}에서 이렇게 계산됐어요</b><ol class="mine">` + w.steps.slice(-4).map(x => `<li><span class="calc">${esc(x.calc)} → <b>${esc(x.val)}</b></span></li>`).join('') + '</ol>';
+    } catch (e) { return ''; }
+  }
+  function grade() {
+    const q = Q.find(x => x.no === cur), s = qs(q.no), src = $('fx').value.trim(), items = [];
+    s.src = src;
+    let ast;
+    try { ast = K.parse(src); } catch (e) { results = null; diag = { ok: false, title: '수식을 읽을 수 없어요', items: [esc(e.message)] }; save(); render(); return; }
+    const sol = K.parse(q.solution), t = rangeOf(q.target), res = [];
+    let right = 0, total = 0, firstWrong = null, unk = [], unkN = [], args = [], errs = new Set();
+    for (let r = t.r1; r <= t.r2; r++) { const row = [];
+      for (let c = t.c1; c <= t.c2; c++) {
+        const o = { row: t.r1, col: t.c1, dr: r - t.r1, dc: c - t.c1 };
+        const u = K.evaluate(ast, D, o), e = K.evaluate(sol, D, o);
+        unk = unk.concat(u.unknownFns); unkN = unkN.concat(u.unknownNames); args = args.concat(u.argIssues);
+        const ok = K.same(u.value, e.value);
+        if (ok) right++; else if (!firstWrong) firstWrong = { r, c, u: u.value, e: e.value };
+        if (K.isErr(u.value)) errs.add(u.value.code);
+        total++; row.push({ v: u.value, ok });
+      }
+      res.push(row); }
+    results = res;
+    const info = K.analyze(ast), missing = q.need.filter(n => !info.fns.has(n));
+    const allOk = right === total, pass = allOk && !missing.length;
+    [...new Set(unk)].forEach(f => items.push(`${code(f)}는 셀코치 채점기가 아직 지원하지 않거나 엑셀에 없는 함수예요. 이 문제는 ${q.need.map(code).join(', ')}로 풀어 보세요.`));
+    [...new Set(unkN)].forEach(n => items.push(`${code(n)}는 셀 주소도 함수도 아니에요. 글자라면 ${code('"' + n + '"')}처럼 큰따옴표로 감싸세요.`));
+    args.forEach(a => items.push(`${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.`));
+    if (allOk && missing.length) items.push(`값은 모두 맞아요. 하지만 지정 함수 ${missing.map(code).join(', ')}를 쓰지 않았어요. 실제 시험에서는 지정 함수를 안 쓰면 점수를 받지 못해요.`);
+    if (!allOk) {
+      const loose = looseRefs(ast, sol);
+      if (loose.length && results[0][0].ok) items.push(`첫 칸은 맞는데 채우면 다른 칸이 틀려요. 이렇게 고정해 보세요: ${loose.join(', ')}`);
+      if (missing.length) items.push('이 문제는 ' + missing.map(code).join(', ') + ' 함수를 써야 해요.');
+      if (firstWrong) items.push(`${code(K.toA1(firstWrong.r, firstWrong.c))} 칸: 정답은 ${code(K.display(firstWrong.e, SET.fmt[firstWrong.c]) || '(빈칸)')}이고, 내 수식 결과는 ${code(K.display(firstWrong.u, SET.fmt[firstWrong.c]) || '(빈칸)')}예요.`);
+      const m = firstWrong ? myWalk(q, src, { dr: firstWrong.r - t.r1, dc: firstWrong.c - t.c1 }) : ''; if (m) items.push(m);
+    } else if (pass) items.push(total > 1 ? `${total}칸 모두 맞았어요.` : '정확해요.');
+    if (s.tries === 0 && window.KHMetric) KHMetric.once('set-start--' + SET.id);
+    if (s.firstOk === null) s.firstOk = pass && !s.shown;
+    s.tries++;
+    if (pass) { s.ok = true; if (window.KHDay) KHDay.bump('s:' + q.id); }
+    diag = { ok: pass, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : `${total}칸 중 ${right}칸 맞았어요`, items };
+    save(); render(); checkDone();
+  }
+  function checkDone() {
+    const done = Q.every(q => { const s = ST.q[q.no]; return s && (s.ok || s.shown); });
+    if (!done) return;
+    // 문제 순서대로 O(정답 보기 전에 맞힘) / X(정답을 보고 넘어감)
+    const ox = Q.map(q => { const s = ST.q[q.no]; return s.ok && !s.shownBeforeOk ? 'O' : 'X'; }).join('');
+    if (window.KHMetric) KHMetric.once('set-done--' + SET.id + '--' + ox);
+    renderSum();
+  }
+  function renderSum() {
+    const done = Q.every(q => { const s = ST.q[q.no]; return s && (s.ok || s.shown); });
+    if (!done) { $('sum').hidden = true; return; }
+    const n = Q.filter(q => ST.q[q.no].ok && !ST.q[q.no].shownBeforeOk).length;
+    $('sum').hidden = false;
+    $('sum').innerHTML = `<h2>세트 결과: ${Q.length}문제 중 ${n}문제를 스스로 맞혔어요</h2><ul>` + Q.map(q => { const s = ST.q[q.no]; const o = s.ok && !s.shownBeforeOk;
+      return `<li>${q.no}번 ${esc(q.title)} · ${o ? '맞힘' : '정답을 보고 넘어감'}${s.tries ? ` (채점 ${s.tries}번)` : ''}</li>`; }).join('') + '</ul>' +
+      (SET.pending && SET.pending.length ? `<p class="mute">${SET.pending.map(p => p.no + '번(' + esc(p.title) + ')').join(', ')}은 준비 중이에요.</p>` : '') +
+      '<p class="mute">틀렸던 문제는 탭을 눌러 다시 풀 수 있어요. 기록은 이 기기의 브라우저에만 저장돼요.</p>';
+  }
+
+  // 해설
+  function explainHtml(q) {
+    let h = `<div class="ex"><b>모범 답안</b><div class="sol">${esc(q.solution)}</div>`;
+    try { const w = window.KHWalk.walk(asProblem(q));
+      if (w.steps.length) h += `<div class="walk"><b>한 단계씩 풀어 보기</b> <span class="mute">${esc(w.where)} 기준</span><ol>` + w.steps.map(s => `<li><span class="calc">${esc(s.calc)} → <b>${esc(s.val)}</b></span>${/[가-힣]/.test(s.desc) ? `<br><span class="mute">${esc(s.desc)}</span>` : ''}</li>`).join('') + '</ol></div>';
+    } catch (e) { /* 무시 */ }
+    h += `<p><b>왜 이렇게 쓰나요?</b><br>${esc(q.explain)}</p>`;
+    const fns = [...K.analyze(K.parse(q.solution)).fns].filter(f => HELP.FN[f]);
+    if (fns.length) h += '<p><b>쓰인 함수</b></p><ul>' + fns.map(f => `<li>${code(HELP.FN[f][0])} ${esc(HELP.FN[f][1])}</li>`).join('') + '</ul>';
+    const i = Q.findIndex(x => x.no === q.no);
+    if (i < Q.length - 1) h += `<button type="button" class="btn main" id="nextQ">다음 문제</button>`;
+    return h + '</div>';
+  }
+  function renderPanel() {
+    const q = Q.find(x => x.no === cur), s = qs(q.no);
+    let h = `<h2>${q.no}번 · ${esc(q.title)}</h2><p class="ask">${esc(q.ask)}</p><p class="note">▶ ${esc(q.note)}</p>`;
+    h += `<div class="fxrow"><b>fx</b><input id="fx" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${q.target.split(':')[0]} 셀에 넣을 수식"></div>`;
+    h += `<div class="row2"><button type="button" class="btn main" id="gradeBtn">채점하기</button><button type="button" class="btn" id="hintBtn">${s.hint < q.hints.length ? `힌트 ${s.hint + 1}/${q.hints.length}` : (s.shown ? '힌트 끝' : '정답 보기')}</button></div>`;
+    $('qpanel').innerHTML = h;
+    h = '';
+    if (diag) h += `<div class="verdict ${diag.ok ? 'ok' : 'no'}">${esc(diag.title)}</div>` + (diag.items.length ? '<ul class="diag">' + diag.items.map(x => `<li>${x}</li>`).join('') + '</ul>' : '');
+    else if (s.ok) h += '<div class="verdict ok">맞힌 문제예요</div><p class="mute">수식을 지우고 다시 풀어 봐도 돼요.</p>';
+    else h += `<p class="mute">초록 점선 칸 [${esc(q.target)}]의 첫 칸에 넣을 수식을 쓰세요. 채우기로 나머지 칸까지 같은 수식이 복사된다고 보고 채점해요.</p>`;
+    for (let i = 0; i < s.hint; i++) h += `<div class="hint"><b>힌트 ${i + 1}</b> ${esc(q.hints[i])}</div>`;
+    if (s.shown || (diag && diag.ok) || (!diag && s.ok)) h += explainHtml(q);
+    $('coach').innerHTML = h;
+    const fx = $('fx'); fx.value = s.src || '=';
+    fx.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); grade(); } });
+  }
+  function render() { renderTabs(); renderSheet(); renderPanel(); renderSum(); }
+  function open(no) { cur = no; results = null; diag = null; try { history.replaceState(null, '', '#q' + no); } catch (e) { /* 무시 */ } render(); scrollToTarget(); }
+
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b && !b.disabled) open(+b.dataset.no); });
+  const onPanel = e => {
+    const q = Q.find(x => x.no === cur), s = qs(q.no);
+    if (e.target.id === 'gradeBtn') grade();
+    if (e.target.id === 'hintBtn') { if (s.hint < q.hints.length) s.hint++; else if (!s.shown) { s.shown = true; if (!s.ok) s.shownBeforeOk = true; } save(); const keep = $('fx').value; render(); $('fx').value = keep; checkDone(); }
+    if (e.target.id === 'nextQ') { const i = Q.findIndex(x => x.no === cur); if (i < Q.length - 1) open(Q[i + 1].no); }
+  };
+  $('qpanel').addEventListener('click', onPanel);
+  $('coach').addEventListener('click', onPanel);
+  // 셀을 누르면 수식 입력칸 커서 위치에 주소를 넣는다
+  $('sheet').addEventListener('click', e => {
+    const td = e.target.closest('td.c'); if (!td) return;
+    const fx = $('fx'); if (!fx) return;
+    const a = td.dataset.a, st = fx.selectionStart ?? fx.value.length, en = fx.selectionEnd ?? fx.value.length;
+    fx.value = fx.value.slice(0, st) + a + fx.value.slice(en); fx.focus(); fx.setSelectionRange(st + a.length, st + a.length);
+  });
+  $('copyLink').addEventListener('click', async () => {
+    const url = 'https://cellcoach.kr/silgi/set/1/', b = $('copyLink');
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {
+      try { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (e2) { /* 무시 */ }
+    }
+    b.textContent = ok ? '복사했어요' : url;
+    try { window.goatcounter && goatcounter.count({ path: 'set-copy-link--' + SET.id, title: '실전 세트 링크 복사', event: true }); } catch (e) { /* 무시 */ }
+  });
+  render(); renderSum();
+  if (location.hash) setTimeout(scrollToTarget, 300);
+})();
+</script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
