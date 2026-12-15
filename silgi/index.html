@@ -630,6 +630,7 @@ function grade() {
   }
 
   const rr = rec(p.id);
+  if (window.KHMetric) KHMetric.graded(p.id, allOk && !missing.length, rr.tries === 0);
   rr.tries++;
   if (rr.first === null) rr.first = allOk && !missing.length && view.hint === 0 && !view.shown;
   if (allOk && !missing.length) { rr.solved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
@@ -773,10 +774,10 @@ $('grade').addEventListener('click', grade);
 $('clear').addEventListener('click', () => { fx.value = '='; lastTap = null; view.results = null; view.diag = null; renderGrid(); renderCoach(); fx.focus(); });
 $('hintBtn').addEventListener('click', () => {
   const r = rec(prob().id);
-  if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
+  if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
   save(); renderCoach();
 });
-$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://cellcoach.kr/silgi/#p${st.cur + 1}`, 'silgi'); } });
+$('coach').addEventListener('click', e => { if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://cellcoach.kr/silgi/#p${st.cur + 1}`, 'silgi'); } });
 $('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b) return; if (b.dataset.f === st.flt) { if (st.flt === '전체' && st.grp) { st.grp = null; save(); renderChips(); } return; } st.flt = b.dataset.f; save(); renderChips(); });
 $('grpBack').addEventListener('click', () => { st.grp = null; save(); renderChips(); scrollTo(0, 0); });
 $('chips').addEventListener('click', e => { const g = e.target.closest('button.gc'); if (g) { st.grp = g.dataset.g; save(); renderChips(); scrollTo(0, 0); return; } const b = e.target.closest('.pc'); if (!b) return; const i = +b.dataset.i; if (i === st.cur) location.hash = 'p' + (i + 1); else openProblem(i); });
