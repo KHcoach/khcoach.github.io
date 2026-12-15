@@ -136,6 +136,9 @@
 
   var hb = document.getElementById('helpOpen');
   if (hb) hb.addEventListener('click', function () { open(); });
-  if (!seen()) open();
+  // 공유 링크로 특정 문제(/silgi/#p3, /silgi/p/3/)에 바로 들어오면 안내 없이 문제부터 보여 준다 (이번 방문 동안은 안내를 띄우지 않음)
+  var direct = /^\/silgi\/p\/\d+\/?$/.test(location.pathname) || (/^\/silgi\/?$/.test(location.pathname) && /^#p\d+$/.test(location.hash));
+  var skipNow = false; try { if (direct) sessionStorage.setItem('kh-welcome-skip', '1'); skipNow = sessionStorage.getItem('kh-welcome-skip') === '1'; } catch (e) { skipNow = direct; }
+  if (!seen() && !skipNow) open();
   window.KHWelcome = { open: open };
 })();

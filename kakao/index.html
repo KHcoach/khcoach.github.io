@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>셀코치 카카오톡 채널로 이동 중</title>
+<meta http-equiv="refresh" content="4;url=https://pf.kakao.com/_udVDX/friend">
+<link rel="icon" href="/favicon.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f7f4;color:#17211b;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+@media (prefers-color-scheme:dark){body{background:#0d120f;color:#e8efe9}}
+img{width:56px;height:auto;margin-bottom:12px}
+p{margin:0 0 18px;word-break:keep-all}
+a{display:inline-block;padding:13px 22px;border-radius:12px;background:#fee500;color:#191919;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #107c41;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<img src="/cell.svg" alt="">
+<p>셀코치 카카오톡 채널로 이동하고 있어요.</p>
+<a id="go" href="https://pf.kakao.com/_udVDX/friend">바로 이동하기</a>
+</main>
+<script>
+// 인스타 프로필 등에서 들어온 경로를 GoatCounter에 남긴 뒤 카카오톡 채널 친구 추가로 넘긴다
+(function () {
+  var DEST = 'https://pf.kakao.com/_udVDX/friend', moved = false;
+  function go() { if (moved) return; moved = true; location.replace(DEST); }
+  var ref = '';
+  try { ref = new URLSearchParams(location.search).get('ref') || ''; } catch (e) { /* 무시 */ }
+  ref = String(ref).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  // khmetric.v1에 처음 들어온 ref를 기억 (day.js와 같은 규칙)
+  try {
+    var m = JSON.parse(localStorage.getItem('khmetric.v1')) || {};
+    if (ref && !m.ref) { m.ref = ref; localStorage.setItem('khmetric.v1', JSON.stringify(m)); }
+    if (m.ref) ref = m.ref;
+  } catch (e) { /* 무시 */ }
+  var path = ref ? 'kakao-go--' + ref : 'kakao-go';
+  // GoatCounter 공개 수집 주소로 직접 보낸다. 이미지 요청이 끝나면(성공·실패 무관) 이동, 1.5초 안에 안 끝나도 이동
+  var u = 'https://khcoach.goatcounter.com/count?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent('카카오 채널 이동' + (ref ? ' (유입: ' + ref + ')' : '')) + '&e=true&r=' + encodeURIComponent(document.referrer || '') + '&rnd=' + Math.random().toString(36).slice(2);
+  var sent = false;
+  try { if (navigator.sendBeacon) sent = navigator.sendBeacon(u); } catch (e) { /* 무시 */ }
+  if (sent) { setTimeout(go, 150); }
+  else { var img = new Image(); img.onload = img.onerror = function () { go(); }; img.src = u; }
+  setTimeout(go, 1500);
+})();
+</script>
+</body>
+</html>

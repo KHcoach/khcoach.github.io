@@ -554,6 +554,9 @@ const ERR_TIP = {
   '#NUM!': '숫자 범위를 벗어났어요. LARGE·SMALL의 순위가 데이터 개수보다 큰지 확인하세요.'
 };
 const ERR_PAGE = { '#N/A': 'na', '#DIV/0!': 'div0', '#VALUE!': 'value', '#REF!': 'ref', '#NAME?': 'name', '#NUM!': 'num' };
+// 대한상공회의소 컴활 1급 출제 기준 함수 목록(1급 대조표 PDF)과, 기준 밖의 엑셀 함수 일부. 채점기가 모르는 함수를 '없는 함수'로 안내하지 않으려고 쓴다
+const XL_EXAM = new Set('ABS ADDRESS AND AREAS AVERAGE AVERAGEA AVERAGEIF AVERAGEIFS CELL CHOOSE COLUMN COLUMNS CONCAT COUNT COUNTA COUNTBLANK COUNTIF COUNTIFS DATE DATEVALUE DAVERAGE DAY DAYS DCOUNT DCOUNTA DGET DMAX DMIN DPRODUCT DSTDEV DSUM DVAR EDATE EOMONTH EXACT EXP FACT FIND FIXED FREQUENCY FV GEOMEAN HARMEAN HLOOKUP HOUR IF IFERROR IFS INDEX INDIRECT INT ISBLANK ISERR ISERROR ISEVEN ISLOGICAL ISNONTEXT ISNUMBER ISODD ISTEXT LARGE LEFT LEN LOOKUP LOWER MATCH MAX MAXA MDETERM MEDIAN MID MIN MINA MINUTE MINVERSE MMULT MOD MODE.SNGL MONTH NETWORKDAYS NOT NOW NPV OFFSET OR PERCENTILE.INC PI PMT POWER PRODUCT PROPER PV QUOTIENT RAND RANDBETWEEN RANK.EQ REPLACE REPT RIGHT ROUND ROUNDDOWN ROUNDUP ROW ROWS SEARCH SECOND SIGN SLN SMALL SQRT STDEV.S SUBSTITUTE SUM SUMIF SUMIFS SUMPRODUCT SWITCH SYD TEXT TIME TODAY TRANSPOSE TRIM TRUNC TYPE UPPER VALUE VAR.S VLOOKUP WEEKDAY WEEKNUM WORKDAY XLOOKUP XMATCH YEAR'.split(' '));
+const XL_OTHER = new Set('TEXTJOIN MAXIFS MINIFS FILTER UNIQUE SORT SORTBY SEQUENCE LET LAMBDA CONCATENATE STDEV STDEV.P STDEVA VAR VAR.P MODE MODE.MULT PERCENTILE PERCENTILE.EXC QUARTILE QUARTILE.INC RANK.AVG NETWORKDAYS.INTL WORKDAY.INTL DATEDIF DAYS360 YEARFRAC TIMEVALUE CHAR CODE CLEAN NUMBERVALUE DOLLAR WON CEILING CEILING.MATH FLOOR FLOOR.MATH MROUND EVEN ODD LN LOG LOG10 GCD LCM COMBIN PERMUT NA ISNA IFNA HYPERLINK HSTACK VSTACK TAKE DROP CHOOSECOLS CHOOSEROWS TEXTBEFORE TEXTAFTER TEXTSPLIT NPER RATE IPMT PPMT IRR DB DDB COUNTUNIQUE'.split(' '));
 function grade() {
   const p = prob(), t = parseRange(p.target), src = $('fx').value.trim();
   const items = [];
@@ -593,7 +596,11 @@ function grade() {
   }
   const r0 = results[0][0];
 
-  [...new Set(unknownFns)].forEach(f => { const c = closest(f); items.push({ html: `${code(f)} 라는 함수는 없어요.` + (c ? ` ${code(c)}를 쓰려던 건가요?` : '') }); });
+  [...new Set(unknownFns)].forEach(f => {
+    if (XL_EXAM.has(f)) return items.push({ html: `${code(f)}는 엑셀에 있는 함수지만, 셀코치 채점기가 아직 지원하지 않아요. 이 문제는 ${p.need.map(code).join(', ')}로 풀어 보세요.` });
+    if (XL_OTHER.has(f)) return items.push({ html: `${code(f)}는 엑셀에 있는 함수지만, 컴활 1급 출제 기준 함수 목록에는 없어서 셀코치 채점기가 지원하지 않아요. 이 문제는 ${p.need.map(code).join(', ')}로 풀어 보세요.` });
+    const c = closest(f); items.push({ html: `${code(f)}라는 함수는 엑셀에 없어요.` + (c ? ` ${code(c)}를 쓰려던 건가요?` : '') });
+  });
   [...new Set(unknownNames)].forEach(n => items.push({ html: `${code(n)}는 셀 주소도 함수도 아니에요. 글자라면 ${code('"' + n + '"')}처럼 큰따옴표로 감싸세요.` }));
   argIssues.forEach(a => items.push({ html: `${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.` }));
 
