@@ -230,7 +230,8 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
       if (firstWrong) items.push(`${code(K.toA1(firstWrong.r, firstWrong.c))} 칸: 정답은 ${code(K.display(firstWrong.e, SET.fmt[firstWrong.c]) || '(빈칸)')}이고, 내 수식 결과는 ${code(K.display(firstWrong.u, SET.fmt[firstWrong.c]) || '(빈칸)')}예요.`);
       const m = firstWrong ? myWalk(q, src, { dr: firstWrong.r - t.r1, dc: firstWrong.c - t.c1 }) : ''; if (m) items.push(m);
     } else if (pass) items.push(total > 1 ? `${total}칸 모두 맞았어요.` : '정확해요.');
-    if (s.tries === 0 && window.KHMetric) KHMetric.once('set-start--' + SET.id);
+    // 세트 시작(첫 채점)과, 문제마다 처음 채점한 순간(어디서 그만두는지 보기 위함)
+    if (s.tries === 0 && window.KHMetric) { KHMetric.once('set-start--' + SET.id); KHMetric.once('set-step--' + SET.id + '--' + q.no); }
     if (s.firstOk === null) s.firstOk = pass && !s.shown;
     s.tries++;
     if (pass) { s.ok = true; if (window.KHDay) KHDay.bump('s:' + q.id); }
