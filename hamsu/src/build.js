@@ -193,6 +193,7 @@ function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
 ${CSS}
 </style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="/motion.js"></script>
 </head>
 <body>
 <header class="top"><div class="in">
