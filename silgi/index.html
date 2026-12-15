@@ -193,7 +193,7 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 .keys button{border-radius:10px;border:0;background:var(--head)}
 .btn{border-radius:12px;font-family:inherit;font-weight:700}
 .btn.main{background:var(--btn);border-color:var(--btn);color:#fff}
-.ex .btn{width:100%;margin-top:10px}.btn.kakao{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;height:auto;min-height:44px;padding:8px 16px;text-align:center;line-height:1.35}.btn.kakao small{font-size:12.5px;font-weight:500;opacity:.85;pointer-events:none}.btn.share{background:#fee500;border-color:#fee500;color:#191919}
+.ex .btn{width:100%;margin-top:10px}.btn.kakao{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;height:auto;min-height:44px;padding:8px 16px;text-align:center;line-height:1.35}.btn.kakao span,.btn.kakao small{pointer-events:none}.btn.kakao span{word-break:keep-all}.btn.kakao span i{font-style:normal;display:inline-block}.btn.kakao small{font-size:12.5px;font-weight:500;opacity:.85;pointer-events:none}.btn.share{background:#fee500;border-color:#fee500;color:#191919}
 .coach,.weak{border:0;border-radius:20px;box-shadow:var(--shadow);padding:18px}
 .coach h3,.weak h3{font-weight:800;letter-spacing:-.02em}
 .q h2{font-weight:800;letter-spacing:-.03em}
@@ -393,6 +393,7 @@ function renderGrid() {
 function firstBelow(data) { for (let r = 1; r < data.length; r++) if (!data[r] || !data[r].length) return r + 1; return -1; }
 
 function nextIdx() { const l = shownList(); const a = l.find(i => i > st.cur); return a === undefined ? (st.flt === '오답노트' && l.length && l[0] !== st.cur ? l[0] : null) : a; }
+const kakaoLabel = () => Date.now() < Date.UTC(2026, 11, 29, 15) ? '12/29 실기 발표일, 카톡으로 챙겨드릴게요' : '틀리기 쉬운 실기 함수, 새 문제 나오면 카톡으로'; // 한국 시간 2026-12-30 00:00에 문구 전환
 function renderCoach() {
   const p = prob(), r = rec(p.id);
   let h = '';
@@ -413,7 +414,7 @@ function renderCoach() {
     h += `<div class="ex"><b>모범 답안</b><div class="sol">${esc(p.solution)}</div>${richExplain(p, `<div class="exs"><b>왜 이렇게 쓰나요?</b><p>${esc(p.explain)}</p></div>`)}`;
     const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
     if (view.diag && view.diag.ok && window.KHShare) h += `<button class="btn share" id="share">친구에게 공유하기</button>`;
-    if (view.diag && view.diag.ok) h += `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">새 실기 문제 알림 받기<small>카카오톡 채널, 무료</small></a>`;
+    if (view.diag && view.diag.ok) h += `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener"><span>${kakaoLabel().split(', ').map((x, i, a) => `<i>${x}${i < a.length - 1 ? ',&nbsp;' : ''}</i>`).join('')}</span><small>카카오톡 채널, 무료</small></a>`;
     h += '</div>';
   }
   if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
