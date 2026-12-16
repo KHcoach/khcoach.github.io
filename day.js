@@ -74,5 +74,5 @@
     if (!ok && !had) { m = mload(); m.w[id] = 1; msave(m); }
   }
   function sawAnswer(id) { var m = mload(); if (!m.v[id]) { m.v[id] = 1; msave(m); } }
-  window.KHMetric = { once: once, graded: graded, sawAnswer: sawAnswer, isoWeek: isoWeek };
+  window.KHMetric = { count: send, once: once, graded: graded, sawAnswer: sawAnswer, isoWeek: isoWeek };
 })();
