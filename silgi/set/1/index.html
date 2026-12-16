@@ -83,6 +83,11 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
 .sum h2{font-size:18px;margin:0 0 8px}
 .sum ul{margin:0;padding-left:20px}
 .pending{color:var(--mute)}
+.notes{margin:0 0 8px;padding-left:20px;font-size:15px}.notes li{margin:2px 0}
+.vlabel{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:10px 0 6px}
+#vba{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:500 14px/1.55 "IBM Plex Mono",ui-monospace,monospace;padding:10px 12px;resize:vertical;tab-size:4}
+#vba:focus{outline:none;border-color:var(--green)}
+pre.sol{white-space:pre-wrap;word-break:normal}
 </style>
 <script src="/motion.js"></script>
 </head>
@@ -90,7 +95,7 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
 <div class="wrap">
   <nav class="crumb" aria-label="위치"><a href="/">셀코치</a><span aria-hidden="true">›</span><a href="/silgi/">실기</a><span aria-hidden="true">›</span><span>실전 세트 1</span></nav>
   <h1>계산작업 실전 세트 1</h1>
-  <p class="lead">시험처럼 계산작업 5문제를 한 세트로 모았어요. 예상 풀이 시간은 지금 공개된 1~4번 약 30분. 표의 셀을 누르면 수식에 주소가 들어가요. 자료는 모두 연습용 가상 자료예요.</p>
+  <p class="lead">시험처럼 계산작업 5문제를 한 세트로 모았어요. 예상 풀이 시간 약 35분. 표의 셀을 누르면 수식에 주소가 들어가요. 자료는 모두 연습용 가상 자료예요.</p>
   <div class="pc-note" id="pcNote"><span>표가 커서 <b>PC에서 풀면 더 편해요.</b></span><button type="button" id="copyLink">링크 복사</button></div>
   <div class="tabs" role="tablist" id="tabs" aria-label="문제"></div>
   <div class="lay">
@@ -104,6 +109,7 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
 <script src="/help.js"></script>
 <script src="/walk.js"></script>
 <script src="/day.js"></script>
+<script src="/silgi/set/vba.js"></script>
 <script src="/silgi/set/set1.js"></script>
 <script>
 (() => {
@@ -198,8 +204,60 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
       return `<b>내 수식은 ${esc(w.where)}에서 이렇게 계산됐어요</b><ol class="mine">` + w.steps.slice(-4).map(x => `<li><span class="calc">${esc(x.calc)} → <b>${esc(x.val)}</b></span></li>`).join('') + '</ol>';
     } catch (e) { return ''; }
   }
+  // 사용자 정의 함수 문제: 코드를 해석기로 실행해서 셀 수식 결과를 비교한다
+  function gradeUdf(q, s) {
+    const V = window.KHVBA, codeSrc = $('vba').value, src = $('fx').value.trim(), items = [];
+    s.code = codeSrc; s.src = src;
+    const fail = (title, list) => { results = null; diag = { ok: false, title, items: list }; finish(q, s, false); };
+    let fn;
+    try { fn = V.parseFunction(codeSrc); }
+    catch (e) { return fail(e instanceof V.VBAUnsupported ? '채점기가 아직 지원하지 않는 문법이에요' : '코드를 읽을 수 없어요', [`${e.line ? e.line + '번째 줄: ' : ''}${esc(e.message)}`].concat(e instanceof V.VBAUnsupported ? ['실제 엑셀에서는 될 수도 있어요. 셀코치 채점기는 시험에 나오는 기본 문법(If, Select Case, For, Do, 사칙연산, 기본 함수)만 실행해요.'] : [])); }
+    if (fn.up !== q.fname.toUpperCase()) return fail('함수 이름이 달라요', [`함수 이름은 ${code(q.fname)}이어야 해요. 지금은 ${code(fn.name)}로 되어 있어요.`]);
+    const kids = x => [].concat(...(x.arms || []).map(a => a.list), x.els || [], x.list || [], ...(x.cases || []).map(c => c.list));
+    const hasStmt = list => list.some(x => (q.stmt === 'IF' && x.k === 'if' && (x.arms.length > 1 || !!x.els)) || (q.stmt === 'SELECT' && x.k === 'sel') || hasStmt(kids(x)));
+    let ast;
+    try { ast = K.parse(src); } catch (e) { return fail('셀 수식을 읽을 수 없어요', [esc(e.message)]); }
+    const model = V.parseFunction(q.code);
+    let runErr = null, unassigned = false;
+    const mine = { [fn.up]: a => { try { const r = V.run(fn, a); if (!r.assigned) unassigned = true; return r.value; } catch (e) { if (!runErr) runErr = { e, a }; throw e; } } };
+    const ref = { [model.up]: a => V.run(model, a).value };
+    const sol = K.parse(q.solution), t = rangeOf(q.target), res = [];
+    let right = 0, total = 0, firstWrong = null;
+    for (let r = t.r1; r <= t.r2; r++) { const row = [];
+      for (let c = t.c1; c <= t.c2; c++) {
+        const o = { row: t.r1, col: t.c1, dr: r - t.r1, dc: c - t.c1 };
+        const u = K.evaluate(ast, D, Object.assign({ udf: mine }, o)), e = K.evaluate(sol, D, Object.assign({ udf: ref }, o));
+        const ok = K.same(u.value, e.value);
+        if (ok) right++; else if (!firstWrong) firstWrong = { r, c, u: u.value, e: e.value };
+        total++; row.push({ v: u.value, ok });
+      }
+      res.push(row); }
+    results = res;
+    const used = K.analyze(ast).fns.has(fn.up);
+    const stmtOk = hasStmt(fn.body);
+    const allOk = right === total, pass = allOk && used && stmtOk;
+    if (!used) items.push(`셀에는 만든 함수를 불러 써야 해요. 예: ${code('=' + q.fname + '(…)')}`);
+    if (runErr) items.push(`${runErr.e.line ? runErr.e.line + '번째 줄' : '코드'} 실행 중 문제: ${esc(runErr.e.message)} (인수: ${runErr.a.map(x => esc(K.display(x))).join(', ')})`);
+    if (unassigned) items.push(`어떤 행에서는 함수 이름(${code(q.fname)})에 값을 넣지 않아 0이 돌려졌어요. 모든 경우에 ${code(q.fname + ' = …')}이 실행되는지 확인하세요.`);
+    if (allOk && !stmtOk) items.push(`값은 모두 맞아요. 하지만 지시한 ${q.stmt === 'IF' ? 'If ~ ElseIf ~ Else 문' : 'Select Case 문'}을 쓰지 않았어요. 실제 시험에서는 지시한 문을 써야 해요.`);
+    if (!allOk && firstWrong) {
+      const rr = firstWrong.r;
+      items.push(`${code(K.toA1(rr, firstWrong.c))} 칸: 정답은 ${code(K.display(firstWrong.e))}이고, 내 결과는 ${code(K.display(firstWrong.u) || '(빈칸)')}예요. 이 행의 값: 연간실적 ${esc(K.display(D[rr][7], 'comma'))}, 목표액 ${esc(K.display(D[rr][8], 'comma'))}(달성률 ${+(D[rr][7] / D[rr][8]).toFixed(4)}), 입사일 ${esc(K.display(D[rr][2], 'date'))}`);
+    }
+    if (pass) items.push(`${total}칸 모두 맞았어요.`);
+    diag = { ok: pass, title: allOk ? (stmtOk && used ? '정답이에요' : '값은 맞지만 감점 위험') : `${total}칸 중 ${right}칸 맞았어요`, items };
+    finish(q, s, pass);
+  }
+  function finish(q, s, pass) {
+    if (s.tries === 0 && window.KHMetric) { KHMetric.once('set-start--' + SET.id); KHMetric.once('set-step--' + SET.id + '--' + q.no); }
+    s.tries++;
+    if (pass) { s.ok = true; if (window.KHDay) KHDay.bump('s:' + q.id); }
+    save(); render(); checkDone();
+  }
   function grade() {
-    const q = Q.find(x => x.no === cur), s = qs(q.no), src = $('fx').value.trim(), items = [];
+    const q0 = Q.find(x => x.no === cur);
+    if (q0.kind === 'udf') return gradeUdf(q0, qs(q0.no));
+    const q = q0, s = qs(q.no), src = $('fx').value.trim(), items = [];
     s.src = src;
     let ast;
     try { ast = K.parse(src); } catch (e) { results = null; diag = { ok: false, title: '수식을 읽을 수 없어요', items: [esc(e.message)] }; save(); render(); return; }
@@ -259,6 +317,11 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
 
   // 해설
   function explainHtml(q) {
+    if (q.kind === 'udf') {
+      let u = `<div class="ex"><b>모범 답안: 사용자 정의 함수</b><pre class="sol">${esc(q.code)}</pre><b>셀 [${esc(q.target.split(':')[0])}] 수식</b><div class="sol">${esc(q.solution)}</div>`;
+      u += `<p><b>왜 이렇게 쓰나요?</b><br>${esc(q.explain)}</p>`;
+      return u + '</div>';
+    }
     let h = `<div class="ex"><b>모범 답안</b><div class="sol">${esc(q.solution)}</div>`;
     try { const w = window.KHWalk.walk(asProblem(q));
       if (w.steps.length) h += `<div class="walk"><b>한 단계씩 풀어 보기</b> <span class="mute">${esc(w.where)} 기준</span><ol>` + w.steps.map(s => `<li><span class="calc">${esc(s.calc)} → <b>${esc(s.val)}</b></span>${/[가-힣]/.test(s.desc) ? `<br><span class="mute">${esc(s.desc)}</span>` : ''}</li>`).join('') + '</ol></div>';
@@ -272,7 +335,10 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
   }
   function renderPanel() {
     const q = Q.find(x => x.no === cur), s = qs(q.no);
-    let h = `<h2>${q.no}번 · ${esc(q.title)}</h2><p class="ask">${esc(q.ask)}</p><p class="note">▶ ${esc(q.note)}</p>`;
+    let h = `<h2>${q.no}번 · ${esc(q.title)}</h2><p class="ask">${esc(q.ask)}</p>`;
+    if (q.notes) h += '<ul class="notes">' + q.notes.map(n => `<li>${esc(n)}</li>`).join('') + '</ul>';
+    h += `<p class="note">▶ ${esc(q.note)}</p>`;
+    if (q.kind === 'udf') h += `<label class="vlabel" for="vba">VBA 코드 (Visual Basic 편집기에 쓰는 내용)</label><textarea id="vba" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Public Function ${esc(q.fname)}(…)&#10;    …&#10;End Function"></textarea><label class="vlabel" for="fx">셀 [${esc(q.target.split(':')[0])}]에 넣을 수식</label>`;
     h += `<div class="fxrow"><b>fx</b><input id="fx" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${q.target.split(':')[0]} 셀에 넣을 수식"></div>`;
     h += `<div class="row2"><button type="button" class="btn main" id="gradeBtn">채점하기</button><button type="button" class="btn" id="hintBtn">${s.hint < q.hints.length ? `힌트 ${s.hint + 1}/${q.hints.length}` : (s.shown ? '힌트 끝' : '정답 보기')}</button></div>`;
     $('qpanel').innerHTML = h;
@@ -284,6 +350,7 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
     if (s.shown || (diag && diag.ok) || (!diag && s.ok)) h += explainHtml(q);
     $('coach').innerHTML = h;
     const fx = $('fx'); fx.value = s.src || '=';
+    if ($('vba')) $('vba').value = s.code || '';
     fx.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); grade(); } });
   }
   function render() { renderTabs(); renderSheet(); renderPanel(); renderSum(); }
@@ -293,7 +360,7 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
   const onPanel = e => {
     const q = Q.find(x => x.no === cur), s = qs(q.no);
     if (e.target.id === 'gradeBtn') grade();
-    if (e.target.id === 'hintBtn') { if (s.hint < q.hints.length) s.hint++; else if (!s.shown) { s.shown = true; if (!s.ok) s.shownBeforeOk = true; } save(); const keep = $('fx').value; render(); $('fx').value = keep; checkDone(); }
+    if (e.target.id === 'hintBtn') { if (s.hint < q.hints.length) s.hint++; else if (!s.shown) { s.shown = true; if (!s.ok) s.shownBeforeOk = true; } const keep = $('fx').value, keepV = $('vba') ? $('vba').value : null; if (keepV !== null) s.code = keepV; save(); render(); $('fx').value = keep; if (keepV !== null) $('vba').value = keepV; checkDone(); }
     if (e.target.id === 'nextQ') { const i = Q.findIndex(x => x.no === cur); if (i < Q.length - 1) open(Q[i + 1].no); }
   };
   $('qpanel').addEventListener('click', onPanel);

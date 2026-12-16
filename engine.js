@@ -71,7 +71,10 @@
             i += rm[0].length; continue;
           }
         }
-        const im = /^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest);
+        let im = /^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest);
+        // 사용자 정의 함수 이름(예: fn성과급)은 한글이 섞일 수 있다. 바로 뒤에 괄호가 올 때만 한글 포함 이름으로 읽는다
+        const km = /^[A-Za-z_][A-Za-z0-9_.가-힣]*/.exec(rest);
+        if (km && km[0] !== (im && im[0]) && /^\s*\(/.test(rest.slice(km[0].length))) im = km;
         if (!im) throw new FormulaSyntaxError('$ 다음에는 셀 주소가 와야 해요.');
         const name = im[0];
         let k = i + name.length; while (k < s.length && /\s/.test(s[k])) k++;
@@ -293,6 +296,10 @@
       case 'fn': {
         ctx.usedFns.add(n.name);
         const f = FN[n.name];
+        if (!f && ctx.udf && ctx.udf[n.name]) { // 채점 화면이 넘겨준 사용자 정의 함수
+          const args = n.args.map(a => { const v = ev(a, ctx); return isM(v) ? (v.h && v.w ? v.v[0][0] : null) : v; });
+          try { const r = ctx.udf[n.name](args); return r === null || r === undefined ? 0 : r; } catch (e) { ctx.udfErrors.push(e); return E.VALUE; }
+        }
         if (!f) { ctx.unknownFns.push(n.name); return E.NAME; }
         if (n.args.length < f.min || n.args.length > f.max) { ctx.argIssues.push({ name: n.name, min: f.min, max: f.max, got: n.args.length }); return E.VALUE; }
         if (f.lazy) return f.fn(n.args, ctx);
@@ -908,14 +915,14 @@
     const ctx = {
       get: (r, c) => { const row = sheet[r]; const v = row ? row[c] : undefined; return v === undefined || v === '' ? null : v; },
       dr: opts.dr || 0, dc: opts.dc || 0, baseRow: opts.row || 0, baseCol: opts.col || 0, today: opts.today,
-      usedFns: new Set(), unknownFns: [], unknownNames: [], argIssues: []
+      usedFns: new Set(), unknownFns: [], unknownNames: [], argIssues: [], udf: opts.udf || null, udfErrors: []
     };
     let v = ev(ast, ctx);
     let spilled = false;
     let all = null;
     if (isM(v)) { spilled = v.h > 1 || v.w > 1; if (spilled) all = v.v.map(r => r.slice()); v = v.h && v.w ? v.v[0][0] : null; }
     if (v === null || v === undefined) v = 0;
-    return { value: v, spilled, all, unknownFns: ctx.unknownFns, unknownNames: ctx.unknownNames, argIssues: ctx.argIssues };
+    return { value: v, spilled, all, unknownFns: ctx.unknownFns, unknownNames: ctx.unknownNames, argIssues: ctx.argIssues, udfErrors: ctx.udfErrors };
   }
   function display(v, fmt) {
     if (v === null || v === undefined) return '';
