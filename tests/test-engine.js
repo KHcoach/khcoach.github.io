@@ -31,6 +31,7 @@ T('=COUNT(IF(C2:C5>=70,1))',3);
 T('=INDEX(A2:A5,MATCH(MAX(C2:C5),C2:C5,0))','이');
 T('=SWITCH(1,1,"one","no")','one');
 T('=XLOOKUP("최",A2:A5,C2:C5)',60);
+T('=XLOOKUP("최",A2:A5,C2)','#VALUE!');T('=XLOOKUP("최",A2:A5,C2:C3)','#VALUE!');
 T('=WEEKDAY(D2)',2);T('=WEEKDAY(D2,2)',1);
 T('=YEAR(D4)&"-"&MONTH(D4)',"2027-1");
 T('=EOMONTH(D5,0)',D('2027-02-28'));T('=EDATE(D2,2)',D('2027-02-21'));

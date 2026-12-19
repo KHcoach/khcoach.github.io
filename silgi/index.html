@@ -717,6 +717,9 @@ function grade() {
   const info = K.analyze(ast), solInfo = K.analyze(solAst);
   const missing = p.need.filter(n => !info.fns.has(n));
   let allOk = right === total, variantFail = false;
+  // 조각 모드: 함정 조각이 하나라도 들어가면 값이 맞아도 정답이 아니다 (값이 우연히 같아지는 함정도 있음)
+  const trap = isPz && (view.pz || []).some(bi => !pzOf(p).bank[bi].ok), trapOnly = trap && allOk;
+  if (trap) allOk = false;
   if (allOk && p.variants && !unknownFns.length) {
     const bad = p.variants.find(vr => !sameOnVariant(p, ast, solAst, t, vr));
     if (bad) { allOk = false; variantFail = true; items.push({ html: `예시 표에서는 맞지만, ${esc(bad.note)} 결과가 달라져요. 이상(>=)과 초과(>), 이하(<=)와 미만(<)을 문제 문장과 맞춰 보세요.` }); }
@@ -731,7 +734,7 @@ function grade() {
   [...new Set(unknownNames)].forEach(n => items.push({ html: `${code(n)}는 셀 주소도 함수도 아니에요. 글자라면 ${code('"' + n + '"')}처럼 큰따옴표로 감싸세요.` }));
   argIssues.forEach(a => items.push({ html: `${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.` }));
 
-  if (variantFail) { /* 경계값 안내만 표시 */ }
+  if (variantFail || trapOnly) { /* 경계값 안내, 또는 함정 조각 이유만 표시 */ }
   else if (p.kind === 'af') { afDiag(p, ast, solAst, results, items, allOk, missing, errCodes, src); if (!allOk) { const m = myWalk(p, src, wrongAt(results)); if (m) items.push({ html: m }); } }
   else if (p.kind === 'cf') { cfDiag(p, ast, solAst, results, items, allOk, missing, errCodes); if (!allOk) { const m = myWalk(p, src, wrongAt(results)); if (m) items.push({ html: m }); } }
   else if (allOk) {
@@ -783,7 +786,7 @@ function grade() {
   else if (st.note[p.id] && view.wasNote) view.ask = true;
   }
   view.att++;
-  view.diag = { pz: isPz, ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
+  view.diag = { pz: isPz, ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : trap ? '함정 조각이 들어 있어요' : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
   save(); renderGrid(); renderCoach(); renderChips(); renderWeak(); renderPz(); showResult();
   document.querySelectorAll('.g td.t').forEach(td => td.classList.add('flash'));
 }

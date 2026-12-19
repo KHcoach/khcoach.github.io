@@ -804,8 +804,11 @@
       const m = mm === undefined ? 0 : toNum(mm);
       if (i < 0 && (m === -1 || m === 1)) { let best = -1; lv.forEach((v, k) => { if (typeof v !== typeof x) return; const c = cmp(v, x); if (m === -1 ? c < 0 : c > 0) { if (best < 0 || (m === -1 ? cmp(v, lv[best]) > 0 : cmp(v, lv[best]) < 0)) best = k; } }); i = best; }
       if (i < 0) return nf === undefined ? E.NA : first(nf);
-      const out = r.h === 1 && lv.length === r.w ? r.v[0][i] : r.v[i][0];
-      return out === null ? 0 : out;
+      // 돌려줄 범위의 크기가 찾을 범위와 다르면 엑셀처럼 #VALUE!
+      const row = r.h === 1 && lv.length === r.w, vert = r.h === lv.length;
+      if (!row && !vert) return E.VALUE;
+      const out = row ? r.v[0][i] : r.v[i][0];
+      return out === null || out === undefined ? 0 : out;
     });
   });
   def('INDEX', 2, 3, ([ref, r0, c0]) => {
