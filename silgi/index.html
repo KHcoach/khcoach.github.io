@@ -82,6 +82,7 @@ button,input{font:inherit;color:inherit}
 .gback[hidden]{display:none}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
 #startCta{width:100%;margin:6px 0 16px;flex-direction:column;gap:2px;height:auto;min-height:52px;padding:10px 16px;font-size:17px}#startCta small{font-size:13px;font-weight:500;opacity:.9}#startCta:not([hidden]){display:flex}#startCta[hidden]{display:none}
+.ktop{margin:0 0 12px}.ktop .btn{width:100%}
 .setcta{display:block;margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--green);text-decoration:none;padding:10px 0}.setcta small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
 .exm{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.exm[hidden]{display:none}
 .exm p{margin:0;flex:1 1 100%;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.exm p span{flex:1}
@@ -414,6 +415,9 @@ function firstBelow(data) { for (let r = 1; r < data.length; r++) if (!data[r] |
 function nextIdx() { const l = shownList(); const a = l.find(i => i > st.cur); return a === undefined ? (st.flt === '오답노트' && l.length && l[0] !== st.cur ? l[0] : null) : a; }
 function renderCoach() {
   const p = prob(), r = rec(p.id);
+  // 휴대폰에서 정답이면 카톡 버튼을 판정 바로 아래(해설 위)로. PC는 해설 아래 그대로
+  const KAKAO = `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">실기 함수 1문제, 매주 카톡으로<small>카카오톡 채널, 무료</small></a>`;
+  const kakaoTop = !!(view.diag && view.diag.ok) && matchMedia('(max-width:600px)').matches;
   let h = '';
   if (!view.diag) {
     h = inNote(p)
@@ -425,6 +429,7 @@ function renderCoach() {
     const d = view.diag;
     h = `<div class="cm"><img src="/cell-${d.ok ? 'smile' : 'oh'}.svg" alt=""><div class="verdict ${d.ok ? 'ok' : 'no'}">${esc(d.title)}</div></div>`;
     if (d.items.length) h += '<ul class="diag">' + d.items.map(it => `<li class="${it.tip ? 'tip' : ''}">${it.html}</li>`).join('') + '</ul>';
+    if (kakaoTop) h += `<div class="ktop">${KAKAO}</div>`;
     if (!d.ok && !view.shown) h += `<button class="btn main" id="showSol">정답 수식과 풀이 보기</button>`;
   }
   for (let i = 0; i < view.hint; i++) h += `<div class="hint"><b>힌트 ${i + 1}</b> ${esc(p.hints[i])}</div>`;
@@ -432,7 +437,7 @@ function renderCoach() {
     h += `<div class="ex"><b>모범 답안</b><div class="sol">${esc(p.solution)}</div>${richExplain(p, `<div class="exs"><b>왜 이렇게 쓰나요?</b><p>${esc(p.explain)}</p></div>`)}`;
     const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
     if (view.diag && view.diag.ok && window.KHShare) h += `<button class="btn share" id="share">친구에게 공유하기</button>`;
-    if (view.diag && view.diag.ok) h += `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">실기 함수 1문제, 매주 카톡으로<small>카카오톡 채널, 무료</small></a>`;
+    if (view.diag && view.diag.ok && !kakaoTop) h += KAKAO;
     if (view.diag && view.diag.ok && PS.filter(q => st.rec[q.id] && st.rec[q.id].solved).length >= 10) h += `<a class="setcta" id="setCta" href="/silgi/set/1/">실전 세트 1 도전하기 →<small>계산작업 5문제를 한 세트로</small></a>`;
     if (view.diag && view.diag.ok) h += examAsk(p.id);
     h += '</div>';
