@@ -68,7 +68,7 @@ button,input{font:inherit;color:inherit}
 .pc .pt b{font-size:16px;line-height:1.3;letter-spacing:-.01em}
 .pc .pt small{font:500 12.5px "IBM Plex Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
 .pc .ps{flex:none;font-size:13px;font-weight:700;white-space:nowrap}
-.pc.ok .pno{background:var(--btn);color:#fff}.pc.ok .ps{color:var(--green)}
+.pc.ok .pno{background:var(--btn);color:#fff}.pc.ok .ps{color:var(--green)}.pc.half .pno{background:linear-gradient(90deg,var(--btn) 50%,var(--soft) 50%);color:var(--ink)}.pc.half .ps{color:var(--green)}
 .pc.bad .pno{background:var(--penbg);color:var(--pen)}.pc.bad .ps{color:var(--pen)}
 .pc.on{box-shadow:inset 0 0 0 2px var(--fill),var(--shadow)}
 .gc{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:16px;border:0;border-radius:20px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);font:inherit}
@@ -83,6 +83,7 @@ button,input{font:inherit;color:inherit}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
 #startCta{width:100%;margin:6px 0 16px;flex-direction:column;gap:2px;height:auto;min-height:52px;padding:10px 16px;font-size:17px}#startCta small{font-size:13px;font-weight:500;opacity:.9}#startCta:not([hidden]){display:flex}#startCta[hidden]{display:none}
 .ktop{margin:0 0 12px}.ktop .btn{width:100%}
+.btn.tryt{width:100%;height:auto;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0 0 14px;padding:8px 16px}.btn.tryt small{font-size:12.5px;font-weight:500;opacity:.85}
 .setcta{display:block;margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--green);text-decoration:none;padding:10px 0}.setcta small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
 .exm{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.exm[hidden]{display:none}
 .exm p{margin:0;flex:1 1 100%;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.exm p span{flex:1}
@@ -138,7 +139,22 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 @media(max-width:600px){table.g{font-size:13px}.g th,.g td{padding:0 4px;height:32px}.g th{min-width:24px}.g td{min-width:40px}.wrap{padding-left:12px;padding-right:12px}}
 /* 휴대폰: 첫 화면에서 수식 칸과 채점 버튼이 보이게 문제 글 바로 아래로 올리고, 채점 결과(코치)를 그 바로 아래에 둔다.
    수식 칸 묶음은 위에 붙어 있어서(sticky) 아래 표를 보며 셀을 눌러도 수식이 보인다. 기호 버튼은 한 줄로 가로 스크롤 */
-@media(max-width:600px){#vSolve>section{display:contents}#vSolve .q{order:1}#vSolve .fxbar{order:2;margin:0;position:sticky;top:var(--shead,53px);z-index:4}#vSolve .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#vSolve .keys::-webkit-scrollbar{display:none}#vSolve .keys button{flex:0 0 auto}#vSolve>.side{order:3}#vSolve>.side.idle{display:none}#vSolve .sheet{order:4}#vSolve .legend{order:5;margin-top:-12px}#vSolve .note{order:6;margin-top:-12px}}
+@media(max-width:600px){#vSolve>section{display:contents}#vSolve .q{order:1}#vSolve .fxbar{order:2;margin:0;position:sticky;top:var(--shead,53px);z-index:4}#vSolve .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#vSolve .keys::-webkit-scrollbar{display:none}#vSolve .keys button{flex:0 0 auto}#vSolve>.side{order:3}#vSolve>.side.idle{display:none}#vSolve.pzon .fxbar{position:static}#vSolve .sheet{order:4}#vSolve .legend{order:5;margin-top:-12px}#vSolve .note{order:6;margin-top:-12px}}
+/* 조각 모드 */
+.mode{display:flex;gap:4px;margin:0 0 8px;background:var(--soft);border-radius:10px;padding:3px;align-items:center}
+.mode button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.mode button.on{background:var(--card);color:var(--green);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mode .mnote{flex:1;text-align:center;font-size:13px;color:var(--mute);padding:8px 0}
+.mode button:focus-visible,.pz button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.pzline{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:48px;padding:6px 8px;border-radius:10px;background:var(--soft);border:1.5px dashed var(--line)}
+.pzline .at{font:500 14px "IBM Plex Mono",monospace;color:var(--green);margin-right:2px}
+.pzline .eq{font:600 16px "IBM Plex Mono",monospace;color:var(--ink)}
+.pzline .ph{font-size:13px;color:var(--mute)}
+.pzbank{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pz button.pc2{min-height:38px;min-width:38px;padding:0 9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "IBM Plex Mono",monospace;cursor:pointer}
+.pzline button.pc2{border-color:var(--green);background:var(--card)}
+.pzbank button.pc2.used{display:none}
+#vSolve.pzon .fxrow,#vSolve.pzon .keys{display:none}
 .fxbar{margin-top:14px;border:1.5px solid var(--green);border-radius:10px;background:var(--card);padding:10px}
 .fxrow{display:flex;gap:8px;align-items:center}
 .fxrow .at{font:500 14px "IBM Plex Mono",monospace;color:var(--green);white-space:nowrap}
@@ -251,6 +267,8 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <div class="legend" id="legend" hidden><span><i style="background:#ffe680"></i><span id="lgOn">내 규칙으로 칠해진 칸</span></span><span><i style="box-shadow:inset 0 0 0 2px var(--pen)"></i>정답과 다른 칸</span></div>
     <p class="note">셀을 누르면 수식에 주소가 들어가요. 두 셀을 연달아 누르면 범위가 돼요. 표는 연습용 예시 데이터입니다.</p>
     <div class="fxbar">
+      <div class="mode" id="mode"><button type="button" data-m="piece">조각으로 풀기</button><button type="button" data-m="type">직접 입력</button><span class="mnote" id="mnote" hidden>이 문제는 직접 입력으로 풀어요</span></div>
+      <div class="pz" id="pz" hidden><div class="pzline" id="pzLine" aria-live="polite"></div><div class="pzbank" id="pzBank"></div></div>
       <div class="fxrow"><span class="at" id="at">F2</span><input id="fx" class="mono" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="=수식을 입력하세요" aria-label="수식 입력"></div>
       <div class="keys" id="keys"></div>
       <div class="acts">
@@ -279,6 +297,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 <p class="foot sfoot">☆는 출제빈도 추정(☆ 하 · ☆☆ 중 · ☆☆☆ 상)이에요. 공식 통계가 아니라 출제기준과 일반적인 출제 경향을 바탕으로 매긴 값이에요. 2027년부터 실기 환경이 Windows 11로 바뀌지만 엑셀(오피스 2021)의 함수와 작업 방식은 그대로예요.</p>
 
 <script src="../engine.js"></script>
+<script src="../pieces.js"></script>
 <script src="../problems.js"></script>
 <script src="../help.js"></script>
 <script src="../walk.js"></script>
@@ -316,6 +335,25 @@ const shownList = () => st.flt === '오답노트' ? PS.map((p, i) => i).filter(i
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 저장 불가 환경 */ } }
 
 let view = { results: null, hint: 0, shown: false, diag: null, att: 0 };
+// ---------- 조각 모드: 모범 답안을 조각내 순서대로 누르는 연습 (휴대폰은 조각으로, PC는 직접 입력으로 시작) ----------
+const MKEY = 'kh-mode-v1';
+let modePref = (() => { try { return localStorage.getItem(MKEY); } catch (e) { return null; } })() || (matchMedia('(max-width:600px)').matches ? 'piece' : 'type');
+const PZ = {};
+function pzOf(p) { if (!(p.id in PZ)) PZ[p.id] = window.KHPieces ? KHPieces.make(K, p) : { off: '조각 없음' }; return PZ[p.id]; }
+function pieceOn(p) { return modePref === 'piece' && !pzOf(p || prob()).off; }
+function setMode(m) { modePref = m; try { localStorage.setItem(MKEY, m); } catch (e) { /* 무시 */ } }
+function renderPz() {
+  const p = prob(), z = pzOf(p), on = pieceOn(p);
+  $('vSolve').classList.toggle('pzon', on);
+  $('mode').querySelectorAll('button').forEach(b => { b.hidden = !!z.off; const sel = b.dataset.m === (on ? 'piece' : 'type'); b.classList.toggle('on', sel); b.setAttribute('aria-pressed', sel); });
+  $('mnote').hidden = !z.off;
+  $('pz').hidden = !on;
+  if (!on) return;
+  const used = view.pz || (view.pz = []);
+  $('pzLine').innerHTML = `<span class="at">${esc($('at').textContent)}</span><span class="eq">=</span>` + (used.length ? used.map((bi, k) => `<button type="button" class="pc2" data-u="${k}" aria-label="${esc(z.bank[bi].t)} 빼기">${esc(z.bank[bi].t)}</button>`).join('') : '<span class="ph">아래 조각을 순서대로 누르세요</span>');
+  $('pzBank').innerHTML = z.bank.map((c, bi) => used.includes(bi) ? `<button type="button" class="pc2 used" tabindex="-1" aria-hidden="true">${esc(c.t)}</button>` : `<button type="button" class="pc2" data-b="${bi}">${esc(c.t)}</button>`).join('');
+  fx.value = '=' + used.map(bi => z.bank[bi].t).join('');
+}
 let lastTap = null;
 
 function parseRange(t) {
@@ -335,9 +373,9 @@ function renderChips() {
   const solved = p => st.rec[p.id] && st.rec[p.id].solved;
   // 목록 맨 위 시작 버튼: 처음이면 1번부터, 풀던 기록이 있으면 마지막으로 본 문제부터 다음 미해결 문제
   {
-    const sc = $('startCta'), began = PS.some(p => st.rec[p.id] && (st.rec[p.id].tries || st.rec[p.id].solved));
+    const sc = $('startCta'), began = PS.some(p => st.rec[p.id] && (st.rec[p.id].tries || st.rec[p.id].solved || st.rec[p.id].ptries));
     let k = 0;
-    if (began) { k = -1; for (let j = 0; j < PS.length; j++) { const i = (st.cur + j) % PS.length; if (!solved(PS[i])) { k = i; break; } } }
+    if (began) { k = -1; for (let j = 0; j < PS.length; j++) { const i = (st.cur + j) % PS.length; if (!solved(PS[i]) && !(st.rec[PS[i].id] || {}).psolved) { k = i; break; } } }
     sc.hidden = st.flt === '오답노트' || k < 0;
     if (k >= 0) { sc.dataset.i = k; sc.innerHTML = `${began ? `${k + 1}번 이어 풀기` : '1번부터 풀기'}<small>${esc(PS[k].title)}</small>`; }
   }
@@ -359,9 +397,9 @@ function renderChips() {
   $('chips').innerHTML = list.map(i => {
     const p = PS[i];
     const r = st.rec[p.id];
-    const state = r && r.solved ? 'ok' : r && r.tries ? 'bad' : '';
+    const state = r && r.solved ? 'ok' : r && r.psolved ? 'half' : r && r.tries ? 'bad' : '';
     const cls = ['pc', i === st.cur ? 'on' : '', state].join(' ');
-    return `<button type="button" class="${cls}" data-i="${i}"><span class="pno">${i + 1}</span><span class="pt"><b>${esc(p.title)}</b><small>${p.need.map(esc).join(' · ')}</small></span><span class="ps">${state === 'ok' ? '✓ 해결' : state === 'bad' ? '다시 풀기' : ''}</span></button>`;
+    return `<button type="button" class="${cls}" data-i="${i}"><span class="pno">${i + 1}</span><span class="pt"><b>${esc(p.title)}</b><small>${p.need.map(esc).join(' · ')}</small></span><span class="ps">${state === 'ok' ? '✓ 해결' : state === 'half' ? '◐ 조각' : state === 'bad' ? '다시 풀기' : ''}</span></button>`;
   }).join('');
   const done = PS.filter(p => st.rec[p.id] && st.rec[p.id].solved).length;
   $('prog').textContent = `${done} / ${PS.length} 해결`;
@@ -417,11 +455,13 @@ function renderCoach() {
   const p = prob(), r = rec(p.id);
   // 휴대폰에서 정답이면 카톡 버튼을 판정 바로 아래(해설 위)로. PC는 해설 아래 그대로
   const KAKAO = `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">실기 함수 1문제, 매주 카톡으로<small>카카오톡 채널, 무료</small></a>`;
-  const kakaoTop = !!(view.diag && view.diag.ok) && matchMedia('(max-width:600px)').matches;
+  const kakaoTop = !!(view.diag && view.diag.ok) && (view.diag.pz || matchMedia('(max-width:600px)').matches);
   let h = '';
   if (!view.diag) {
     h = inNote(p)
       ? `<h3>오답노트 문제</h3><p class="empty">전에 틀렸거나 정답을 본 문제예요. 이번엔 힌트 없이 한 번에 맞혀 보세요. 맞히면 오답노트에서 뺄지 고를 수 있어요.</p>`
+      : r.psolved && !r.solved
+      ? `<div class="cm"><img src="/cell-smile.svg" alt=""><div class="verdict ok">조각으로 맞힌 문제예요</div></div><p class="empty">실제 시험은 직접 입력이에요. 위에서 '직접 입력'을 골라 써 보세요.</p>`
       : r.solved
       ? `<div class="cm"><img src="/cell-smile.svg" alt=""><div class="verdict ok">해결한 문제예요</div></div><p class="empty">해설을 다시 보거나, 수식을 지우고 다시 풀어 보세요.</p>`
       : `<div class="cm"><img src="/cell.svg" alt="" width="46" height="37"><h3>셀코치</h3></div><p class="empty">수식을 입력하고 채점하면, 틀린 칸과 이유를 콕 집어 줄게요.</p>`;
@@ -430,6 +470,7 @@ function renderCoach() {
     h = `<div class="cm"><img src="/cell-${d.ok ? 'smile' : 'oh'}.svg" alt=""><div class="verdict ${d.ok ? 'ok' : 'no'}">${esc(d.title)}</div></div>`;
     if (d.items.length) h += '<ul class="diag">' + d.items.map(it => `<li class="${it.tip ? 'tip' : ''}">${it.html}</li>`).join('') + '</ul>';
     if (kakaoTop) h += `<div class="ktop">${KAKAO}</div>`;
+    if (d.ok && d.pz) h += `<button type="button" class="btn tryt" id="tryType">이제 직접 써 보기<small>실제 시험은 직접 입력이에요</small></button>`;
     if (!d.ok && !view.shown) h += `<button class="btn main" id="showSol">정답 수식과 풀이 보기</button>`;
   }
   for (let i = 0; i < view.hint; i++) h += `<div class="hint"><b>힌트 ${i + 1}</b> ${esc(p.hints[i])}</div>`;
@@ -445,7 +486,7 @@ function renderCoach() {
   if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
   else if (view.noteMsg) h += `<div class="notebox">${esc(view.noteMsg)}</div>`;
   $('coach').innerHTML = h;
-  $('coach').closest('.side').classList.toggle('idle', !view.diag && !inNote(p) && !r.solved && !view.hint && !view.ask && !view.noteMsg);
+  $('coach').closest('.side').classList.toggle('idle', !view.diag && !inNote(p) && !r.solved && !r.psolved && !view.hint && !view.ask && !view.noteMsg);
   $('hintBtn').textContent = view.hint < 3 ? `힌트 ${view.hint + 1}/3` : (view.shown ? '힌트 끝' : '정답 보기');
 }
 // 다음 실기 응시 예정 월: 실기 문제를 처음 맞힌 직후, 해설 맨 아래에 한 번만 묻는다.
@@ -566,7 +607,7 @@ function renderDday() {
   const [y, m, d] = st.exam.split('-').map(Number); const diff = Math.round((Date.UTC(y, m - 1, d) - today) / 864e5);
   $('dday').textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : `D+${-diff}`;
 }
-function renderAll() { renderChips(); renderQ(); renderGrid(); renderCoach(); renderWeak(); renderDday(); renderPos(); }
+function renderAll() { renderChips(); renderQ(); renderGrid(); renderCoach(); renderWeak(); renderDday(); renderPos(); renderPz(); }
 // ---------- 화면 전환: 문제 목록(#list) · 문제 풀기(#p번호) · 내 약점(#weak) ----------
 function navList() { const l = shownList(); return l.includes(st.cur) ? l : PS.map((p, i) => i); }
 function renderPos() {
@@ -589,7 +630,7 @@ function route() {
 }
 
 function openProblem(i, noNav, swap) {
-  st.drafts[prob().id] = $('fx').value;
+  if (!pieceOn()) st.drafts[prob().id] = $('fx').value;
   st.cur = Math.max(0, Math.min(PS.length - 1, i));
   view = { results: null, hint: 0, shown: false, diag: null, att: 0 };
   lastTap = null;
@@ -621,15 +662,15 @@ function showResult() {
   if (!MOB.matches) return;
   // 등장 애니메이션(transform) 중이어도 정확하도록 offsetTop으로 문서 위치를 잰다
   const docTop = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
-  const side = $('coach').closest('.side'), top = docTop(side) - scrollY, bar = document.querySelector('#vSolve .fxbar').getBoundingClientRect().bottom;
+  const side = $('coach').closest('.side'), top = docTop(side) - scrollY, bar = pieceOn() ? document.querySelector('.shead').getBoundingClientRect().bottom : document.querySelector('#vSolve .fxbar').getBoundingClientRect().bottom;
   if (top >= bar + 4 && top <= innerHeight * 0.55) return;
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   scrollTo({ top: scrollY + top - bar - 10, behavior: reduce ? 'auto' : 'smooth' });
 }
 function grade() {
-  const p = prob(), t = parseRange(p.target), src = $('fx').value.trim();
+  const p = prob(), t = parseRange(p.target), src = $('fx').value.trim(), isPz = pieceOn(p);
   const items = [];
-  st.drafts[p.id] = src;
+  if (!isPz) st.drafts[p.id] = src;
   let ast;
   try { ast = K.parse(src); }
   catch (e) {
@@ -707,6 +748,14 @@ function grade() {
   }
 
   const rr = rec(p.id);
+  if (isPz) {
+    // 조각으로 푼 기록은 직접 입력 기록(해결·첫 시도·오답노트·약점)과 따로 둔다.
+    // 이벤트는 직접 입력과 같은 채점 이벤트(wrong-first 등)를 그대로 보내고, 조각 전용 이벤트를 추가로 보낸다
+    if (window.KHMetric) { KHMetric.graded(p.id, allOk && !missing.length, !rr.tries && !rr.ptries); KHMetric.once('graded-piece', p.id); if (allOk && !missing.length) KHMetric.once('solved-piece', p.id); }
+    rr.ptries = (rr.ptries || 0) + 1;
+    if (allOk && !missing.length) { rr.psolved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
+    view.noteMsg = ''; view.ask = false;
+  } else {
   if (window.KHMetric) KHMetric.graded(p.id, allOk && !missing.length, rr.tries === 0);
   rr.tries++;
   if (rr.first === null) rr.first = allOk && !missing.length && view.hint === 0 && !view.shown;
@@ -714,8 +763,9 @@ function grade() {
   view.noteMsg = ''; view.ask = false;
   if (!(allOk && !missing.length)) { if (!st.note[p.id]) { st.note[p.id] = 1; view.noteMsg = '오답노트에 담았어요. 문제 목록의 "오답노트"에서 다시 풀 수 있어요.'; } }
   else if (st.note[p.id] && view.wasNote) view.ask = true;
+  }
   view.att++;
-  view.diag = { ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
+  view.diag = { pz: isPz, ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
   save(); renderGrid(); renderCoach(); renderChips(); renderWeak(); showResult();
   document.querySelectorAll('.g td.t').forEach(td => td.classList.add('flash'));
 }
@@ -829,6 +879,7 @@ function toggleAbs() {
 }
 $('grid').addEventListener('pointerdown', e => { if (e.target.closest('td')) e.preventDefault(); });
 $('grid').addEventListener('click', e => {
+  if (pieceOn()) return; // 조각 모드에서는 표 셀 누르기 안 씀
   const td = e.target.closest('td'); if (!td) return;
   const ref = K.toA1(+td.dataset.r, +td.dataset.c);
   const pos = caret();
@@ -849,7 +900,24 @@ fx.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(
 
 $('startCta').addEventListener('click', () => { if (window.KHMetric) KHMetric.count('start-cta--silgi'); openProblem(+$('startCta').dataset.i); });
 $('grade').addEventListener('click', grade);
-$('clear').addEventListener('click', () => { fx.value = '='; lastTap = null; view.results = null; view.diag = null; renderGrid(); renderCoach(); fx.focus(); });
+$('clear').addEventListener('click', () => { fx.value = '='; lastTap = null; view.results = null; view.diag = null; view.pz = []; renderGrid(); renderCoach(); renderPz(); if (!pieceOn()) fx.focus(); });
+// 조각 모드: 모드 전환, 조각 넣기·빼기, 직접 써 보기
+$('mode').addEventListener('click', e => {
+  const m = e.target.closest('button') && e.target.closest('button').dataset.m; if (!m || m === (pieceOn() ? 'piece' : 'type')) return;
+  setMode(m); if (window.KHMetric) KHMetric.count(m === 'piece' ? 'piece-mode-on' : 'typing-mode-on');
+  view.results = null; view.diag = null; view.pz = [];
+  if (m === 'type') fx.value = st.drafts[prob().id] || '=';
+  renderGrid(); renderCoach(); renderPz();
+});
+$('pzBank').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; sessOnce('silgi-type'); (view.pz = view.pz || []).push(+b.dataset.b); renderPz(); });
+$('pzLine').addEventListener('click', e => { const b = e.target.closest('button[data-u]'); if (!b) return; view.pz.splice(+b.dataset.u, 1); renderPz(); });
+$('coach').addEventListener('click', e => {
+  if (!e.target.closest('#tryType')) return;
+  setMode('type'); if (window.KHMetric) KHMetric.count('try-typing');
+  view.results = null; view.diag = null; view.pz = []; view.hint = 0; view.shown = false; fx.value = '=';
+  renderGrid(); renderCoach(); renderPz();
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); // 문제 제목부터 보이게
+});
 $('hintBtn').addEventListener('click', () => {
   const r = rec(prob().id);
   if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }

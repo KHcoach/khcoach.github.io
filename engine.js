@@ -942,7 +942,7 @@
     return a === b;
   }
 
-  const api = { parse, evaluate, analyze, display, same, toA1, colToNum, numToCol, D, isErr, XErr, FormulaSyntaxError, functions: Object.keys(FN).sort(), textFormat };
+  const api = { tokenize, parse, evaluate, analyze, display, same, toA1, colToNum, numToCol, D, isErr, XErr, FormulaSyntaxError, functions: Object.keys(FN).sort(), textFormat };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.KHEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);
