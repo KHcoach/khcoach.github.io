@@ -27,7 +27,7 @@
 
   const P = [
     {
-      id: 'weighted', level: '기본', title: '환산 점수 구하기',
+      id: 'weighted', variants: [{ set: { D9: 45.3 }, note: '필기 점수에 소수(45.3점)가 있으면', tip: '반올림 자릿수(ROUND의 두 번째 인수)를 확인하세요.' }], level: '기본', title: '환산 점수 구하기',
       tags: ['ROUND', '산술 연산'], need: ['ROUND'],
       ask: '필기 40%, 실기 60%를 반영한 환산 점수를 [F2:F9]에 표시하시오. 소수 첫째 자리까지 반올림하시오.',
       data: sheet(['환산점수']), target: 'F2:F9',
@@ -40,7 +40,7 @@
       explain: 'D2*0.4+E2*0.6으로 가중 합계를 구하고, ROUND(…,1)로 소수 첫째 자리에서 반올림합니다. 0.4 대신 40%를 써도 같습니다.'
     },
     {
-      id: 'pass', variants: [{ set: { E9: 60, D9: 80 }, note: '실기가 정확히 60점인 사람이 있으면' }], level: '기본', title: '합격 여부 판정',
+      id: 'pass', variants: [{ set: { E9: 60, D9: 80 }, note: '실기가 정확히 60점인 사람이 있으면' }, { set: { D2: 55, E2: 55 }, note: '김도윤의 필기와 실기가 55점이면', tip: '아래로 복사할 때 따라 움직여야 하는 주소에 $를 붙이지 않았는지 확인하세요.' }], level: '기본', title: '합격 여부 판정',
       tags: ['IF', 'AND', 'AVERAGE'], need: ['IF', 'AND', 'AVERAGE'],
       ask: '필기와 실기가 모두 60 이상이고 두 점수의 평균이 70 이상이면 "합격", 그렇지 않으면 "불합격"을 [F2:F9]에 표시하시오.',
       data: sheet(['결과']), target: 'F2:F9',
@@ -94,7 +94,7 @@
       explain: 'RANK.EQ의 두 번째 인수(전체 점수 범위)는 절대참조여야 합니다. CHOOSE(4,"금","은","동")은 #VALUE! 오류가 나므로 IFERROR로 감싸 빈칸을 표시합니다.'
     },
     {
-      id: 'count-unit', variants: [{ set: { E2: 70 }, note: '실기가 정확히 70점인 사람이 더 있으면' }], level: '중급', title: '소속별 고득점자 수',
+      id: 'count-unit', variants: [{ set: { E2: 70 }, note: '실기가 정확히 70점인 사람이 더 있으면' }, { set: { E5: 75 }, note: '최민재의 실기가 75점이면', tip: '아래로 복사해도 움직이면 안 되는 범위에 $를 붙였는지 확인하세요.' }], level: '중급', title: '소속별 고득점자 수',
       tags: ['COUNTIFS', '& 연산자', '절대참조'], need: ['COUNTIFS'],
       ask: '소속별로 실기 70점 이상인 인원 수를 [B12:B14]에 "2명"처럼 표시하시오.',
       data: sheet([], [['소속', '실기 70점 이상']].concat(UNITS)),
@@ -846,7 +846,7 @@
       explain: 'TEXT 함수의 표시 형식 "aaaa"는 요일 전체(월요일), "aaa"는 한 글자(월)입니다. WEEKDAY와 CHOOSE를 써도 되지만, 요일 이름만 필요하면 TEXT가 가장 짧습니다.'
     },
     {
-      id: 'date-discharge', level: '중급', title: '18개월 뒤 전역 예정일 (DATE)',
+      id: 'date-discharge', variants: [{ set: { B6: 46428 }, note: '입대 연도가 다른 사람(2027-02-10 입대)이 있으면', tip: '아래로 복사할 때 따라 움직여야 하는 주소에 $를 붙이지 않았는지 확인하세요.' }], level: '중급', title: '18개월 뒤 전역 예정일 (DATE)',
       tags: ['DATE', 'YEAR', 'MONTH', 'DAY', '날짜 계산'], need: ['DATE', 'YEAR', 'MONTH', 'DAY'],
       ask: '입대일로부터 18개월 뒤 같은 날을 전역 예정일로 [C2:C6]에 표시하시오. DATE, YEAR, MONTH, DAY 함수를 이용하시오.',
       data: [
@@ -868,7 +868,7 @@
       explain: 'DATE는 월이 12를 넘으면 연도를 올려 계산합니다. 2026년 3월 + 18개월은 3+18=21월이라 2027년 9월이 됩니다. EDATE(B2,18)로도 같은 결과가 나오지만 문제에서 함수를 정해 주면 그대로 써야 합니다.'
     },
     {
-      id: 'count-if-array', level: '심화', title: '소속별 실기 70점 이상 인원 (배열 수식)',
+      id: 'count-if-array', variants: [{ set: { E5: 75 }, note: '최민재의 실기가 75점이면', tip: '아래로 복사해도 움직이면 안 되는 범위에 $를 붙였는지 확인하세요.' }], level: '심화', title: '소속별 실기 70점 이상 인원 (배열 수식)',
       tags: ['배열 수식', 'COUNT', 'IF', '조건 곱하기'], need: ['COUNT', 'IF'],
       ask: '소속별로 실기 점수가 70 이상인 인원수를 [B12:B14]에 표시하시오. COUNT와 IF를 이용한 배열 수식으로 작성하시오.',
       data: sheet([], [['소속', '70점 이상']].concat(UNITS)),
