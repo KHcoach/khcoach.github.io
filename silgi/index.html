@@ -81,6 +81,7 @@ button,input{font:inherit;color:inherit}
 .gback{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:8px 13px;box-shadow:var(--shadow);cursor:pointer;margin-right:10px;vertical-align:middle}
 .gback[hidden]{display:none}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
+#startCta{width:100%;margin:6px 0 16px;flex-direction:column;gap:2px;height:auto;min-height:52px;padding:10px 16px;font-size:17px}#startCta small{font-size:13px;font-weight:500;opacity:.9}#startCta:not([hidden]){display:flex}#startCta[hidden]{display:none}
 .setcta{display:block;margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--green);text-decoration:none;padding:10px 0}.setcta small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
 .exm{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.exm[hidden]{display:none}
 .exm p{margin:0;flex:1 1 100%;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.exm p span{flex:1}
@@ -134,6 +135,9 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 @media(prefers-reduced-motion:reduce){.g td.flash{animation:none}}
 .note{font-size:13px;color:var(--mute);margin:6px 2px 0}
 @media(max-width:600px){table.g{font-size:13px}.g th,.g td{padding:0 4px;height:32px}.g th{min-width:24px}.g td{min-width:40px}.wrap{padding-left:12px;padding-right:12px}}
+/* 휴대폰: 첫 화면에서 수식 칸과 채점 버튼이 보이게 문제 글 바로 아래로 올리고, 채점 결과(코치)를 그 바로 아래에 둔다.
+   수식 칸 묶음은 위에 붙어 있어서(sticky) 아래 표를 보며 셀을 눌러도 수식이 보인다. 기호 버튼은 한 줄로 가로 스크롤 */
+@media(max-width:600px){#vSolve>section{display:contents}#vSolve .q{order:1}#vSolve .fxbar{order:2;margin:0;position:sticky;top:var(--shead,53px);z-index:4}#vSolve .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#vSolve .keys::-webkit-scrollbar{display:none}#vSolve .keys button{flex:0 0 auto}#vSolve>.side{order:3}#vSolve .sheet{order:4}#vSolve .legend{order:5;margin-top:-12px}#vSolve .note{order:6;margin-top:-12px}}
 .fxbar{margin-top:14px;border:1.5px solid var(--green);border-radius:10px;background:var(--card);padding:10px}
 .fxrow{display:flex;gap:8px;align-items:center}
 .fxrow .at{font:500 14px "IBM Plex Mono",monospace;color:var(--green);white-space:nowrap}
@@ -233,6 +237,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </div>
 
 <section class="lview" id="vList" aria-label="문제 목록">
+  <button type="button" class="btn main startcta" id="startCta" hidden></button>
   <div class="ltool"><h2><button type="button" class="gback" id="grpBack" hidden>← 유형</button><span id="ltitle">유형을 골라 시작하세요</span></h2><a class="weakbtn" href="#weak">내 약점 보기 →</a></div>
   <div class="plist" id="chips"></div>
   <div class="cover" id="cover"><div><b>여기서 연습돼요</b><p>계산작업(함수) · 조건부 서식과 고급 필터의 수식 · VBA 프로시저 · 액세스 쿼리(SQL)</p></div><div><b>엑셀에서 직접 해 봐야 해요</b><p>차트 · 매크로 기록 · 피벗 테이블 · 액세스 폼과 보고서</p><p><a href="/guide/silgi/" style="color:var(--green);font-weight:700;text-decoration:none">놓치기 쉬운 것 체크리스트 →</a></p></div></div>
@@ -327,6 +332,14 @@ function renderChips() {
   $('flt').innerHTML = ['전체', '오답노트'].map(f => `<button class="ft ${st.flt === f ? 'on' : ''}" data-f="${f}">${f} ${f === '전체' ? PS.length : nN}</button>`).join('')
     + (st.flt === '오답노트' ? '<span class="fnote">맞히면 뺄지 직접 고를 수 있어요</span>' : '');
   const solved = p => st.rec[p.id] && st.rec[p.id].solved;
+  // 목록 맨 위 시작 버튼: 처음이면 1번부터, 풀던 기록이 있으면 마지막으로 본 문제부터 다음 미해결 문제
+  {
+    const sc = $('startCta'), began = PS.some(p => st.rec[p.id] && (st.rec[p.id].tries || st.rec[p.id].solved));
+    let k = 0;
+    if (began) { k = -1; for (let j = 0; j < PS.length; j++) { const i = (st.cur + j) % PS.length; if (!solved(PS[i])) { k = i; break; } } }
+    sc.hidden = st.flt === '오답노트' || k < 0;
+    if (k >= 0) { sc.dataset.i = k; sc.innerHTML = `${began ? `${k + 1}번 이어 풀기` : '1번부터 풀기'}<small>${esc(PS[k].title)}</small>`; }
+  }
   const inGroups = st.flt !== '오답노트' && !st.grp;
   $('cover').hidden = !inGroups;
   $('ltitle').textContent = st.flt === '오답노트' ? '오답노트' : inGroups ? '유형을 골라 시작하세요' : st.grp === '모두' ? `전체 ${PS.length}문제` : st.grp;
@@ -817,6 +830,7 @@ $('grid').addEventListener('click', e => {
 fx.addEventListener('input', () => { sessOnce('silgi-type'); lastTap = null; st.drafts[prob().id] = fx.value; save(); });
 fx.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); grade(); } if (e.key === 'F4') { e.preventDefault(); toggleAbs(); } });
 
+$('startCta').addEventListener('click', () => { if (window.KHMetric) KHMetric.count('start-cta--silgi'); openProblem(+$('startCta').dataset.i); });
 $('grade').addEventListener('click', grade);
 $('clear').addEventListener('click', () => { fx.value = '='; lastTap = null; view.results = null; view.diag = null; renderGrid(); renderCoach(); fx.focus(); });
 $('hintBtn').addEventListener('click', () => {
