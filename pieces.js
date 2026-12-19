@@ -80,7 +80,7 @@
         const n = col.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0); const nn = n > 1 && rnd() < 0.5 ? n - 1 : n + 1;
         let s = '', x = nn; while (x > 0) { const r = (x - 1) % 26; s = String.fromCharCode(65 + r) + s; x = Math.floor((x - 1) / 26); }
         return c1 + s + r1 + row;
-      }), `엉뚱한 열을 가리켜요. 여기에 들어갈 주소는 ${(/\$?[A-Z]{1,3}\$?\d+(:\$?[A-Z]{1,3}\$?\d+)?/.exec(t) || [t])[0]}예요.`);
+      }), '엉뚱한 열을 가리켜요. 표의 열 이름(1행)을 다시 보세요.');
     });
     // 2개가 안 되면: 비교 기호, 찾기 방식, 연산자 바꾸기
     if (out.length < 2) {

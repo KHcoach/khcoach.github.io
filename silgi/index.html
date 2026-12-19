@@ -674,6 +674,7 @@ function pzWhy(p, items) {
   view.pzBad = [];
   const z = pzOf(p), used = view.pz || [], why = [];
   used.forEach((bi, k) => { const c = z.bank[bi]; if (!c.ok) { view.pzBad.push(k); if (!why.some(w => w.t === c.t)) why.push(c); } });
+  if (why.length) { for (let i = items.length - 1; i >= 0; i--) if (items[i].first) items.splice(i, 1); }
   if (why.length) items.unshift(...why.map(c => ({ html: `<b class="pzw">${esc(c.t)}</b> ${esc(c.why)}` })));
   else {
     const mine = used.map(bi => z.bank[bi].t), sorted = a => a.slice().sort().join('\u0001');
@@ -739,7 +740,7 @@ function grade() {
   } else if (!unknownFns.length && !unknownNames.length) {
     const multi = total > 1;
     const loose = looseRefs(ast, solAst);
-    if (multi && r0.ok && right < total && !(loose.length || p.solution.includes('$'))) items.push({ html: '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적지 말고, 셀 주소로 가리켜야 아래 칸에서도 맞게 바뀌어요.' });
+    if (multi && r0.ok && right < total && !(loose.length || p.solution.includes('$'))) items.push({ first: true, html: src.includes('$') ? '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적었거나 셀 주소를 $로 고정해서 아래 칸에서 안 바뀌어요. 아래로 따라 내려가야 하는 주소는 $ 없이 셀 주소로 쓰세요.' : '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적지 말고, 셀 주소로 가리켜야 아래 칸에서도 맞게 바뀌어요.' });
     if (multi && r0.ok && right < total && (loose.length || p.solution.includes('$'))) {
       items.push({ html: '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. 복사할 때 움직이면 안 되는 범위가 밀리고 있어요.' + (loose.length ? ` 이렇게 고정하세요: ${loose.join(', ')}. 주소를 누르고 $ 전환(F4) 버튼을 쓰면 돼요.` : ' $ 전환(F4) 버튼으로 표 범위를 절대참조로 고정하세요.') });
       if (t.r2 > t.r1 && t.c2 > t.c1) items.push({ tip: true, html: '행과 열로 모두 채우는 문제예요. 행 머리글은 열만 고정(<code>$A12</code>), 열 머리글은 행만 고정(<code>B$11</code>)하는 혼합 참조를 쓰세요.' });
