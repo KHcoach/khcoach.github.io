@@ -909,14 +909,14 @@ $('mode').addEventListener('click', e => {
   if (m === 'type') fx.value = st.drafts[prob().id] || '=';
   renderGrid(); renderCoach(); renderPz();
 });
-$('pzBank').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; (view.pz = view.pz || []).push(+b.dataset.b); renderPz(); });
+$('pzBank').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; sessOnce('silgi-type'); (view.pz = view.pz || []).push(+b.dataset.b); renderPz(); });
 $('pzLine').addEventListener('click', e => { const b = e.target.closest('button[data-u]'); if (!b) return; view.pz.splice(+b.dataset.u, 1); renderPz(); });
 $('coach').addEventListener('click', e => {
   if (!e.target.closest('#tryType')) return;
   setMode('type'); if (window.KHMetric) KHMetric.count('try-typing');
   view.results = null; view.diag = null; view.pz = []; view.hint = 0; view.shown = false; fx.value = '=';
   renderGrid(); renderCoach(); renderPz();
-  const bar = document.querySelector('#vSolve .fxbar'); scrollTo({ top: Math.max(0, bar.getBoundingClientRect().top + scrollY - 70), behavior: 'smooth' }); fx.focus({ preventScroll: true });
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); // 문제 제목부터 보이게
 });
 $('hintBtn').addEventListener('click', () => {
   const r = rec(prob().id);
