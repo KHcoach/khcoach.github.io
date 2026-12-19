@@ -749,8 +749,9 @@ function grade() {
 
   const rr = rec(p.id);
   if (isPz) {
-    // 조각으로 푼 기록은 직접 입력 기록(해결·첫 시도·오답노트·약점)과 따로 둔다
-    if (window.KHMetric) { KHMetric.once('graded-piece', p.id); if (allOk && !missing.length) KHMetric.once('solved-piece', p.id); }
+    // 조각으로 푼 기록은 직접 입력 기록(해결·첫 시도·오답노트·약점)과 따로 둔다.
+    // 이벤트는 직접 입력과 같은 채점 이벤트(wrong-first 등)를 그대로 보내고, 조각 전용 이벤트를 추가로 보낸다
+    if (window.KHMetric) { KHMetric.graded(p.id, allOk && !missing.length, !rr.tries && !rr.ptries); KHMetric.once('graded-piece', p.id); if (allOk && !missing.length) KHMetric.once('solved-piece', p.id); }
     rr.ptries = (rr.ptries || 0) + 1;
     if (allOk && !missing.length) { rr.psolved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
     view.noteMsg = ''; view.ask = false;
