@@ -2,6 +2,7 @@
    - 조각은 엔진의 토큰 분리(KHEngine.tokenize)를 그대로 써서, 조각을 순서대로 이으면 모범 답안과 같은 수식이 된다
    - 단위: 함수 이름+여는 괄호, 참조/범위, 상수, 연산자, 쉼표, 닫는 괄호 → 많으면 이웃끼리 묶어 14개 이하로
    - 오답 조각(2~4개): $ 고정/해제, 비슷한 함수, 옆 열 참조
+   - 오답 조각은 제자리에 넣어 엔진으로 채점해 보고, 모범 답안과 값이 모두 같으면 버리고 다른 후보로 채운다
    - 채점은 화면이 기존 엔진 채점에 그대로 넣는다 (여기서는 조각만 만든다) */
 (function (root) {
   'use strict';
@@ -59,36 +60,52 @@
     }
     return g;
   }
-  // 오답 조각 후보
+  // 오답 조각 후보: [{ t, why, at }] (at = 바꿔치기한 정답 조각의 자리). 앞쪽(main)은 기본 후보, 뒤쪽(extra)은 채점 검사에서 버려졌을 때 채울 후보
   function decoys(pieces, rnd) {
-    const have = new Set(pieces.map(p => p.text)), out = [], why = {};
-    const add = (t, w) => { if (t && !have.has(t) && !out.includes(t)) { out.push(t); why[t] = w; } };
+    const have = new Set(pieces.map(p => p.text)), main = [], extra = [], seen = new Set();
+    const put = list => (t, w, at) => { if (t && !have.has(t) && !seen.has(t)) { seen.add(t); list.push({ t, why: w, at }); } };
+    const add = put(main), more = put(extra);
     const fns = [], refs = [];
-    pieces.forEach(p => { const f = /^([A-Z][A-Z0-9.]*)\(/.exec(p.text); if (f && SIMILAR[f[1]]) fns.push([p.text, f[1]]); if (REF.test(p.text)) refs.push(p.text); });
+    pieces.forEach((p, i) => { const f = /^([A-Z][A-Z0-9.]*)\(/.exec(p.text); if (f && SIMILAR[f[1]]) fns.push([p.text, f[1], i]); if (REF.test(p.text)) refs.push([p.text, i]); });
+    const flip = t => { const m = REF.exec(t), abs = m[1] || m[3]; return [t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => abs ? col + row : '$' + col + '$' + row), abs ? '아래로 복사하면 범위가 한 칸씩 밀려요. $로 고정해야 해요.' : '$로 고정하면 아래로 복사해도 늘 같은 칸만 봐요. 이 주소는 고정하지 않아야 해요.']; };
+    const COLWHY = '엉뚱한 열을 가리켜요. 표의 열 이름(1행)을 다시 보세요.';
+    // 열 옮기기: 조각 안의 모든 참조(범위면 양쪽 끝)를 같은 방향으로 한 칸
+    const shift = (t, d) => { const cols = [...t.matchAll(new RegExp(REF.source, 'g'))].map(m => colNum(m[2])); if (d < 0 && cols.some(n => n <= 1)) return null; return t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => c1 + colName(colNum(col) + d) + r1 + row); };
     // 비슷한 함수
-    shuffle(fns, rnd).slice(0, 2).forEach(([t, f]) => { const alt = SIMILAR[f][Math.floor(rnd() * SIMILAR[f].length)]; add(t.replace(f + '(', alt + '('), fnWhy(alt, f)); });
-    // $ 고정/해제 (조각 안의 첫 참조)
-    shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => {
-      const m = REF.exec(t); if (!m) return;
-      const abs = m[1] || m[3];
-      const flip = s => s.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => abs ? col + row : '$' + col + '$' + row);
-      add(flip(t), abs ? '아래로 복사하면 범위가 한 칸씩 밀려요. $로 고정해야 해요.' : '$로 고정하면 아래로 복사해도 늘 같은 칸만 봐요. 이 주소는 고정하지 않아야 해요.');
-    });
-    // 옆 열 참조
-    shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => {
-      add(t.replace(REF, (all, c1, col, r1, row) => {
-        const n = col.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0); const nn = n > 1 && rnd() < 0.5 ? n - 1 : n + 1;
-        let s = '', x = nn; while (x > 0) { const r = (x - 1) % 26; s = String.fromCharCode(65 + r) + s; x = Math.floor((x - 1) / 26); }
-        return c1 + s + r1 + row;
-      }), '엉뚱한 열을 가리켜요. 표의 열 이름(1행)을 다시 보세요.');
-    });
-    // 2개가 안 되면: 비교 기호, 찾기 방식, 연산자 바꾸기
-    if (out.length < 2) {
-      const SWAP = [[/>=/, '>', '이상(>=)과 초과(>)는 달라요. 문제 문장을 다시 보세요.'], [/<=/, '<', '이하(<=)와 미만(<)은 달라요. 문제 문장을 다시 보세요.'], [/,0\)?$/, m => m.replace('0', '1'), '정확히 일치하는 값을 찾을 때는 0(FALSE), 구간으로 찾을 때는 1(TRUE)이에요.'], [/FALSE/, 'TRUE', '정확히 일치하는 값을 찾을 때는 FALSE(0), 구간으로 찾을 때는 TRUE(1)예요.'], [/^&$/, '+', '글자를 이어 붙일 때는 &를 써요. +는 숫자 더하기예요.'], [/^\/$/, '*', '계산 기호가 달라요. 나누기(/)가 맞아요.'], [/^\*$/, '+', '계산 기호가 달라요. 곱하기(*)가 맞아요.'], [/^-$/, '+', '계산 기호가 달라요. 빼기(-)가 맞아요.']];
-      for (const p of shuffle(pieces.slice(), rnd)) { for (const [re, to, w] of SWAP) { if (out.length >= 2) break; if (re.test(p.text)) add(p.text.replace(re, to), w); } }
+    shuffle(fns, rnd).slice(0, 2).forEach(([t, f, i]) => { const alt = SIMILAR[f][Math.floor(rnd() * SIMILAR[f].length)]; add(t.replace(f + '(', alt + '('), fnWhy(alt, f), i); });
+    // $ 고정/해제 (조각 하나)
+    shuffle(refs.slice(), rnd).slice(0, 1).forEach(([t, i]) => { const [x, w] = flip(t); add(x, w, i); });
+    // 옆 열 참조 (조각 하나)
+    shuffle(refs.slice(), rnd).slice(0, 1).forEach(([t, i]) => { const n = colNum(REF.exec(t)[2]); const d = n > 1 && rnd() < 0.5 ? -1 : 1; add(shift(t, d) || shift(t, 1), COLWHY, i); });
+    // 비교 기호, 찾기 방식, 연산자 바꾸기
+    const SWAP = [[/>=/, '>', '이상(>=)과 초과(>)는 달라요. 문제 문장을 다시 보세요.'], [/<=/, '<', '이하(<=)와 미만(<)은 달라요. 문제 문장을 다시 보세요.'], [/,0\)?$/, m => m.replace('0', '1'), '정확히 일치하는 값을 찾을 때는 0(FALSE), 구간으로 찾을 때는 1(TRUE)이에요.'], [/FALSE/, 'TRUE', '정확히 일치하는 값을 찾을 때는 FALSE(0), 구간으로 찾을 때는 TRUE(1)예요.'], [/^&$/, '+', '글자를 이어 붙일 때는 &를 써요. +는 숫자 더하기예요.'], [/^\/$/, '*', '계산 기호가 달라요. 나누기(/)가 맞아요.'], [/^\*$/, '+', '계산 기호가 달라요. 곱하기(*)가 맞아요.'], [/^-$/, '+', '계산 기호가 달라요. 빼기(-)가 맞아요.']];
+    const swaps = [];
+    if (main.length < 2) {
+      for (const i of shuffle(pieces.map((_, k) => k), rnd)) for (const [re, to, w] of SWAP) if (re.test(pieces[i].text)) swaps.push([pieces[i].text.replace(re, to), w, i]);
+      swaps.forEach(x => { if (main.length < 2) add(...x); else more(...x); });
     }
-    if (out.length < 2) refs.forEach(t => { if (out.length < 2) add(t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => col + '$' + row), '$ 위치가 달라요. 열 앞의 $는 열을, 행 앞의 $는 행을 고정해요.'); });
-    return out.slice(0, 4).map(t => ({ t, why: why[t] }));
+    const mixed = ([t, i]) => [t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => col + '$' + row), '$ 위치가 달라요. 열 앞의 $는 열을, 행 앞의 $는 행을 고정해요.', i];
+    if (main.length < 2) refs.forEach(r => { if (main.length < 2) add(...mixed(r)); });
+    // 채울 후보 (rnd를 쓰지 않아 기본 후보와 조각 순서는 그대로)
+    fns.forEach(([t, f, i]) => SIMILAR[f].forEach(alt => more(t.replace(f + '(', alt + '('), fnWhy(alt, f), i)));
+    refs.forEach(([t, i]) => { const [x, w] = flip(t); more(x, w, i); more(shift(t, 1), COLWHY, i); more(shift(t, -1), COLWHY, i); });
+    if (!swaps.length) pieces.forEach((p, i) => SWAP.forEach(([re, to, w]) => { if (re.test(p.text)) more(p.text.replace(re, to), w, i); }));
+    refs.forEach(r => more(...mixed(r)));
+    return { main: main.slice(0, 4), extra };
+  }
+  function colNum(col) { return col.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0); }
+  function colName(n) { let s = ''; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; }
+  // 함정 조각을 제자리에 넣어 채점: 모범 답안과 모든 칸 값이 같으면 함정이 아니다
+  function outputs(K, p, src) {
+    const [a, b] = p.target.split(':'), q = x => { const m = /([A-Z]+)(\d+)/.exec(x); return { r: +m[2] - 1, c: K.colToNum(m[1]) }; };
+    const A = q(a), B = b ? q(b) : A, ast = K.parse(src), out = [];
+    for (let r = A.r; r <= B.r; r++) for (let c = A.c; c <= B.c; c++) out.push(K.evaluate(ast, p.data, { row: A.r, col: A.c, dr: r - A.r, dc: c - A.c }).value);
+    return out;
+  }
+  function sameAsAnswer(K, p, answer, d, good) {
+    const parts = answer.slice(); parts[d.at] = d.t;
+    let mine; try { mine = outputs(K, p, '=' + parts.join('')); } catch (e) { return false; }
+    return mine.length === good.length && mine.every((v, i) => K.same(v, good[i]));
   }
   // 비슷한 함수를 골랐을 때의 이유
   function fnWhy(alt, f) {
@@ -109,9 +126,12 @@
     const g = group(list);
     if (g.length > LIMIT || g.some(x => x.text.length > MAX_LEN + 6)) return { off: '수식이 너무 김' };
     const answer = g.map(x => x.text), rnd = seeded(p.id);
-    const wrong = decoys(g, rnd);
+    const cand = decoys(g, rnd), good = outputs(K, p, p.solution), dropped = [];
+    const ok = d => { if (sameAsAnswer(K, p, answer, d, good)) { dropped.push(d.t); return false; } return true; };
+    const wrong = cand.main.filter(ok), need = Math.max(2, cand.main.length);
+    for (const d of cand.extra) { if (wrong.length >= need) break; if (ok(d)) wrong.push(d); }
     const bank = shuffle(answer.map((t, i) => ({ t, ok: true, i })).concat(wrong.map(w => ({ t: w.t, ok: false, why: w.why }))), rnd);
-    return { answer, wrong: wrong.map(w => w.t), bank, units: list.length };
+    return { answer, wrong: wrong.map(w => w.t), bank, units: list.length, dropped, at: wrong.map(w => w.at) };
   }
   const api = { make };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
