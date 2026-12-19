@@ -61,18 +61,18 @@
   }
   // 오답 조각 후보
   function decoys(pieces, rnd) {
-    const have = new Set(pieces.map(p => p.text)), out = [];
-    const add = t => { if (t && !have.has(t) && !out.includes(t)) out.push(t); };
+    const have = new Set(pieces.map(p => p.text)), out = [], why = {};
+    const add = (t, w) => { if (t && !have.has(t) && !out.includes(t)) { out.push(t); why[t] = w; } };
     const fns = [], refs = [];
     pieces.forEach(p => { const f = /^([A-Z][A-Z0-9.]*)\(/.exec(p.text); if (f && SIMILAR[f[1]]) fns.push([p.text, f[1]]); if (REF.test(p.text)) refs.push(p.text); });
     // 비슷한 함수
-    shuffle(fns, rnd).slice(0, 2).forEach(([t, f]) => { const alt = SIMILAR[f][Math.floor(rnd() * SIMILAR[f].length)]; add(t.replace(f + '(', alt + '(')); });
+    shuffle(fns, rnd).slice(0, 2).forEach(([t, f]) => { const alt = SIMILAR[f][Math.floor(rnd() * SIMILAR[f].length)]; add(t.replace(f + '(', alt + '('), fnWhy(alt, f)); });
     // $ 고정/해제 (조각 안의 첫 참조)
     shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => {
       const m = REF.exec(t); if (!m) return;
       const abs = m[1] || m[3];
       const flip = s => s.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => abs ? col + row : '$' + col + '$' + row);
-      add(flip(t));
+      add(flip(t), abs ? '아래로 복사하면 범위가 한 칸씩 밀려요. $로 고정해야 해요.' : '$로 고정하면 아래로 복사해도 늘 같은 칸만 봐요. 이 주소는 고정하지 않아야 해요.');
     });
     // 옆 열 참조
     shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => {
@@ -80,15 +80,26 @@
         const n = col.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0); const nn = n > 1 && rnd() < 0.5 ? n - 1 : n + 1;
         let s = '', x = nn; while (x > 0) { const r = (x - 1) % 26; s = String.fromCharCode(65 + r) + s; x = Math.floor((x - 1) / 26); }
         return c1 + s + r1 + row;
-      }));
+      }), '엉뚱한 열을 가리켜요. 표의 열 이름(1행)을 다시 보세요.');
     });
     // 2개가 안 되면: 비교 기호, 찾기 방식, 연산자 바꾸기
     if (out.length < 2) {
-      const SWAP = [[/>=/, '>'], [/<=/, '<'], [/,0\)?$/, m => m.replace('0', '1')], [/FALSE/, 'TRUE'], [/^&$/, '+'], [/^\/$/, '*'], [/^\*$/, '+'], [/^-$/, '+']];
-      for (const p of shuffle(pieces.slice(), rnd)) { for (const [re, to] of SWAP) { if (out.length >= 2) break; if (re.test(p.text)) add(p.text.replace(re, to)); } }
+      const SWAP = [[/>=/, '>', '이상(>=)과 초과(>)는 달라요. 문제 문장을 다시 보세요.'], [/<=/, '<', '이하(<=)와 미만(<)은 달라요. 문제 문장을 다시 보세요.'], [/,0\)?$/, m => m.replace('0', '1'), '정확히 일치하는 값을 찾을 때는 0(FALSE), 구간으로 찾을 때는 1(TRUE)이에요.'], [/FALSE/, 'TRUE', '정확히 일치하는 값을 찾을 때는 FALSE(0), 구간으로 찾을 때는 TRUE(1)예요.'], [/^&$/, '+', '글자를 이어 붙일 때는 &를 써요. +는 숫자 더하기예요.'], [/^\/$/, '*', '계산 기호가 달라요. 나누기(/)가 맞아요.'], [/^\*$/, '+', '계산 기호가 달라요. 곱하기(*)가 맞아요.'], [/^-$/, '+', '계산 기호가 달라요. 빼기(-)가 맞아요.']];
+      for (const p of shuffle(pieces.slice(), rnd)) { for (const [re, to, w] of SWAP) { if (out.length >= 2) break; if (re.test(p.text)) add(p.text.replace(re, to), w); } }
     }
-    if (out.length < 2) refs.forEach(t => { if (out.length < 2) add(t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => col + '$' + row)); });
-    return out.slice(0, 4);
+    if (out.length < 2) refs.forEach(t => { if (out.length < 2) add(t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => col + '$' + row), '$ 위치가 달라요. 열 앞의 $는 열을, 행 앞의 $는 행을 고정해요.'); });
+    return out.slice(0, 4).map(t => ({ t, why: why[t] }));
+  }
+  // 비슷한 함수를 골랐을 때의 이유
+  function fnWhy(alt, f) {
+    const pair = { 'COUNTIF>COUNTIFS': '조건이 1개면 COUNTIF예요. COUNTIFS는 조건이 2개 이상일 때 써요.', 'COUNTIFS>COUNTIF': '조건이 2개 이상이면 COUNTIFS예요. COUNTIF는 조건을 1개만 넣어요.',
+      'SUMIF>SUMIFS': '조건이 1개면 SUMIF예요. SUMIFS는 조건이 2개 이상일 때 써요.', 'SUMIFS>SUMIF': '조건이 2개 이상이면 SUMIFS예요. SUMIF는 조건을 1개만 넣어요.',
+      'AVERAGEIF>AVERAGEIFS': '조건이 1개면 AVERAGEIF예요. AVERAGEIFS는 조건이 2개 이상일 때 써요.', 'AVERAGEIFS>AVERAGEIF': '조건이 2개 이상이면 AVERAGEIFS예요. AVERAGEIF는 조건을 1개만 넣어요.',
+      'VLOOKUP>HLOOKUP': '찾을 값이 표의 첫 열(세로)에 있으면 VLOOKUP이에요. HLOOKUP은 첫 행(가로)에서 찾아요.', 'HLOOKUP>VLOOKUP': '찾을 값이 표의 첫 행(가로)에 있으면 HLOOKUP이에요. VLOOKUP은 첫 열(세로)에서 찾아요.' };
+    const fam = { ROUND: '반올림', ROUNDUP: '올림', ROUNDDOWN: '내림', MAX: '가장 큰 값', MIN: '가장 작은 값', LARGE: 'k번째로 큰 값', SMALL: 'k번째로 작은 값', LEFT: '왼쪽부터 글자', RIGHT: '오른쪽부터 글자', AND: '조건이 모두 참일 때 참', OR: '조건 중 하나만 참이어도 참', COUNT: '숫자만 세기', COUNTA: '비어 있지 않은 칸 세기', DCOUNT: '숫자만 세기', DCOUNTA: '비어 있지 않은 칸 세기', EDATE: '몇 달 뒤 같은 날', EOMONTH: '몇 달 뒤 그 달의 마지막 날', INT: '작거나 같은 정수로 내림', TRUNC: '소수점 아래 버림', FIND: '대소문자를 구분해 찾기', SEARCH: '대소문자 구분 없이 찾기', REPLACE: '위치로 바꾸기', SUBSTITUTE: '글자를 찾아 바꾸기' };
+    if (pair[f + '>' + alt]) return pair[f + '>' + alt];
+    if (fam[f] && fam[alt]) return `${alt}: ${fam[alt]}, ${f}: ${fam[f]}. 여기에는 ${f} 함수를 써요.`;
+    return `${alt} 말고 ${f} 함수를 써요.`;
   }
   // 문제 하나의 조각. 조각 모드가 안 되면 { off: 이유 }
   function make(K, p) {
@@ -99,8 +110,8 @@
     if (g.length > LIMIT || g.some(x => x.text.length > MAX_LEN + 6)) return { off: '수식이 너무 김' };
     const answer = g.map(x => x.text), rnd = seeded(p.id);
     const wrong = decoys(g, rnd);
-    const bank = shuffle(answer.map((t, i) => ({ t, ok: true, i })).concat(wrong.map(t => ({ t, ok: false }))), rnd);
-    return { answer, wrong, bank, units: list.length };
+    const bank = shuffle(answer.map((t, i) => ({ t, ok: true, i })).concat(wrong.map(w => ({ t: w.t, ok: false, why: w.why }))), rnd);
+    return { answer, wrong: wrong.map(w => w.t), bank, units: list.length };
   }
   const api = { make };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
