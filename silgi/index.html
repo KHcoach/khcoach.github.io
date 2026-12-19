@@ -556,11 +556,13 @@ function renderPos() {
   $('pos').textContent = `${st.cur + 1}번 / ${PS.length}`;
   $('prevP').disabled = k <= 0; $('nextP').disabled = k < 0 || k >= l.length - 1;
 }
+// 세션당 1회 이벤트 (어디서 멈추는지 보려는 측정: 문제 화면 열기, 수식 첫 입력)
+function sessOnce(name) { try { if (sessionStorage.getItem('kh-s-' + name)) return; sessionStorage.setItem('kh-s-' + name, '1'); } catch (e) { return; } if (window.KHMetric) KHMetric.count(name); }
 function route() {
   const h = location.hash.slice(1), m = /^p(\d+)$/.exec(h);
   if (m && +m[1] >= 1 && +m[1] <= PS.length) {
     if (+m[1] - 1 !== st.cur) openProblem(+m[1] - 1, true);
-    document.body.dataset.v = 'solve';
+    document.body.dataset.v = 'solve'; sessOnce('silgi-open');
   } else if (h === 'weak') { renderWeak(); document.body.dataset.v = 'weak'; }
   else if (h === 'note') { st.flt = '오답노트'; save(); history.replaceState(null, '', '#list'); renderChips(); document.body.dataset.v = 'list'; }
   else { renderChips(); document.body.dataset.v = 'list'; }
@@ -767,7 +769,7 @@ function insert(text, sel) {
   fx.value = fx.value.slice(0, s) + text + fx.value.slice(e);
   const pos = s + (sel === undefined ? text.length : sel);
   fx.setSelectionRange(pos, pos);
-  st.drafts[prob().id] = fx.value; save();
+  st.drafts[prob().id] = fx.value; save(); sessOnce('silgi-type');
 }
 const KEYS = ['=', '(', ')', ',', ':', '"', '$', '&', '*', '/', '+', '-', '>', '<', '>=', '<>'];
 $('keys').innerHTML = KEYS.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('') + '<button type="button" class="wide" data-k="F4">$ 전환 (F4)</button><button type="button" class="wide" data-k="BS">⌫</button>';
@@ -812,7 +814,7 @@ $('grid').addEventListener('click', e => {
   st.drafts[prob().id] = fx.value; save();
   fx.focus({ preventScroll: true });
 });
-fx.addEventListener('input', () => { lastTap = null; st.drafts[prob().id] = fx.value; save(); });
+fx.addEventListener('input', () => { sessOnce('silgi-type'); lastTap = null; st.drafts[prob().id] = fx.value; save(); });
 fx.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); grade(); } if (e.key === 'F4') { e.preventDefault(); toggleAbs(); } });
 
 $('grade').addEventListener('click', grade);
