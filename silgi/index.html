@@ -81,6 +81,8 @@ button,input{font:inherit;color:inherit}
 .gback{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:99px;padding:8px 13px;box-shadow:var(--shadow);cursor:pointer;margin-right:10px;vertical-align:middle}
 .gback[hidden]{display:none}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
+#startCta{width:100%;margin:6px 0 16px;flex-direction:column;gap:2px;height:auto;min-height:52px;padding:10px 16px;font-size:17px}#startCta small{font-size:13px;font-weight:500;opacity:.9}#startCta:not([hidden]){display:flex}#startCta[hidden]{display:none}
+.ktop{margin:0 0 12px}.ktop .btn{width:100%}
 .setcta{display:block;margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--green);text-decoration:none;padding:10px 0}.setcta small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
 .exm{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.exm[hidden]{display:none}
 .exm p{margin:0;flex:1 1 100%;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.exm p span{flex:1}
@@ -134,6 +136,9 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 @media(prefers-reduced-motion:reduce){.g td.flash{animation:none}}
 .note{font-size:13px;color:var(--mute);margin:6px 2px 0}
 @media(max-width:600px){table.g{font-size:13px}.g th,.g td{padding:0 4px;height:32px}.g th{min-width:24px}.g td{min-width:40px}.wrap{padding-left:12px;padding-right:12px}}
+/* 휴대폰: 첫 화면에서 수식 칸과 채점 버튼이 보이게 문제 글 바로 아래로 올리고, 채점 결과(코치)를 그 바로 아래에 둔다.
+   수식 칸 묶음은 위에 붙어 있어서(sticky) 아래 표를 보며 셀을 눌러도 수식이 보인다. 기호 버튼은 한 줄로 가로 스크롤 */
+@media(max-width:600px){#vSolve>section{display:contents}#vSolve .q{order:1}#vSolve .fxbar{order:2;margin:0;position:sticky;top:var(--shead,53px);z-index:4}#vSolve .keys{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#vSolve .keys::-webkit-scrollbar{display:none}#vSolve .keys button{flex:0 0 auto}#vSolve>.side{order:3}#vSolve>.side.idle{display:none}#vSolve .sheet{order:4}#vSolve .legend{order:5;margin-top:-12px}#vSolve .note{order:6;margin-top:-12px}}
 .fxbar{margin-top:14px;border:1.5px solid var(--green);border-radius:10px;background:var(--card);padding:10px}
 .fxrow{display:flex;gap:8px;align-items:center}
 .fxrow .at{font:500 14px "IBM Plex Mono",monospace;color:var(--green);white-space:nowrap}
@@ -233,6 +238,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </div>
 
 <section class="lview" id="vList" aria-label="문제 목록">
+  <button type="button" class="btn main startcta" id="startCta" hidden></button>
   <div class="ltool"><h2><button type="button" class="gback" id="grpBack" hidden>← 유형</button><span id="ltitle">유형을 골라 시작하세요</span></h2><a class="weakbtn" href="#weak">내 약점 보기 →</a></div>
   <div class="plist" id="chips"></div>
   <div class="cover" id="cover"><div><b>여기서 연습돼요</b><p>계산작업(함수) · 조건부 서식과 고급 필터의 수식 · VBA 프로시저 · 액세스 쿼리(SQL)</p></div><div><b>엑셀에서 직접 해 봐야 해요</b><p>차트 · 매크로 기록 · 피벗 테이블 · 액세스 폼과 보고서</p><p><a href="/guide/silgi/" style="color:var(--green);font-weight:700;text-decoration:none">놓치기 쉬운 것 체크리스트 →</a></p></div></div>
@@ -327,6 +333,14 @@ function renderChips() {
   $('flt').innerHTML = ['전체', '오답노트'].map(f => `<button class="ft ${st.flt === f ? 'on' : ''}" data-f="${f}">${f} ${f === '전체' ? PS.length : nN}</button>`).join('')
     + (st.flt === '오답노트' ? '<span class="fnote">맞히면 뺄지 직접 고를 수 있어요</span>' : '');
   const solved = p => st.rec[p.id] && st.rec[p.id].solved;
+  // 목록 맨 위 시작 버튼: 처음이면 1번부터, 풀던 기록이 있으면 마지막으로 본 문제부터 다음 미해결 문제
+  {
+    const sc = $('startCta'), began = PS.some(p => st.rec[p.id] && (st.rec[p.id].tries || st.rec[p.id].solved));
+    let k = 0;
+    if (began) { k = -1; for (let j = 0; j < PS.length; j++) { const i = (st.cur + j) % PS.length; if (!solved(PS[i])) { k = i; break; } } }
+    sc.hidden = st.flt === '오답노트' || k < 0;
+    if (k >= 0) { sc.dataset.i = k; sc.innerHTML = `${began ? `${k + 1}번 이어 풀기` : '1번부터 풀기'}<small>${esc(PS[k].title)}</small>`; }
+  }
   const inGroups = st.flt !== '오답노트' && !st.grp;
   $('cover').hidden = !inGroups;
   $('ltitle').textContent = st.flt === '오답노트' ? '오답노트' : inGroups ? '유형을 골라 시작하세요' : st.grp === '모두' ? `전체 ${PS.length}문제` : st.grp;
@@ -401,6 +415,9 @@ function firstBelow(data) { for (let r = 1; r < data.length; r++) if (!data[r] |
 function nextIdx() { const l = shownList(); const a = l.find(i => i > st.cur); return a === undefined ? (st.flt === '오답노트' && l.length && l[0] !== st.cur ? l[0] : null) : a; }
 function renderCoach() {
   const p = prob(), r = rec(p.id);
+  // 휴대폰에서 정답이면 카톡 버튼을 판정 바로 아래(해설 위)로. PC는 해설 아래 그대로
+  const KAKAO = `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">실기 함수 1문제, 매주 카톡으로<small>카카오톡 채널, 무료</small></a>`;
+  const kakaoTop = !!(view.diag && view.diag.ok) && matchMedia('(max-width:600px)').matches;
   let h = '';
   if (!view.diag) {
     h = inNote(p)
@@ -412,6 +429,7 @@ function renderCoach() {
     const d = view.diag;
     h = `<div class="cm"><img src="/cell-${d.ok ? 'smile' : 'oh'}.svg" alt=""><div class="verdict ${d.ok ? 'ok' : 'no'}">${esc(d.title)}</div></div>`;
     if (d.items.length) h += '<ul class="diag">' + d.items.map(it => `<li class="${it.tip ? 'tip' : ''}">${it.html}</li>`).join('') + '</ul>';
+    if (kakaoTop) h += `<div class="ktop">${KAKAO}</div>`;
     if (!d.ok && !view.shown) h += `<button class="btn main" id="showSol">정답 수식과 풀이 보기</button>`;
   }
   for (let i = 0; i < view.hint; i++) h += `<div class="hint"><b>힌트 ${i + 1}</b> ${esc(p.hints[i])}</div>`;
@@ -419,7 +437,7 @@ function renderCoach() {
     h += `<div class="ex"><b>모범 답안</b><div class="sol">${esc(p.solution)}</div>${richExplain(p, `<div class="exs"><b>왜 이렇게 쓰나요?</b><p>${esc(p.explain)}</p></div>`)}`;
     const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
     if (view.diag && view.diag.ok && window.KHShare) h += `<button class="btn share" id="share">친구에게 공유하기</button>`;
-    if (view.diag && view.diag.ok) h += `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">실기 함수 1문제, 매주 카톡으로<small>카카오톡 채널, 무료</small></a>`;
+    if (view.diag && view.diag.ok && !kakaoTop) h += KAKAO;
     if (view.diag && view.diag.ok && PS.filter(q => st.rec[q.id] && st.rec[q.id].solved).length >= 10) h += `<a class="setcta" id="setCta" href="/silgi/set/1/">실전 세트 1 도전하기 →<small>계산작업 5문제를 한 세트로</small></a>`;
     if (view.diag && view.diag.ok) h += examAsk(p.id);
     h += '</div>';
@@ -427,6 +445,7 @@ function renderCoach() {
   if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
   else if (view.noteMsg) h += `<div class="notebox">${esc(view.noteMsg)}</div>`;
   $('coach').innerHTML = h;
+  $('coach').closest('.side').classList.toggle('idle', !view.diag && !inNote(p) && !r.solved && !view.hint && !view.ask && !view.noteMsg);
   $('hintBtn').textContent = view.hint < 3 ? `힌트 ${view.hint + 1}/3` : (view.shown ? '힌트 끝' : '정답 보기');
 }
 // 다음 실기 응시 예정 월: 실기 문제를 처음 맞힌 직후, 해설 맨 아래에 한 번만 묻는다.
@@ -596,6 +615,17 @@ const ERR_PAGE = { '#N/A': 'na', '#DIV/0!': 'div0', '#VALUE!': 'value', '#REF!':
 // 대한상공회의소 컴활 1급 출제 기준 함수 목록(1급 대조표 PDF)과, 기준 밖의 엑셀 함수 일부. 채점기가 모르는 함수를 '없는 함수'로 안내하지 않으려고 쓴다
 const XL_EXAM = new Set('ABS ADDRESS AND AREAS AVERAGE AVERAGEA AVERAGEIF AVERAGEIFS CELL CHOOSE COLUMN COLUMNS CONCAT COUNT COUNTA COUNTBLANK COUNTIF COUNTIFS DATE DATEVALUE DAVERAGE DAY DAYS DCOUNT DCOUNTA DGET DMAX DMIN DPRODUCT DSTDEV DSUM DVAR EDATE EOMONTH EXACT EXP FACT FIND FIXED FREQUENCY FV GEOMEAN HARMEAN HLOOKUP HOUR IF IFERROR IFS INDEX INDIRECT INT ISBLANK ISERR ISERROR ISEVEN ISLOGICAL ISNONTEXT ISNUMBER ISODD ISTEXT LARGE LEFT LEN LOOKUP LOWER MATCH MAX MAXA MDETERM MEDIAN MID MIN MINA MINUTE MINVERSE MMULT MOD MODE.SNGL MONTH NETWORKDAYS NOT NOW NPV OFFSET OR PERCENTILE.INC PI PMT POWER PRODUCT PROPER PV QUOTIENT RAND RANDBETWEEN RANK.EQ REPLACE REPT RIGHT ROUND ROUNDDOWN ROUNDUP ROW ROWS SEARCH SECOND SIGN SLN SMALL SQRT STDEV.S SUBSTITUTE SUM SUMIF SUMIFS SUMPRODUCT SWITCH SYD TEXT TIME TODAY TRANSPOSE TRIM TRUNC TYPE UPPER VALUE VAR.S VLOOKUP WEEKDAY WEEKNUM WORKDAY XLOOKUP XMATCH YEAR'.split(' '));
 const XL_OTHER = new Set('TEXTJOIN MAXIFS MINIFS FILTER UNIQUE SORT SORTBY SEQUENCE LET LAMBDA CONCATENATE STDEV STDEV.P STDEVA VAR VAR.P MODE MODE.MULT PERCENTILE PERCENTILE.EXC QUARTILE QUARTILE.INC RANK.AVG NETWORKDAYS.INTL WORKDAY.INTL DATEDIF DAYS360 YEARFRAC TIMEVALUE CHAR CODE CLEAN NUMBERVALUE DOLLAR WON CEILING CEILING.MATH FLOOR FLOOR.MATH MROUND EVEN ODD LN LOG LOG10 GCD LCM COMBIN PERMUT NA ISNA IFNA HYPERLINK HSTACK VSTACK TAKE DROP CHOOSECOLS CHOOSEROWS TEXTBEFORE TEXTAFTER TEXTSPLIT NPER RATE IPMT PPMT IRR DB DDB COUNTUNIQUE'.split(' '));
+// 휴대폰: 채점 뒤 결과 카드 맨 위가 고정된 수식 묶음 바로 아래에 오게 (표를 보다 채점해도 판정·버튼이 보이게)
+const MOB = matchMedia('(max-width:600px)');
+function showResult() {
+  if (!MOB.matches) return;
+  // 등장 애니메이션(transform) 중이어도 정확하도록 offsetTop으로 문서 위치를 잰다
+  const docTop = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  const side = $('coach').closest('.side'), top = docTop(side) - scrollY, bar = document.querySelector('#vSolve .fxbar').getBoundingClientRect().bottom;
+  if (top >= bar + 4 && top <= innerHeight * 0.55) return;
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  scrollTo({ top: scrollY + top - bar - 10, behavior: reduce ? 'auto' : 'smooth' });
+}
 function grade() {
   const p = prob(), t = parseRange(p.target), src = $('fx').value.trim();
   const items = [];
@@ -605,7 +635,7 @@ function grade() {
   catch (e) {
     view.results = null;
     view.diag = { ok: false, title: '수식을 읽을 수 없어요', items: [{ html: esc(e.message) }] };
-    renderGrid(); renderCoach(); save(); return;
+    renderGrid(); renderCoach(); save(); showResult(); return;
   }
   const solAst = K.parse(p.solution);
   const results = []; let right = 0, total = 0, firstWrong = null, errCodes = new Set();
@@ -686,7 +716,7 @@ function grade() {
   else if (st.note[p.id] && view.wasNote) view.ask = true;
   view.att++;
   view.diag = { ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
-  save(); renderGrid(); renderCoach(); renderChips(); renderWeak();
+  save(); renderGrid(); renderCoach(); renderChips(); renderWeak(); showResult();
   document.querySelectorAll('.g td.t').forEach(td => td.classList.add('flash'));
 }
 // 모범답안에서는 고정($)됐는데 내 수식에서는 덜 고정된 참조를 찾아, 고칠 모양을 제안한다
@@ -817,6 +847,7 @@ $('grid').addEventListener('click', e => {
 fx.addEventListener('input', () => { sessOnce('silgi-type'); lastTap = null; st.drafts[prob().id] = fx.value; save(); });
 fx.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); grade(); } if (e.key === 'F4') { e.preventDefault(); toggleAbs(); } });
 
+$('startCta').addEventListener('click', () => { if (window.KHMetric) KHMetric.count('start-cta--silgi'); openProblem(+$('startCta').dataset.i); });
 $('grade').addEventListener('click', grade);
 $('clear').addEventListener('click', () => { fx.value = '='; lastTap = null; view.results = null; view.diag = null; renderGrid(); renderCoach(); fx.focus(); });
 $('hintBtn').addEventListener('click', () => {
@@ -824,7 +855,7 @@ $('hintBtn').addEventListener('click', () => {
   if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
   save(); renderCoach();
 });
-$('coach').addEventListener('click', e => { if (e.target.id === 'kakaoAdd') { try { window.goatcounter && goatcounter.count({ path: 'kakao-add-silgi', title: '카카오톡 채널 추가 (실기)', event: true }); } catch (err) { /* 무시 */ } return; } if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://cellcoach.kr/silgi/#p${st.cur + 1}`, 'silgi'); } });
+$('coach').addEventListener('click', e => { if (e.target.id === 'kakaoAdd') { try { window.goatcounter && goatcounter.count({ path: 'kakao-add-silgi', title: '카카오톡 채널 추가 (실기)', event: true }); } catch (err) { /* 무시 */ } return; } if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) { if (MOB.matches) { const bar = document.querySelector('#vSolve .fxbar').getBoundingClientRect().bottom; scrollTo({ top: scrollY + ex.getBoundingClientRect().top - bar - 10, behavior: 'smooth' }); } else ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://cellcoach.kr/silgi/#p${st.cur + 1}`, 'silgi'); } });
 $('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b) return; if (b.dataset.f === st.flt) { if (st.flt === '전체' && st.grp) { st.grp = null; save(); renderChips(); } return; } st.flt = b.dataset.f; save(); renderChips(); });
 $('grpBack').addEventListener('click', () => { st.grp = null; save(); renderChips(); scrollTo(0, 0); });
 $('chips').addEventListener('click', e => { const g = e.target.closest('button.gc'); if (g) { st.grp = g.dataset.g; save(); renderChips(); scrollTo(0, 0); return; } const b = e.target.closest('.pc'); if (!b) return; const i = +b.dataset.i; if (i === st.cur) location.hash = 'p' + (i + 1); else openProblem(i); });
