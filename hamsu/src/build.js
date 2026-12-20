@@ -1073,7 +1073,17 @@ CONCEPT.forEach(c => { fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi', String(c[0
 const pDir = path.join(ROOT, 'silgi', 'p'); fs.mkdirSync(pDir, { recursive: true });
 fs.writeFileSync(path.join(pDir, 'index.html'), probIndex());
 PS.forEach((p, i) => { const d = path.join(pDir, String(i + 1)); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), probPage(p, i)); });
+// sitemap lastmod: 페이지 파일(과 그 페이지가 읽는 데이터)의 마지막 커밋 날짜. 커밋 안 된 변경이 있으면 오늘, git이 없으면 오늘
+const LASTMOD_DEPS = { '/silgi/': ['problems.js'], '/silgi/set/1/': ['silgi/set/set1.js', 'silgi/set/vba.js'], '/pilgi/': ['pilgi/bank.js', 'pilgi/ox.js'] };
+function lastmod(u) {
+  const files = [path.join(u.slice(1), 'index.html'), ...(LASTMOD_DEPS[u] || [])].filter(f => fs.existsSync(path.join(ROOT, f)));
+  try {
+    const { execFileSync } = require('child_process'), git = a => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (git(['status', '--porcelain', '--', ...files])) return TODAY;
+    return git(['log', '-1', '--format=%cs', '--', ...files]) || TODAY;
+  } catch (e) { return TODAY; }
+}
 const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/set/1/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/access-query/', '/guide/array-formula/', '/guide/format-m-mm/', '/guide/margin/', '/guide/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+  urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);
