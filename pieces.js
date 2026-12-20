@@ -2,6 +2,7 @@
    - 조각은 엔진의 토큰 분리(KHEngine.tokenize)를 그대로 써서, 조각을 순서대로 이으면 모범 답안과 같은 수식이 된다
    - 단위: 함수 이름+여는 괄호, 참조/범위, 상수, 연산자, 쉼표, 닫는 괄호 → 많으면 이웃끼리 묶어 14개 이하로
    - 오답 조각(2~4개): $ 고정/해제, 비슷한 함수, 옆 열 참조
+   - 오답 조각이 하나라도 들어가면 화면이 값과 상관없이 정답으로 치지 않는다 (값이 같은 함정도 '지정 함수' 연습용으로 둔다)
    - 채점은 화면이 기존 엔진 채점에 그대로 넣는다 (여기서는 조각만 만든다) */
 (function (root) {
   'use strict';
@@ -59,37 +60,31 @@
     }
     return g;
   }
-  // 오답 조각 후보
+  // 오답 조각 후보: [{ t, why }]
   function decoys(pieces, rnd) {
-    const have = new Set(pieces.map(p => p.text)), out = [], why = {};
-    const add = (t, w) => { if (t && !have.has(t) && !out.includes(t)) { out.push(t); why[t] = w; } };
+    const have = new Set(pieces.map(p => p.text)), main = [];
+    const add = (t, w) => { if (t && !have.has(t) && !main.some(d => d.t === t)) main.push({ t, why: w }); };
     const fns = [], refs = [];
     pieces.forEach(p => { const f = /^([A-Z][A-Z0-9.]*)\(/.exec(p.text); if (f && SIMILAR[f[1]]) fns.push([p.text, f[1]]); if (REF.test(p.text)) refs.push(p.text); });
+    const flip = t => { const m = REF.exec(t), abs = m[1] || m[3]; return [t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => abs ? col + row : '$' + col + '$' + row), abs ? '아래로 복사하면 범위가 한 칸씩 밀려요. $로 고정해야 해요.' : '$로 고정하면 아래로 복사해도 늘 같은 칸만 봐요. 이 주소는 고정하지 않아야 해요.']; };
+    const COLWHY = '엉뚱한 열을 가리켜요. 표의 열 이름(1행)을 다시 보세요.';
+    // 열 옮기기: 조각 안의 모든 참조(범위면 양쪽 끝)를 같은 방향으로 한 칸
+    const shift = (t, d) => { const cols = [...t.matchAll(new RegExp(REF.source, 'g'))].map(m => colNum(m[2])); if (d < 0 && cols.some(n => n <= 1)) return null; return t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => c1 + colName(colNum(col) + d) + r1 + row); };
     // 비슷한 함수
     shuffle(fns, rnd).slice(0, 2).forEach(([t, f]) => { const alt = SIMILAR[f][Math.floor(rnd() * SIMILAR[f].length)]; add(t.replace(f + '(', alt + '('), fnWhy(alt, f)); });
-    // $ 고정/해제 (조각 안의 첫 참조)
-    shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => {
-      const m = REF.exec(t); if (!m) return;
-      const abs = m[1] || m[3];
-      const flip = s => s.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => abs ? col + row : '$' + col + '$' + row);
-      add(flip(t), abs ? '아래로 복사하면 범위가 한 칸씩 밀려요. $로 고정해야 해요.' : '$로 고정하면 아래로 복사해도 늘 같은 칸만 봐요. 이 주소는 고정하지 않아야 해요.');
-    });
-    // 옆 열 참조
-    shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => {
-      add(t.replace(REF, (all, c1, col, r1, row) => {
-        const n = col.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0); const nn = n > 1 && rnd() < 0.5 ? n - 1 : n + 1;
-        let s = '', x = nn; while (x > 0) { const r = (x - 1) % 26; s = String.fromCharCode(65 + r) + s; x = Math.floor((x - 1) / 26); }
-        return c1 + s + r1 + row;
-      }), '엉뚱한 열을 가리켜요. 표의 열 이름(1행)을 다시 보세요.');
-    });
-    // 2개가 안 되면: 비교 기호, 찾기 방식, 연산자 바꾸기
-    if (out.length < 2) {
-      const SWAP = [[/>=/, '>', '이상(>=)과 초과(>)는 달라요. 문제 문장을 다시 보세요.'], [/<=/, '<', '이하(<=)와 미만(<)은 달라요. 문제 문장을 다시 보세요.'], [/,0\)?$/, m => m.replace('0', '1'), '정확히 일치하는 값을 찾을 때는 0(FALSE), 구간으로 찾을 때는 1(TRUE)이에요.'], [/FALSE/, 'TRUE', '정확히 일치하는 값을 찾을 때는 FALSE(0), 구간으로 찾을 때는 TRUE(1)예요.'], [/^&$/, '+', '글자를 이어 붙일 때는 &를 써요. +는 숫자 더하기예요.'], [/^\/$/, '*', '계산 기호가 달라요. 나누기(/)가 맞아요.'], [/^\*$/, '+', '계산 기호가 달라요. 곱하기(*)가 맞아요.'], [/^-$/, '+', '계산 기호가 달라요. 빼기(-)가 맞아요.']];
-      for (const p of shuffle(pieces.slice(), rnd)) { for (const [re, to, w] of SWAP) { if (out.length >= 2) break; if (re.test(p.text)) add(p.text.replace(re, to), w); } }
-    }
-    if (out.length < 2) refs.forEach(t => { if (out.length < 2) add(t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => col + '$' + row), '$ 위치가 달라요. 열 앞의 $는 열을, 행 앞의 $는 행을 고정해요.'); });
-    return out.slice(0, 4).map(t => ({ t, why: why[t] }));
+    // $ 고정/해제 (조각 하나)
+    shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => { const [x, w] = flip(t); add(x, w); });
+    // 옆 열 참조 (조각 하나)
+    shuffle(refs.slice(), rnd).slice(0, 1).forEach(t => { const n = colNum(REF.exec(t)[2]); const d = n > 1 && rnd() < 0.5 ? -1 : 1; add(shift(t, d) || shift(t, 1), COLWHY); });
+    // 비교 기호, 찾기 방식, 연산자 바꾸기
+    const SWAP = [[/>=/, '>', '이상(>=)과 초과(>)는 달라요. 문제 문장을 다시 보세요.'], [/<=/, '<', '이하(<=)와 미만(<)은 달라요. 문제 문장을 다시 보세요.'], [/,0\)?$/, m => m.replace('0', '1'), '정확히 일치하는 값을 찾을 때는 0(FALSE), 구간으로 찾을 때는 1(TRUE)이에요.'], [/FALSE/, 'TRUE', '정확히 일치하는 값을 찾을 때는 FALSE(0), 구간으로 찾을 때는 TRUE(1)예요.'], [/^&$/, '+', '글자를 이어 붙일 때는 &를 써요. +는 숫자 더하기예요.'], [/^\/$/, '*', '계산 기호가 달라요. 나누기(/)가 맞아요.'], [/^\*$/, '+', '계산 기호가 달라요. 곱하기(*)가 맞아요.'], [/^-$/, '+', '계산 기호가 달라요. 빼기(-)가 맞아요.']];
+    if (main.length < 2) for (const i of shuffle(pieces.map((_, k) => k), rnd)) for (const [re, to, w] of SWAP) if (main.length < 2 && re.test(pieces[i].text)) add(pieces[i].text.replace(re, to), w);
+    const mixed = t => [t.replace(new RegExp(REF.source, 'g'), (all, c1, col, r1, row) => col + '$' + row), '$ 위치가 달라요. 열 앞의 $는 열을, 행 앞의 $는 행을 고정해요.'];
+    if (main.length < 2) refs.forEach(r => { if (main.length < 2) add(...mixed(r)); });
+    return main.slice(0, 4);
   }
+  function colNum(col) { return col.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0); }
+  function colName(n) { let s = ''; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); } return s; }
   // 비슷한 함수를 골랐을 때의 이유
   function fnWhy(alt, f) {
     const pair = { 'COUNTIF>COUNTIFS': '조건이 1개면 COUNTIF예요. COUNTIFS는 조건이 2개 이상일 때 써요.', 'COUNTIFS>COUNTIF': '조건이 2개 이상이면 COUNTIFS예요. COUNTIF는 조건을 1개만 넣어요.',

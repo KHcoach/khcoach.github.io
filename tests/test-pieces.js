@@ -11,6 +11,9 @@ P.forEach((p, i) => {
   if (z.wrong.length < 2 || z.wrong.length > 4) { fail++; console.log('FAIL wrong count', no, z.wrong.length); }
   if (z.wrong.some(w => z.answer.includes(w))) { fail++; console.log('FAIL wrong equals answer', no); }
   if (z.bank.length !== z.answer.length + z.wrong.length) { fail++; console.log('FAIL bank', no); }
+  // 함정 조각은 모두 ok:false (화면은 ok:false 조각이 하나라도 들어가면 정답으로 치지 않는다)
+  if (z.bank.filter(c => !c.ok).length !== z.wrong.length || z.bank.some(c => !c.ok && !c.why)) { fail++; console.log('FAIL trap mark', no); }
+  z.wrong.forEach(w => { const r = /\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)/.exec(w); if (r && (K.colToNum(r[1]) > K.colToNum(r[3]) || +r[2] > +r[4])) { fail++; console.log('FAIL reversed range', no, w); } });
   const again = KP.make(K, p); if (JSON.stringify(again.bank) !== JSON.stringify(z.bank)) { fail++; console.log('FAIL not stable', no); }
 });
 console.log(fail ? `${fail} FAIL` : `ALL PASS ${on} piece problems`);
