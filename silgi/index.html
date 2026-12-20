@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="/fv.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="컴활 1급 실기 함수 연습장. 셀에 수식을 직접 쓰면 바로 채점하고, 틀린 수식이 어떻게 계산됐는지와 정답 풀이를 한 단계씩 보여줍니다. 무료, 회원가입 없음.">
 <link rel="canonical" href="https://cellcoach.kr/silgi/">
@@ -687,7 +688,8 @@ function grade() {
   const p = prob(), t = parseRange(p.target), src = $('fx').value.trim(), isPz = pieceOn(p);
   const items = [];
   view.pzBad = [];
-  if (src && window.KHMetric) KHMetric.once('first-grade'); // 결정 단계: 처음 채점한 브라우저 (직접 입력·조각, 정답·오답 상관없이)
+  // 결정 단계: 처음 '무언가 써서 낸' 채점 (직접 입력은 '='만 있으면 제외, 조각은 하나도 안 놓았으면 제외). 기록 저장 전에 부른다
+  if (window.KHMetric && (isPz ? (view.pz || []).length > 0 : src.replace(/^=/, '').trim() !== '')) KHMetric.firstGrade();
   if (!isPz) st.drafts[p.id] = src;
   let ast;
   try { ast = K.parse(src); }
@@ -976,6 +978,6 @@ route();
 }
 </script>
 <script src="../welcome.js"></script>
-<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/fv.js" async></script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

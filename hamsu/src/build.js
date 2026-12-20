@@ -161,6 +161,7 @@ function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="/fv.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -206,7 +207,7 @@ ${body}
 ${noCta ? '' : '<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>'}
 </main>
 <footer>문제와 예제는 모두 셀코치가 새로 만든 연습용이에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
-<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/fv.js" async></script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;

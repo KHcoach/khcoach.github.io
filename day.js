@@ -27,7 +27,7 @@
   window.KHDay = { bump: bump, info: info, ymd: ymd };
 
   /* 측정 이벤트 (개인정보 없음, 이 브라우저에만 저장)
-     저장: localStorage 'khmetric.v1' = { sent: { 보낸 이벤트: 1 (실제로 보낸 뒤 기록) }, ref: 처음 들어온 ref, sdays: [실기 푼 날], w: { 오답 낸 문제: 1 }, v: { 정답 본 문제: 1 } } */
+     저장: localStorage 'khmetric.v1' = { sent: { 보낸 이벤트: 1 (실제로 보낸 뒤 기록) }, ref: 처음 들어온 ref, sdays: [실기 푼 날], w: { 오답 낸 문제: 1 }, v: { 정답 본 문제: 본 날짜(옛 기록은 1) }, fv: 처음 닿은 쪽(fv.js), fg: 새 채점자로 판단함 } */
   var MKEY = 'khmetric.v1';
   function mload() { var m = null; try { m = JSON.parse(localStorage.getItem(MKEY)); } catch (e) { /* 무시 */ } m = m && typeof m === 'object' ? m : {}; m.sent = m.sent || {}; m.sdays = m.sdays || []; m.w = m.w || {}; m.v = m.v || {}; m.ref = m.ref || ''; return m; }
   function msave(m) { try { localStorage.setItem(MKEY, JSON.stringify(m)); } catch (e) { /* 저장 불가 */ } }
@@ -39,11 +39,12 @@
     var m = mload(); if (!m.ref) { m.ref = r; msave(m); }
   })();
   // done: 실제로 보냈을 때 부름 (count.js가 끝내 안 뜨면 부르지 않음)
-  function send(name, done) {
+  // fail: 10초 동안 기다려도 count.js가 없어서 못 보냈을 때 부름
+  function send(name, done, fail) {
     var m = mload(), path = m.ref ? name + '--' + m.ref : name;
     var go = function () { try { if (window.goatcounter && goatcounter.count) { goatcounter.count({ path: path, title: path, event: true }); if (done) done(); return true; } } catch (e) { /* 무시 */ } return false; };
     // count.js가 아직 안 불렸으면 잠깐 기다렸다 보냄
-    if (!go()) { var n = 0, t = setInterval(function () { if (go() || ++n > 20) clearInterval(t); }, 500); }
+    if (!go()) { var n = 0, t = setInterval(function () { if (go()) clearInterval(t); else if (++n > 20) { clearInterval(t); if (fail) fail(); } }, 500); }
   }
   // scope가 있으면 scope마다 1회 (예: 문제마다), 없으면 브라우저당 1회.
   // 실제로 보낸 뒤에 '보냈음'을 기록한다 (count.js가 막히거나 늦으면 다음 기회에 다시 보냄)
@@ -51,7 +52,7 @@
   function once(name, scope) {
     var k = scope ? name + '@' + scope : name;
     if (mload().sent[k] || pending[k]) return; pending[k] = 1;
-    send(name, function () { var m = mload(); m.sent[k] = 1; msave(m); delete pending[k]; });
+    send(name, function () { var m = mload(); m.sent[k] = 1; msave(m); delete pending[k]; }, function () { delete pending[k]; }); // 못 보냈으면 다음 기회에 다시
   }
   function isoWeek(d) {
     var x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = x.getUTCDay() || 7;
@@ -71,7 +72,7 @@
       if (n >= 3) once('silgi-return-3d');
       if (n >= 7) once('silgi-return-7d');
     }
-    once((id && m.v[id] ? 'silgi-after-answer-' : 'silgi-active-') + isoWeek(d));
+    once((id && m.v[id] === t ? 'silgi-after-answer-' : 'silgi-active-') + isoWeek(d)); // 정답을 본 '같은 날'의 정답만 따로 (며칠 뒤 다시 맞히면 복습이라 정답 학습)
   }
   // 실기 채점 결과: 첫 채점 오답, 오답 뒤 재채점, 오답 뒤 정답 (정답을 본 문제는 재채점·정답 제외)
   function graded(id, ok, first) {
@@ -80,6 +81,18 @@
     if (had && !saw) { once('retry-after-wrong', id); if (ok) once('fixed-after-wrong', id); }
     if (!ok && !had) { m = mload(); m.w[id] = 1; msave(m); }
   }
-  function sawAnswer(id) { var m = mload(); if (!m.v[id]) { m.v[id] = 1; msave(m); } }
-  window.KHMetric = { count: send, once: once, graded: graded, sawAnswer: sawAnswer, isoWeek: isoWeek };
+  // 정답을 본 날짜를 적는다 (옛 기록의 1은 '오늘 아님'으로 본다). graded()의 재채점 제외 규칙은 '본 적 있음'(값이 있으면) 그대로
+  function sawAnswer(id) { var m = mload(), t = ymd(new Date()); if (m.v[id] !== t) { m.v[id] = t; msave(m); } }
+  // 결정 단계: 처음 '무언가 써서 낸' 채점 1회. 채점 기록이 이미 있는 브라우저(이 기능 전부터 쓰던 사람)는 보내지 않고 기록만.
+  // 화면이 이번 채점을 저장하기 전에 불러야 한다 (이번 채점이 '이미 있는 기록'으로 잡히지 않게)
+  function firstGrade() {
+    var m = mload(); if (m.sent['first-grade']) return;
+    if (m.fg) return once('first-grade'); // 이미 '새 채점자'로 판단했는데 못 보낸 경우: 다시 보냄
+    var old = m.sdays.length > 0 || Object.keys(m.w).length > 0;
+    try { var c = JSON.parse(localStorage.getItem('khcoach.v1')) || {}; old = old || Object.keys(c.rec || {}).some(function (k) { var r = c.rec[k] || {}; return r.tries || r.ptries || r.solved || r.psolved; }); } catch (e) { /* 무시 */ }
+    try { var s = JSON.parse(localStorage.getItem('khset.v1')) || {}; old = old || Object.keys(s).some(function (k) { var q = (s[k] || {}).q || {}; return Object.keys(q).some(function (n) { return q[n] && (q[n].tries || q[n].ok); }); }); } catch (e) { /* 무시 */ }
+    if (old) { m.sent['first-grade'] = 'old'; msave(m); return; }
+    m.fg = 1; msave(m); once('first-grade');
+  }
+  window.KHMetric = { count: send, once: once, graded: graded, sawAnswer: sawAnswer, firstGrade: firstGrade, isoWeek: isoWeek };
 })();

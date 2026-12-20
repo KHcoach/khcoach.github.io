@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="/fv.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="컴활 1급 실기 계산작업 실전 세트. 시험처럼 계산작업 5문제를 한 세트로 모았어요. 수식을 쓰면 바로 채점하고, 틀린 칸과 풀이를 보여줍니다. 무료, 회원가입 없음.">
 <link rel="canonical" href="https://cellcoach.kr/silgi/set/1/">
@@ -207,8 +208,8 @@ pre.sol{white-space:pre-wrap;word-break:normal}
   }
   // 사용자 정의 함수 문제: 코드를 해석기로 실행해서 셀 수식 결과를 비교한다
   function gradeUdf(q, s) {
-    if (window.KHMetric) KHMetric.once('first-grade');
     const V = window.KHVBA, codeSrc = $('vba').value, src = $('fx').value.trim(), items = [];
+    if (window.KHMetric && (src.replace(/^=/, '').trim() !== '' || codeSrc.trim() !== '')) KHMetric.firstGrade();
     s.code = codeSrc; s.src = src;
     const fail = (title, list) => { results = null; diag = { ok: false, title, items: list }; finish(q, s, false); };
     let fn;
@@ -261,7 +262,7 @@ pre.sol{white-space:pre-wrap;word-break:normal}
     if (q0.kind === 'udf') return gradeUdf(q0, qs(q0.no));
     const q = q0, s = qs(q.no), src = $('fx').value.trim(), items = [];
     s.src = src;
-    if (src && window.KHMetric) KHMetric.once('first-grade');
+    if (window.KHMetric && src.replace(/^=/, '').trim() !== '') KHMetric.firstGrade(); // 처음 '무언가 써서 낸' 채점. 기록 저장 전에 부른다
     let ast;
     try { ast = K.parse(src); } catch (e) { results = null; diag = { ok: false, title: '수식을 읽을 수 없어요', items: [esc(e.message)] }; save(); render(); return; }
     const sol = K.parse(q.solution), t = rangeOf(q.target), res = [];
@@ -396,6 +397,6 @@ pre.sol{white-space:pre-wrap;word-break:normal}
   if (location.hash) setTimeout(scrollToTarget, 300);
 })();
 </script>
-<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/fv.js" async></script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
