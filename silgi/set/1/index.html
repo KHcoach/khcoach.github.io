@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="/fv.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="컴활 1급 실기 계산작업 실전 세트. 시험처럼 계산작업 5문제를 한 세트로 모았어요. 수식을 쓰면 바로 채점하고, 틀린 칸과 풀이를 보여줍니다. 무료, 회원가입 없음.">
 <link rel="canonical" href="https://cellcoach.kr/silgi/set/1/">
@@ -109,6 +110,7 @@ pre.sol{white-space:pre-wrap;word-break:normal}
 <script src="/help.js"></script>
 <script src="/walk.js"></script>
 <script src="/day.js"></script>
+<script src="/shape.js"></script>
 <script src="/silgi/set/vba.js"></script>
 <script src="/silgi/set/set1.js"></script>
 <script>
@@ -207,6 +209,7 @@ pre.sol{white-space:pre-wrap;word-break:normal}
   // 사용자 정의 함수 문제: 코드를 해석기로 실행해서 셀 수식 결과를 비교한다
   function gradeUdf(q, s) {
     const V = window.KHVBA, codeSrc = $('vba').value, src = $('fx').value.trim(), items = [];
+    if (window.KHMetric && (src.replace(/^=/, '').trim() !== '' || codeSrc.trim() !== '')) KHMetric.firstGrade();
     s.code = codeSrc; s.src = src;
     const fail = (title, list) => { results = null; diag = { ok: false, title, items: list }; finish(q, s, false); };
     let fn;
@@ -259,6 +262,7 @@ pre.sol{white-space:pre-wrap;word-break:normal}
     if (q0.kind === 'udf') return gradeUdf(q0, qs(q0.no));
     const q = q0, s = qs(q.no), src = $('fx').value.trim(), items = [];
     s.src = src;
+    if (window.KHMetric && src.replace(/^=/, '').trim() !== '') KHMetric.firstGrade(); // 처음 '무언가 써서 낸' 채점. 기록 저장 전에 부른다
     let ast;
     try { ast = K.parse(src); } catch (e) { results = null; diag = { ok: false, title: '수식을 읽을 수 없어요', items: [esc(e.message)] }; save(); render(); return; }
     const sol = K.parse(q.solution), t = rangeOf(q.target), res = [];
@@ -276,12 +280,20 @@ pre.sol{white-space:pre-wrap;word-break:normal}
       res.push(row); }
     results = res;
     const info = K.analyze(ast), missing = q.need.filter(n => !info.fns.has(n));
-    const allOk = right === total, pass = allOk && !missing.length;
+    let allOk = right === total, risk = false, shapeFail = false;
+    // 수식 모양 검사(실기 연습장과 같은 기준): 예시 표에서만 우연히 맞는 실수는 정답이 아니다
+    if (allOk && window.KHShape && !unk.length) {
+      const sh = KHShape.check(K, { solution: q.solution, target: q.target, data: D, kind: q.kind }, src);
+      const hard = sh.filter(x => x.kind !== 'spill'), soft = sh.filter(x => x.kind === 'spill');
+      if (hard.length) { allOk = false; shapeFail = true; hard.forEach(x => items.push(x.html)); }
+      else if (soft.length) { risk = true; soft.forEach(x => items.push(x.html)); }
+    }
+    const pass = allOk && !missing.length && !risk;
     [...new Set(unk)].forEach(f => items.push(`${code(f)}는 셀코치 채점기가 아직 지원하지 않거나 엑셀에 없는 함수예요. 이 문제는 ${q.need.map(code).join(', ')}로 풀어 보세요.`));
     [...new Set(unkN)].forEach(n => items.push(`${code(n)}는 셀 주소도 함수도 아니에요. 글자라면 ${code('"' + n + '"')}처럼 큰따옴표로 감싸세요.`));
     args.forEach(a => items.push(`${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.`));
     if (allOk && missing.length) items.push(`값은 모두 맞아요. 하지만 지정 함수 ${missing.map(code).join(', ')}를 쓰지 않았어요. 실제 시험에서는 지정 함수를 안 쓰면 점수를 받지 못해요.`);
-    if (!allOk) {
+    if (!allOk && !shapeFail) {
       const loose = looseRefs(ast, sol);
       if (loose.length && results[0][0].ok) items.push(`첫 칸은 맞는데 채우면 다른 칸이 틀려요. 이렇게 고정해 보세요: ${loose.join(', ')}`);
       if (missing.length) items.push('이 문제는 ' + missing.map(code).join(', ') + ' 함수를 써야 해요.');
@@ -293,7 +305,7 @@ pre.sol{white-space:pre-wrap;word-break:normal}
     if (s.firstOk === null) s.firstOk = pass && !s.shown;
     s.tries++;
     if (pass) { s.ok = true; if (window.KHDay) KHDay.bump('s:' + q.id); }
-    diag = { ok: pass, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : `${total}칸 중 ${right}칸 맞았어요`, items };
+    diag = { ok: pass, title: allOk ? (missing.length || risk ? '값은 맞지만 감점 위험' : '정답이에요') : shapeFail ? '예시 표에서만 맞아요' : `${total}칸 중 ${right}칸 맞았어요`, items };
     save(); render(); checkDone();
   }
   function checkDone() {
@@ -360,7 +372,7 @@ pre.sol{white-space:pre-wrap;word-break:normal}
   const onPanel = e => {
     const q = Q.find(x => x.no === cur), s = qs(q.no);
     if (e.target.id === 'gradeBtn') grade();
-    if (e.target.id === 'hintBtn') { if (s.hint < q.hints.length) s.hint++; else if (!s.shown) { s.shown = true; if (!s.ok) s.shownBeforeOk = true; } const keep = $('fx').value, keepV = $('vba') ? $('vba').value : null; if (keepV !== null) s.code = keepV; save(); render(); $('fx').value = keep; if (keepV !== null) $('vba').value = keepV; checkDone(); }
+    if (e.target.id === 'hintBtn') { if (s.hint < q.hints.length) s.hint++; else if (!s.shown) { s.shown = true; if (!s.ok) s.shownBeforeOk = true; if (window.KHMetric) KHMetric.sawAnswer(q.id); } const keep = $('fx').value, keepV = $('vba') ? $('vba').value : null; if (keepV !== null) s.code = keepV; save(); render(); $('fx').value = keep; if (keepV !== null) $('vba').value = keepV; checkDone(); }
     if (e.target.id === 'nextQ') { const i = Q.findIndex(x => x.no === cur); if (i < Q.length - 1) open(Q[i + 1].no); }
   };
   $('qpanel').addEventListener('click', onPanel);

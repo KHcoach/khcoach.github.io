@@ -161,6 +161,7 @@ function shell({ title, desc, url, h1, lead, crumbs, body, ld, noCta }) {
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="/fv.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">

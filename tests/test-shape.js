@@ -63,5 +63,19 @@ ALT.forEach(([n, f]) => {
   if (v !== 'ok') { fail++; console.log('FAIL alternative changed', n, f, v); }
 });
 console.log(`다른 풀이 ${altN}개 판정 그대로`);
+// 4) 실전 세트 1: 모범 답안은 안 걸리고, 예시 표에서 값이 같은 흔한 실수는 막힘
+global.window = global.window || globalThis; require('../silgi/set/set1.js');
+const SET = globalThis.KHSet1; let setN = 0, setB = 0;
+SET.questions.forEach(q => {
+  if (q.kind === 'udf') return;
+  const p = { solution: q.solution, target: q.target, data: SET.data, kind: q.kind };
+  if (S.check(K, p, q.solution).length) { fail++; console.log('FAIL set solution flagged', q.no); }
+  const s = q.solution, [a, b] = q.target.split(':'), r1 = +/\d+/.exec(a)[0], r2 = +/\d+/.exec(b || a)[0], muts = [];
+  for (const m of s.matchAll(RE)) { const [all, c1, col, rs, row, rng] = m, i = m.index, rep = x => s.slice(0, i) + x + s.slice(i + all.length);
+    if (!rng) { if (!c1 && !rs) { muts.push(rep('$' + col + '$' + row)); if (+row === r1 && r2 > r1) muts.push(rep(col + row + ':' + col + r2)); } } else if (c1 || rs) muts.push(rep(all.replace(/\$/g, ''))); }
+  muts.forEach(f => { let u; try { u = vals(p, f, SET.data); } catch (e) { return; } if (!eq(u, vals(p, s, SET.data))) return; setN++;
+    if (S.check(K, p, f).length) setB++; else { fail++; console.log('FAIL set not blocked', q.no, f); } });
+});
+console.log(`세트 1: 예시 표에서 값이 같은 흔한 실수 ${setN}건 중 ${setB}건 막힘`);
 console.log(fail ? `${fail} FAIL` : 'ALL PASS shape');
 process.exit(fail ? 1 : 0);
