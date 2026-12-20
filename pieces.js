@@ -17,7 +17,8 @@
     DAY: ['DAYS'], WEEKDAY: ['WEEKNUM'], MONTH: ['YEAR'], YEAR: ['MONTH'], MATCH: ['INDEX'], INDEX: ['MATCH'], DSUM: ['DAVERAGE'], DAVERAGE: ['DSUM']
   };
   const REF = /(\$?)([A-Z]{1,3})(\$?)(\d+)/;
-  const QUOTE_REF = new Set(['countif-concat']); // 68번
+  const QUOTE_REF = new Set(['countif-concat', 'above-avg', 'rank-group']); // 68, 22, 44번
+  const EXACT = new Set(['bonus', 'top-name', 'hlookup', 'index-match2', 'vlookup-pay', 'vlookup-iferror', 'index-2d']); // 10, 13, 23, 41, 46, 47, 51번
 
   // 정해진 순서로 섞기 (같은 문제는 늘 같은 순서)
   function seeded(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }; }
@@ -106,14 +107,24 @@
     if (g.length > LIMIT || g.some(x => x.text.length > MAX_LEN + 6)) return { off: '수식이 너무 김' };
     const answer = g.map(x => x.text), rnd = seeded(p.id);
     const wrong = decoys(g, rnd);
-    // 흔한 실수 조각: 비교 기호와 셀을 따옴표 안에 같이 넣기 (">="&D2 → ">=D2"). 지금은 정한 문제에만
+    // 흔한 실수 조각 (정한 문제에만, 예시 표에서 값이 달라지는 것을 확인함)
+    const common = c => { if (answer.includes(c.t)) return; const k = wrong.findIndex(w => w.t === c.t); if (k >= 0) wrong.splice(k, 1); wrong.unshift(c); if (wrong.length > 4) wrong.pop(); };
+    // ① 비교 기호와 셀(또는 계산)을 따옴표 안에 같이 넣기: ">="&D2 → ">=D2"
     if (QUOTE_REF.has(p.id)) for (let i = 0; i + 2 < answer.length; i++) {
-      const op = /^"([<>=]{1,2})"$/.exec(answer[i]), ref = answer[i + 2];
-      if (op && answer[i + 1] === '&' && new RegExp('^' + REF.source + '$').test(ref)) {
-        const t = '"' + op[1] + ref + '"';
-        if (!answer.includes(t) && !wrong.some(w => w.t === t)) { wrong.unshift({ t, why: `따옴표 안의 ${ref.replace(/\$/g, '')}는 셀이 아니라 글자예요. '${ref.replace(/\$/g, '')}'라는 글자와 비교하게 돼서 ${/^COUNT/.test(answer[0]) ? '개수가 0이 돼요' : '원하는 결과가 나오지 않아요'}. 비교 기호만 따옴표에 넣고 &로 셀을 이어 붙여요.` }); if (wrong.length > 4) wrong.pop(); }
-        break;
-      }
+      const op = /^"([<>=]{1,2})"$/.exec(answer[i]);
+      if (!op || answer[i + 1] !== '&') continue;
+      let inner = answer[i + 2], j = i + 2;
+      if (/\($/.test(inner)) { let d = 1; while (d > 0 && ++j < answer.length) { inner += answer[j]; d += (answer[j].match(/\(/g) || []).length - (answer[j].match(/\)/g) || []).length; } if (d !== 0) break; }
+      else if (!new RegExp('^' + REF.source + '$').test(inner)) break;
+      const shown = inner.replace(/\$/g, ''), fn = /^([A-Z]+)\(/.exec(answer[0]);
+      const what = /\($/.test(answer[i + 2]) ? `${shown}는 계산되지 않고 글자 그대로예요. 그 글자와 비교하게 돼서` : `${shown}는 셀이 아니라 글자예요. '${shown}'라는 글자와 비교하게 돼서`;
+      common({ t: '"' + op[1] + inner + '"', why: `따옴표 안의 ${what} ${fn && /^COUNT/.test(fn[1]) ? '세는 개수가 0이 돼요' : '원하는 결과가 나오지 않아요'}. 비교 기호만 따옴표에 넣고 &로 이어 붙여요.` });
+      break;
+    }
+    // ② 찾기 방식: 정확히 일치(0, FALSE) 대신 1, TRUE (생략해도 1, TRUE로 쳐요)
+    if (EXACT.has(p.id)) {
+      const k = answer.findIndex(t => /(^|,)(0|FALSE)\)*$/.test(t));
+      if (k >= 0) common({ t: answer[k].replace(/(^|,)(0|FALSE)(\)*)$/, (m, a, b, c) => a + (b === '0' ? '1' : 'TRUE') + c), why: `여기는 정확히 일치하는 값을 찾아서 ${/FALSE/.test(answer[k]) ? 'FALSE를' : '0을'} 넣어요. 1(TRUE)이나 생략은 구간으로 찾기라서, ${/^[VH]LOOKUP/.test(answer[0]) || /^[VH]LOOKUP/.test(answer[1] || '') ? '표의 첫 ' + (/HLOOKUP/.test(answer.join('')) ? '행이' : '열이') : '찾는 범위가'} 오름차순이 아니면 엉뚱한 값이나 #N/A가 나와요.` });
     }
     const bank = shuffle(answer.map((t, i) => ({ t, ok: true, i })).concat(wrong.map(w => ({ t: w.t, ok: false, why: w.why }))), rnd);
     return { answer, wrong: wrong.map(w => w.t), bank, units: list.length };
