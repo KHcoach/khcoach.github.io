@@ -751,9 +751,13 @@ function grade() {
   } else if (!unknownFns.length && !unknownNames.length) {
     const multi = total > 1;
     const loose = looseRefs(ast, solAst);
-    if (multi && r0.ok && right < total && !(loose.length || p.solution.includes('$'))) items.push({ ref: true, html: src.includes('$') ? '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적었거나 셀 주소를 $로 고정해서 아래 칸에서 안 바뀌어요. 아래로 따라 내려가야 하는 주소는 $ 없이 셀 주소로 쓰세요.' : '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적지 말고, 셀 주소로 가리켜야 아래 칸에서도 맞게 바뀌어요.' });
-    if (multi && r0.ok && right < total && (loose.length || p.solution.includes('$'))) {
-      items.push({ ref: true, html: '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. 복사할 때 움직이면 안 되는 범위가 밀리고 있어요.' + (loose.length ? ` 이렇게 고정하세요: ${loose.join(', ')}. 주소를 누르고 $ 전환(F4) 버튼을 쓰면 돼요.` : ' $ 전환(F4) 버튼으로 표 범위를 절대참조로 고정하세요.') });
+    // 따라 움직여야 할 주소를 $로 고정한 경우: '범위가 밀림'(반대 원인) 대신 그 주소를 짚어 준다
+    const fixed = multi && r0.ok && right < total && window.KHShape ? KHShape.check(K, p, src).filter(x => x.kind === 'fix') : [];
+    fixed.forEach(x => items.push({ ref: true, html: '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. ' + x.html }));
+    if (fixed.length) { /* 고정한 주소 안내만 */ }
+    else if (multi && r0.ok && right < total && !(loose.length || p.solution.includes('$'))) items.push({ ref: true, html: src.includes('$') ? '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적었거나 셀 주소를 $로 고정해서 아래 칸에서 안 바뀌어요. 아래로 따라 내려가야 하는 주소는 $ 없이 셀 주소로 쓰세요.' : '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적지 말고, 셀 주소로 가리켜야 아래 칸에서도 맞게 바뀌어요.' });
+    if (multi && r0.ok && right < total && (loose.length || !fixed.length && p.solution.includes('$'))) {
+      items.push({ ref: true, html: (fixed.length ? '' : '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. ') + '복사할 때 움직이면 안 되는 범위가 밀리고 있어요.' + (loose.length ? ` 이렇게 고정하세요: ${loose.join(', ')}. 주소를 누르고 $ 전환(F4) 버튼을 쓰면 돼요.` : ' $ 전환(F4) 버튼으로 표 범위를 절대참조로 고정하세요.') });
       if (t.r2 > t.r1 && t.c2 > t.c1) items.push({ ref: true, tip: true, html: '행과 열로 모두 채우는 문제예요. 행 머리글은 열만 고정(<code>$A12</code>), 열 머리글은 행만 고정(<code>B$11</code>)하는 혼합 참조를 쓰세요.' });
     }
     errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류: ${esc(ERR_TIP[c])}${ERR_PAGE[c] ? ` <a href="/guide/error/${ERR_PAGE[c]}/" target="_blank" rel="noopener">원인 더 보기 →</a>` : ''}` }); });
