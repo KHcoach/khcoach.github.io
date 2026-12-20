@@ -300,6 +300,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 
 <script src="../engine.js"></script>
 <script src="../pieces.js"></script>
+<script src="../shape.js"></script>
 <script src="../problems.js"></script>
 <script src="../help.js"></script>
 <script src="../walk.js"></script>
@@ -720,9 +721,16 @@ function grade() {
   // 조각 모드: 함정 조각이 하나라도 들어가면 값이 맞아도 정답이 아니다 (값이 우연히 같아지는 함정도 있음)
   const trap = isPz && (view.pz || []).some(bi => !pzOf(p).bank[bi].ok), trapOnly = trap && allOk;
   if (trap) allOk = false;
+  // 수식 모양 검사: 값은 맞아도 예시 표에서만 우연히 맞는 실수 (shape.js)
+  let shapeFail = false, risk = false, variantTip = false;
+  if (allOk && window.KHShape && !unknownFns.length) {
+    const sh = KHShape.check(K, p, src), hard = sh.filter(x => x.kind !== 'spill'), soft = sh.filter(x => x.kind === 'spill');
+    if (hard.length) { allOk = false; shapeFail = true; hard.forEach(x => items.push({ html: x.html })); }
+    else if (soft.length) { risk = true; soft.forEach(x => items.push({ html: x.html })); }
+  }
   if (allOk && p.variants && !unknownFns.length) {
     const bad = p.variants.find(vr => !sameOnVariant(p, ast, solAst, t, vr));
-    if (bad) { allOk = false; variantFail = true; items.push({ html: `예시 표에서는 맞지만, ${esc(bad.note)} 결과가 달라져요. 이상(>=)과 초과(>), 이하(<=)와 미만(<)을 문제 문장과 맞춰 보세요.` }); }
+    if (bad) { allOk = false; variantFail = true; variantTip = !!bad.tip; items.push({ html: `예시 표에서는 맞지만, ${esc(bad.note)} 결과가 달라져요. ${esc(bad.tip || '이상(>=)과 초과(>), 이하(<=)와 미만(<)을 문제 문장과 맞춰 보세요.')}` }); }
   }
   const r0 = results[0][0];
 
@@ -734,12 +742,12 @@ function grade() {
   [...new Set(unknownNames)].forEach(n => items.push({ html: `${code(n)}는 셀 주소도 함수도 아니에요. 글자라면 ${code('"' + n + '"')}처럼 큰따옴표로 감싸세요.` }));
   argIssues.forEach(a => items.push({ html: `${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.` }));
 
-  if (variantFail || trapOnly) { /* 경계값 안내, 또는 함정 조각 이유만 표시 */ }
+  if (variantFail || trapOnly || shapeFail) { /* 경계값 안내, 또는 함정 조각 이유만 표시 */ }
   else if (p.kind === 'af') { afDiag(p, ast, solAst, results, items, allOk, missing, errCodes, src); if (!allOk) { const m = myWalk(p, src, wrongAt(results)); if (m) items.push({ html: m }); } }
   else if (p.kind === 'cf') { cfDiag(p, ast, solAst, results, items, allOk, missing, errCodes); if (!allOk) { const m = myWalk(p, src, wrongAt(results)); if (m) items.push({ html: m }); } }
   else if (allOk) {
     if (missing.length) items.push({ html: `값은 모두 맞아요. 하지만 지정 함수 ${missing.map(code).join(', ')}를 쓰지 않았어요. 실제 시험에서는 지정 함수를 안 쓰면 점수를 받지 못해요.` });
-    else items.push({ tip: true, html: total > 1 ? `${total}칸 모두 맞았어요. 채우기로 복사해도 참조가 정확해요.` : '정확해요.' });
+    else if (!risk) items.push({ tip: true, html: total > 1 ? `${total}칸 모두 맞았어요. 채우기로 복사해도 참조가 정확해요.` : '정확해요.' });
   } else if (!unknownFns.length && !unknownNames.length) {
     const multi = total > 1;
     const loose = looseRefs(ast, solAst);
@@ -767,26 +775,26 @@ function grade() {
     const mine = myWalk(p, src, firstWrong ? { dr: firstWrong.r - t.r1, dc: firstWrong.c - t.c1 } : null); if (mine) items.push({ html: mine });
   }
 
-  if (isPz && !(allOk && !missing.length)) pzWhy(p, items);
+  if (isPz && !(allOk && !missing.length && !risk)) pzWhy(p, items);
   const rr = rec(p.id);
   if (isPz) {
     // 조각으로 푼 기록은 직접 입력 기록(해결·첫 시도·오답노트·약점)과 따로 둔다.
     // 이벤트는 직접 입력과 같은 채점 이벤트(wrong-first 등)를 그대로 보내고, 조각 전용 이벤트를 추가로 보낸다
-    if (window.KHMetric) { KHMetric.graded(p.id, allOk && !missing.length, !rr.tries && !rr.ptries); KHMetric.once('graded-piece', p.id); if (allOk && !missing.length) KHMetric.once('solved-piece', p.id); }
+    if (window.KHMetric) { KHMetric.graded(p.id, allOk && !missing.length && !risk, !rr.tries && !rr.ptries); KHMetric.once('graded-piece', p.id); if (allOk && !missing.length && !risk) KHMetric.once('solved-piece', p.id); }
     rr.ptries = (rr.ptries || 0) + 1;
-    if (allOk && !missing.length) { rr.psolved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
+    if (allOk && !missing.length && !risk) { rr.psolved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
     view.noteMsg = ''; view.ask = false;
   } else {
-  if (window.KHMetric) KHMetric.graded(p.id, allOk && !missing.length, rr.tries === 0);
+  if (window.KHMetric) KHMetric.graded(p.id, allOk && !missing.length && !risk, rr.tries === 0);
   rr.tries++;
-  if (rr.first === null) rr.first = allOk && !missing.length && view.hint === 0 && !view.shown;
-  if (allOk && !missing.length) { rr.solved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
+  if (rr.first === null) rr.first = allOk && !missing.length && !risk && view.hint === 0 && !view.shown;
+  if (allOk && !missing.length && !risk) { rr.solved = true; if (window.KHDay) KHDay.bump('s:' + p.id); }
   view.noteMsg = ''; view.ask = false;
-  if (!(allOk && !missing.length)) { if (!st.note[p.id]) { st.note[p.id] = 1; view.noteMsg = '오답노트에 담았어요. 문제 목록의 "오답노트"에서 다시 풀 수 있어요.'; } }
+  if (!(allOk && !missing.length && !risk)) { if (!st.note[p.id]) { st.note[p.id] = 1; view.noteMsg = '오답노트에 담았어요. 문제 목록의 "오답노트"에서 다시 풀 수 있어요.'; } }
   else if (st.note[p.id] && view.wasNote) view.ask = true;
   }
   view.att++;
-  view.diag = { pz: isPz, ok: allOk && !missing.length, title: allOk ? (missing.length ? '값은 맞지만 감점 위험' : '정답이에요') : trap ? '함정 조각이 들어 있어요' : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
+  view.diag = { pz: isPz, ok: allOk && !missing.length && !risk, title: allOk ? (missing.length || risk ? '값은 맞지만 감점 위험' : '정답이에요') : trap ? '함정 조각이 들어 있어요' : shapeFail || variantFail && variantTip ? '예시 표에서만 맞아요' : variantFail ? '경계값에서 틀려요' : p.kind === 'af' ? `${total}행 중 ${right}행이 맞게 걸러졌어요` : p.kind === 'cf' ? `${total}칸 중 ${right}칸이 맞게 칠해졌어요` : `${total}칸 중 ${right}칸 맞았어요`, items };
   save(); renderGrid(); renderCoach(); renderChips(); renderWeak(); renderPz(); showResult();
   document.querySelectorAll('.g td.t').forEach(td => td.classList.add('flash'));
 }
