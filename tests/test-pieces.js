@@ -16,5 +16,21 @@ P.forEach((p, i) => {
   z.wrong.forEach(w => { const r = /\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)/.exec(w); if (r && (K.colToNum(r[1]) > K.colToNum(r[3]) || +r[2] > +r[4])) { fail++; console.log('FAIL reversed range', no, w); } });
   const again = KP.make(K, p); if (JSON.stringify(again.bank) !== JSON.stringify(z.bank)) { fail++; console.log('FAIL not stable', no); }
 });
+// 흔한 실수 조각: 정한 문제에 들어 있고, 그 조각으로 바꿔 넣은 수식은 예시 표에서 값이 달라야 한다
+const at = x => { const m = /([A-Z]+)(\d+)/.exec(x); return { r: +m[2] - 1, c: K.colToNum(m[1]) }; };
+function vals(p, src) { const [a, b] = p.target.split(':'), A = at(a), B = b ? at(b) : A, ast = K.parse(src), o = []; for (let r = A.r; r <= B.r; r++) for (let c = A.c; c <= B.c; c++) o.push(K.evaluate(ast, p.data, { row: A.r, col: A.c, dr: r - A.r, dc: c - A.c }).value); return o; }
+// [바꿀 부분, 바꿔 넣을 글자, 맨 앞 오답 조각]
+const COMMON = { 68: [/"(>=)"&D2/, '">=D2"', '">=D2"'], 22: [/">="&AVERAGE\(D2:D9\)/, '">=AVERAGE(D2:D9)"', '">=AVERAGE(D2:D9)"'], 44: [/">"&E2/, '">E2"', '">E2"'],
+  10: [/,0\)\)$/, ',1))', '1'], 13: [/,0\)\)$/, ',1))', '1'], 41: [/,0\)\)$/, ',1))', '),1))'], 51: [/,0\),/, ',1),', ',1'],
+  23: [/FALSE/, 'TRUE', 'TRUE'], 46: [/FALSE/, 'TRUE', 'TRUE'], 47: [/FALSE/, 'TRUE', 'TRUE'] };
+let commonN = 0;
+Object.entries(COMMON).forEach(([no, [re, to, piece]]) => {
+  const p = P[no - 1], z = KP.make(K, p), sol = p.solution.replace(/^=/, ''), src = sol.replace(re, to);
+  if (z.wrong[0] !== piece) { fail++; console.log('FAIL common piece', no, z.wrong[0]); return; }
+  if (src === sol) { fail++; console.log('FAIL common replace', no); return; }
+  const a = vals(p, src), b = vals(p, sol);
+  if (a.every((v, i) => K.same(v, b[i]))) { fail++; console.log('FAIL common same value', no, src); } else commonN++;
+});
+if (commonN !== 10) { fail++; console.log('FAIL common count', commonN); }
 console.log(fail ? `${fail} FAIL` : `ALL PASS ${on} piece problems`);
 process.exit(fail ? 1 : 0);
