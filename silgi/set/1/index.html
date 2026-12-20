@@ -72,6 +72,7 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13.5px;white-spa
 .row2{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn{min-height:46px;border-radius:12px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
 .btn.main{background:var(--btn);border-color:var(--btn);color:#fff;flex:1;min-width:120px}
+.shask{margin:14px 0 0;background:var(--greenbg,var(--soft));border-radius:14px;padding:12px 14px}.shask p{margin:0 0 8px;font-weight:700}.shask .btn{width:100%}
 .coachbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.coachbox:empty{display:none}
 .verdict{font-weight:800;font-size:17px}.verdict.ok{color:var(--green)}.verdict.no{color:var(--pen)}
 .diag{margin:8px 0 0;padding-left:20px}.diag li{margin:4px 0}
@@ -111,6 +112,7 @@ pre.sol{white-space:pre-wrap;word-break:normal}
 <script src="/walk.js"></script>
 <script src="/day.js"></script>
 <script src="/shape.js"></script>
+<script src="/share.js"></script>
 <script src="/silgi/set/vba.js"></script>
 <script src="/silgi/set/set1.js"></script>
 <script>
@@ -308,12 +310,17 @@ pre.sol{white-space:pre-wrap;word-break:normal}
     diag = { ok: pass, title: allOk ? (missing.length || risk ? '값은 맞지만 감점 위험' : '정답이에요') : shapeFail ? '예시 표에서만 맞아요' : `${total}칸 중 ${right}칸 맞았어요`, items };
     save(); render(); checkDone();
   }
+  let setAsk = false;
+  $('sum').addEventListener('click', e => { if (e.target.id !== 'setShare') return; let a = {}; try { a = JSON.parse(localStorage.getItem('kh-share-ask-v1')) || {}; } catch (err) { /* 무시 */ } a.clicked = 1; try { localStorage.setItem('kh-share-ask-v1', JSON.stringify(a)); } catch (err) { /* 무시 */ } if (window.KHMetric) KHMetric.count('share-ask-click--set'); KHShare('컴활 1급 실기 계산작업 5문제를 실전처럼 한 세트로 풀어 봤어. 수식 쓰면 바로 채점해 줘. 무료, 회원가입 없음 👉', 'https://cellcoach.kr/silgi/set/1/?ref=share-set', 'set'); });
   function checkDone() {
     const done = Q.every(q => { const s = ST.q[q.no]; return s && (s.ok || s.shown); });
     if (!done) return;
     // 문제 순서대로 O(정답 보기 전에 맞힘) / X(정답을 보고 넘어감)
     const ox = Q.map(q => { const s = ST.q[q.no]; return s.ok && !s.shownBeforeOk ? 'O' : 'X'; }).join('');
     if (window.KHMetric) KHMetric.once('set-done--' + SET.id + '--' + ox);
+    // 입소문: 세트를 끝낸 순간 공유 요청 1번 (브라우저당 1번, 공유를 누른 적 있으면 안 보임)
+    let a = {}; try { a = JSON.parse(localStorage.getItem('kh-share-ask-v1')) || {}; } catch (e) { /* 무시 */ }
+    if (window.KHShare && !a.clicked && !a.set) { a.set = 1; try { localStorage.setItem('kh-share-ask-v1', JSON.stringify(a)); } catch (e) { /* 무시 */ } setAsk = true; if (window.KHMetric) KHMetric.count('share-ask-show--set'); }
     renderSum();
   }
   function renderSum() {
@@ -324,7 +331,8 @@ pre.sol{white-space:pre-wrap;word-break:normal}
     $('sum').innerHTML = `<h2>세트 결과: ${Q.length}문제 중 ${n}문제를 스스로 맞혔어요</h2><ul>` + Q.map(q => { const s = ST.q[q.no]; const o = s.ok && !s.shownBeforeOk;
       return `<li>${q.no}번 ${esc(q.title)} · ${o ? '맞힘' : '정답을 보고 넘어감'}${s.tries ? ` (채점 ${s.tries}번)` : ''}</li>`; }).join('') + '</ul>' +
       (SET.pending && SET.pending.length ? `<p class="mute">${SET.pending.map(p => p.no + '번(' + esc(p.title) + ')').join(', ')}은 준비 중이에요.</p>` : '') +
-      '<p class="mute">틀렸던 문제는 탭을 눌러 다시 풀 수 있어요. 기록은 이 기기의 브라우저에만 저장돼요.</p>';
+      '<p class="mute">틀렸던 문제는 탭을 눌러 다시 풀 수 있어요. 기록은 이 기기의 브라우저에만 저장돼요.</p>' +
+      (setAsk ? '<div class="shask"><p>도움 됐나요?</p><button type="button" class="btn main" id="setShare">같이 준비하는 친구에게 보내기</button></div>' : '');
   }
 
   // 해설

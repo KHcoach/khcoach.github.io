@@ -84,6 +84,7 @@ button,input{font:inherit;color:inherit}
 .plist .empty2{color:var(--mute);font-size:15px;margin:8px 0}
 #startCta{width:100%;margin:6px 0 16px;flex-direction:column;gap:2px;height:auto;min-height:52px;padding:10px 16px;font-size:17px}#startCta small{font-size:13px;font-weight:500;opacity:.9}#startCta:not([hidden]){display:flex}#startCta[hidden]{display:none}
 .ktop{margin:0 0 12px}.ktop .btn{width:100%}
+.shask{margin:10px 0 0;background:var(--greenbg);border-radius:14px;padding:12px 14px}.shask p{margin:0 0 8px;font-weight:700}.shask .btn{width:100%;margin:0}.ktop .shask{margin:0}.ktop .exm{margin:0}
 .btn.tryt{width:100%;height:auto;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0 0 14px;padding:8px 16px}.btn.tryt small{font-size:12.5px;font-weight:500;opacity:.85}
 .setcta{display:block;margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--green);text-decoration:none;padding:10px 0}.setcta small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
 .exm{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.exm[hidden]{display:none}
@@ -460,6 +461,8 @@ function renderCoach() {
   // 휴대폰에서 정답이면 카톡 버튼을 판정 바로 아래(해설 위)로. PC는 해설 아래 그대로
   const KAKAO = `<a class="btn kakao" id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">실기 함수 1문제, 매주 카톡으로<small>카카오톡 채널, 무료</small></a>`;
   const kakaoTop = !!(view.diag && view.diag.ok) && (view.diag.pz || matchMedia('(max-width:600px)').matches);
+  const askFirst = !!(view.diag && view.diag.ok) && (view.moment || (view.examTurn && examAsk(p.id)));
+  const setTurn = !!(view.diag && view.diag.ok) && !askFirst && PS.filter(q => st.rec[q.id] && st.rec[q.id].solved).length >= 10 && !setStarted();
   let h = '';
   if (!view.diag) {
     h = inNote(p)
@@ -473,7 +476,12 @@ function renderCoach() {
     const d = view.diag;
     h = `<div class="cm"><img src="/cell-${d.ok ? 'smile' : 'oh'}.svg" alt=""><div class="verdict ${d.ok ? 'ok' : 'no'}">${esc(d.title)}</div></div>`;
     if (d.items.length) h += '<ul class="diag">' + d.items.map(it => `<li class="${it.tip ? 'tip' : ''}">${it.html}</li>`).join('') + '</ul>';
-    if (kakaoTop) h += `<div class="ktop">${KAKAO}</div>`;
+    // 정답 화면의 요청은 하나만, 우선순위: 1 공유 카드(세 순간) 2 응시 월 질문(두 번째 정답부터, 답하거나 닫기 전까지) 3 카톡 채널.
+    // 공유·응시 월은 폰·PC 모두 판정 바로 아래(요청 자리). 카톡 채널은 기존 자리(폰은 판정 아래, PC는 해설 아래)
+    // 3순위: 실전 세트 링크(10문제 이상 맞혔고 세트를 아직 시작하지 않음). 그다음이 카톡 채널
+    const ask = !d.ok ? '' : view.moment ? SHARE_ASK : view.examTurn ? examAsk(p.id) : '';
+    if (ask) h += `<div class="ktop">${ask}</div>`;
+    else if (kakaoTop && !setTurn) h += `<div class="ktop">${KAKAO}</div>`;
     if (d.ok && d.pz) h += `<button type="button" class="btn tryt" id="tryType">이제 직접 써 보기<small>실제 시험은 직접 입력이에요</small></button>`;
     if (!d.ok && !view.shown) h += `<button class="btn main" id="showSol">정답 수식과 풀이 보기</button>`;
   }
@@ -481,10 +489,8 @@ function renderCoach() {
   if (view.shown || (view.diag && view.diag.ok) || (!view.diag && r.solved && !inNote(p))) {
     h += `<div class="ex"><b>모범 답안</b><div class="sol">${esc(p.solution)}</div>${richExplain(p, `<div class="exs"><b>왜 이렇게 쓰나요?</b><p>${esc(p.explain)}</p></div>`)}`;
     const nx = nextIdx(); if (nx !== null) h += `<button class="btn main" id="next">${st.flt === '오답노트' ? '오답노트 다음 문제' : '다음 문제'}</button>`;
-    if (view.diag && view.diag.ok && window.KHShare) h += `<button class="btn share" id="share">친구에게 공유하기</button>`;
-    if (view.diag && view.diag.ok && !kakaoTop) h += KAKAO;
-    if (view.diag && view.diag.ok && PS.filter(q => st.rec[q.id] && st.rec[q.id].solved).length >= 10) h += `<a class="setcta" id="setCta" href="/silgi/set/1/">실전 세트 1 도전하기 →<small>계산작업 5문제를 한 세트로</small></a>`;
-    if (view.diag && view.diag.ok) h += examAsk(p.id);
+    if (view.diag && view.diag.ok && !kakaoTop && !askFirst && !setTurn) h += KAKAO;
+    if (setTurn) h += `<a class="setcta" id="setCta" href="/silgi/set/1/">실전 세트 1 도전하기 →<small>계산작업 5문제를 한 세트로</small></a>`;
     h += '</div>';
   }
   if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
@@ -497,6 +503,15 @@ function renderCoach() {
 // 처음 보여 준 순간 기록해서 다음 문제부터는 안 뜸. 답하면 월만 이벤트로 남김(개인정보 없음).
 const EK = 'kh-exammonth-v1';
 let exm = { pid: null, ok: false };
+// 응시 월 질문 차례인지: 이미 이 문제에서 묻는 중이거나, 아직 한 번도 안 물었고 이번이 두 번째(이상) 정답일 때
+// 실전 세트 1을 시작했는지 (세트 쪽에서 한 번이라도 채점했으면 시작)
+function setStarted() { try { const q = ((JSON.parse(localStorage.getItem('khset.v1')) || {}).set1 || {}).q || {}; return Object.keys(q).some(n => q[n] && q[n].tries); } catch (e) { return false; } }
+function examDue(p) {
+  if (exm.gone) return false;
+  if (exm.pid !== null) return exm.pid === p.id;
+  let seen = true; try { seen = !!localStorage.getItem(EK); } catch (e) { /* 저장 불가면 묻지 않음 */ }
+  return !seen && PS.some(q => q.id !== p.id && st.rec[q.id] && (st.rec[q.id].solved || st.rec[q.id].psolved));
+}
 function examAsk(pid) {
   if (exm.pid === null) {
     let seen = true; try { seen = !!localStorage.getItem(EK); } catch (e) { /* 저장 불가면 묻지 않음 */ }
@@ -684,6 +699,22 @@ function pzWhy(p, items) {
     else if (mine.length < z.answer.length) items.unshift({ html: `아직 넣지 않은 조각이 있어요. 정답에 쓰는 조각은 ${z.answer.length}개예요.` });
   }
 }
+// 입소문: 공유 요청은 '도움을 받았다고 느낄 순간'에만, 순간마다 브라우저당 1번 (한 화면에 요청 하나 → 그때는 카톡 채널 버튼 대신)
+//  fix: 틀렸다가 고쳐 맞힌 직후(정답을 본 문제 제외), third: 서로 다른 문제 3개째 정답. 첫 정답에는 카톡 채널만
+const SAK = 'kh-share-ask-v1';
+function shareAsk() { try { return JSON.parse(localStorage.getItem(SAK)) || {}; } catch (e) { return {}; } }
+function shareMoment(p, rr) {
+  const a = shareAsk(); if (a.clicked || !window.KHShare) return null;
+  const done = PS.filter(q => st.rec[q.id] && (st.rec[q.id].solved || st.rec[q.id].psolved)), had = done.some(q => q.id === p.id);
+  if (!done.length || had) return null;
+  let saw = view.shown; try { saw = saw || !!((JSON.parse(localStorage.getItem('khmetric.v1')) || {}).v || {})[p.id]; } catch (e) { /* 무시 */ }
+  const m = (rr.tries || 0) + (rr.ptries || 0) > 0 && !saw && !a.fix ? 'fix' : done.length + 1 === 3 && !a.third ? 'third' : null;
+  if (!m) return null;
+  a[m] = 1; try { localStorage.setItem(SAK, JSON.stringify(a)); } catch (e) { /* 무시 */ }
+  if (window.KHMetric) KHMetric.count('share-ask-show--' + m);
+  return m;
+}
+const SHARE_ASK = '<div class="shask"><p>도움 됐나요?</p><button type="button" class="btn main" id="share">같이 준비하는 친구에게 보내기</button></div>';
 function grade() {
   const p = prob(), t = parseRange(p.target), src = $('fx').value.trim(), isPz = pieceOn(p);
   const items = [];
@@ -784,6 +815,8 @@ function grade() {
 
   if (isPz && !(allOk && !missing.length && !risk)) pzWhy(p, items);
   const rr = rec(p.id);
+  view.moment = allOk && !missing.length && !risk ? shareMoment(p, rr) : null;
+  view.examTurn = allOk && !missing.length && !risk && !view.moment && examDue(p);
   if (isPz) {
     // 조각으로 푼 기록은 직접 입력 기록(해결·첫 시도·오답노트·약점)과 따로 둔다.
     // 이벤트는 직접 입력과 같은 채점 이벤트(wrong-first 등)를 그대로 보내고, 조각 전용 이벤트를 추가로 보낸다
@@ -959,7 +992,7 @@ $('hintBtn').addEventListener('click', () => {
   if (view.hint < 3) { view.hint++; r.hints++; } else { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } renderChips(); }
   save(); renderCoach();
 });
-$('coach').addEventListener('click', e => { if (e.target.id === 'kakaoAdd') { try { window.goatcounter && goatcounter.count({ path: 'kakao-add-silgi', title: '카카오톡 채널 추가 (실기)', event: true }); } catch (err) { /* 무시 */ } return; } if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) { if (MOB.matches) { const bar = document.querySelector('#vSolve .fxbar').getBoundingClientRect().bottom; scrollTo({ top: scrollY + ex.getBoundingClientRect().top - bar - 10, behavior: 'smooth' }); } else ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(); KHShare(`컴활 1급 실기 ${st.cur + 1}번 "${p.title}" 풀었어! 수식 쓰면 바로 채점해 주는 무료 연습장이야. 너도 풀어 봐 👉`, `https://cellcoach.kr/silgi/#p${st.cur + 1}`, 'silgi'); } });
+$('coach').addEventListener('click', e => { if (e.target.id === 'kakaoAdd') { try { window.goatcounter && goatcounter.count({ path: 'kakao-add-silgi', title: '카카오톡 채널 추가 (실기)', event: true }); } catch (err) { /* 무시 */ } return; } if (e.target.id === 'unnote') { delete st.note[prob().id]; view.ask = false; view.noteMsg = '오답노트에서 뺐어요.'; save(); renderChips(); renderCoach(); return; } if (e.target.id === 'keepNote') { view.ask = false; view.noteMsg = '오답노트에 그대로 뒀어요.'; renderCoach(); return; } if (e.target.id === 'showSol') { view.shown = true; if (window.KHMetric) KHMetric.sawAnswer(prob().id); const r = rec(prob().id); if (r.first === null) r.first = false; if (!st.note[prob().id]) { st.note[prob().id] = 1; view.noteMsg = '정답을 봐서 오답노트에 담았어요.'; } save(); renderChips(); renderCoach(); renderWeak(); const ex = document.querySelector('#coach .ex'); if (ex) { if (MOB.matches) { const bar = document.querySelector('#vSolve .fxbar').getBoundingClientRect().bottom; scrollTo({ top: scrollY + ex.getBoundingClientRect().top - bar - 10, behavior: 'smooth' }); } else ex.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; } if (e.target.id === 'next') { const nx = nextIdx(); if (nx !== null) openProblem(nx, false, true); } if (e.target.id === 'share') { const p = prob(), m = view.moment || 'etc'; const a = shareAsk(); a.clicked = 1; try { localStorage.setItem(SAK, JSON.stringify(a)); } catch (err) { /* 무시 */ } if (window.KHMetric) KHMetric.count('share-ask-click--' + m); KHShare(`컴활 1급 실기 함수 "${p.title}" 문제야. 수식 쓰면 바로 채점해 줘. 무료, 회원가입 없음 👉`, `https://cellcoach.kr/silgi/?ref=share-silgi#p${st.cur + 1}`, 'silgi-' + m); } });
 $('flt').addEventListener('click', e => { const b = e.target.closest('.ft'); if (!b) return; if (b.dataset.f === st.flt) { if (st.flt === '전체' && st.grp) { st.grp = null; save(); renderChips(); } return; } st.flt = b.dataset.f; save(); renderChips(); });
 $('grpBack').addEventListener('click', () => { st.grp = null; save(); renderChips(); scrollTo(0, 0); });
 $('chips').addEventListener('click', e => { const g = e.target.closest('button.gc'); if (g) { st.grp = g.dataset.g; save(); renderChips(); scrollTo(0, 0); return; } const b = e.target.closest('.pc'); if (!b) return; const i = +b.dataset.i; if (i === st.cur) location.hash = 'p' + (i + 1); else openProblem(i); });
