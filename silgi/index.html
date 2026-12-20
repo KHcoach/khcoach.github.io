@@ -687,6 +687,7 @@ function grade() {
   const p = prob(), t = parseRange(p.target), src = $('fx').value.trim(), isPz = pieceOn(p);
   const items = [];
   view.pzBad = [];
+  if (src && window.KHMetric) KHMetric.once('first-grade'); // 결정 단계: 처음 채점한 브라우저 (직접 입력·조각, 정답·오답 상관없이)
   if (!isPz) st.drafts[p.id] = src;
   let ast;
   try { ast = K.parse(src); }
@@ -975,6 +976,6 @@ route();
 }
 </script>
 <script src="../welcome.js"></script>
-<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script src="/fv.js" async></script>
 </body>
 </html>
