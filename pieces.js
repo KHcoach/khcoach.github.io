@@ -17,6 +17,7 @@
     DAY: ['DAYS'], WEEKDAY: ['WEEKNUM'], MONTH: ['YEAR'], YEAR: ['MONTH'], MATCH: ['INDEX'], INDEX: ['MATCH'], DSUM: ['DAVERAGE'], DAVERAGE: ['DSUM']
   };
   const REF = /(\$?)([A-Z]{1,3})(\$?)(\d+)/;
+  const QUOTE_REF = new Set(['countif-concat']); // 68번
 
   // 정해진 순서로 섞기 (같은 문제는 늘 같은 순서)
   function seeded(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }; }
@@ -105,6 +106,15 @@
     if (g.length > LIMIT || g.some(x => x.text.length > MAX_LEN + 6)) return { off: '수식이 너무 김' };
     const answer = g.map(x => x.text), rnd = seeded(p.id);
     const wrong = decoys(g, rnd);
+    // 흔한 실수 조각: 비교 기호와 셀을 따옴표 안에 같이 넣기 (">="&D2 → ">=D2"). 지금은 정한 문제에만
+    if (QUOTE_REF.has(p.id)) for (let i = 0; i + 2 < answer.length; i++) {
+      const op = /^"([<>=]{1,2})"$/.exec(answer[i]), ref = answer[i + 2];
+      if (op && answer[i + 1] === '&' && new RegExp('^' + REF.source + '$').test(ref)) {
+        const t = '"' + op[1] + ref + '"';
+        if (!answer.includes(t) && !wrong.some(w => w.t === t)) { wrong.unshift({ t, why: `따옴표 안의 ${ref.replace(/\$/g, '')}는 셀이 아니라 글자예요. '${ref.replace(/\$/g, '')}'라는 글자와 비교하게 돼서 ${/^COUNT/.test(answer[0]) ? '개수가 0이 돼요' : '원하는 결과가 나오지 않아요'}. 비교 기호만 따옴표에 넣고 &로 셀을 이어 붙여요.` }); if (wrong.length > 4) wrong.pop(); }
+        break;
+      }
+    }
     const bank = shuffle(answer.map((t, i) => ({ t, ok: true, i })).concat(wrong.map(w => ({ t: w.t, ok: false, why: w.why }))), rnd);
     return { answer, wrong: wrong.map(w => w.t), bank, units: list.length };
   }
