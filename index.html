@@ -274,17 +274,24 @@ button.dd.set{color:var(--mute);font-weight:700}
   // 트리: 버튼 하나를 누르면 그 아래로 가지가 펼쳐짐 (한 번에 하나)
   const T = [['tPilgi', 'pPilgi', 'pilgi'], ['tSilgi', 'pSilgi', 'silgi'], ['tWeak', 'pWeak', 'weak'], ['today', 'pToday', 'today']];
   const nav = document.querySelector('.big');
-  T.forEach(([b, pn, tag]) => $(b).addEventListener('click', () => {
+  function toggle(b, pn, tag, viaHash) {
     const open = $(b).getAttribute('aria-expanded') !== 'true';
     T.forEach(([b2, p2]) => { $(b2).setAttribute('aria-expanded', 'false'); $(p2).hidden = true; });
-    if (open) {
-      $(b).setAttribute('aria-expanded', 'true'); const P = $(pn); P.hidden = false;
-      // 누른 버튼이 있는 줄 바로 아래에 펼침 (폰 2열: 필기·실기 줄 / 약점·오늘 줄, PC 4열: 한 줄)
-      (getComputedStyle(nav).gridTemplateColumns.split(' ').length > 2 || b === 'tWeak' || b === 'today' ? $('today') : $('tSilgi')).after(P);
-      const r = P.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({ top: Math.min(r.top - 70, r.bottom - innerHeight + 12), behavior: 'smooth' });
-      ev('home-tap-' + tag);
-    }
-  }));
+    if (!open) return;
+    $(b).setAttribute('aria-expanded', 'true'); const P = $(pn); P.hidden = false;
+    // 누른 버튼이 있는 줄 바로 아래에 펼침 (폰 2열: 필기·실기 줄 / 약점·오늘 줄, PC 4열: 한 줄)
+    (getComputedStyle(nav).gridTemplateColumns.split(' ').length > 2 || b === 'tWeak' || b === 'today' ? $('today') : $('tSilgi')).after(P);
+    const top = document.querySelector('.top').offsetHeight + 8, r = P.getBoundingClientRect();
+    // 링크로 들어온 경우: 패널 맨 위를 머리줄 바로 아래로 (질문과 보기가 첫 화면에). 누른 경우: 넘치는 만큼만
+    if (viaHash) {
+      // 글꼴·이미지가 늦게 와서 위쪽 높이가 바뀌면 다시 맞춤 (그사이 사람이 스크롤했으면 건드리지 않음)
+      let mine = -1; const go = () => { if (mine >= 0 && Math.abs(scrollY - mine) > 2) return; scrollTo({ top: Math.max(0, scrollY + P.getBoundingClientRect().top - top), behavior: 'instant' }); mine = scrollY; };
+      go(); if (document.fonts) document.fonts.ready.then(go); addEventListener('load', go); setTimeout(go, 600);
+    } else if (r.bottom > innerHeight) scrollBy({ top: Math.min(r.top - 70, r.bottom - innerHeight + 12), behavior: 'smooth' });
+    if (viaHash) { if (window.KHMetric) KHMetric.once('today-open-hash', window.KHDay ? KHDay.ymd(new Date()) : ''); } // 릴스 링크(#today)로 펼침: 누른 횟수(home-tap-today)와 따로
+    else ev('home-tap-' + tag);
+  }
+  T.forEach(([b, pn, tag]) => $(b).addEventListener('click', () => toggle(b, pn, tag, false)));
 
   // 시험일: 홈에서 정한 날(kh-examdate-v1)이 먼저, 없으면 실기·필기 화면에서 정한 날 중 가까운 쪽
   const EK = 'kh-examdate-v1', ex = read(EK) || {};
@@ -307,6 +314,8 @@ button.dd.set{color:var(--mute);font-weight:700}
     write(EK, { d: v }); $('ask').hidden = true; showDday(); ev('exam-date-set');
   });
   $('askNo').addEventListener('click', () => { const e = read(EK) || {}; if (!e.d) write(EK, { skip: 1 }); $('ask').hidden = true; });
+  // 링크로 바로 오늘의 개념 (cellcoach.kr/?ref=…#today): 펼친 상태로 시작 (시험일 묻기 등 위쪽이 다 그려진 뒤에 스크롤)
+  if (location.hash === '#today') toggle('today', 'pToday', 'today', true);
 }
 </script>
 <script src="/share.js"></script>
