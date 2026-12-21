@@ -190,7 +190,7 @@ button.dd.set{color:var(--mute);font-weight:700}
   const ev = n => { try { window.KHMetric && KHMetric.count(n); } catch (e) { /* 무시 */ } };
   const PS = (window.KHProblems && window.KHProblems.problems) || [];
   const N = PS.length || 82;
-  const PILGI_TOTAL = 932; // pilgi/src/build.js가 채움 (은행 파일 문항 수. 필기 쪽은 여기에 본문 73문항을 더하고 기준별로 거름)
+  const PILGI_TOTAL = 955; // pilgi/src/build.js가 채움 (은행 파일 문항 수. 필기 쪽은 여기에 본문 73문항을 더하고 기준별로 거름)
   const s = read('khcoach.v1') || {}, p = read('khpilgi.v1') || {};
   const rec = s.rec || {}, sNote = Object.keys(s.note || {}).filter(id => PS.some(q => q.id === id)), pNote = Object.keys(p.note || {});
   const solved = Object.values(rec).filter(r => r && (r.solved || r.psolved)).length;
