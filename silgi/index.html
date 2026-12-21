@@ -148,6 +148,17 @@ table.g{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%
 .mode button.on{background:var(--card);color:var(--green);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .mode .mnote{flex:1;text-align:center;font-size:13px;color:var(--mute);padding:8px 0}
 .mode button:focus-visible,.pz button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.easyn{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--green)}
+.easyn[hidden]{display:none}
+/* 쉬운 시작: 앱 안 브라우저(약 390×560)에서도 조각과 채점 버튼이 첫 화면에 보이게 문제 설명을 한 줄로 접고 사용 함수 줄은 숨김 */
+.easyq .q{margin-bottom:8px}
+.easyq .q h2{font-size:19px;margin:0 0 2px}
+.easyq .q p{margin:0;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.easyq .q p.open{white-space:normal;color:var(--ink)}
+.easyq .need{display:none}
+.pc2.hint1{border-color:var(--green);color:var(--green);animation:pz1 1.4s ease-out 2}
+@keyframes pz1{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion:reduce){.pc2.hint1{animation:none}}
 .pzline{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:48px;padding:6px 8px;border-radius:10px;background:var(--soft);border:1.5px dashed var(--line)}
 .pzline .at{font:500 14px "IBM Plex Mono",monospace;color:var(--green);margin-right:2px}
 .pzline .eq{font:600 16px "IBM Plex Mono",monospace;color:var(--ink)}
@@ -272,6 +283,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}
     <p class="note">셀을 누르면 수식에 주소가 들어가요. 두 셀을 연달아 누르면 범위가 돼요. 표는 연습용 예시 데이터입니다.</p>
     <div class="fxbar">
       <div class="mode" id="mode"><button type="button" data-m="piece">조각으로 풀기</button><button type="button" data-m="type">직접 입력</button><span class="mnote" id="mnote" hidden>이 문제는 직접 입력으로 풀어요</span></div>
+      <p class="easyn" id="easyN" hidden>첫 조각을 눌러 보세요 👇</p>
       <div class="pz" id="pz" hidden><div class="pzline" id="pzLine" aria-live="polite"></div><div class="pzbank" id="pzBank"></div></div>
       <div class="fxrow"><span class="at" id="at">F2</span><input id="fx" class="mono" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="=수식을 입력하세요" aria-label="수식 입력"></div>
       <div class="keys" id="keys"></div>
@@ -346,7 +358,24 @@ function iga(t) { const ch = String(t).replace(/[)\]\s]+$/, '').slice(-1); const
 const MKEY = 'kh-mode-v1';
 let modePref = (() => { try { return localStorage.getItem(MKEY); } catch (e) { return null; } })() || (matchMedia('(max-width:600px)').matches ? 'piece' : 'type');
 const PZ = {};
-function pzOf(p) { if (!(p.id in PZ)) PZ[p.id] = window.KHPieces ? KHPieces.make(K, p) : { off: '조각 없음' }; return PZ[p.id]; }
+// 영상 유입 쉬운 시작: 이 브라우저가 실기로 처음 들어왔고(first-visit-silgi와 같은 기준) ref가 ig·igs·igc·yt·nc로 시작하며
+// 아직 채점한 적이 없으면, 조각에서 함정을 빼고 정답 조각만 보여 준다. 첫 채점 뒤 다른 문제로 가면 평소대로.
+let easy = (() => {
+  try {
+    const m = JSON.parse(localStorage.getItem('khmetric.v1')) || {};
+    if (m.fv !== 'silgi' || !m.sent || m.sent['first-visit'] === 'old' || m.sent['first-grade'] || m.fg) return false;
+    if (!/^(ig|yt|nc)/.test(String(m.ref || '').toLowerCase())) return false;
+    return !Object.values(st.rec || {}).some(r => r && (r.tries || r.ptries || r.solved || r.psolved));
+  } catch (e) { return false; }
+})(), easyEnd = false;
+function pzOf(p) {
+  if (!(p.id in PZ)) {
+    let z = window.KHPieces ? KHPieces.make(K, p) : { off: '조각 없음' };
+    if (easy && !z.off) z = Object.assign({}, z, { bank: z.bank.filter(c => c.ok), easy: true });
+    PZ[p.id] = z;
+  }
+  return PZ[p.id];
+}
 function pieceOn(p) { return modePref === 'piece' && !pzOf(p || prob()).off; }
 function setMode(m) { modePref = m; try { localStorage.setItem(MKEY, m); } catch (e) { /* 무시 */ } }
 function renderPz() {
@@ -355,10 +384,15 @@ function renderPz() {
   $('mode').querySelectorAll('button').forEach(b => { b.hidden = !!z.off; const sel = b.dataset.m === (on ? 'piece' : 'type'); b.classList.toggle('on', sel); b.setAttribute('aria-pressed', sel); });
   $('mnote').hidden = !z.off;
   $('pz').hidden = !on;
+  $('easyN').hidden = !(on && z.easy);
+  $('vSolve').classList.toggle('easyq', !!(on && z.easy));
+  if (on && z.easy && window.KHMetric) KHMetric.once('easy-start-show');
   if (!on) return;
   const used = view.pz || (view.pz = []);
   $('pzLine').innerHTML = `<span class="at">${esc($('at').textContent)}</span><span class="eq">=</span>` + (used.length ? used.map((bi, k) => `<button type="button" class="pc2${(view.pzBad || []).includes(k) ? ' bad' : ''}" data-u="${k}" aria-label="${esc(z.bank[bi].t)} 빼기">${esc(z.bank[bi].t)}</button>`).join('') : '<span class="ph">아래 조각을 순서대로 누르세요</span>');
-  $('pzBank').innerHTML = z.bank.map((c, bi) => used.includes(bi) ? `<button type="button" class="pc2 used" tabindex="-1" aria-hidden="true">${esc(c.t)}</button>` : `<button type="button" class="pc2" data-b="${bi}">${esc(c.t)}</button>`).join('');
+  const h1 = z.easy && !used.length ? z.bank.findIndex(c => c.t === z.answer[0]) : -1; // 쉬운 시작: 처음 누를 조각을 살짝 강조
+  if (z.easy) $('easyN').textContent = used.length ? '좋아요! 이어서 순서대로 누르고 채점하기' : '첫 조각을 눌러 보세요 👇';
+  $('pzBank').innerHTML = z.bank.map((c, bi) => used.includes(bi) ? `<button type="button" class="pc2 used" tabindex="-1" aria-hidden="true">${esc(c.t)}</button>` : `<button type="button" class="pc2${bi === h1 ? ' hint1' : ''}" data-b="${bi}">${esc(c.t)}</button>`).join('');
   fx.value = '=' + used.map(bi => z.bank[bi].t).join('');
 }
 let lastTap = null;
@@ -654,6 +688,7 @@ function route() {
 function openProblem(i, noNav, swap) {
   if (!pieceOn()) st.drafts[prob().id] = $('fx').value;
   st.cur = Math.max(0, Math.min(PS.length - 1, i));
+  if (easyEnd && easy) { easy = false; Object.keys(PZ).forEach(k => { if (PZ[k].easy) delete PZ[k]; }); } // 첫 채점 뒤 다음 문제부터 함정 조각 포함
   view = { results: null, hint: 0, shown: false, diag: null, att: 0 };
   lastTap = null;
   view.wasNote = inNote(prob());
@@ -723,7 +758,7 @@ function grade() {
   const items = [];
   view.pzBad = [];
   // 결정 단계: 처음 '무언가 써서 낸' 채점 (직접 입력은 '='만 있으면 제외, 조각은 하나도 안 놓았으면 제외). 기록 저장 전에 부른다
-  if (window.KHMetric && (isPz ? (view.pz || []).length > 0 : src.replace(/^=/, '').trim() !== '')) KHMetric.firstGrade();
+  if (isPz ? (view.pz || []).length > 0 : src.replace(/^=/, '').trim() !== '') { if (easy) easyEnd = true; if (window.KHMetric) KHMetric.firstGrade(); }
   if (!isPz) st.drafts[p.id] = src;
   let ast;
   try { ast = K.parse(src); }
@@ -981,7 +1016,8 @@ $('mode').addEventListener('click', e => {
   if (m === 'type') fx.value = st.drafts[prob().id] || '=';
   renderGrid(); renderCoach(); renderPz();
 });
-$('pzBank').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; sessOnce('silgi-type'); (view.pz = view.pz || []).push(+b.dataset.b); view.pzBad = []; renderPz(); });
+$('q').addEventListener('click', e => { const t = e.target.closest('p'); if (t && $('vSolve').classList.contains('easyq')) t.classList.toggle('open'); }); // 쉬운 시작에서 접힌 문제 설명 펼치기
+$('pzBank').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b) return; sessOnce('silgi-type'); if (pzOf(prob()).easy && window.KHMetric) KHMetric.once('easy-start-first-tap'); (view.pz = view.pz || []).push(+b.dataset.b); view.pzBad = []; renderPz(); });
 $('pzLine').addEventListener('click', e => { const b = e.target.closest('button[data-u]'); if (!b) return; view.pz.splice(+b.dataset.u, 1); view.pzBad = []; renderPz(); });
 $('coach').addEventListener('click', e => {
   if (!e.target.closest('#tryType')) return;
