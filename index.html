@@ -58,6 +58,11 @@ h1{font-size:clamp(31px,8.6vw,46px);line-height:1.16;font-weight:850;letter-spac
 h1 em{font-style:normal}
 /* 큰 버튼 넷 */
 .hello{margin:18px 0 14px}
+/* 시험일 맞춤 플랜 한 줄 (시험일이 있을 때만) */
+.plan{display:block;width:100%;text-align:left;padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--ink);cursor:pointer}
+.plan[hidden]{display:none}
+.plan b{color:var(--green);font-weight:800}
+.plan:hover{border-color:var(--green)}
 h1{font-size:clamp(26px,7vw,36px)}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:860px){.big{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -147,6 +152,7 @@ button.dd.set{color:var(--mute);font-weight:700}
   </header>
   <section class="hello">
     <h1 id="hi">오늘은 뭘 할까요?</h1>
+    <button type="button" class="plan" id="plan" aria-controls="pToday" hidden></button>
     <div class="ask" id="ask" hidden><b>시험일이 언제예요?</b><input type="date" id="askD" aria-label="시험일"><button type="button" class="ok" id="askOk">저장</button><button type="button" class="no" id="askNo">건너뛰기</button></div>
   </section>
   <nav class="big" aria-label="메뉴">
@@ -265,7 +271,7 @@ button.dd.set{color:var(--mute);font-weight:700}
     $('pToday').addEventListener('click', e => {
       const b = e.target.closest('button[data-o]'); if (!b || !item) return;
       const a = +b.dataset.o; write(DK, { d: day, i: ci, a }); draw(a);
-      if (window.KHDay) KHDay.bump('p:' + (73 + ci)); // 필기 문항 번호 = 본문 73문항 + 은행 번호 (필기 쪽 키와 같음)
+      if (window.KHDay) { KHDay.bump('p:' + (73 + ci)); renderPlan(); } // 필기 문항 번호 = 본문 73문항 + 은행 번호 (필기 쪽 키와 같음)
       if (window.KHMetric) { KHMetric.once('today-concept', day); if (a === item[3]) KHMetric.once('pilgi-active-' + KHMetric.isoWeek(new Date())); }
     });
     if (window.KHDay) { const d = KHDay.info(); $('tdT').textContent = d.today >= d.goal ? `오늘 ${d.today}문제 · 목표 달성!` : d.today ? `오늘 ${d.today} / ${d.goal}문제` : '개념 1개 · 실기 3문제'; }
@@ -296,14 +302,36 @@ button.dd.set{color:var(--mute);font-weight:700}
   // 시험일: 홈에서 정한 날(kh-examdate-v1)이 먼저, 없으면 실기·필기 화면에서 정한 날 중 가까운 쪽
   const EK = 'kh-examdate-v1', ex = read(EK) || {};
   const left = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return null; const [y, m, dd] = d.split('-').map(Number), t = new Date(); const n = Math.round((Date.UTC(y, m - 1, dd) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5); return n >= 0 ? n : null; };
-  function showDday() {
+  function bestExam() {
     const e = read(EK) || {};
     const c = [[left(e.d), '시험'], [left(s.exam), '실기'], [left(p.pdate), '필기']].filter(x => x[0] !== null);
-    const best = left(e.d) !== null ? c[0] : c.sort((a, b) => a[0] - b[0])[0];
+    return left(e.d) !== null ? c[0] : c.sort((a, b) => a[0] - b[0])[0];
+  }
+  function showDday() {
+    const best = bestExam();
     $('dd').textContent = best ? `${best[1]} ${best[0] ? 'D-' + best[0] : 'D-DAY'}` : '시험일 정하기';
     $('dd').classList.toggle('set', !best);
     $('dd').setAttribute('aria-label', best ? '시험일 바꾸기' : '시험일 정하기');
+    renderPlan();
   }
+  // 시험일 맞춤 플랜: 남은 날수와 아직 못 푼 실기 문제 수로 하루 몫(실기 1~10문제 + 필기 개념 1개)을 계산
+  function renderPlan() {
+    const best = bestExam(), el = $('plan');
+    if (!best) { el.hidden = true; return; }
+    const n = best[0], days = Math.max(n, 1), rem = PS.filter((q, i) => !isDone(i)).length;
+    const k = Math.min(10, Math.max(1, Math.ceil(rem / days))), dl = n ? 'D-' + n : 'D-DAY';
+    const today = window.KHDay ? KHDay.info().today : 0, day = window.KHDay ? KHDay.ymd(new Date()) : '';
+    const done = today >= k + 1; // 실기 k문제 + 개념 1개 (KHDay 오늘 푼 수)
+    let goal;
+    if (!rem) goal = `실기 ${N}문제는 다 풀었어요, 틀렸던 문제 다시 보기`;
+    else if (k * days < rem) goal = `시험 전까지 실기 ${k * days}문제 더`;
+    else goal = rem === N ? `시험 전까지 실기 ${N}문제 한 바퀴` : `시험 전까지 남은 실기 ${rem}문제 한 바퀴`;
+    if (!n) { el.innerHTML = '<b>D-DAY</b> · 오늘 시험이에요. 틀렸던 문제만 한 번 더 봐요'; el.hidden = false; if (window.KHMetric) KHMetric.once('plan-show', day); return; }
+    el.innerHTML = done ? `<b>${dl}</b> · 오늘 몫 끝! 내일 또 봐요` : `<b>${dl}</b> · 하루 실기 ${k}문제 + 필기 개념 1개 → ${goal}`;
+    el.hidden = false;
+    if (window.KHMetric) { KHMetric.once('plan-show', day); if (done) KHMetric.once('plan-done', day); }
+  }
+  $('plan').addEventListener('click', () => { if ($('today').getAttribute('aria-expanded') !== 'true') toggle('today', 'pToday', 'today', false); else $('pToday').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
   showDday();
   const known = left(ex.d) !== null || left(s.exam) !== null || left(p.pdate) !== null;
   if (!known && !ex.skip) $('ask').hidden = false;
