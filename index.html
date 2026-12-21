@@ -112,6 +112,12 @@ h1{font-size:clamp(26px,7vw,36px)}
 .b4.go4 .chev{color:inherit;opacity:.8}
 .b4.go4[aria-expanded=true]{background:var(--green);color:light-dark(#fff,#0d120f)}
 .b4.go4[aria-expanded=true] .chev{color:inherit}
+.cont{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 16px;min-height:52px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:15px}
+.cont[hidden]{display:none}
+.cont:hover{border-color:var(--green)}
+.cont b{flex:none;color:var(--green);font-weight:800}
+.cont span{color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont i{margin-left:auto;font-style:normal;color:var(--mute);font-size:20px}
 /* 시험일 묻기 */
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
 .ask[hidden]{display:none}
@@ -149,6 +155,7 @@ button.dd.set{color:var(--mute);font-weight:700}
     <button type="button" class="b4" id="tWeak" aria-expanded="false" aria-controls="pWeak"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><b>약점분석</b><small id="nM">틀린 문제가 모여요</small><span class="chev" aria-hidden="true">›</span></button>
     <button type="button" class="b4 go4" id="today" aria-expanded="false" aria-controls="pToday"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span><b>오늘의 개념·문제</b><small id="tdT">개념 1개 · 실기 3문제</small><span class="chev" aria-hidden="true">›</span></button>
   </nav>
+  <a class="cont" id="cont" href="/silgi/#p1" hidden><b id="contN">1번 이어서 풀기</b><span id="contT"></span><i aria-hidden="true">›</i></a>
   <div class="panel" id="pPilgi" hidden>
     <div class="lv"><a class="first" href="/pilgi/#today">오늘의 10문제<small id="pT">과목 섞어서 10문제</small></a><a href="/pilgi/#mock">모의고사<small>제한시간 실전처럼</small></a><a href="/pilgi/">과목별 연습<small>단원 골라 풀기</small></a></div>
     <h2>개념 정리</h2>
@@ -198,6 +205,8 @@ button.dd.set{color:var(--mute);font-weight:700}
   }
   if (PS[next]) $('sGoT').textContent = PS[next].title;
   $('sGo').href = `/silgi/#p${next + 1}`;
+  // 다시 온 사람: 첫 화면에서 한 번에 이어서 풀기 (실기 문제까지 1탭)
+  if (sTried && PS[next]) { $('cont').hidden = false; $('cont').href = `/silgi/#p${next + 1}`; $('contN').textContent = `${next + 1}번 이어서 풀기`; $('contT').textContent = PS[next].title; $('cont').addEventListener('click', () => ev('home-tap-continue')); }
   $('sM').textContent = solved ? `${solved} / ${N}문제 해결` : `${N}문제 · 바로 채점`;
   if (pDone) $('pM').textContent = `${pDone}문항 풀어 봄`; // 전체 문항 수는 기준(2026·2027)마다 달라서 분모를 쓰지 않음
 
