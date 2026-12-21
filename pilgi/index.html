@@ -361,7 +361,7 @@ const OX = window.KHOX || [];
 const view = { retry: {}, ox: {}, home: !viaHash && !(st.exam && !st.exam.done) };
 
 function addNote(k, why) { if (!st.note[k] || why === 'wrong') st.note[k] = why; }
-function record(k, j) { if (window.KHDay) KHDay.bump('p:' + k); const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) { s.ok++; if (window.KHMetric) KHMetric.once('pilgi-active-' + KHMetric.isoWeek(new Date())); } s.last = j === Q[k][3]; }
+function record(k, j) { if (window.KHDay) KHDay.bump('p:' + k); const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) { s.ok++; if (window.KHMetric) KHMetric.once('pilgi-active-' + KHMetric.isoWeek(new Date())); } s.last = j === Q[k][3]; saveSum(); }
 const allK = () => Q.map((q, k) => k).filter(k => st.std === '2027' ? !ONLY26.has(k) : !ONLY27.has(k));
 
 // 약점 분석: 단원·과목별로 "마지막으로 풀었을 때 맞힌 비율"
@@ -372,6 +372,14 @@ function unitStats() {
     const ok = done.filter(k => st.stat[k].last && !st.flag[k]).length;
     return { u, s: Q[ks[0]][0], total: ks.length, done: done.length, ok, acc: done.length ? ok / done.length : null };
   });
+}
+// 홈 '약점분석'용 요약 (필기 문제 은행을 홈에서 읽지 않으려고 여기서 계산해 둠): 과목별 정답률, 약한 단원 3개
+function saveSum() {
+  try {
+    const us = unitStats();
+    const subj = SUBJ.map(s => { const x = us.filter(u => u.s === s), done = x.reduce((a, u) => a + u.done, 0), ok = x.reduce((a, u) => a + u.ok, 0); return { s, done, ok }; });
+    localStorage.setItem('khpilgi.sum.v1', JSON.stringify({ subj, weak: weakUnits().map(u => ({ u: u.u, acc: u.acc, done: u.done })), note: Object.keys(st.note).length }));
+  } catch (e) { /* 저장 불가 */ }
 }
 function weakUnits() {
   const us = unitStats().filter(x => x.done > 0 && x.acc < 0.8).sort((a, b) => a.acc - b.acc);
@@ -787,7 +795,7 @@ $('bubs').addEventListener('click', e => {
   else st.i = n;
   save(); render();
 });
-dday(); render();
+dday(); render(); saveSum();
 setInterval(tick, 1000);
 }
 </script>
