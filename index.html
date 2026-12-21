@@ -197,10 +197,11 @@ button.dd.set{color:var(--mute);font-weight:700}
   const pDone = Object.keys(p.stat || {}).length, sTried = Object.keys(rec).length;
 
   // 실기: 이어서 풀 문제 (보던 문제를 풀었으면 그다음 안 푼 문제)
+  const isDone = i => { const r = rec[PS[i].id]; return !!(r && (r.solved || r.psolved)); }; // 직접 입력이나 조각으로 맞힌 문제
   let next = 0;
   if (sTried && PS[s.cur || 0]) {
     next = s.cur || 0;
-    if (rec[PS[next].id] && rec[PS[next].id].solved) for (let k = 1; k <= PS.length; k++) { const j = (next + k) % PS.length; if (!(rec[PS[j].id] && rec[PS[j].id].solved)) { next = j; break; } }
+    if (isDone(next)) for (let k = 1; k <= PS.length; k++) { const j = (next + k) % PS.length; if (!isDone(j)) { next = j; break; } }
     $('sGo').firstChild.textContent = `${next + 1}번 이어서 풀기`;
   }
   if (PS[next]) $('sGoT').textContent = PS[next].title;
@@ -246,7 +247,7 @@ button.dd.set{color:var(--mute);font-weight:700}
     const item = D && ci !== null && D.items[ci];
     // 실기 3문제: 기록이 있으면 이어서 풀 안 푼 문제 3개, 처음이면 기본 문제 중 날짜마다 3개
     let three = [];
-    if (sTried) { for (let k = 0; k < PS.length && three.length < 3; k++) { const j = (next + k) % PS.length; if (!(rec[PS[j].id] && rec[PS[j].id].solved)) three.push(j); } }
+    if (sTried) { for (let k = 0; k < PS.length && three.length < 3; k++) { const j = (next + k) % PS.length; if (!isDone(j)) three.push(j); } }
     else { const base = PS.map((q, i) => i).filter(i => PS[i].level === '기본'), n0 = Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440); for (let k = 0; k < 3 && base.length; k++) three.push(base[(n0 * 3 + k) % base.length]); }
     const saved = read(DK), done = saved && saved.d === day && saved.i === ci ? saved.a : null;
     function draw(a) {
