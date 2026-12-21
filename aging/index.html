@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 노화 속도 테스트 · 1년에 몇 살씩 늙고 있을까?</title>
+<meta name="description" content="수면, 운동, 식사, 스트레스 등 12가지 생활습관으로 알아보는 내 노화 속도. 1분이면 끝나요. 재미로 보는 테스트예요.">
+<link rel="canonical" href="https://cellcoach.kr/aging/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 노화 속도 테스트 · 1년에 몇 살씩 늙고 있을까?">
+<meta property="og:description" content="12문항, 1분. 생활습관으로 보는 내 노화 속도와 나를 늙게 하는 습관 TOP 3">
+<meta property="og:url" content="https://cellcoach.kr/aging/">
+<meta property="og:image" content="https://cellcoach.kr/aging/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#14110f;--card:#1f1b18;--ink:#f6efe7;--mute:#b5a99c;--line:#3a332d;--acc:#ff8a4c;--slow:#7ee0a8;--fast:#ff6b5b}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+.scr[hidden]{display:none}
+.kick{color:var(--acc);font-weight:800;font-size:14px;letter-spacing:.04em}
+h1{font-size:clamp(32px,9vw,44px);line-height:1.15;letter-spacing:-.04em;margin:10px 0 14px;font-weight:900}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);margin:0 0 26px}
+.clock{width:180px;height:180px;margin:26px auto 30px;position:relative}
+.clock svg{width:100%;height:100%}
+.hand{transform-origin:90px 90px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hand{animation:none}}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:58px;border:0;border-radius:16px;background:var(--acc);color:#1a0f08;font-weight:800;font-size:18px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:16px;min-height:52px}
+.btn+.btn{margin-top:10px}
+.note{color:var(--mute);font-size:13px;margin-top:18px;text-align:center}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 10px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qn{color:var(--mute);font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.qn button{border:0;background:none;color:var(--mute);font-size:14px;padding:8px 0;min-height:40px}
+.q{font-size:24px;line-height:1.35;font-weight:800;letter-spacing:-.03em;margin:22px 0 24px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;min-height:60px;font-weight:600}
+.opt:hover{border-color:var(--acc)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res-top{text-align:center;margin-top:8px}
+.type{font-size:15px;font-weight:800;color:var(--acc)}
+.pace{font-size:76px;line-height:1;font-weight:900;letter-spacing:-.05em;margin:12px 0 4px}
+.pace small{font-size:32px;margin-left:2px}
+.pace.slow{color:var(--slow)}.pace.fast{color:var(--fast)}
+.say{font-size:19px;font-weight:700;margin:6px 0 4px}
+.sub{color:var(--mute);font-size:15px;margin:0}
+.gauge{margin:26px 0 8px}
+.gbar{height:12px;border-radius:9px;background:linear-gradient(90deg,var(--slow),#f2d36b 45%,var(--fast));position:relative}
+.gbar b{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);transform:translate(-50%,-50%)}
+.glab{display:flex;justify-content:space-between;color:var(--mute);font-size:12.5px;margin-top:6px}
+h2{font-size:19px;margin:34px 0 12px;letter-spacing:-.02em}
+.bad{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bad li{background:var(--card);border-radius:16px;padding:14px 16px;border-left:4px solid var(--fast)}
+.bad li.good{border-left-color:var(--slow)}
+.bad b{display:block;font-size:16px}
+.bad span{color:var(--mute);font-size:14.5px}
+.acts{margin-top:30px}
+.disc{color:var(--mute);font-size:12.5px;margin-top:26px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;font-size:15px;max-width:calc(100% - 32px);text-align:center;z-index:9}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="scr" id="intro">
+    <div class="kick">1분 테스트</div>
+    <h1>나는 1년에<br><em>몇 살씩</em> 늙고 있을까?</h1>
+    <p class="lead">수면, 운동, 식사, 스트레스까지 12가지 생활습관으로 내 노화 속도를 알아봐요. 나를 늙게 하는 습관 TOP 3도 알려 드려요.</p>
+    <div class="clock" aria-hidden="true"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" fill="none" stroke="#3a332d" stroke-width="10"/><circle cx="90" cy="90" r="80" fill="none" stroke="#ff8a4c" stroke-width="10" stroke-dasharray="120 503" stroke-linecap="round" transform="rotate(-90 90 90)"/><g class="hand"><line x1="90" y1="90" x2="90" y2="34" stroke="#f6efe7" stroke-width="6" stroke-linecap="round"/></g><circle cx="90" cy="90" r="8" fill="#f6efe7"/></svg></div>
+    <button class="btn" id="start">테스트 시작하기</button>
+    <p class="note">회원가입 없음 · 답은 어디에도 저장하거나 보내지 않아요</p>
+  </section>
+
+  <section class="scr" id="quiz" hidden>
+    <div class="qn"><span id="qnum">1 / 12</span><button id="back">← 이전</button></div>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="q" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="scr" id="result" hidden>
+    <div class="res-top">
+      <div class="type" id="rType"></div>
+      <div class="pace" id="rPace"></div>
+      <p class="say" id="rSay"></p>
+      <p class="sub" id="rSub"></p>
+    </div>
+    <div class="gauge"><div class="gbar"><b id="rDot"></b></div><div class="glab"><span>느리게</span><span>보통 1.0</span><span>빠르게</span></div></div>
+    <h2 id="badT">나를 늙게 하는 습관 TOP 3</h2>
+    <ul class="bad" id="rBad"></ul>
+    <h2 id="goodT">잘하고 있는 습관</h2>
+    <ul class="bad" id="rGood"></ul>
+    <div class="acts">
+      <button class="btn" id="share">친구에게 공유하기</button>
+      <button class="btn ghost" id="save">결과 이미지 저장</button>
+      <button class="btn ghost" id="again">다시 하기</button>
+    </div>
+    <p class="disc">수면, 신체 활동, 흡연, 음주, 식사, 스트레스, 사회적 교류처럼 건강한 노화와 관련 있다고 알려진 생활습관으로 만든 재미용 점수예요. 실제 생체 나이를 잰 것이 아니고 의학적 진단도 아니에요. 건강이 걱정되면 의사와 상담하세요.</p>
+  </section>
+</main>
+<script>
+(() => {
+  // 각 보기: [글, 노화 속도에 더하는 값]. 음수는 노화를 늦추는 쪽. 기본 속도는 1.0
+  // tip: 그 습관이 나쁜 쪽일 때 보여 줄 한 줄, good: 좋은 쪽일 때 칭찬
+  const Q = [
+    { k: '수면', q: '하루에 보통 몇 시간 자나요?', o: [['7~8시간', -0.04], ['6~7시간', 0], ['6시간도 못 자요', 0.06], ['9시간 넘게 자요', 0.03]], tip: '7~8시간을 목표로, 자고 일어나는 시간을 매일 비슷하게 맞춰 보세요.', good: '잠을 충분히 자고 있어요.' },
+    { k: '운동', q: '숨이 찰 정도로 몸을 움직이는 시간은 일주일에 얼마나 되나요?', o: [['2시간 반 이상', -0.07], ['1시간~2시간 반', -0.03], ['1시간도 안 돼요', 0.02], ['거의 안 움직여요', 0.06]], tip: '빠르게 걷기라도 하루 20분, 일주일에 2시간 반을 채워 보세요.', good: '꾸준히 몸을 움직이고 있어요.' },
+    { k: '흡연', q: '담배(전자담배 포함)를 피우나요?', o: [['안 피워요', 0], ['피우다 끊었어요', 0.02], ['가끔 피워요', 0.07], ['매일 피워요', 0.12]], tip: '노화를 가장 크게 앞당기는 습관이에요. 보건소 금연클리닉은 무료예요.', good: '담배를 멀리하고 있어요.' },
+    { k: '음주', q: '술은 얼마나 자주 마시나요?', o: [['거의 안 마셔요', 0], ['한 달에 2~3번', 0.01], ['일주일에 1~2번', 0.04], ['일주일에 3번 이상', 0.08]], tip: '마시는 날을 일주일에 하루씩만 줄여 보세요.', good: '술을 적게 마시고 있어요.' },
+    { k: '채소·과일', q: '채소나 과일은 얼마나 챙겨 먹나요?', o: [['거의 매 끼니', -0.04], ['하루 한두 번', 0], ['며칠에 한 번', 0.04]], tip: '끼니마다 채소 반찬 하나, 간식은 과일 하나로 바꿔 보세요.', good: '채소와 과일을 잘 챙겨 먹어요.' },
+    { k: '단 음료·간식', q: '달달한 음료나 간식은 얼마나 먹나요?', o: [['거의 안 먹어요', -0.02], ['일주일에 몇 번', 0.01], ['거의 매일', 0.05]], tip: '단 음료부터 물이나 탄산수로 바꾸는 게 가장 쉬워요.', good: '단 음식을 잘 참고 있어요.' },
+    { k: '가공식품', q: '라면, 배달 음식, 즉석식품은 얼마나 먹나요?', o: [['일주일에 1번 이하', -0.02], ['일주일에 2~4번', 0.01], ['거의 매일', 0.05]], tip: '일주일에 두 끼만이라도 직접 만든 밥으로 바꿔 보세요.', good: '가공식품을 적게 먹어요.' },
+    { k: '앉아 있는 시간', q: '하루에 앉아 있는 시간은 얼마나 되나요?', o: [['6시간 미만', -0.02], ['6~10시간', 0.01], ['10시간 이상', 0.04]], tip: '한 시간에 한 번 일어나 2~3분 걸어 보세요.', good: '오래 앉아 있지 않아요.' },
+    { k: '스트레스', q: '요즘 스트레스는 어느 정도인가요?', o: [['대체로 괜찮아요', -0.02], ['가끔 버거워요', 0.01], ['자주 한계를 느껴요', 0.05]], tip: '하루 10분 산책이나 숨 고르기처럼 나만의 쉬는 시간을 정해 보세요.', good: '스트레스를 잘 다루고 있어요.' },
+    { k: '자외선', q: '햇빛 아래 나갈 때 자외선 차단제를 바르나요?', o: [['매일 발라요', -0.03], ['가끔 발라요', 0], ['거의 안 발라요', 0.03]], tip: '피부 노화의 큰 원인이 자외선이에요. 흐린 날에도 발라 보세요.', good: '자외선을 잘 막고 있어요.' },
+    { k: '사람과의 교류', q: '마음 터놓고 이야기하는 사람과 얼마나 자주 연락하나요?', o: [['일주일에 여러 번', -0.03], ['가끔', 0], ['거의 없어요', 0.04]], tip: '오늘 생각나는 사람 한 명에게 먼저 연락해 보세요.', good: '사람들과 잘 이어져 있어요.' },
+    { k: '잠들기 전 휴대폰', q: '잠들기 전에 휴대폰을 어떻게 하나요?', o: [['30분 전에 내려놔요', -0.02], ['보다가 잠들어요', 0.02], ['새벽까지 봐요', 0.04]], tip: '알람만 맞추고 휴대폰을 손 닿지 않는 곳에 두고 자 보세요.', good: '잠들기 전 휴대폰을 잘 참아요.' }
+  ];
+  const TYPES = [
+    [0.85, '느릿느릿 거북이형', '또래보다 천천히 늙고 있어요'],
+    [0.97, '여유로운 산책형', '평균보다 조금 천천히 늙고 있어요'],
+    [1.05, '보통 걸음형', '딱 평균 속도로 늙고 있어요'],
+    [1.2, '빠른 걸음형', '평균보다 빨리 늙고 있어요'],
+    [9, '전력 질주형', '평균보다 훨씬 빨리 늙고 있어요']
+  ];
+  const $ = id => document.getElementById(id);
+  const show = id => ['intro', 'quiz', 'result'].forEach(s => { $(s).hidden = s !== id; });
+  let ref = ''; try { ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30); } catch (e) { /* 무시 */ }
+  const sent = {};
+  function ev(name, once) {
+    if (once && sent[name]) return; sent[name] = 1;
+    const p = 'aging-' + name + (ref ? '--' + ref : '');
+    try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: p, title: '노화 테스트: ' + name, event: true }); } catch (e) { /* 무시 */ }
+  }
+  let ans = [], i = 0, R = null;
+
+  function renderQ() {
+    const q = Q[i];
+    $('qnum').textContent = `${i + 1} / ${Q.length}`;
+    $('bar').style.width = (i / Q.length * 100) + '%';
+    $('back').style.visibility = i ? 'visible' : 'hidden';
+    $('qtext').textContent = q.q;
+    $('opts').innerHTML = q.o.map((o, j) => `<button class="opt" data-j="${j}">${o[0]}</button>`).join('');
+  }
+  function compute() {
+    const items = Q.map((q, n) => ({ k: q.k, v: q.o[ans[n]][1], tip: q.tip, good: q.good, a: q.o[ans[n]][0] }));
+    const pace = Math.round(Math.min(1.6, Math.max(0.7, 1 + items.reduce((s, x) => s + x.v, 0))) * 100) / 100;
+    const t = TYPES.find(x => pace < x[0]);
+    const bad = items.filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3);
+    const good = items.filter(x => x.v < 0).sort((a, b) => a.v - b.v).slice(0, 3);
+    return { pace, type: t[1], say: t[2], bad, good };
+  }
+  function renderR() {
+    const r = R = compute();
+    const cls = r.pace < 0.97 ? 'slow' : r.pace >= 1.05 ? 'fast' : '';
+    $('rType').textContent = r.type;
+    $('rPace').className = 'pace ' + cls;
+    $('rPace').innerHTML = `${r.pace.toFixed(2)}<small>배</small>`;
+    $('rSay').textContent = r.say;
+    const months = Math.round(r.pace * 12);
+    $('rSub').textContent = `1년이 지날 때 몸은 약 ${months}개월만큼 나이 든다는 뜻이에요.`;
+    $('rDot').style.left = ((r.pace - 0.7) / 0.9 * 100) + '%';
+    $('badT').hidden = $('rBad').hidden = !r.bad.length;
+    $('rBad').innerHTML = r.bad.map(x => `<li><b>${x.k} · ${x.a}</b><span>${x.tip}</span></li>`).join('');
+    $('goodT').hidden = $('rGood').hidden = !r.good.length;
+    $('rGood').innerHTML = r.good.map(x => `<li class="good"><b>${x.k}</b><span>${x.good}</span></li>`).join('');
+    ev('done'); ev('type-' + ['turtle', 'walk', 'normal', 'fast', 'sprint'][TYPES.findIndex(x => x[1] === r.type)]);
+  }
+
+  // 결과 카드 이미지 (1080×1350, 인스타 세로 비율)
+  async function card() {
+    try { await document.fonts.ready; } catch (e) { /* 무시 */ }
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const g = c.getContext('2d'), F = '"Pretendard Variable",Pretendard,sans-serif', r = R;
+    g.fillStyle = '#14110f'; g.fillRect(0, 0, 1080, 1350);
+    g.textAlign = 'center';
+    g.fillStyle = '#ff8a4c'; g.font = `800 40px ${F}`; g.fillText('내 노화 속도', 540, 170);
+    g.fillStyle = '#f6efe7'; g.font = `800 54px ${F}`; g.fillText(r.type, 540, 260);
+    g.fillStyle = r.pace < 0.97 ? '#7ee0a8' : r.pace >= 1.05 ? '#ff6b5b' : '#f6efe7';
+    g.font = `900 260px ${F}`; const nw = g.measureText(r.pace.toFixed(2)).width; g.font = `900 90px ${F}`; const bw = g.measureText('배').width;
+    const x0 = 540 - (nw + 12 + bw) / 2; g.textAlign = 'left';
+    g.font = `900 260px ${F}`; g.fillText(r.pace.toFixed(2), x0, 540);
+    g.font = `900 90px ${F}`; g.fillText('배', x0 + nw + 12, 540); g.textAlign = 'center';
+    g.fillStyle = '#f6efe7'; g.font = `700 46px ${F}`; g.fillText(r.say, 540, 640);
+    // 게이지
+    const gr = g.createLinearGradient(140, 0, 940, 0); gr.addColorStop(0, '#7ee0a8'); gr.addColorStop(.45, '#f2d36b'); gr.addColorStop(1, '#ff6b5b');
+    g.fillStyle = gr; g.beginPath(); g.roundRect(140, 700, 800, 24, 12); g.fill();
+    const x = 140 + (r.pace - 0.7) / 0.9 * 800;
+    g.fillStyle = '#14110f'; g.beginPath(); g.arc(x, 712, 26, 0, 7); g.fill();
+    g.fillStyle = '#f6efe7'; g.beginPath(); g.arc(x, 712, 18, 0, 7); g.fill();
+    g.textAlign = 'left'; g.fillStyle = '#b5a99c'; g.font = `600 34px ${F}`;
+    if (r.bad.length) {
+      g.fillText('나를 늙게 하는 습관', 140, 840);
+      g.fillStyle = '#f6efe7'; g.font = `700 44px ${F}`;
+      r.bad.forEach((b, n) => g.fillText(`${n + 1}. ${b.k}`, 140, 910 + n * 66));
+    } else { g.fillText('늙게 하는 습관이 하나도 없어요', 140, 840); }
+    g.textAlign = 'center'; g.fillStyle = '#ff8a4c'; g.font = `700 36px ${F}`; g.fillText('나도 해 보기 · cellcoach.kr/aging', 540, 1250);
+    return new Promise(ok => c.toBlob(ok, 'image/png'));
+  }
+  function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+  const URL_SHARE = 'https://cellcoach.kr/aging/?ref=share';
+  const shareText = () => `내 노화 속도는 ${R.pace.toFixed(2)}배, "${R.type}"래. 너는 1년에 몇 살씩 늙고 있어?`;
+
+  $('start').onclick = () => { ans = []; i = 0; show('quiz'); renderQ(); ev('start', true); scrollTo(0, 0); };
+  $('opts').onclick = e => {
+    const b = e.target.closest('.opt'); if (!b) return;
+    ans[i] = +b.dataset.j;
+    if (i < Q.length - 1) { i++; renderQ(); } else { show('result'); renderR(); }
+    scrollTo(0, 0);
+  };
+  $('back').onclick = () => { if (i) { i--; renderQ(); } };
+  $('again').onclick = () => { show('intro'); scrollTo(0, 0); };
+  $('share').onclick = async () => {
+    ev('share');
+    const text = shareText();
+    if (navigator.share) {
+      try {
+        const blob = await card(), file = new File([blob], 'aging.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ text: text + ' ' + URL_SHARE, files: [file] });
+        else await navigator.share({ title: '내 노화 속도 테스트', text, url: URL_SHARE });
+      } catch (e) { /* 취소 */ }
+      return;
+    }
+    try { await navigator.clipboard.writeText(text + '\n' + URL_SHARE); toast('복사했어요. 카톡이나 쓰레드에 붙여넣어 보세요!'); } catch (e) { toast(URL_SHARE); }
+  };
+  $('save').onclick = async () => {
+    ev('save');
+    const blob = await card(), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = '내-노화-속도.png'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('이미지를 저장했어요');
+  };
+  show('intro');
+})();
+</script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
