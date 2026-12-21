@@ -13,6 +13,7 @@
     if (s.keys.indexOf(key) >= 0) return;
     s.keys.push(key);
     s.log[t] = (s.log[t] || 0) + 1;
+    if (s.log[t] === GOAL) once('day-goal-3', t); // 하루 목표(3문제) 달성: 하루 1회
     // 오래된 기록은 400일만 남긴다
     var ks = Object.keys(s.log).sort(); while (ks.length > 400) delete s.log[ks.shift()];
     save(s);
@@ -82,7 +83,7 @@
     if (!ok && !had) { m = mload(); m.w[id] = 1; msave(m); }
   }
   // 정답을 본 날짜를 적는다 (옛 기록의 1은 '오늘 아님'으로 본다). graded()의 재채점 제외 규칙은 '본 적 있음'(값이 있으면) 그대로
-  function sawAnswer(id) { var m = mload(), t = ymd(new Date()); if (m.v[id] !== t) { m.v[id] = t; msave(m); } }
+  function sawAnswer(id) { var m = mload(), t = ymd(new Date()); if (m.v[id] !== t) { m.v[id] = t; msave(m); } once('answer-view', id); } // 정답 보기: 문제별 1회
   // 결정 단계: 처음 '무언가 써서 낸' 채점 1회. 채점 기록이 이미 있는 브라우저(이 기능 전부터 쓰던 사람)는 보내지 않고 기록만.
   // 화면이 이번 채점을 저장하기 전에 불러야 한다 (이번 채점이 '이미 있는 기록'으로 잡히지 않게)
   function firstGrade() {

@@ -38,3 +38,4 @@ fs.writeFileSync(path.join(__dirname, '..', 'ox.js'), '/* 자동 생성: pilgi/s
 console.log('선지 해설', ox.filter(Boolean).length + '/' + ox.length);
 const cnt = {}; out.forEach(x => { const key = x[0] + ' ☆' + x[6]; cnt[key] = (cnt[key] || 0) + 1; });
 console.log(out.length + '문항', cnt, '정답 위치', [0, 1, 2, 3].map(a => out.filter(x => x[3] === a).length));
+require('./today.js'); // 홈 '오늘의 개념' 데이터도 다시 만든다

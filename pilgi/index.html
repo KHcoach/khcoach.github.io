@@ -349,17 +349,19 @@ if (st.star === undefined) st.star = 0;
 Object.keys(st.ans).forEach(k => { if (st.ans[k] !== Q[k][3]) st.note[k] = st.note[k] || 'wrong'; if (!st.stat[k]) st.stat[k] = { n: 1, ok: st.ans[k] === Q[k][3] ? 1 : 0, last: st.ans[k] === Q[k][3] }; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* 저장 불가 */ } };
 let hashUnit = ''; try { if (location.hash.indexOf('#u=') === 0) { const hu = decodeURIComponent(location.hash.slice(3)); if (UNIT[hu]) hashUnit = hu; } } catch (e) { /* 잘못된 주소 */ }
-const viaHash = location.hash === '#today' || location.hash === '#note' || !!hashUnit;
+const viaHash = ['#today', '#note', '#weak', '#mock'].includes(location.hash) || !!hashUnit;
 // 단원 바로가기(/pilgi/#u=단원명): 콘텐츠에서 해당 단원 문제로 바로 연결
 if (hashUnit) { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = 'u:' + hashUnit; st.i = 0; } history.replaceState(null, '', location.pathname + location.search); }
 // 홈의 오답노트 바로가기(/pilgi/#note)
 if (location.hash === '#today') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오늘의 10'; st.i = 0; } history.replaceState(null, '', location.pathname + location.search); }
+// 홈의 약점분석·모의고사 바로가기(/pilgi/#weak, /pilgi/#mock)
+if (location.hash === '#weak' || location.hash === '#mock') { if (!(st.exam && !st.exam.done)) st.mode = location.hash === '#weak' ? '약점 분석' : '모의고사'; history.replaceState(null, '', location.pathname + location.search); }
 if (location.hash === '#note') { if (!(st.exam && !st.exam.done)) { st.mode = '연습'; st.tab = '오답노트'; st.i = 0; } history.replaceState(null, '', location.pathname + location.search); }
 const OX = window.KHOX || [];
 const view = { retry: {}, ox: {}, home: !viaHash && !(st.exam && !st.exam.done) };
 
 function addNote(k, why) { if (!st.note[k] || why === 'wrong') st.note[k] = why; }
-function record(k, j) { if (window.KHDay) KHDay.bump('p:' + k); const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) s.ok++; s.last = j === Q[k][3]; }
+function record(k, j) { if (window.KHDay) KHDay.bump('p:' + k); const s = st.stat[k] = st.stat[k] || { n: 0, ok: 0, last: false }; s.n++; if (j === Q[k][3]) { s.ok++; if (window.KHMetric) KHMetric.once('pilgi-active-' + KHMetric.isoWeek(new Date())); } s.last = j === Q[k][3]; saveSum(); }
 const allK = () => Q.map((q, k) => k).filter(k => st.std === '2027' ? !ONLY26.has(k) : !ONLY27.has(k));
 
 // 약점 분석: 단원·과목별로 "마지막으로 풀었을 때 맞힌 비율"
@@ -370,6 +372,14 @@ function unitStats() {
     const ok = done.filter(k => st.stat[k].last && !st.flag[k]).length;
     return { u, s: Q[ks[0]][0], total: ks.length, done: done.length, ok, acc: done.length ? ok / done.length : null };
   });
+}
+// 홈 '약점분석'용 요약 (필기 문제 은행을 홈에서 읽지 않으려고 여기서 계산해 둠): 과목별 정답률, 약한 단원 3개
+function saveSum() {
+  try {
+    const us = unitStats();
+    const subj = SUBJ.map(s => { const x = us.filter(u => u.s === s), done = x.reduce((a, u) => a + u.done, 0), ok = x.reduce((a, u) => a + u.ok, 0); return { s, done, ok }; });
+    localStorage.setItem('khpilgi.sum.v1', JSON.stringify({ subj, weak: weakUnits().map(u => ({ u: u.u, acc: u.acc, done: u.done })), note: Object.keys(st.note).length }));
+  } catch (e) { /* 저장 불가 */ }
 }
 function weakUnits() {
   const us = unitStats().filter(x => x.done > 0 && x.acc < 0.8).sort((a, b) => a.acc - b.acc);
@@ -785,7 +795,7 @@ $('bubs').addEventListener('click', e => {
   else st.i = n;
   save(); render();
 });
-dday(); render();
+dday(); render(); saveSum();
 setInterval(tick, 1000);
 }
 </script>

@@ -498,6 +498,7 @@ function renderCoach() {
   if (view.ask) h += `<div class="notebox"><p>맞혔어요. 오답노트에서 뺄까요? 외워서 풀었거나 더 연습하고 싶으면 그대로 두세요.</p><div class="row2" style="justify-content:flex-start"><button class="btn" id="unnote">빼기</button><button class="btn" id="keepNote">그대로 두기</button></div></div>`;
   else if (view.noteMsg) h += `<div class="notebox">${esc(view.noteMsg)}</div>`;
   $('coach').innerHTML = h;
+  if (window.KHMetric && document.getElementById('kakaoAdd')) KHMetric.once('kakao-show--silgi', p.id); // 카톡 버튼 노출: 문제별 1회
   $('coach').closest('.side').classList.toggle('idle', !view.diag && !inNote(p) && !r.solved && !r.psolved && !view.hint && !view.ask && !view.noteMsg);
   $('hintBtn').textContent = view.hint < 3 ? `힌트 ${view.hint + 1}/3` : (view.shown ? '힌트 끝' : '정답 보기');
 }

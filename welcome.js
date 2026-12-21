@@ -139,6 +139,8 @@
   // 공유 링크로 특정 문제(/silgi/#p3, /silgi/p/3/)에 바로 들어오면 안내 없이 문제부터 보여 준다 (이번 방문 동안은 안내를 띄우지 않음)
   var direct = /^\/silgi\/p\/\d+\/?$/.test(location.pathname) || (/^\/silgi\/?$/.test(location.pathname) && /^#p\d+$/.test(location.hash));
   var skipNow = false; try { if (direct) sessionStorage.setItem('kh-welcome-skip', '1'); skipNow = sessionStorage.getItem('kh-welcome-skip') === '1'; } catch (e) { skipNow = direct; }
-  if (!seen() && !skipNow) open();
+  // 첫 화면(/)은 큰 버튼 넷이 바로 보이게 안내를 띄우지 않는다 ('사용법' 버튼으로는 열 수 있음)
+  var home = location.pathname === '/' || location.pathname === '/index.html';
+  if (!seen() && !skipNow && !home) open();
   window.KHWelcome = { open: open };
 })();
