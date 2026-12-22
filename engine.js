@@ -489,7 +489,7 @@
 
   // ---------- 함수 정의 ----------
   // 논리
-  def('IF', 1, 3, (args, ctx) => {
+  def('IF', 2, 3, (args, ctx) => {
     const c = ev(args[0], ctx);
     const yes = () => args[1] && args[1].k !== 'empty' ? ev(args[1], ctx) : (args[1] ? 0 : true);
     const no = () => args[2] ? (args[2].k === 'empty' ? 0 : ev(args[2], ctx)) : false;
