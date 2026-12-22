@@ -812,7 +812,7 @@ function grade() {
     const c = closest(f); items.push({ html: `${code(f)}라는 함수는 엑셀에 없어요.` + (c ? ` ${code(c)}를 쓰려던 건가요?` : '') });
   });
   [...new Set(unknownNames)].forEach(n => items.push({ html: `${code(n)}는 셀 주소도 함수도 아니에요. 글자라면 ${code('"' + n + '"')}처럼 큰따옴표로 감싸세요.` }));
-  argIssues.forEach(a => items.push({ html: `${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.` }));
+  argIssues.filter((a, i) => argIssues.findIndex(b => b.name === a.name && b.got === a.got) === i).forEach(a => items.push({ html: `${code(a.name)} 함수에 인수를 ${a.got}개 넣었어요. ${a.min === a.max ? a.min + '개' : a.min + '~' + a.max + '개'}가 필요해요.` }));
 
   if (variantFail || trapOnly || shapeFail) { /* 경계값 안내, 또는 함정 조각 이유만 표시 */ }
   else if (p.kind === 'af') { afDiag(p, ast, solAst, results, items, allOk, missing, errCodes, src); if (!allOk) { const m = myWalk(p, src, wrongAt(results)); if (m) items.push({ html: m }); } }
@@ -827,14 +827,16 @@ function grade() {
     const fixed = multi && r0.ok && right < total && window.KHShape ? KHShape.check(K, p, src).filter(x => x.kind === 'fix') : [];
     fixed.forEach(x => items.push({ ref: true, html: '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. ' + x.html }));
     if (fixed.length) { /* 고정한 주소 안내만 */ }
-    else if (multi && r0.ok && right < total && !(loose.length || p.solution.includes('$'))) items.push({ ref: true, html: src.includes('$') ? '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적었거나 셀 주소를 $로 고정해서 아래 칸에서 안 바뀌어요. 아래로 따라 내려가야 하는 주소는 $ 없이 셀 주소로 쓰세요.' : '첫 칸만 맞고 나머지는 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적지 말고, 셀 주소로 가리켜야 아래 칸에서도 맞게 바뀌어요.' });
-    if (multi && r0.ok && right < total && (loose.length || !fixed.length && p.solution.includes('$'))) {
+    else if (multi && r0.ok && right < total && !(loose.length || p.solution.includes('$')) && stuckOnFirst(p, ast, solAst, t)) items.push({ ref: true, html: src.includes('$') ? '첫 칸은 맞는데 다른 칸이 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적었거나 셀 주소를 $로 고정해서 아래 칸에서 안 바뀌어요. 아래로 따라 내려가야 하는 주소는 $ 없이 셀 주소로 쓰세요.' : '첫 칸은 맞는데 다른 칸이 틀려요. 첫 칸의 값(글자나 숫자)을 수식에 직접 적지 말고, 셀 주소로 가리켜야 아래 칸에서도 맞게 바뀌어요.' });
+    if (multi && r0.ok && right < total && (loose.length || !fixed.length && p.solution.includes('$') && refsOf(ast).some(x => x.txt.includes(':') && !x.txt.includes('$')))) {
       items.push({ ref: true, html: (fixed.length ? '' : '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. ') + '복사할 때 움직이면 안 되는 범위가 밀리고 있어요.' + (loose.length ? ` 이렇게 고정하세요: ${loose.join(', ')}. 주소를 누르고 $ 전환(F4) 버튼을 쓰면 돼요.` : ' $ 전환(F4) 버튼으로 표 범위를 절대참조로 고정하세요.') });
       if (t.r2 > t.r1 && t.c2 > t.c1) items.push({ ref: true, tip: true, html: '행과 열로 모두 채우는 문제예요. 행 머리글은 열만 고정(<code>$A12</code>), 열 머리글은 행만 고정(<code>B$11</code>)하는 혼합 참조를 쓰세요.' });
     }
     errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류: ${esc(ERR_TIP[c])}${ERR_PAGE[c] ? ` <a href="/guide/error/${ERR_PAGE[c]}/" target="_blank" rel="noopener">원인 더 보기 →</a>` : ''}` }); });
     if (/배열/.test(p.tags.join()) && (info.fns.has('AND') || info.fns.has('OR')) && !solInfo.fns.has('AND')) items.push({ html: '배열 수식 안에서 AND·OR는 범위 전체를 하나의 TRUE/FALSE로 뭉쳐버려요. 조건마다 괄호로 감싸서 그리고는 <code>*</code>, 또는은 <code>+</code>로 연결하세요.' });
-    if (firstWrong && typeof firstWrong.u === 'number' && typeof firstWrong.e === 'number' && !K.isErr(firstWrong.u) && Math.abs(firstWrong.u - firstWrong.e) < 1 && firstWrong.u !== firstWrong.e) items.push({ html: '값이 아주 조금 달라요. 반올림 함수나 자릿수(ROUND의 두 번째 인수)를 확인하세요.' });
+    // 반올림 안내는 반올림이 들어가는 문제에서, 참조가 밀린 게 아닐 때만
+    const rounds = ['ROUND', 'ROUNDUP', 'ROUNDDOWN', 'TRUNC', 'INT', 'FIXED'].some(f => info.fns.has(f) || solInfo.fns.has(f));
+    if (rounds && !fixed.length && !loose.length && firstWrong && typeof firstWrong.u === 'number' && typeof firstWrong.e === 'number' && !K.isErr(firstWrong.u) && Math.abs(firstWrong.u - firstWrong.e) < 1 && firstWrong.u !== firstWrong.e) items.push({ html: '값이 아주 조금 달라요. 반올림 함수나 자릿수(ROUND의 두 번째 인수)를 확인하세요.' });
     if (firstWrong && typeof firstWrong.e === 'string' && typeof firstWrong.u === 'number' && firstWrong.e.startsWith(K.display(firstWrong.u))) items.push({ html: `숫자는 맞아요. 결과 뒤에 ${code('&"' + firstWrong.e.slice(K.display(firstWrong.u).length) + '"')}를 붙여 글자를 이어 주세요.` });
     if (info.fns.has('VLOOKUP') && /근사값/.test(p.tags.join()) && /FALSE|,0\)/i.test(src)) items.push({ html: '구간표(0 이상, 60 이상…)에서 찾을 때는 정확히 일치(FALSE)가 아니라 근사값(TRUE 또는 생략)을 써야 해요.' });
     if (missing.length) items.push({ html: needMsg(missing) });
@@ -877,6 +879,12 @@ function grade() {
   document.querySelectorAll('.g td.t').forEach(td => td.classList.add('flash'));
 }
 // 모범답안에서는 고정($)됐는데 내 수식에서는 덜 고정된 참조를 찾아, 고칠 모양을 제안한다
+// 첫 칸의 값을 수식에 직접 적었거나(모범답안에 없는 글자·숫자가 첫 행의 값과 같음) 행을 $로 고정했는지
+function stuckOnFirst(p, ast, solAst, t) {
+  const lits = a => { const out = new Set(); (function w(n) { if (!n) return; if (n.k === 'str' || n.k === 'num') out.add(n.v); w(n.a); w(n.b); (n.args || []).forEach(w); })(a); return out; };
+  const sol = lits(solAst), row = p.data[t.r1] || [];
+  return [...lits(ast)].some(v => v !== '' && !sol.has(v) && row.includes(v)) || refsOf(ast).some(x => /\$\d/.test(x.txt));
+}
 function refsOf(ast) {
   const out = [];
   (function w(n) {

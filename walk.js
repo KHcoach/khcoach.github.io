@@ -82,7 +82,7 @@
     MAX: a => `${a.join(', ')} 중 가장 큰 값`,
     MIN: a => `${a.join(', ')} 중 가장 작은 값`,
     LARGE: a => `${a[0]}에서 ${a[1]}번째로 큰 값`,
-    IF: a => `${a[0]}이(가) 참(TRUE)이면 ${a[1]}, 거짓이면 ${a[2] || 'FALSE'}`,
+    IF: a => a.length < 2 ? '참일 때 값이 빠졌어요' : `${a[0]}이(가) 참(TRUE)이면 ${a[1]}, 거짓이면 ${a[2] || 'FALSE'}`,
     IFERROR: a => `${a[0]}이(가) 오류이면 ${a[1]}, 아니면 그 값을 그대로 씀`,
     IFS: a => { const out = []; for (let i = 0; i + 1 < a.length; i += 2) out.push(`${a[i]} → ${a[i + 1]}`); return `앞에서부터 확인해 처음 참인 조건의 값을 고름: ${out.join(' / ')}`; },
     SWITCH: a => { const out = []; for (let i = 1; i + 1 < a.length; i += 2) out.push(`${a[i]} → ${a[i + 1]}`); return `${a[0]}의 값에 따라 고름: ${out.join(' / ')}${a.length % 2 === 0 ? ' / 그 밖 → ' + a[a.length - 1] : ''}`; },
@@ -185,7 +185,8 @@
       if (n.k === 'fn' && (n.name === 'AND' || n.name === 'OR') && !isArr) {
         const a = n.args.map(label).join(', ');
         const T = val === 'TRUE';
-        desc = n.name === 'AND' ? (T ? `${a}이(가) 모두 TRUE` : `${a} 중 FALSE가 있음`) : (T ? `${a} 중 TRUE가 있음` : `${a}이(가) 모두 FALSE`);
+        const er = K.isErr(ev(n).value);
+        desc = er ? '계산할 수 없는 값이 섞여 오류' : n.name === 'AND' ? (T ? `${a}이(가) 모두 TRUE` : `${a} 중 FALSE가 있음`) : (T ? `${a} 중 TRUE가 있음` : `${a}이(가) 모두 FALSE`);
       } else if (n.k === 'fn' && n.name === 'IF' && !isArr && n.args.length >= 2) {
         const c = calc(n.args[0]), T = numOf(n.args[0]);
         const tv = !(T === false || T === 0 || T === null);
