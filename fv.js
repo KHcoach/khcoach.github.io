@@ -42,6 +42,7 @@
   r = String(r).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
   if (r && !m.ref) m.ref = r;
   var seg = location.pathname.split('/')[1] || '', kind = seg === '' || seg === 'index.html' ? 'home' : ['silgi', 'pilgi', 'hamsu', 'guide'].indexOf(seg) >= 0 ? seg : 'etc';
+  if (seg === 'silgi' && /^access/.test(location.pathname.split('/')[2] || '')) kind = 'access'; // 액세스 쪽(/silgi/access/, /silgi/access-lab/)은 함수 실기와 따로
   if (!m.fv) m.fv = kind; // 처음 닿은 쪽 (보내기 전에 다른 쪽으로 넘어가도 처음 쪽으로 보냄)
   if (!m.fd) m.fd = today; // 첫 방문일 (재방문 구간 계산용)
   save(m);

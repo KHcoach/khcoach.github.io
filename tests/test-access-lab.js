@@ -1,0 +1,23 @@
+// 액세스 쿼리 시제품(silgi/access-lab/q.js) 테스트
+const A = require('../silgi/access-lab/q.js');
+let fail = 0; const T = (l, c) => { if (!c) { fail++; console.log('FAIL', l); } };
+const P = s => A.parseCriteria(s);
+T('eq word', P('대리')('대리')); T('eq quoted', P('"대리"')('대리')); T('ne', !P('대리')('사원'));
+T('>=', P('>=300')(300) && !P('>=300')(299)); T('>', !P('>300')(300)); T('<>', P('<>3')(4));
+T('between', P('Between 200 And 300')(300) && !P('between 200 and 300')(301));
+T('in', P('In ("사원","주임")')('주임') && !P('In ("사원","주임")')('대리'));
+T('or', P('"사원" Or "주임"')('사원')); T('and', P('>=200 And <=300')(250) && !P('>=200 And <=300')(350));
+T('like', P('Like "김*"')('김하늘') && !P('Like "김*"')('이김')); T('like ?', P('Like "??"')('ab'));
+T('null', P('Is Null')(null) && !P('Is Not Null')(null)); T('not', P('Not "대리"')('사원'));
+let err = ''; try { P('>= ') } catch (e) { err = e.message } T('err', err);
+const db = { 사원: [{ 이름: 'a', 직급: '대리', 급여: 300, 코드: 'D1' }, { 이름: 'b', 직급: '대리', 급여: 400, 코드: 'D2' }, { 이름: 'c', 직급: '사원', 급여: 200, 코드: 'D1' }], 부서: [{ 코드: 'D1', 명: 'X' }, { 코드: 'D2', 명: 'Y' }] };
+const C = (f, o) => Object.assign({ field: f, sort: '', show: true, crit: ['', ''], agg: 'group' }, o);
+let r = A.run({ tables: ['사원'], joins: [], cols: [C('사원.이름'), C('사원.급여', { sort: 'desc', crit: ['>=300', ''] })] }, db);
+T('filter sort', JSON.stringify(r.rows) === JSON.stringify([['b', 400], ['a', 300]]));
+r = A.run({ tables: ['사원'], joins: [], cols: [C('사원.이름'), C('사원.직급', { crit: ['대리', '사원'] })] }, db); T('or rows', r.rows.length === 3);
+r = A.run({ tables: ['사원'], joins: [], total: true, cols: [C('사원.직급', { sort: 'asc' }), C('사원.급여', { agg: 'avg' })] }, db);
+T('group avg', JSON.stringify(r) === JSON.stringify({ head: ['직급', '급여의평균'], rows: [['대리', 350], ['사원', 200]] }));
+r = A.run({ tables: ['사원', '부서'], joins: [], cols: [C('사원.이름')] }, db); T('cross', r.rows.length === 6);
+r = A.run({ tables: ['사원', '부서'], joins: [{ a: '사원.코드', b: '부서.코드' }], cols: [C('사원.이름'), C('부서.명', { crit: ['X', ''] }), C('사원.급여', { show: false })] }, db);
+T('join hide', JSON.stringify(r) === JSON.stringify({ head: ['이름', '명'], rows: [['a', 'X'], ['c', 'X']] }));
+console.log(fail ? fail + ' failed' : 'access-lab ok'); process.exit(fail ? 1 : 0);
