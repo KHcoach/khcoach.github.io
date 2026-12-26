@@ -173,5 +173,60 @@
     return { ok: true, title: '정답이에요!', msg: P.why, mine };
   }
 
-  return { parseCriteria, run, grade, AGG, fmt, cmp, impTable, impGrade, DELIM_NAME };
+  // ── 콤보 상자: 행 원본·열 개수·열 너비·바운드 열로 목록에 보이는 열과 저장되는 값을 계산 ──
+  // o: { rst: '테이블/쿼리'|'값 목록', rs, cc, cw, bc, lim: '예'|'아니요' }
+  function comboView(o, db) {
+    if (o.rst === '값 목록') { const vals = String(o.rs || '').split(';').map(v => v.trim().replace(/^"|"$/g, '')).filter(Boolean); return { valueList: true, cols: ['값'], vis: ['값'], rows: vals.map(v => [v]), stored: '값', bound: 0 }; }
+    const rs = String(o.rs || '').trim(); let tb, cols;
+    let m = /^\[?([^\s\[\];]+)\]?;?$/.exec(rs);
+    if (m && db[m[1]]) { tb = m[1]; cols = Object.keys(db[tb][0]); }
+    else if ((m = /^select\s+(.+?)\s+from\s+\[?([^\s\[\];]+)\]?\s*;?$/i.exec(rs)) && db[m[2]]) {
+      tb = m[2]; const all = Object.keys(db[tb][0]);
+      cols = m[1].split(',').map(x => x.trim().replace(/^\[?[^\].]*\]?\./, '').replace(/^\[|\]$/g, ''));
+      if (cols.length === 1 && cols[0] === '*') cols = all;
+      const bad = cols.filter(c => !all.includes(c)); if (bad.length) return { err: `<${tb}> 테이블에 [${bad.join('], [')}] 필드가 없어요.` };
+    } else return { err: rs ? `행 원본 "${rs}"는 읽을 수 없어요. 테이블 이름(예: 부서)이나 SELECT 문을 넣어요.` : '행 원본이 비어 있어요.' };
+    const n = Math.max(1, Math.min(cols.length, parseInt(o.cc, 10) || 1)), used = cols.slice(0, n);
+    const w = String(o.cw || '').split(';').map(x => x.trim()).map(x => x === '' ? null : parseFloat(x.replace(/cm$/i, '')));
+    const width = used.map((c, i) => (w[i] == null || isNaN(w[i]) ? 2.54 : w[i]));
+    const vis = used.filter((c, i) => width[i] > 0), bound = parseInt(o.bc, 10) || 0;
+    if (bound < 1 || bound > cols.length) return { err: `바운드 열은 행 원본의 1~${cols.length}번째 열 중 하나여야 해요. 지금 값: ${o.bc || '(빈칸)'}` };
+    return { tb, cols: used, width, vis, rows: db[tb].map(r => used.map(c => r[c])), storedRows: db[tb].map(r => r[cols[bound - 1]]), stored: cols[bound - 1], bound };
+  }
+  function comboGrade(P, o) {
+    const t = P.target, v = comboView(o, P.db), bad = (title, msg) => ({ ok: false, title, msg, view: v });
+    if (v.valueList) return bad('값 목록으로 만들었어요', '<부서> 테이블의 값을 쓰려면 행 원본 유형을 "테이블/쿼리"로 골라요.');
+    if (v.err) return bad('행 원본을 확인해요', v.err);
+    if (v.stored !== t.stored) return bad('저장되는 값이 달라요', `지금은 목록에서 고르면 [${v.stored}] 값이 저장돼요. 바운드 열은 행 원본의 몇 번째 열을 저장할지 정해요. [${t.stored}]는 ${v.cols.indexOf(t.stored) + 1 || '?'}번째 열이에요.`);
+    if (!v.cols.includes(t.vis[0])) return bad(`[${t.vis[0]}]이 목록에 없어요`, `열 개수가 ${v.cols.length}이라 [${v.cols.join('], [')}]만 목록에 들어가요. 열 개수를 늘려요.`);
+    const hidX = t.vis.filter(c => !v.vis.includes(c)), visX = v.vis.filter(c => !t.vis.includes(c));
+    if (hidX.length) return bad(`[${hidX.join('], [')}]이 안 보여요`, '그 열의 열 너비가 0cm예요. 보일 열에는 0보다 큰 너비를 줘요.');
+    if (visX.length) return bad(`[${visX.join('], [')}]도 목록에 보여요`, visX.includes(t.stored) ? `저장할 열은 두되 목록에서 숨기려면 그 열의 열 너비를 0cm로 해요(예: 0cm;2cm).` : `필요 없는 열은 열 개수를 줄여서 빼요.`);
+    if (o.lim !== t.lim) return bad('목록에 없는 값도 입력돼요', '"목록 값만 허용"을 예로 바꾸면 목록에 없는 값은 막혀요.');
+    return { ok: true, title: '정답이에요!', msg: P.why, view: v };
+  }
+
+  // ── 하위 폼: 기본 필드 연결·하위 필드 연결로 기본 폼 레코드마다 하위 폼에 나오는 레코드 ──
+  // o: { src: 하위 폼 원본 개체(폼 이름), lm: 기본 필드 연결, lc: 하위 필드 연결 }, forms: { 폼 이름: 테이블 이름 }
+  function subRows(o, db, main, forms) {
+    const tb = forms[o.src]; if (!tb) return null;
+    return db[main].map(mr => (o.lm && o.lc ? db[tb].filter(cr => String(cr[o.lc]) === String(mr[o.lm])) : db[tb].slice()));
+  }
+  function subGrade(P, o) {
+    const t = P.target, bad = (title, msg) => ({ ok: false, title, msg });
+    if (!o.src) return bad('하위 폼이 없어요', `위의 폼 목록에서 [${t.src}] 폼을 기본 폼의 빈 영역으로 끌어 놓아요.`);
+    if (o.src !== t.src) return bad('다른 폼을 넣었어요', `하위 폼의 원본 개체는 [${t.src}]여야 해요.`);
+    if (!o.lm && !o.lc) return bad('모든 레코드가 나와요', '연결 필드가 비어 있어서 기본 폼에서 무엇을 고르든 하위 폼에 전체 레코드가 나와요. 기본 필드 연결과 하위 필드 연결을 채워요.');
+    if (!o.lm || !o.lc) return bad('연결 필드가 하나 비었어요', '기본 필드 연결(기본 폼 쪽)과 하위 필드 연결(하위 폼 쪽)을 둘 다 채워야 연결돼요.');
+    for (const db of [P.db, P.hidden]) {
+      const mine = subRows(o, db, t.main, P.forms), ans = subRows(t, db, t.main, P.forms);
+      for (let i = 0; i < ans.length; i++) {
+        const a = ans[i].map(r => JSON.stringify(r)).sort().join(), b = mine[i].map(r => JSON.stringify(r)).sort().join();
+        if (a !== b) return bad(mine.every(x => !x.length) ? '하위 폼이 비었어요' : '다른 레코드가 나와요', `${db === P.db ? '' : '다른 데이터로 돌려 보니 '}${db[t.main][i][Object.keys(db[t.main][0])[1]]} 레코드에서 하위 폼에 ${ans[i].length}개가 나와야 하는데 ${mine[i].length}개가 나와요. 두 폼에 같은 값이 들어 있는 필드끼리 이어요.`);
+      }
+    }
+    return { ok: true, title: '정답이에요!', msg: P.why };
+  }
+
+  return { parseCriteria, run, grade, AGG, fmt, cmp, impTable, impGrade, DELIM_NAME, comboView, comboGrade, subRows, subGrade };
 });

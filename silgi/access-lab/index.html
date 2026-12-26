@@ -94,6 +94,18 @@ tr[data-m]{cursor:pointer}.dv td{width:auto;min-width:0;padding:8px 10px}.dv tr.
 .fmt button[aria-pressed=true]{background:var(--greenbg);border-color:var(--green)}.sw span{width:14px;height:14px;border-radius:50%;display:inline-block}
 .lvr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center}.lvr em{font-style:normal;font-size:13px;font-weight:800;color:var(--mute)}.lvr select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--ink)}
 .rep .gh td{background:var(--greenbg);font-weight:800}
+/* 콤보 상자 */
+.cbx{position:relative;margin-top:10px;display:flex;gap:8px;align-items:center}.cbn{font-size:13px;font-weight:800;color:var(--mute)}
+.cbo{flex:1;display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:16px;text-align:left;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);min-height:44px;padding:0 10px;cursor:pointer}
+.cbo i{font-style:normal;border-left:1px solid var(--line);padding-left:10px}
+.cbl{position:absolute;top:100%;left:0;right:0;z-index:6;background:var(--card);border:1.5px solid var(--ink);border-top:0;max-height:220px;overflow:auto;box-shadow:var(--shadow)}
+.cbl table{border-collapse:collapse;font-size:15px}.cbl td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.cbl tr{cursor:pointer}.cbl tr.on td{background:var(--greenbg)}
+/* 하위 폼 */
+.mf{margin-top:10px;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}.mfh{display:flex;justify-content:space-between;align-items:center;background:var(--head);font-weight:800;padding:6px 10px}
+.nav{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}.nav button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-width:40px;min-height:36px;cursor:pointer}
+.mfr{display:grid;gap:4px;padding:8px 10px}.mfr label{display:grid;grid-template-columns:6em 1fr;font-size:14px;color:var(--mute)}.mfr b{color:var(--ink)}
+.sa{margin:0 10px 10px;border:1.5px solid var(--line);border-radius:6px;min-height:90px;overflow:hidden}.sa .res{margin:0}.sa.empty{border-style:dashed;display:grid;place-items:center;color:var(--mute);font-size:14px;font-weight:700;background:var(--soft)}.sa.hit{border-color:var(--green);background:var(--greenbg)}
+.sheet label>b{color:var(--ink);font-size:16px}
 /* 외부 데이터 가져오기 */
 .src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}.src>b{font-size:13.5px;color:var(--mute)}.src pre{margin:6px 0 0;font:500 14px/1.6 "IBM Plex Mono",monospace;overflow-x:auto}.src .res{margin-top:6px}
 .wiz{display:grid;gap:10px;margin-top:10px}.wiz .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
@@ -178,17 +190,23 @@ var P=[
  {kind:'외부 데이터 · 텍스트 파일 가져오기',type:'imp',ask:'거래처.txt 파일을 가져와 <거래처> 테이블을 새로 만드시오. 필드는 쉼표(,)로 구분되어 있고 첫 행은 필드 이름이며, 기본 키는 지정하지 마시오.',
   src:{kind:'txt',file:'거래처.txt',lines:['코드,거래처명,지역,담당자','C01,한빛상사,서울,문지후','C02,바다물산,부산,송아라','C03,들꽃유통,대구,엄태윤','C04,새벽식품,서울,진수빈']},
   target:{mode:'new',delim:'comma',header:true,skip:[],pk:'none',name:'거래처'},
-  why:'텍스트 파일은 "구분" 방식에서 필드를 나누는 기호를 파일에 맞게 골라요. 기본 키를 지정하지 말라고 하면 "기본 키 없음"을 골라요.'}
+  why:'텍스트 파일은 "구분" 방식에서 필드를 나누는 기호를 파일에 맞게 골라요. 기본 키를 지정하지 말라고 하면 "기본 키 없음"을 골라요.'},
+ {kind:'폼 · 콤보 상자 속성',type:'combo',ask:'<사원입력> 폼의 cmb부서 콤보 상자에 <부서> 테이블의 부서명만 목록으로 보이고, 고르면 부서코드가 저장되게 하시오. 목록에 없는 값은 입력할 수 없게 하시오.',
+  target:{vis:['부서명'],stored:'부서코드',lim:'예'},
+  why:'열 개수 2로 부서코드와 부서명을 가져오고, 열 너비 0cm;2cm로 첫 열을 숨겨요. 바운드 열이 1이라 숨긴 부서코드가 저장돼요.'},
+ {kind:'폼 · 하위 폼 넣고 연결',type:'sub',ask:'<부서정보> 폼에 [사원목록] 폼을 하위 폼으로 넣고, 기본 폼에 보이는 부서의 사원만 하위 폼에 나오게 연결하시오.',
+  forms:{사원목록:'사원',부서목록:'부서'},target:{main:'부서',src:'사원목록',lm:'부서코드',lc:'부서코드'},
+  why:'기본 필드 연결에는 기본 폼 쪽 필드를, 하위 필드 연결에는 하위 폼 쪽 필드를 넣어요. 두 폼에 같은 값이 들어 있는 [부서코드]끼리 이어요.'}
 ];
 var KEY='khacclab.v1',done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 var cur=0,S=[];
-function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};if(p.type==='prop')return {sel:p.sel,props:{}};if(p.type==='rel')return {tables:p.tables.slice(),joins:[]};if(p.type==='cf')return {rule:{target:'all',kind:'val',op:'>=',v:'',exp:'',b:false,i:false,c:0}};if(p.type==='rep')return {lv:[],rs:'아니요'};if(p.type==='imp')return {mode:'new',delim:'tab',header:false,skip:[],pk:'auto',name:p.src.kind==='xlsx'?p.src.sheet:p.src.file.replace(/\.\w+$/,'')};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
+function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};if(p.type==='prop')return {sel:p.sel,props:{}};if(p.type==='rel')return {tables:p.tables.slice(),joins:[]};if(p.type==='cf')return {rule:{target:'all',kind:'val',op:'>=',v:'',exp:'',b:false,i:false,c:0}};if(p.type==='rep')return {lv:[],rs:'아니요'};if(p.type==='combo')return {rst:'테이블/쿼리',rs:'',cc:'1',cw:'',bc:'1',lim:'아니요',pick:-1};if(p.type==='sub')return {src:'',lm:'',lc:'',at:0};if(p.type==='imp')return {mode:'new',delim:'tab',header:false,skip:[],pk:'auto',name:p.src.kind==='xlsx'?p.src.sheet:p.src.file.replace(/\.\w+$/,'')};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
 P.forEach(function(p,i){p.db=DB;p.hidden=DBH;S[i]=fresh(i)});
 
 function tabs(){$('#tabs').innerHTML=P.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"'+(done[i]?' class="ok"':'')+'>'+(i+1)+'</button>'}).join('');
   $('#tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;show()}})}
 function show(){var p=P[cur];tabs();$('#kind').textContent=(cur+1)+'. '+p.kind;$('#askp').textContent=p.ask;$('#fb').className='fb';$('#res').innerHTML='';
-  if(p.form)formUI();else if(p.type==='prop')propUI();else if(p.type==='rel')relUI();else if(p.type==='cf')cfUI();else if(p.type==='rep')repUI();else if(p.type==='imp')impUI();else queryUI()}
+  if(p.form)formUI();else if(p.type==='prop')propUI();else if(p.type==='rel')relUI();else if(p.type==='cf')cfUI();else if(p.type==='rep')repUI();else if(p.type==='imp')impUI();else if(p.type==='combo')comboUI();else if(p.type==='sub')subUI();else queryUI()}
 
 /* ───── 쿼리 디자인 ───── */
 function queryUI(){var p=P[cur],q=S[cur];
@@ -347,6 +365,59 @@ function impSync(){var p=P[cur],o=S[cur],names=impNames(),pm=o.pk==='auto'||o.pk
   $('#iprev').querySelectorAll('.skp').forEach(function(b){b.onclick=function(){var c=+b.dataset.c,k=o.skip.indexOf(c);if(k>=0)o.skip.splice(k,1);else o.skip.push(c);impSync()}});
   impResult(AQ.impTable(p.src,o),true)}
 function impResult(t,live){if(!t)return;$('#res').innerHTML='<table><caption>'+(live?'만들어질 테이블':'가져온 테이블')+' <'+esc(t.name||'(이름 없음)')+'> · '+t.rows.length+'개 레코드</caption><tr>'+t.head.map(function(h){return '<th>'+(h===t.pk?'🔑 ':'')+esc(h)+'</th>'}).join('')+'</tr>'+t.rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+esc(AQ.fmt(v))+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+
+/* ───── 콤보 상자 ───── */
+var CBP=[['rst','행 원본 유형','sel',['테이블/쿼리','값 목록']],['rs','행 원본','text','예: 부서'],['bc','바운드 열','num'],['cc','열 개수','num'],['cw','열 너비','text','예: 0cm;2cm'],['lim','목록 값만 허용','sel',['아니요','예']]];
+function comboUI(){var o=S[cur];
+  var h='<div class="cbx"><span class="cbn">cmb부서</span><button type="button" class="cbo" id="cbo" aria-expanded="false"><span id="cbt"></span><i aria-hidden="true">▾</i></button><div class="cbl" id="cbl" hidden></div></div><p class="tmsg" id="cbs"></p>';
+  h+='<div class="sheet"><b>콤보 상자 속성: cmb부서</b>'+CBP.map(function(k){var v=o[k[0]];return '<label><span>'+k[1]+'</span>'+(k[2]==='sel'?'<select data-p="'+k[0]+'">'+k[3].map(function(x){return '<option'+(x===v?' selected':'')+'>'+x+'</option>'}).join('')+'</select>':'<input type="text" data-p="'+k[0]+'" value="'+esc(v)+'"'+(k[2]==='num'?' inputmode="numeric"':'')+(k[3]?' placeholder="'+k[3]+'"':'')+' autocapitalize="off" autocomplete="off" spellcheck="false">')+'</label>'}).join('')
+   +'<div class="try"><span>직접 입력해 보기</span><input type="text" id="cbv" placeholder="예: 인사" autocomplete="off"><button type="button" id="cbb">입력</button></div><p class="tmsg" id="cbm"></p></div>';
+  h+='<div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#work').innerHTML=h;
+  $('#work').querySelectorAll('[data-p]').forEach(function(el){el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){o[el.dataset.p]=el.value;o.pick=-1;comboSync()})});
+  $('#cbo').onclick=function(){var l=$('#cbl');l.hidden=!l.hidden;this.setAttribute('aria-expanded',!l.hidden)};
+  $('#cbb').onclick=function(){var x=$('#cbv').value.trim(),v=AQ.comboView(o,DB),m=$('#cbm');if(!x){m.textContent='';return}if(v.err){m.textContent=v.err;return}
+    var ci=v.cols.indexOf(v.vis[0]),inList=v.rows.some(function(r){return String(r[ci])===x});
+    m.textContent=inList?'목록에 있는 값이라 들어가요.':o.lim==='예'?'막혀요: 목록에 없는 값이에요(목록 값만 허용).':'"'+x+'"가 그대로 들어가요. 목록에 없는 값인데도 막지 않아요.'};
+  $('#gradeb').onclick=function(){var g=AQ.comboGrade(P[cur],o);fb(g.ok,g.title,g.msg);if(g.ok){done[cur]=1;save();tabs()}};
+  $('#resetb').onclick=function(){S[cur]=fresh(cur);comboUI()};
+  comboSync()}
+function comboSync(){var o=S[cur],v=AQ.comboView(o,DB),l=$('#cbl');
+  if(v.err){l.innerHTML='<p class="tmsg">'+esc(v.err)+'</p>';$('#cbt').textContent='';$('#cbs').textContent='목록을 만들 수 없어요';return}
+  var ix=v.cols.map(function(c,i){return i}).filter(function(i){return v.vis.indexOf(v.cols[i])>=0});
+  l.innerHTML=ix.length?'<table>'+v.rows.map(function(r,ri){return '<tr data-r="'+ri+'"'+(ri===o.pick?' class="on"':'')+'>'+ix.map(function(i){return '<td style="min-width:'+Math.round((v.width?v.width[i]:2.54)*30)+'px">'+esc(AQ.fmt(r[i]))+'</td>'}).join('')+'</tr>'}).join('')+'</table>':'<p class="tmsg">보이는 열이 없어요(열 너비가 모두 0cm)</p>';
+  l.querySelectorAll('tr[data-r]').forEach(function(tr){tr.onclick=function(){o.pick=+tr.dataset.r;l.hidden=true;$('#cbo').setAttribute('aria-expanded','false');comboSync()}});
+  if(o.pick<0){$('#cbt').textContent='눌러서 골라 보세요';$('#cbs').textContent='목록에 보이는 열: '+(v.vis.join(', ')||'없음')}
+  else{var r=v.rows[o.pick];$('#cbt').textContent=ix.length?AQ.fmt(r[ix[0]]):'';$('#cbs').textContent='저장되는 값: '+AQ.fmt(v.valueList?r[0]:v.storedRows[o.pick])+' ('+v.stored+')'}}
+
+/* ───── 하위 폼 ───── */
+function subUI(){var p=P[cur],o=S[cur];
+  var h='<div class="fl">'+Object.keys(p.forms).map(function(f){return '<button type="button" class="fld sf" data-f="'+f+'">'+f+'</button>'}).join('')+'</div><p class="hint">폼을 아래 기본 폼의 빈 영역으로 끌어 놓아요(눌러도 들어가요).</p>';
+  h+='<div class="mf"><div class="mfh">부서정보 <span class="nav"><button type="button" id="mp" aria-label="이전 레코드">◀</button><span id="mn"></span><button type="button" id="mx" aria-label="다음 레코드">▶</button></span></div><div class="mfr" id="mfr"></div><div class="sa" id="sa"></div></div>';
+  h+='<div class="sheet" id="ssh"></div>';
+  h+='<div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#work').innerHTML=h;
+  $('#work').querySelectorAll('.sf').forEach(function(b){subDrag(b)});
+  $('#mp').onclick=function(){o.at=(o.at+DB.부서.length-1)%DB.부서.length;subSync()};$('#mx').onclick=function(){o.at=(o.at+1)%DB.부서.length;subSync()};
+  $('#gradeb').onclick=function(){var g=AQ.subGrade(p,o);fb(g.ok,g.title,g.msg);if(g.ok){done[cur]=1;save();tabs()}};
+  $('#resetb').onclick=function(){S[cur]=fresh(cur);subUI()};
+  subSync()}
+function subDrag(b){b.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();var sx=e.clientX,sy=e.clientY,g=null;
+  function mv(ev){if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!g){g=document.createElement('div');g.className='ghost';g.textContent=b.dataset.f;document.body.appendChild(g)}
+    g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';var t=document.elementFromPoint(ev.clientX,ev.clientY);$('#sa').classList.toggle('hit',!!(t&&t.closest('#sa')))}
+  function up(ev){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);$('#sa').classList.remove('hit');
+    var moved=!!g;if(g)g.remove();if(ev.type==='pointercancel')return;var t=document.elementFromPoint(ev.clientX,ev.clientY);
+    if(!moved||(t&&t.closest('#sa'))){var o=S[cur];if(o.src!==b.dataset.f){o.src=b.dataset.f;o.lm='';o.lc=''}subSync()}}
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
+function subSync(){var p=P[cur],o=S[cur],mr=DB.부서[o.at],mk=Object.keys(mr);
+  $('#mn').textContent=(o.at+1)+' / '+DB.부서.length;
+  $('#mfr').innerHTML=mk.map(function(k){return '<label><span>'+k+'</span><b>'+esc(mr[k])+'</b></label>'}).join('');
+  if(!o.src){$('#sa').className='sa empty';$('#sa').innerHTML='하위 폼 영역 · 여기에 폼을 끌어 놓으세요';$('#ssh').innerHTML='<b>하위 폼 컨트롤 속성</b><p class="tmsg">하위 폼을 넣으면 속성이 나와요.</p>';return}
+  var tb=p.forms[o.src],ck=Object.keys(DB[tb][0]),rows=AQ.subRows(o,DB,'부서',p.forms)[o.at];
+  $('#sa').className='sa';$('#sa').innerHTML='<div class="res"><table><caption>'+esc(o.src)+' · '+rows.length+'개</caption><tr>'+ck.map(function(k){return '<th>'+k+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+ck.map(function(k){return '<td>'+esc(AQ.fmt(r[k]))+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+  var sel=function(id,keys,v){return '<select id="'+id+'"><option value="">(비어 있음)</option>'+keys.map(function(k){return '<option'+(k===v?' selected':'')+'>'+k+'</option>'}).join('')+'</select>'};
+  $('#ssh').innerHTML='<b>하위 폼 컨트롤 속성</b><label><span>원본 개체</span><b>'+esc(o.src)+'</b></label><label><span>기본 필드 연결</span>'+sel('slm',mk,o.lm)+'</label><label><span>하위 필드 연결</span>'+sel('slc',ck,o.lc)+'</label>';
+  $('#slm').onchange=function(){o.lm=this.value;subSync()};$('#slc').onchange=function(){o.lc=this.value;subSync()}}
 
 /* ───── 테이블 속성 ───── */
 var MF=[['이름','짧은 텍스트'],['점수','숫자'],['전화번호','짧은 텍스트'],['가입일','날짜/시간']];

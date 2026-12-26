@@ -37,4 +37,20 @@ T('imp skip more', /빼 버렸/.test(g({ skip: [1, 2] }).title)); T('imp pk auto
 T('imp pk none', /기본 키/.test(g({ pk: 'none' }).title)); T('imp name', /이름/.test(g({ name: '명단' }).title));
 const TP = { src: TS, target: { mode: 'new', delim: 'comma', header: true, skip: [], pk: 'none', name: 't' } };
 T('imp delim', /나뉘지/.test(A.impGrade(TP, { mode: 'new', delim: 'semi', header: true, skip: [], pk: 'none', name: 't' }).title));
+// 콤보 상자
+const CD = { 부서: [{ 부서코드: 'D1', 부서명: '영업', 지역: '서울' }, { 부서코드: 'D2', 부서명: '기획', 지역: '부산' }] };
+const CP = { db: CD, target: { vis: ['부서명'], stored: '부서코드', lim: '예' }, why: 'ok' };
+const cg = o => A.comboGrade(CP, Object.assign({ rst: '테이블/쿼리', rs: '부서', cc: '2', cw: '0cm;2cm', bc: '1', lim: '예' }, o));
+T('combo ok', cg({}).ok); T('combo ok sql', cg({ rs: 'SELECT 부서코드, 부서명 FROM 부서' }).ok); T('combo ok 0', cg({ cw: '0' }).ok);
+T('combo code visible', /부서코드\]도/.test(cg({ cw: '' }).title)); T('combo bound', /저장되는/.test(cg({ bc: '2' }).title));
+T('combo cc1', /목록에 없어요/.test(cg({ cc: '1' }).title)); T('combo extra', /지역\]도/.test(cg({ cc: '3', cw: '0;2' }).title));
+T('combo lim', /목록에 없는 값/.test(cg({ lim: '아니요' }).title)); T('combo vlist', /값 목록/.test(cg({ rst: '값 목록' }).title)); T('combo empty', /비어/.test(cg({ rs: '' }).msg));
+T('combo stored row', A.comboView({ rst: '테이블/쿼리', rs: '부서', cc: '2', cw: '0;2', bc: '1' }, CD).storedRows[1] === 'D2');
+// 하위 폼
+const SD = { 부서: CD.부서, 사원: [{ 이름: 'a', 부서코드: 'D1' }, { 이름: 'b', 부서코드: 'D2' }, { 이름: 'c', 부서코드: 'D1' }] };
+const SP = { db: SD, hidden: SD, forms: { 사원목록: '사원', 부서목록: '부서' }, target: { main: '부서', src: '사원목록', lm: '부서코드', lc: '부서코드' }, why: 'ok' };
+const sg = o => A.subGrade(SP, Object.assign({ src: '사원목록', lm: '부서코드', lc: '부서코드' }, o));
+T('sub ok', sg({}).ok); T('sub none', /없어요/.test(sg({ src: '' }).title)); T('sub other', /다른 폼/.test(sg({ src: '부서목록' }).title));
+T('sub nolink', /모든/.test(sg({ lm: '', lc: '' }).title)); T('sub half', /하나/.test(sg({ lc: '' }).title)); T('sub empty', /비었/.test(sg({ lm: '부서명' }).title));
+T('sub rows', A.subRows({ src: '사원목록', lm: '부서코드', lc: '부서코드' }, SD, '부서', SP.forms)[0].length === 2);
 console.log(fail ? fail + ' failed' : 'access-lab ok'); process.exit(fail ? 1 : 0);
