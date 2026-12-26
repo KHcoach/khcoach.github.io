@@ -1008,7 +1008,17 @@ document.querySelectorAll('.vq').forEach(function(q){var i=+q.dataset.i,inp=q.qu
   q.querySelector('.vr2 button').addEventListener('click',check);inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
   q.querySelector('.vshow').addEventListener('click',function(){fb.className='vfb g';fb.innerHTML='<b>정답</b> <code>'+esc(V[i][0][0])+'</code><br>'+esc(V[i][1])})});
 bar()})();
-</script>`;
+</script>${o.metric ? `
+<script src="/day.js"></script>
+<script>
+/* 측정: 이름 앞에 ${o.metric}- (함수 실기와 따로 봄). ref 꼬리는 day.js가 붙인다 */
+(function(){var M=window.KHMetric;if(!M)return;var P='${o.metric}',mo=function(n,sc){try{M.once(n,sc)}catch(e){}};
+try{if(!sessionStorage.getItem('kh-s-'+P+'-open')){sessionStorage.setItem('kh-s-'+P+'-open','1');M.count(P+'-open')}}catch(e){}
+document.querySelectorAll('.vq').forEach(function(q){var i=+q.dataset.i+1,inp=q.querySelector('input'),was=q.classList.contains('ok');
+  inp.addEventListener('pointerdown',function(){mo(P+'-first-tap')});inp.addEventListener('focus',function(){mo(P+'-first-tap')});
+  var g=function(){if(!inp.value.trim())return;mo(P+'-first-grade');try{M.firstGrade()}catch(e){}setTimeout(function(){if(!was&&q.classList.contains('ok')){mo(P+'-solved',i);mo(P+'-active-'+M.isoWeek(new Date()))}},0)};
+  q.querySelector('.vr2 button').addEventListener('click',g);inp.addEventListener('keydown',function(e){if(e.key==='Enter')g()})})})();
+</script>` : ''}`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기', item: SITE + '/silgi/' }, { '@type': 'ListItem', position: 3, name: o.h1, item: url }] };
   return shell({ title: o.title(V.length), desc: o.desc(V.length), url, h1: o.h1, lead: o.lead(V.length),
@@ -1028,7 +1038,7 @@ const sqlPage = () => quizPage(require('./sql.js'), { path: '/silgi/sql/', key: 
   desc: n => `컴활 1급 필기 3과목과 실기 액세스에 나오는 SQL을 빈칸 채우기로 연습합니다. SELECT, WHERE, ORDER BY, GROUP BY, HAVING, Like, Between, In, UPDATE, DELETE, INSERT, INNER JOIN까지 ${n}문제, 바로 채점.`,
   lead: n => `쿼리에 쓰이는 SQL 낱말과 조건식 ${n}개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.` });
 
-const accessPage = () => quizPage(require('./access.js'), { path: '/silgi/access/', key: 'khacc.v1', h1: '액세스 속성·식 빈칸 채우기', crumb: '액세스 속성·식',
+const accessPage = () => quizPage(require('./access.js'), { path: '/silgi/access/', key: 'khacc.v1', metric: 'access', h1: '액세스 속성·식 빈칸 채우기', crumb: '액세스 속성·식',
   how: '속성 시트와 식의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 실기 액세스의 테이블 속성, 폼·보고서 속성, 컨트롤 원본 식, 매크로와 이벤트 프로시저에서 직접 입력하는 값을 익히는 연습이에요. 쿼리 SQL은 <a href="/silgi/sql/">액세스 쿼리 빈칸 채우기</a>에 따로 있어요.',
   note: '모두 새로 만든 연습 문제예요. 테이블·폼·컨트롤 이름은 시험마다 달라지니, 속성 이름과 식의 모양을 익혀 두세요. 디자인 보기에서 컨트롤을 놓고 크기를 맞추는 일은 액세스에서 직접 눌러 보며 연습해야 해요.',
   title: n => `컴활 1급 실기 액세스 속성·식 빈칸 채우기 ${n}문제 (무료) | 셀코치`,

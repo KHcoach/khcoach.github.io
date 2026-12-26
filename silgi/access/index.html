@@ -233,6 +233,16 @@ document.querySelectorAll('.vq').forEach(function(q){var i=+q.dataset.i,inp=q.qu
   q.querySelector('.vshow').addEventListener('click',function(){fb.className='vfb g';fb.innerHTML='<b>정답</b> <code>'+esc(V[i][0][0])+'</code><br>'+esc(V[i][1])})});
 bar()})();
 </script>
+<script src="/day.js"></script>
+<script>
+/* 측정: 이름 앞에 access- (함수 실기와 따로 봄). ref 꼬리는 day.js가 붙인다 */
+(function(){var M=window.KHMetric;if(!M)return;var P='access',mo=function(n,sc){try{M.once(n,sc)}catch(e){}};
+try{if(!sessionStorage.getItem('kh-s-'+P+'-open')){sessionStorage.setItem('kh-s-'+P+'-open','1');M.count(P+'-open')}}catch(e){}
+document.querySelectorAll('.vq').forEach(function(q){var i=+q.dataset.i+1,inp=q.querySelector('input'),was=q.classList.contains('ok');
+  inp.addEventListener('pointerdown',function(){mo(P+'-first-tap')});inp.addEventListener('focus',function(){mo(P+'-first-tap')});
+  var g=function(){if(!inp.value.trim())return;mo(P+'-first-grade');try{M.firstGrade()}catch(e){}setTimeout(function(){if(!was&&q.classList.contains('ok')){mo(P+'-solved',i);mo(P+'-active-'+M.isoWeek(new Date()))}},0)};
+  q.querySelector('.vr2 button').addEventListener('click',g);inp.addEventListener('keydown',function(e){if(e.key==='Enter')g()})})})();
+</script>
 <div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
 </main>
 <footer>문제와 예제는 모두 셀코치가 새로 만든 연습용이에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>

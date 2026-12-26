@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="/fv.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>액세스 실기 폰 연습 (시제품) | 셀코치</title>
@@ -71,7 +72,7 @@ table.grid{border-collapse:collapse;font-size:13.5px}
 .sec{position:absolute;left:22px;background:var(--card);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
 .sec>em{position:absolute;left:0;top:-18px;font-size:11px;font-style:normal;color:var(--mute);font-weight:700}
 .secbar{position:absolute;left:22px;height:18px;background:var(--head);font-size:11px;font-weight:800;color:var(--mute);padding-left:6px;line-height:18px}
-.ctl{position:absolute;border:1.5px solid var(--ink);background:var(--card);font-size:12px;padding:0 4px;white-space:nowrap;overflow:hidden;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center}
+.ctl{position:absolute;border:1.5px solid var(--ink);background:var(--card);font-size:12px;padding:0 4px;white-space:nowrap;overflow:hidden;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:flex-start}
 .ctl.sel{border-color:var(--btn);box-shadow:0 0 0 2px var(--greenbg)}
 .zoombar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .zoombar button{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;cursor:pointer}
@@ -96,6 +97,7 @@ tr[data-m]{cursor:pointer}.dv td{width:auto;min-width:0;padding:8px 10px}.dv tr.
 footer{max-width:900px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:var(--mute)}
 </style>
 <script src="q.js"></script>
+<script src="/day.js"></script>
 </head>
 <body>
 <header>
@@ -258,8 +260,15 @@ function formUI(){var st=S[cur];
 function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
 function center(t){return {x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2}}
 function zoomTo(z,at){var st=S[cur],fz=$('#fz');z=Math.max(1,Math.min(5,z));if(Math.abs(z-st.z)<.001)return;
+  // +/− 버튼으로 키울 때는 고른 텍스트 상자를 기준으로 (가운데 기준이면 왼쪽에 있는 상자가 화면 밖으로 밀려남)
+  var sel=st.sel>=0&&fz.querySelectorAll('.ctl')[st.sel];if(!at&&sel){var C=sel.getBoundingClientRect();at={x:C.left+C.width/2,y:C.top+C.height/2}}
   var R=fz.getBoundingClientRect(),ax=at?at.x-R.left:R.width/2,ay=at?at.y-R.top:R.height/2,k=z/st.z;
-  var sl=(fz.scrollLeft+ax)*k-ax,stp=(fz.scrollTop+ay)*k-ay;st.z=z;paint();fz.scrollLeft=sl;fz.scrollTop=stp}
+  var sl=(fz.scrollLeft+ax)*k-ax,stp=(fz.scrollTop+ay)*k-ay;st.z=z;paint();fz.scrollLeft=sl;fz.scrollTop=stp;keepSel()}
+// 고른 텍스트 상자가 확대 창 밖으로 나가면 보이는 곳으로 스크롤 (글자가 잘리지 않게)
+function keepSel(){var st=S[cur],fz=$('#fz');if(!fz||st.sel<0)return;var d=fz.querySelectorAll('.ctl')[st.sel];if(!d)return;
+  var R=fz.getBoundingClientRect(),C=d.getBoundingClientRect(),m=8;
+  if(C.left<R.left+m||C.right>R.right-m)fz.scrollLeft+=C.width>R.width-2*m?C.left-R.left-m:C.left<R.left+m?C.left-R.left-m:C.right-R.right+m;
+  if(C.top<R.top+m||C.bottom>R.bottom-m)fz.scrollTop+=C.top<R.top+m?C.top-R.top-m:C.bottom-R.bottom+m}
 function paint(){var st=S[cur],z=st.z,u=CM*z,p=$('#paper');var w=22+W*u+20,top=20+18;
   var h='<div class="ruler top" style="width:'+(W*u)+'px">';for(var i=0;i<=W*10;i++){var big=i%10===0,mid=i%5===0;if(!big&&!mid&&z<2.5)continue;h+='<i style="left:'+(i*u/10)+'px;bottom:0;width:1px;height:'+(big?10:mid?6:3)+'px"></i>';if(big)h+='<span style="left:'+(i*u/10+2)+'px;top:2px">'+(i/10)+'</span>'}h+='</div>';
   h+='<div class="ruler left" style="height:'+((HH+BH)*u+36)+'px"></div>';
@@ -404,7 +413,15 @@ function repGrade(){var p=P[cur],st=S[cur],L=st.lv,g=L.filter(function(l){return
 
 addEventListener('resize',function(){if(!P[cur].form&&!P[cur].type||P[cur].type==='rel')lines()});
 show();
+
+/* 측정: 액세스 유입을 함수 실기와 따로 보려고 이름 앞에 access-lab-. ref 꼬리는 day.js가 붙인다 */
+var M=window.KHMetric,mo=function(n,sc){try{if(M)M.once(n,sc)}catch(e){}};
+try{if(M&&!sessionStorage.getItem('kh-s-access-lab-open')){sessionStorage.setItem('kh-s-access-lab-open','1');M.count('access-lab-open')}}catch(e){}
+$('#work').addEventListener('pointerdown',function(){mo('access-lab-first-tap')},true);
+$('#work').addEventListener('click',function(e){if(e.target.closest('#gradeb')){mo('access-lab-first-grade');try{if(M)M.firstGrade()}catch(x){}}},true);
+var save0=save;save=function(){save0();mo('access-lab-solved',P[cur].id||cur+1);if(M)mo('access-lab-active-'+M.isoWeek(new Date()))};
 })();
 </script>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
