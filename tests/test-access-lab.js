@@ -20,4 +20,21 @@ T('group avg', JSON.stringify(r) === JSON.stringify({ head: ['직급', '급여�
 r = A.run({ tables: ['사원', '부서'], joins: [], cols: [C('사원.이름')] }, db); T('cross', r.rows.length === 6);
 r = A.run({ tables: ['사원', '부서'], joins: [{ a: '사원.코드', b: '부서.코드' }], cols: [C('사원.이름'), C('부서.명', { crit: ['X', ''] }), C('사원.급여', { show: false })] }, db);
 T('join hide', JSON.stringify(r) === JSON.stringify({ head: ['이름', '명'], rows: [['a', 'X'], ['c', 'X']] }));
+// 외부 데이터 가져오기
+const XS = { kind: 'xlsx', rows: [['사번', '이름', '메모'], ['N01', '가', 'x'], ['N02', '나', '']] };
+let it = A.impTable(XS, { header: true, skip: [2], pk: 0, name: '신입' });
+T('imp head', JSON.stringify(it.head) === JSON.stringify(['사번', '이름']) && it.rows.length === 2 && it.pk === '사번');
+it = A.impTable(XS, { header: false, skip: [], pk: 'auto', name: 'a' });
+T('imp nohead auto', it.head[0] === 'ID' && it.head[1] === '필드1' && it.rows.length === 3 && it.rows[2][0] === 3);
+const TS = { kind: 'txt', lines: ['a,b', '1,2', '3,4'] };
+T('imp txt comma', A.impTable(TS, { delim: 'comma', header: true, pk: 'none' }).rows[1][1] === 4);
+T('imp txt tab', A.impTable(TS, { delim: 'tab', header: true, pk: 'none' }).cols === 1);
+const IP = { src: XS, target: { mode: 'new', header: true, skip: [2], pk: 0, name: '신입' }, why: 'ok' };
+const g = o => A.impGrade(IP, Object.assign({ mode: 'new', header: true, skip: [2], pk: 0, name: '신입' }, o));
+T('imp ok', g({}).ok); T('imp append', /기존/.test(g({ mode: 'append' }).title)); T('imp link', /연결/.test(g({ mode: 'link' }).title));
+T('imp header', /첫 행/.test(g({ header: false }).title)); T('imp skip', /가져오면 안 되는/.test(g({ skip: [] }).title));
+T('imp skip more', /빼 버렸/.test(g({ skip: [1, 2] }).title)); T('imp pk auto', /ID/.test(g({ pk: 'auto' }).title));
+T('imp pk none', /기본 키/.test(g({ pk: 'none' }).title)); T('imp name', /이름/.test(g({ name: '명단' }).title));
+const TP = { src: TS, target: { mode: 'new', delim: 'comma', header: true, skip: [], pk: 'none', name: 't' } };
+T('imp delim', /나뉘지/.test(A.impGrade(TP, { mode: 'new', delim: 'semi', header: true, skip: [], pk: 'none', name: 't' }).title));
 console.log(fail ? fail + ' failed' : 'access-lab ok'); process.exit(fail ? 1 : 0);
