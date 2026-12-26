@@ -228,5 +228,93 @@
     return { ok: true, title: '정답이에요!', msg: P.why };
   }
 
-  return { parseCriteria, run, grade, AGG, fmt, cmp, impTable, impGrade, DELIM_NAME, comboView, comboGrade, subRows, subGrade };
+  // ── 이벤트 프로시저: 조각으로 만든 VBA 몇 줄을 실행 (Me.Filter / Me.FilterOn / DoCmd.OpenReport 정도만) ──
+  function vbaTok(line) {
+    const t = []; let i = 0; const s = line;
+    while (i < s.length) {
+      const c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (c === '"') { let j = i + 1, v = ''; for (;;) { if (j >= s.length) throw new Error('큰따옴표가 닫히지 않았어요'); if (s[j] === '"') { if (s[j + 1] === '"') { v += '"'; j += 2; continue; } break; } v += s[j++]; } t.push({ k: 'str', v }); i = j + 1; continue; }
+      if (c === '&' || c === '=' || c === ',') { t.push({ k: c }); i++; continue; }
+      let j = i; while (j < s.length && !/[\s"&=,]/.test(s[j])) j++;
+      t.push({ k: 'id', v: s.slice(i, j).replace(/^\[|\]$/g, '') }); i = j;
+    }
+    return t;
+  }
+  function vbaExpr(ts, env) {
+    if (!ts.length) return { v: undefined };
+    let out = '', want = true;
+    for (const tk of ts) {
+      if (want) {
+        if (tk.k === 'str') out += tk.v;
+        else if (tk.k === 'id') { const n = tk.v.replace(/^Me[.!]/i, ''); if (!(n in env)) throw new Error(`${tk.v}는 이 폼에 없는 이름이에요`); out += env[n]; }
+        else throw new Error('& 앞뒤에 값이 있어야 해요');
+        want = false;
+      } else { if (tk.k !== '&') throw new Error('값과 값 사이는 &로 이어요'); want = true; }
+    }
+    if (want) throw new Error('& 뒤에 값이 빠졌어요');
+    return { v: out };
+  }
+  function vbaRun(lines, env) {
+    const st = { filter: '', filterOn: false, report: null, form: null };
+    for (const raw of lines) {
+      const line = raw.trim(); if (!line) continue;
+      const ts = vbaTok(line), h = ts[0];
+      if (!h || h.k !== 'id') throw new Error(`"${line}"을 읽을 수 없어요`);
+      const head = h.v.toLowerCase();
+      if (head === 'me.filter' || head === 'me.filteron') {
+        if (!ts[1] || ts[1].k !== '=') throw new Error(`${h.v} 뒤에는 = 가 와야 해요`);
+        if (head === 'me.filteron') { const w = (ts[2] || {}).v || ''; if (!/^(true|false)$/i.test(w) || ts.length > 3) throw new Error('Me.FilterOn에는 True나 False를 넣어요'); st.filterOn = /^true$/i.test(w); }
+        else st.filter = vbaExpr(ts.slice(2), env).v || '';
+      } else if (head === 'me.requery') { /* 다시 읽기만 함 */ }
+      else if (head === 'docmd.openreport' || head === 'docmd.openform') {
+        const args = [[]]; ts.slice(1).forEach(tk => { if (tk.k === ',') args.push([]); else args[args.length - 1].push(tk); });
+        const name = vbaExpr(args[0], env).v, view = args[1] && args[1].length ? args[1].map(x => x.v).join('') : '';
+        const o = { name, view, filterName: args[2] && args[2].length ? vbaExpr(args[2], env).v : '', where: args[3] && args[3].length ? vbaExpr(args[3], env).v : '' };
+        if (head === 'docmd.openreport') st.report = o; else st.form = o;
+      } else throw new Error(`${h.v}는 이 연습에서 쓰지 않아요`);
+    }
+    return st;
+  }
+  // 조건 문자열(예: 부서코드 = 'D1') → 레코드 거르기. 따옴표 없는 글자는 액세스가 매개 변수로 묻는다
+  function whereRows(where, rows) {
+    const m = /^\s*\[?([^\s\[\]=<>]+)\]?\s*(=|<>)\s*(.+?)\s*$/.exec(where || '');
+    if (!m) throw new Error(`조건 "${where}"을 읽을 수 없어요`);
+    let v = m[3], q = /^'(.*)'$/.exec(v) || /^"(.*)"$/.exec(v);
+    if (q) v = q[1]; else if (/^-?\d+(\.\d+)?$/.test(v)) v = +v; else return { ask: v };
+    if (rows.length && !(m[1] in rows[0])) return { ask: m[1] };
+    return { rows: rows.filter(r => (m[2] === '=') === (String(r[m[1]]) === String(v))) };
+  }
+  function evGrade(P, lines) {
+    const bad = (title, msg, extra) => Object.assign({ ok: false, title, msg }, extra || {});
+    for (const db of [P.db, P.hidden]) {
+      const opts = [...new Set(db[P.table].map(r => r[P.field]))];
+      for (const val of opts) {
+        const env = { [P.ctl]: val }; let st;
+        try { st = vbaRun(lines, env); } catch (e) { return bad('코드를 실행할 수 없어요', e.message); }
+        const want = db[P.table].filter(r => String(r[P.field]) === String(val));
+        let where;
+        if (P.ev === 'filter') {
+          if (st.report || st.form) return bad('폼을 거르는 코드가 아니에요', '지금 폼에서 고른 값으로 레코드를 거르려면 Me.Filter와 Me.FilterOn을 써요.');
+          if (!st.filter) return bad('조건이 없어요', 'Me.Filter = 에 조건 문자열을 넣어요.');
+          if (!st.filterOn) return bad('필터가 켜지지 않았어요', `조건(${st.filter})은 들어갔지만 Me.FilterOn = True가 없어서 레코드가 그대로예요.`);
+          where = st.filter;
+        } else {
+          if (st.form && !st.report) return bad('폼을 열었어요', '보고서를 여는 명령은 DoCmd.OpenReport예요.');
+          if (!st.report) return bad('보고서를 열지 않았어요', 'DoCmd.OpenReport로 보고서를 열어요.');
+          if (st.report.name !== P.report) return bad('보고서 이름이 달라요', `열 보고서는 "${P.report}"예요.`);
+          if (!/^acViewPreview$/i.test(st.report.view)) return bad(/^acViewNormal$/i.test(st.report.view) || !st.report.view ? '바로 인쇄돼요' : '보기 방식이 달라요', '인쇄 미리 보기로 열려면 두 번째 자리에 acViewPreview를 넣어요. 비워 두거나 acViewNormal이면 바로 인쇄돼요.');
+          if (st.report.filterName && !st.report.where) return bad('조건이 세 번째 자리에 들어갔어요', '세 번째 자리는 필터 이름, 네 번째 자리가 Where 조건이에요. acViewPreview 뒤에 쉼표를 하나 더 넣어 세 번째 자리를 비워요.');
+          if (!st.report.where) return bad('조건이 없어요', `보고서가 전체 레코드로 열려요. 네 번째 자리에 ${P.field} 조건을 넣어요.`);
+          where = st.report.where;
+        }
+        let r; try { r = whereRows(where, db[P.table]); } catch (e) { return bad('조건을 읽을 수 없어요', e.message); }
+        if (r.ask) return bad(`"${r.ask}" 값을 묻는 창이 떠요`, `만들어진 조건: ${where}. ${/^[A-Za-z가-힣]/.test(r.ask) && r.ask === String(val) ? `텍스트 값은 작은따옴표로 감싸야 해요(${P.field} = '${val}').` : '필드 이름을 확인해요.'}`, { where });
+        if (r.rows.length !== want.length || r.rows.some(x => String(x[P.field]) !== String(val))) return bad(db === P.db ? '다른 레코드가 나와요' : '예시 데이터에서만 맞아요', `${val} 값을 골랐을 때 ${want.length}개가 나와야 하는데 ${r.rows.length}개가 나와요.`, { where });
+      }
+    }
+    return { ok: true, title: '정답이에요!', msg: P.why };
+  }
+
+  return { parseCriteria, run, grade, AGG, fmt, cmp, impTable, impGrade, DELIM_NAME, comboView, comboGrade, subRows, subGrade, vbaRun, whereRows, evGrade };
 });

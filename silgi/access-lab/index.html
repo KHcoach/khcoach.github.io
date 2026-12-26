@@ -94,6 +94,15 @@ tr[data-m]{cursor:pointer}.dv td{width:auto;min-width:0;padding:8px 10px}.dv tr.
 .fmt button[aria-pressed=true]{background:var(--greenbg);border-color:var(--green)}.sw span{width:14px;height:14px;border-radius:50%;display:inline-block}
 .lvr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center}.lvr em{font-style:normal;font-size:13px;font-weight:800;color:var(--mute)}.lvr select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--ink)}
 .rep .gh td{background:var(--greenbg);font-weight:800}
+/* 이벤트 프로시저 */
+.code{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;font:500 14px/1.5 "IBM Plex Mono",monospace;display:grid;gap:6px}
+.code .cl0{color:var(--mute)}.code .cl{margin-left:14px;min-height:44px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;border:1.5px dashed var(--line);border-radius:10px;padding:5px 7px;cursor:pointer;background:var(--soft)}
+.code .cl.act{border-color:var(--green);border-style:solid}.code .ph{color:var(--mute);font-family:inherit;font-size:13px}
+.pc{font:500 14px "IBM Plex Mono",monospace;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:40px;padding:0 9px;cursor:pointer;white-space:nowrap}
+.pc.used{opacity:.3}.pzb{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.evr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.evr b{width:100%;font-size:14px}
+.evr select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card);color:var(--ink)}.evr label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px}
+.evr button{font:inherit;font-weight:800;border:0;border-radius:10px;min-height:42px;padding:0 14px;background:var(--btn);color:#fff;cursor:pointer}#evm{margin-top:6px}
 /* 콤보 상자 */
 .cbx{position:relative;margin-top:10px;display:flex;gap:8px;align-items:center}.cbn{font-size:13px;font-weight:800;color:var(--mute)}
 .cbo{flex:1;display:flex;justify-content:space-between;align-items:center;font:inherit;font-size:16px;text-align:left;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);min-height:44px;padding:0 10px;cursor:pointer}
@@ -196,17 +205,25 @@ var P=[
   why:'열 개수 2로 부서코드와 부서명을 가져오고, 열 너비 0cm;2cm로 첫 열을 숨겨요. 바운드 열이 1이라 숨긴 부서코드가 저장돼요.'},
  {kind:'폼 · 하위 폼 넣고 연결',type:'sub',ask:'<부서정보> 폼에 [사원목록] 폼을 하위 폼으로 넣고, 기본 폼에 보이는 부서의 사원만 하위 폼에 나오게 연결하시오.',
   forms:{사원목록:'사원',부서목록:'부서'},target:{main:'부서',src:'사원목록',lm:'부서코드',lc:'부서코드'},
-  why:'기본 필드 연결에는 기본 폼 쪽 필드를, 하위 필드 연결에는 하위 폼 쪽 필드를 넣어요. 두 폼에 같은 값이 들어 있는 [부서코드]끼리 이어요.'}
+  why:'기본 필드 연결에는 기본 폼 쪽 필드를, 하위 필드 연결에는 하위 폼 쪽 필드를 넣어요. 두 폼에 같은 값이 들어 있는 [부서코드]끼리 이어요.'},
+ {kind:'이벤트 · 고른 부서로 폼 거르기',type:'ev',ev:'filter',ask:'<사원조회> 폼의 cmd조회 단추를 누르면 cmb부서에서 고른 부서의 사원만 폼에 나오게 이벤트 프로시저를 완성하시오.',
+  head:'Private Sub cmd조회_Click()',lines:2,table:'사원',field:'부서코드',ctl:'cmb부서',
+  bank:['& cmb부서 &','Me.FilterOn =','"부서코드 = "','"\'"','Me.Filter =','False','"부서코드 = \'"','True','& cmb부서','Me.Requery'],
+  why:'부서코드는 텍스트라서 조건이 부서코드 = \'D1\'처럼 작은따옴표로 감싸져야 해요. 그래서 "부서코드 = \'" & cmb부서 & "\'"로 이어 붙이고, Me.FilterOn = True로 필터를 켜요.'},
+ {kind:'이벤트 · 조건 걸어 보고서 열기',type:'ev',ev:'report',ask:'<사원조회> 폼의 cmd보고서 단추를 누르면 <사원현황> 보고서가 인쇄 미리 보기로 열리고, cmb직급에서 고른 직급의 사원만 나오게 이벤트 프로시저를 완성하시오.',
+  head:'Private Sub cmd보고서_Click()',lines:1,table:'사원',field:'직급',ctl:'cmb직급',report:'사원현황',
+  bank:['acViewPreview,','"직급 = \'"','DoCmd.OpenForm','"사원현황",',',','& cmb직급 &','acViewNormal,','"\'"','DoCmd.OpenReport','"직급 = "','& cmb직급'],
+  why:'DoCmd.OpenReport 보고서 이름, 보기 방식, 필터 이름, Where 조건 순서예요. 필터 이름 자리는 비워 두고 쉼표만 찍어요. 직급도 텍스트라 작은따옴표로 감싸요.'}
 ];
 var KEY='khacclab.v1',done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 var cur=0,S=[];
-function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};if(p.type==='prop')return {sel:p.sel,props:{}};if(p.type==='rel')return {tables:p.tables.slice(),joins:[]};if(p.type==='cf')return {rule:{target:'all',kind:'val',op:'>=',v:'',exp:'',b:false,i:false,c:0}};if(p.type==='rep')return {lv:[],rs:'아니요'};if(p.type==='combo')return {rst:'테이블/쿼리',rs:'',cc:'1',cw:'',bc:'1',lim:'아니요',pick:-1};if(p.type==='sub')return {src:'',lm:'',lc:'',at:0};if(p.type==='imp')return {mode:'new',delim:'tab',header:false,skip:[],pk:'auto',name:p.src.kind==='xlsx'?p.src.sheet:p.src.file.replace(/\.\w+$/,'')};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
+function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};if(p.type==='prop')return {sel:p.sel,props:{}};if(p.type==='rel')return {tables:p.tables.slice(),joins:[]};if(p.type==='cf')return {rule:{target:'all',kind:'val',op:'>=',v:'',exp:'',b:false,i:false,c:0}};if(p.type==='rep')return {lv:[],rs:'아니요'};if(p.type==='ev')return {L:Array.from({length:p.lines},function(){return []}),act:0};if(p.type==='combo')return {rst:'테이블/쿼리',rs:'',cc:'1',cw:'',bc:'1',lim:'아니요',pick:-1};if(p.type==='sub')return {src:'',lm:'',lc:'',at:0};if(p.type==='imp')return {mode:'new',delim:'tab',header:false,skip:[],pk:'auto',name:p.src.kind==='xlsx'?p.src.sheet:p.src.file.replace(/\.\w+$/,'')};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
 P.forEach(function(p,i){p.db=DB;p.hidden=DBH;S[i]=fresh(i)});
 
 function tabs(){$('#tabs').innerHTML=P.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"'+(done[i]?' class="ok"':'')+'>'+(i+1)+'</button>'}).join('');
   $('#tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;show()}})}
 function show(){var p=P[cur];tabs();$('#kind').textContent=(cur+1)+'. '+p.kind;$('#askp').textContent=p.ask;$('#fb').className='fb';$('#res').innerHTML='';
-  if(p.form)formUI();else if(p.type==='prop')propUI();else if(p.type==='rel')relUI();else if(p.type==='cf')cfUI();else if(p.type==='rep')repUI();else if(p.type==='imp')impUI();else if(p.type==='combo')comboUI();else if(p.type==='sub')subUI();else queryUI()}
+  if(p.form)formUI();else if(p.type==='prop')propUI();else if(p.type==='rel')relUI();else if(p.type==='cf')cfUI();else if(p.type==='rep')repUI();else if(p.type==='imp')impUI();else if(p.type==='combo')comboUI();else if(p.type==='ev')evUI();else if(p.type==='sub')subUI();else queryUI()}
 
 /* ───── 쿼리 디자인 ───── */
 function queryUI(){var p=P[cur],q=S[cur];
@@ -389,6 +406,34 @@ function comboSync(){var o=S[cur],v=AQ.comboView(o,DB),l=$('#cbl');
   l.querySelectorAll('tr[data-r]').forEach(function(tr){tr.onclick=function(){o.pick=+tr.dataset.r;l.hidden=true;$('#cbo').setAttribute('aria-expanded','false');comboSync()}});
   if(o.pick<0){$('#cbt').textContent='눌러서 골라 보세요';$('#cbs').textContent='목록에 보이는 열: '+(v.vis.join(', ')||'없음')}
   else{var r=v.rows[o.pick];$('#cbt').textContent=ix.length?AQ.fmt(r[ix[0]]):'';$('#cbs').textContent='저장되는 값: '+AQ.fmt(v.valueList?r[0]:v.storedRows[o.pick])+' ('+v.stored+')'}}
+
+/* ───── 이벤트 프로시저 ───── */
+function evUI(){var p=P[cur];
+  var opts=[...new Set(DB[p.table].map(function(r){return r[p.field]}))];
+  var h='<div class="code" id="code"></div><p class="hint">줄을 고른 뒤 아래 조각을 순서대로 눌러요. 넣은 조각을 누르면 빠져요.</p><div class="pzb" id="evb"></div>';
+  h+='<div class="evr"><b>실행해 보기</b><label>'+esc(p.ctl)+' <select id="evo">'+opts.map(function(v){return '<option>'+esc(v)+'</option>'}).join('')+'</select></label><button type="button" id="evrun">'+esc(p.head.replace(/^Private Sub |_Click\(\)$/g,''))+' 누르기</button></div><div class="tmsg" id="evm"></div>';
+  h+='<div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">지우기</button></div>';
+  $('#work').innerHTML=h;
+  $('#evrun').onclick=function(){var o=S[cur],env={};env[p.ctl]=$('#evo').value;$('#res').innerHTML='';
+    try{var st=AQ.vbaRun(evLines(),env),w,label;
+      if(p.ev==='filter'){if(!st.filterOn){$('#evm').textContent=st.filter?'조건은 들어갔지만 필터가 꺼져 있어서 레코드가 그대로예요.':'아무것도 바뀌지 않았어요.';result(AQ.run({tables:[p.table],joins:[],cols:Object.keys(DB[p.table][0]).map(function(f){return C(p.table+'.'+f)})},DB),'폼 레코드');return}w=st.filter;label='걸러진 폼 레코드'}
+      else{if(!st.report){$('#evm').textContent=st.form?'폼을 열려고 했어요(보고서가 아니에요).':'보고서가 열리지 않았어요.';return}
+        if(!/^acViewPreview$/i.test(st.report.view)){$('#evm').textContent='미리 보기 없이 바로 인쇄돼요.';return}
+        if(st.report.filterName&&!st.report.where){$('#evm').textContent='"'+st.report.filterName+'"이라는 필터 이름을 찾아요(조건이 세 번째 자리에 있어요).';return}
+        w=st.report.where;label='보고서 미리 보기';if(!w){$('#evm').textContent='조건 없이 전체 레코드로 열려요.';result(AQ.run({tables:[p.table],joins:[],cols:Object.keys(DB[p.table][0]).map(function(f){return C(p.table+'.'+f)})},DB),label);return}}
+      var r=AQ.whereRows(w,DB[p.table]);$('#evm').textContent='만들어진 조건: '+w;
+      if(r.ask){$('#evm').textContent+=' → "'+r.ask+'" 값을 묻는 창이 떠요';return}
+      var ks=Object.keys(DB[p.table][0]);result({head:ks,rows:r.rows.map(function(x){return ks.map(function(k){return x[k]})})},label)}
+    catch(e){$('#evm').textContent='실행할 수 없어요: '+e.message}};
+  $('#gradeb').onclick=function(){var g=AQ.evGrade(p,evLines());fb(g.ok,g.title,g.msg);if(g.ok){done[cur]=1;save();tabs()}};
+  $('#resetb').onclick=function(){S[cur]=fresh(cur);evUI()};
+  evSync()}
+function evLines(){var p=P[cur],o=S[cur];return o.L.map(function(l){return l.map(function(bi){return p.bank[bi]}).join(' ')})}
+function evSync(){var p=P[cur],o=S[cur],used=[].concat.apply([],o.L);
+  $('#code').innerHTML='<div class="cl0">'+esc(p.head)+'</div>'+o.L.map(function(l,li){return '<div class="cl'+(li===o.act?' act':'')+'" data-l="'+li+'">'+(l.length?l.map(function(bi,k){return '<button type="button" class="pc" data-u="'+k+'">'+esc(p.bank[bi])+'</button>'}).join(''):'<span class="ph">'+(li+1)+'번째 줄</span>')+'</div>'}).join('')+'<div class="cl0">End Sub</div>';
+  $('#evb').innerHTML=p.bank.map(function(t,bi){return '<button type="button" class="pc'+(used.indexOf(bi)>=0?' used':'')+'" data-b="'+bi+'"'+(used.indexOf(bi)>=0?' disabled':'')+'>'+esc(t)+'</button>'}).join('');
+  $('#code').querySelectorAll('.cl[data-l]').forEach(function(d){d.onclick=function(e){var li=+d.dataset.l,u=e.target.closest('[data-u]');if(u){o.L[li].splice(+u.dataset.u,1)}o.act=li;evSync()}});
+  $('#evb').querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){o.L[o.act].push(+b.dataset.b);evSync()}})}
 
 /* ───── 하위 폼 ───── */
 function subUI(){var p=P[cur],o=S[cur];
