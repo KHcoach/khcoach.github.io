@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>액세스 실기 폰 연습 (시제품) | 셀코치</title>
-<meta name="claude:search" content="컴활 1급 실기 액세스를 폰에서 연습하는 시제품. 쿼리 디자인 격자에 필드를 손가락으로 끌어 놓고 조건·정렬·요약을 채운 뒤 결과로 채점하고, 폼 디자인에서는 두 손가락으로 확대해 텍스트 상자를 cm 단위로 맞춘다. 초록 계열의 흰 카드 화면.">
+<meta name="claude:search" content="컴활 1급 실기 액세스를 폰에서 연습하는 시제품. 쿼리 디자인 격자에 필드를 손가락으로 끌어 놓고 결과로 채점하며, 테이블 속성·관계 설정·폼 조건부 서식·보고서 그룹화까지 10문제를 다룬다. 폼 디자인에서는 두 손가락으로 확대해 텍스트 상자를 cm 단위로 맞춘다. 초록 계열의 흰 카드 화면.">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -71,12 +71,28 @@ table.grid{border-collapse:collapse;font-size:13.5px}
 .sec{position:absolute;left:22px;background:var(--card);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
 .sec>em{position:absolute;left:0;top:-18px;font-size:11px;font-style:normal;color:var(--mute);font-weight:700}
 .secbar{position:absolute;left:22px;height:18px;background:var(--head);font-size:11px;font-weight:800;color:var(--mute);padding-left:6px;line-height:18px}
-.ctl{position:absolute;border:1.5px solid var(--ink);background:var(--card);font-size:12px;padding:0 4px;white-space:nowrap;overflow:hidden;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;display:flex;align-items:center}
+.ctl{position:absolute;border:1.5px solid var(--ink);background:var(--card);font-size:12px;padding:0 4px;white-space:nowrap;overflow:hidden;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center}
 .ctl.sel{border-color:var(--btn);box-shadow:0 0 0 2px var(--greenbg)}
 .zoombar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .zoombar button{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;cursor:pointer}
 .pos{font-weight:800;font-variant-numeric:tabular-nums}
 .zl{font-size:13px;color:var(--mute)}
+tr[data-m]{cursor:pointer}.dv td{width:auto;min-width:0;padding:8px 10px}.dv tr.on td{background:var(--greenbg);font-weight:800}table.dv{width:100%}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;display:grid;gap:8px}
+.sheet>b{font-size:15px}.sheet label{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;color:var(--mute);font-weight:700}
+.sheet input[type=text],.sheet select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink);width:100%}
+.try{display:flex;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:8px;font-size:14px;font-weight:700;color:var(--mute)}.try input{flex:1;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink)}
+.try button,.lvr button{font:inherit;font-weight:800;border:0;border-radius:8px;min-height:40px;padding:0 12px;background:var(--btn);color:#fff}
+.tmsg{margin:0;font-size:14px;font-weight:700}
+.dlg{margin-top:10px;background:var(--card);border:2px solid var(--btn);border-radius:14px;padding:12px 14px;display:grid;gap:8px;box-shadow:var(--shadow)}
+.dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dlg .two span{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--mute)}.dlg em{font-style:normal;font-weight:800;color:var(--ink);font-size:15px}
+.dlg label{display:flex;gap:8px;align-items:center;font-weight:700;min-height:36px}.dlg input{width:20px;height:20px}
+.joins .ed{font:inherit;font-size:13px;color:var(--ink);border:0;background:none;padding:0;min-height:28px;cursor:pointer;text-decoration:underline}
+.opv{display:flex;gap:6px}.opv select{width:5em!important;flex:none}
+.fmt{display:flex;flex-wrap:wrap;gap:6px}.fmt button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:40px;padding:0 12px;display:inline-flex;gap:6px;align-items:center}
+.fmt button[aria-pressed=true]{background:var(--greenbg);border-color:var(--green)}.sw span{width:14px;height:14px;border-radius:50%;display:inline-block}
+.lvr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center}.lvr em{font-style:normal;font-size:13px;font-weight:800;color:var(--mute)}.lvr select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--ink)}
+.rep .gh td{background:var(--greenbg);font-weight:800}
 footer{max-width:900px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:var(--mute)}
 </style>
 <script src="q.js"></script>
@@ -99,7 +115,7 @@ footer{max-width:900px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:va
 'use strict';
 var $=function(s,el){return (el||document).querySelector(s)}, esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
 var 사원=[[101,'김하늘','D1','대리',320],[102,'이도윤','D2','사원',240],[103,'박서준','D1','주임',280],[104,'최유나','D3','대리',410],[105,'정민재','D2','대리',260],[106,'한지우','D3','사원',230],[107,'오세린','D1','과장',450]];
-var 사원H=[[201,'강도현','D2','대리',300],[202,'윤가은','D1','주임',310],[203,'서지호','D3','대리',350],[204,'문채원','D2','사원',220],[205,'임태오','D1','대리',290],[206,'배수아','D3','과장',500],[207,'조하린','D2','주임',270]];
+var 사원H=[[201,'강도현','D2','대리',300],[202,'윤가은','D1','주임',310],[203,'서지호','D3','대리',400],[204,'문채원','D2','사원',220],[205,'임태오','D1','대리',290],[206,'배수아','D3','과장',500],[207,'조하린','D2','주임',270]];
 var obj=function(keys,rows){return rows.map(function(r){var o={};keys.forEach(function(k,i){o[k]=r[i]});return o})};
 var SK=['사번','이름','부서코드','직급','급여'],BK=['부서코드','부서명','지역'];
 var DB={사원:obj(SK,사원),부서:obj(BK,[['D1','영업','서울'],['D2','기획','부산'],['D3','총무','서울']])};
@@ -122,18 +138,39 @@ var P=[
   tables:['사원'],pos:{사원:[10,10]},ordered:true,
   answer:{tables:['사원'],joins:[],total:true,cols:[C('사원.직급',{sort:'asc'}),C('사원.급여',{agg:'avg'})]},
   why:'Σ 요약을 켜고, 묶을 필드는 "묶는 방법", 계산할 필드는 "평균"을 골라요. 결과 열 이름이 "급여의평균"이 돼요.'},
+ {kind:'테이블 · 유효성 검사',type:'prop',ask:'<회원> 테이블의 [점수] 필드에 0 이상 100 이하의 값만 입력되게 하고, 벗어나면 "0~100 사이로 입력하세요"가 뜨게 하시오.',sel:'점수',
+  check:function(P){var v=P.점수||{},T=[[-1,0],[0,1],[50,1],[100,1],[101,0],[100.5,0]],bad=[];if(!v.vr)return {t:'규칙이 없어요',m:'[점수] 줄을 누르고 "유효성 검사 규칙"에 써 보세요.'};
+    try{var f=AQ.parseCriteria(v.vr);T.forEach(function(t){if(!!f(t[0])!==!!t[1])bad.push(t[0]+(t[1]?'이 막혀요':'이 통과돼요'))})}catch(e){return {t:'규칙을 읽을 수 없어요',m:e.message}}
+    if(bad.length)return {t:(bad.some(function(b){return /^(0|100)이 막혀요/.test(b)})?'경계값에서 틀려요':'규칙이 달라요'),m:bad.join(', ')+'. 0과 100도 들어가야 해요.'};
+    if(nz(v.vt)!==nz('0~100 사이로 입력하세요'))return {t:'유효성 검사 텍스트가 달라요',m:'벗어났을 때 뜨는 문구는 "유효성 검사 텍스트"에 "0~100 사이로 입력하세요"를 그대로 넣어요.'};return {ok:true}},
+  why:'Between 0 And 100은 0과 100을 포함해요. >=0 And <=100으로 써도 같아요. 규칙은 "규칙"에, 뜨는 문구는 "텍스트"에 넣어요.'},
+ {kind:'테이블 · 필수·인덱스·기본값',type:'prop',ask:'<회원> 테이블에서 [이름]은 반드시 입력하게, [전화번호]는 같은 번호가 두 번 들어가지 않게, [가입일]은 새 레코드에 오늘 날짜가 자동으로 들어가게 하시오.',sel:'이름',
+  check:function(P){var g=function(f,k){return (P[f]||{})[k]||''};
+    if(g('이름','rq')!=='예')return {t:'[이름]을 비워 둘 수 있어요',m:'[이름]의 "필수"를 예로 바꿔요.'};
+    if(g('전화번호','ix')!=='예(중복 불가능)')return {t:'[전화번호]에 같은 번호가 들어가요',m:'[전화번호]의 "인덱스"를 예(중복 불가능)로 바꿔요.'+(g('전화번호','ix')==='예(중복 가능)'?' 중복 가능은 같은 값을 막지 않아요.':'')};
+    var d=nz(g('가입일','dv'));if(['date()','=date()'].indexOf(d)<0)return {t:'[가입일] 기본값이 달라요',m:d==='now()'||d==='=now()'?'Now()는 시각까지 들어가요. 오늘 날짜만은 Date()예요.':'[가입일]의 "기본값"에 Date()를 넣어요.'};
+    var extra=MF.filter(function(m){return m[0]!=='이름'&&g(m[0],'rq')==='예'});if(extra.length)return {t:'필수가 더 켜져 있어요',m:extra.map(function(m){return m[0]}).join(', ')+'의 필수는 지시에 없어요.'};return {ok:true}},
+  why:'필수 = 비워 둘 수 없음, 인덱스 예(중복 불가능) = 같은 값 막기, 기본값 Date() = 오늘 날짜예요.'},
+ {kind:'관계 · 참조 무결성',type:'rel',ask:'<부서>와 <사원> 테이블을 부서코드로 일대다 관계를 맺고, 항상 참조 무결성을 유지하며, 부서코드를 바꾸면 사원 쪽도 같이 바뀌게 하시오.',
+  tables:['부서','사원'],pos:{부서:[10,40],사원:[175,10]},
+  why:'공통 필드끼리 끌어서 잇고, 관계 편집 창에서 참조 무결성 → 관련 필드 모두 업데이트 순서로 체크해요. 관련 레코드 모두 삭제는 지시가 있을 때만 켜요.'},
  {kind:'폼 · 끌어서 놓고 cm 맞추기',form:true,ask:'<사원입력> 폼의 본문에 [이름] 필드를 끌어다 놓아 텍스트 상자를 만들고, 왼쪽 2.3cm, 위쪽 0.6cm에 오도록 맞추시오.',target:{f:'이름',x:23,y:6},
-  why:'두 손가락으로 벌려 확대할수록 0.1cm 단위로 맞출 수 있어요. 실제 액세스에서는 속성 시트의 왼쪽·위쪽 칸에 숫자를 넣어도 돼요.'}
+  why:'두 손가락으로 벌려 확대할수록 0.1cm 단위로 맞출 수 있어요. 실제 액세스에서는 속성 시트의 왼쪽·위쪽 칸에 숫자를 넣어도 돼요.'},
+ {kind:'폼 · 조건부 서식',type:'cf',ask:'<사원목록> 폼의 모든 컨트롤에, 급여가 400 이상인 레코드는 글꼴을 굵게, 빨강으로 표시하는 조건부 서식을 지정하시오.',
+  answer:{target:'all',kind:'exp',exp:'[급여]>=400',op:'>=',v:''},
+  why:'다른 필드 값을 기준으로 레코드 전체를 칠할 때는 모든 컨트롤을 선택하고 "식이"에 [급여]>=400처럼 써요.'},
+ {kind:'보고서 · 그룹화 및 정렬',type:'rep',ask:'<사원현황> 보고서를 직급별로 묶고, 같은 직급 안에서는 급여가 많은 순으로 정렬하시오. txt순번은 그룹마다 1부터 다시 시작하게 하시오.',
+  why:'그룹화 기준을 맨 위에, 정렬 기준을 그 아래에 둬요. =1에 누적 합계 "그룹"이면 그룹마다 1, 2, 3…이 돼요.'}
 ];
 var KEY='khacclab.v1',done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 var cur=0,S=[];
-function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
+function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};if(p.type==='prop')return {sel:p.sel,props:{}};if(p.type==='rel')return {tables:p.tables.slice(),joins:[]};if(p.type==='cf')return {rule:{target:'all',kind:'val',op:'>=',v:'',exp:'',b:false,i:false,c:0}};if(p.type==='rep')return {lv:[],rs:'아니요'};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
 P.forEach(function(p,i){p.db=DB;p.hidden=DBH;S[i]=fresh(i)});
 
 function tabs(){$('#tabs').innerHTML=P.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"'+(done[i]?' class="ok"':'')+'>'+(i+1)+'</button>'}).join('');
   $('#tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;show()}})}
 function show(){var p=P[cur];tabs();$('#kind').textContent=(cur+1)+'. '+p.kind;$('#askp').textContent=p.ask;$('#fb').className='fb';$('#res').innerHTML='';
-  if(p.form)formUI();else queryUI()}
+  if(p.form)formUI();else if(p.type==='prop')propUI();else if(p.type==='rel')relUI();else if(p.type==='cf')cfUI();else if(p.type==='rep')repUI();else queryUI()}
 
 /* ───── 쿼리 디자인 ───── */
 function queryUI(){var p=P[cur],q=S[cur];
@@ -182,6 +219,7 @@ function drag(el,f,isForm){
       if(g)g.remove();
       if(ev.type==='pointercancel')return;
       if(isForm){if(moving)formDrop(f,ev);else formDropTap(f);return}
+      if(P[cur].type==='rel'){if(!moving)return;var t2=document.elementFromPoint(ev.clientX,ev.clientY),o2=t2&&t2.closest('.fld');if(o2&&o2.dataset.f&&o2.dataset.f.split('.')[0]!==f.split('.')[0])relDrop(f,o2.dataset.f);return}
       if(!moving){addField(f);return}
       var t=document.elementFromPoint(ev.clientX,ev.clientY);if(!t)return;
       var td=t.closest('[data-col]');if(td){addField(f,+td.dataset.col);return}
@@ -253,7 +291,118 @@ function formGrade(){var p=P[cur],st=S[cur],t=p.target;var c=st.ctl.filter(funct
   c=c[0];if(c.x===t.x&&c.y===t.y){done[cur]=1;save();tabs();return fb(true,'정답이에요!',p.why)}
   fb(false,'위치가 달라요','지금은 왼쪽 '+(c.x/10).toFixed(1)+'cm, 위쪽 '+(c.y/10).toFixed(1)+'cm예요. 왼쪽 '+(t.x/10).toFixed(1)+'cm, 위쪽 '+(t.y/10).toFixed(1)+'cm에 맞춰 보세요. 확대를 ×3 넘게 하면 0.1cm씩 움직여요.')}
 
-addEventListener('resize',function(){if(!P[cur].form)lines()});
+
+/* ───── 테이블 속성 ───── */
+var MF=[['이름','짧은 텍스트'],['점수','숫자'],['전화번호','짧은 텍스트'],['가입일','날짜/시간']];
+var PK=[['dv','기본값','text'],['vr','유효성 검사 규칙','text'],['vt','유효성 검사 텍스트','text'],['rq','필수','sel',['아니요','예']],['ix','인덱스','sel',['아니요','예(중복 가능)','예(중복 불가능)']]];
+var nz=function(s){return String(s||'').replace(/\s+/g,'').toLowerCase()};
+function propUI(){var st=S[cur];
+  $('#work').innerHTML='<div class="gridwrap"><table class="grid dv"><tr><th>필드 이름</th><th>데이터 형식</th></tr>'+MF.map(function(m){return '<tr data-m="'+m[0]+'"'+(st.sel===m[0]?' class="on"':'')+'><td>'+m[0]+'</td><td>'+m[1]+'</td></tr>'}).join('')+'</table></div>'
+   +'<p class="hint">필드 줄을 누르면 아래에 그 필드의 속성이 나와요.</p><div class="sheet" id="sheet"></div>'
+   +'<div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#work').querySelectorAll('tr[data-m]').forEach(function(tr){tr.onclick=function(){st.sel=tr.dataset.m;propUI()}});
+  $('#gradeb').onclick=propGrade;$('#resetb').onclick=function(){S[cur]=fresh(cur);propUI()};sheet()}
+function sheet(){var st=S[cur],f=st.sel,v=st.props[f]||(st.props[f]={});
+  $('#sheet').innerHTML='<b>필드 속성: '+esc(f)+'</b>'+PK.map(function(k){var val=v[k[0]]||(k[3]?k[3][0]:'');return '<label><span>'+k[1]+'</span>'+(k[2]==='sel'?'<select data-p="'+k[0]+'">'+k[3].map(function(o){return '<option'+(o===val?' selected':'')+'>'+o+'</option>'}).join('')+'</select>':'<input type="text" data-p="'+k[0]+'" value="'+esc(val)+'" autocapitalize="off" autocomplete="off" spellcheck="false">')+'</label>'}).join('')
+   +'<div class="try"><span>값 넣어 보기</span><input type="text" id="tv" placeholder="예: 101" autocomplete="off"><button type="button" id="tb">입력</button></div><p class="tmsg" id="tm"></p>';
+  $('#sheet').querySelectorAll('[data-p]').forEach(function(el){el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){v[el.dataset.p]=el.value})});
+  $('#tb').onclick=function(){var x=$('#tv').value.trim(),m=$('#tm');if(x===''){m.textContent=v.rq==='예'?'필수 필드라 비워 둘 수 없어요.':'빈 값으로 저장돼요.';return}
+    var val=isNaN(+x)?x:+x;if(!v.vr){m.textContent='규칙이 없어서 통과해요.';return}
+    try{var ok=AQ.parseCriteria(v.vr)(val);m.textContent=ok?'통과해요. 저장돼요.':'막혀요: '+(v.vt||'유효성 검사 규칙에 맞지 않아요(텍스트를 안 넣으면 이런 기본 문구가 떠요).')}catch(e){m.textContent='규칙을 읽을 수 없어요: '+e.message}}}
+function propGrade(){var p=P[cur],st=S[cur],r=p.check(st.props);fb(r.ok,r.ok?'정답이에요!':r.t,r.ok?p.why:r.m);if(r.ok){done[cur]=1;save();tabs()}}
+
+/* ───── 관계 설정 ───── */
+function relUI(){var p=P[cur],st=S[cur];
+  var h='<div class="canvas" id="cv"><svg id="lines"></svg>';
+  p.tables.forEach(function(t){var ks=Object.keys(DB[t][0]);h+='<div class="tbl" style="left:'+p.pos[t][0]+'px;top:'+p.pos[t][1]+'px"><h3>'+t+'</h3>'+ks.map(function(k,j){return '<button type="button" class="fld'+(j===0?' key':'')+'" data-f="'+t+'.'+k+'">'+k+'</button>'}).join('')+'</div>'});
+  h+='</div><div class="joins" id="joins"></div><p class="hint">한 테이블의 필드를 다른 테이블의 필드 위로 끌어 놓으면 관계 편집 창이 떠요. 만든 관계는 아래 표시를 눌러 다시 고쳐요.</p><div id="dlg"></div>'
+   +'<div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#work').innerHTML=h;
+  $('#cv').querySelectorAll('.fld').forEach(function(b){drag(b,b.dataset.f,false)});
+  $('#gradeb').onclick=relGrade;$('#resetb').onclick=function(){S[cur]=fresh(cur);relUI()};
+  relChips();requestAnimationFrame(lines)}
+function relChips(){var st=S[cur];$('#joins').innerHTML=st.joins.map(function(j,i){return '<span><button type="button" class="ed" data-e="'+i+'">'+esc(j.a)+' ─ '+esc(j.b)+(j.ri?' · 참조 무결성':'')+'</button><button type="button" data-j="'+i+'" aria-label="관계 지우기">×</button></span>'}).join('');
+  $('#joins').querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){st.joins.splice(+b.dataset.j,1);relChips();lines()}});
+  $('#joins').querySelectorAll('[data-e]').forEach(function(b){b.onclick=function(){relDlg(+b.dataset.e)}})}
+function relDrop(a,b){var st=S[cur],i=st.joins.findIndex(function(j){return (j.a===a&&j.b===b)||(j.a===b&&j.b===a)});if(i<0){st.joins.push({a:a,b:b,ri:false,up:false,del:false,neu:true});i=st.joins.length-1}relDlg(i)}
+function relDlg(i){var st=S[cur],j=st.joins[i],one=[j.a,j.b].filter(function(f){return /부서\.부서코드$/.test(f)}).length===1&&[j.a,j.b].some(function(f){return f==='사원.부서코드'});
+  $('#dlg').innerHTML='<div class="dlg" role="dialog" aria-label="관계 편집"><b>관계 편집</b><div class="two"><span>'+esc(j.a.split('.')[0])+'<br><em>'+esc(j.a.split('.')[1])+'</em></span><span>'+esc(j.b.split('.')[0])+'<br><em>'+esc(j.b.split('.')[1])+'</em></span></div>'
+   +'<label><input type="checkbox" id="dri"'+(j.ri?' checked':'')+'> 항상 참조 무결성 유지</label><label><input type="checkbox" id="dup"'+(j.up?' checked':'')+(j.ri?'':' disabled')+'> 관련 필드 모두 업데이트</label><label><input type="checkbox" id="ddel"'+(j.del?' checked':'')+(j.ri?'':' disabled')+'> 관련 레코드 모두 삭제</label>'
+   +'<p class="hint">관계 종류: '+(one?'일대다':'정해지지 않음')+'</p><div class="bar"><button type="button" id="dok">'+(j.neu?'만들기':'확인')+'</button><button type="button" class="sub" id="dno">취소</button></div></div>';
+  $('#dri').onchange=function(){$('#dup').disabled=$('#ddel').disabled=!this.checked;if(!this.checked){$('#dup').checked=$('#ddel').checked=false}};
+  $('#dok').onclick=function(){j.ri=$('#dri').checked;j.up=$('#dup').checked;j.del=$('#ddel').checked;j.neu=false;$('#dlg').innerHTML='';relChips();lines()};
+  $('#dno').onclick=function(){if(j.neu)st.joins.splice(i,1);$('#dlg').innerHTML='';relChips();lines()};
+  $('#dlg').scrollIntoView({block:'nearest'})}
+function relGrade(){var p=P[cur],st=S[cur];var j=st.joins.filter(function(j){return [j.a,j.b].sort().join()==='부서.부서코드,사원.부서코드'})[0];
+  var bad=function(t,m){fb(false,t,m)};
+  if(!st.joins.length)return bad('관계가 없어요','<사원>의 부서코드를 <부서>의 부서코드 위로 끌어 놓아 보세요.');
+  if(!j)return bad('잇는 필드가 달라요','두 테이블에 같이 있는 부서코드끼리 이어야 해요. 지금은 '+st.joins.map(function(j){return j.a+' ─ '+j.b}).join(', ')+'이에요.');
+  if(st.joins.length>1)return bad('관계가 너무 많아요','부서코드 관계 하나만 있어야 해요. 나머지는 × 로 지워 보세요.');
+  if(!j.ri)return bad('참조 무결성을 켜지 않았어요','관계 표시를 눌러 창을 다시 열고 "항상 참조 무결성 유지"를 체크해 보세요.');
+  if(!j.up)return bad('관련 필드 모두 업데이트가 빠졌어요','부서코드를 바꾸면 사원 쪽도 같이 바뀌게 하라는 지시예요.');
+  if(j.del)return bad('관련 레코드 모두 삭제는 지시에 없어요','부서를 지우면 사원까지 지워지는 설정이라, 지시에 없으면 켜지 않아요.');
+  done[cur]=1;save();tabs();fb(true,'정답이에요!',p.why)}
+
+/* ───── 조건부 서식 ───── */
+var CCOL=[['검정',''],['빨강','#d1242f'],['파랑','#1f5fd1']];
+function cfUI(){var st=S[cur],r=st.rule;
+  $('#work').innerHTML='<div class="sheet"><b>조건부 서식 규칙</b>'
+   +'<label><span>적용할 곳</span><select id="ct"><option value="all"'+(r.target==='all'?' selected':'')+'>모든 컨트롤 선택</option><option value="급여"'+(r.target==='급여'?' selected':'')+'>txt급여만</option></select></label>'
+   +'<label><span>규칙 종류</span><select id="ck"><option value="val"'+(r.kind==='val'?' selected':'')+'>필드 값이</option><option value="exp"'+(r.kind==='exp'?' selected':'')+'>식이</option></select></label>'
+   +'<label id="cvw"><span>필드 값이</span><span class="opv"><select id="cop">'+['>=','>','<=','<','=','<>'].map(function(o){return '<option'+(r.op===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select><input type="text" id="cv" value="'+esc(r.v)+'" autocomplete="off"></span></label>'
+   +'<label id="cew"><span>식</span><input type="text" id="ce" value="'+esc(r.exp)+'" placeholder="예: [직급]=&quot;대리&quot;" autocapitalize="off" autocomplete="off" spellcheck="false"></label>'
+   +'<div class="fmt"><button type="button" id="cb" aria-pressed="'+r.b+'"><b>가</b> 굵게</button><button type="button" id="ci" aria-pressed="'+r.i+'"><i>가</i> 기울임</button>'+CCOL.map(function(c,k){return '<button type="button" class="sw" data-c="'+k+'" aria-pressed="'+(r.c===k)+'"><span style="background:'+(c[1]||'var(--ink)')+'"></span>'+c[0]+'</button>'}).join('')+'</div></div>'
+   +'<div class="res" id="cfp"></div><div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  var vis=function(){$('#cvw').style.display=r.kind==='val'?'':'none';$('#cew').style.display=r.kind==='exp'?'':'none'};vis();
+  $('#ct').onchange=function(){r.target=this.value;cfPrev()};$('#ck').onchange=function(){r.kind=this.value;vis();cfPrev()};
+  $('#cop').onchange=function(){r.op=this.value;cfPrev()};$('#cv').oninput=function(){r.v=this.value;cfPrev()};$('#ce').oninput=function(){r.exp=this.value;cfPrev()};
+  $('#cb').onclick=function(){r.b=!r.b;this.setAttribute('aria-pressed',r.b);cfPrev()};$('#ci').onclick=function(){r.i=!r.i;this.setAttribute('aria-pressed',r.i);cfPrev()};
+  $('#work').querySelectorAll('.sw').forEach(function(b){b.onclick=function(){r.c=+b.dataset.c;$('#work').querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b)});cfPrev()}});
+  $('#gradeb').onclick=cfGrade;$('#resetb').onclick=function(){S[cur]=fresh(cur);cfUI()};cfPrev()}
+var CFC=['사번','이름','직급','급여'];
+function cfCells(r,rows){var test;
+  if(r.kind==='val'){if(String(r.v).trim()==='')return {cells:[]};test=function(row,c){return AQ.parseCriteria(r.op+r.v)(row[c])};}
+  else{var m=String(r.exp).trim().match(/^\[([^\]]+)\]\s*(.+)$/);if(!r.exp.trim())return {cells:[]};if(!m||CFC.indexOf(m[1])<0)throw new Error('식은 [필드]=값 모양으로 써요. 필드는 '+CFC.join(', ')+' 중에서요');var f=AQ.parseCriteria(m[2]);test=function(row){return f(row[m[1]])}}
+  var cells=[];rows.forEach(function(row,i){CFC.forEach(function(c){if(r.target!=='all'&&c!==r.target)return;var col=r.kind==='val'?c:null;if(test(row,col||c))cells.push(i+':'+c)})});return {cells:cells}}
+function cfPrev(){var r=S[cur].rule,res;try{res=cfCells(r,DB.사원)}catch(e){$('#cfp').innerHTML='<p class="tmsg">'+esc(e.message)+'</p>';return}
+  var on={};res.cells.forEach(function(k){on[k]=1});var sty='font-weight:'+(r.b?800:400)+';font-style:'+(r.i?'italic':'normal')+';color:'+(CCOL[r.c][1]||'inherit');
+  $('#cfp').innerHTML='<table><caption>폼 미리 보기 (보이는 데이터)</caption><tr>'+CFC.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>'+DB.사원.map(function(row,i){return '<tr>'+CFC.map(function(c){return '<td'+(on[i+':'+c]?' style="'+sty+'"':'')+'>'+esc(row[c])+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function cfGrade(){var p=P[cur],r=S[cur].rule,mine,mineH;try{mine=cfCells(r,DB.사원).cells.join();mineH=cfCells(r,DBH.사원).cells.join()}catch(e){return fb(false,'규칙을 읽을 수 없어요',e.message)}
+  var a=cfCells(p.answer,DB.사원).cells.join(),aH=cfCells(p.answer,DBH.사원).cells.join();
+  if(!mine)return fb(false,'칠해진 곳이 없어요','규칙 값을 넣어 보세요.');
+  if(r.target!=='all'&&mine!==a)return fb(false,'급여 칸만 칠해져요','레코드 전체(모든 컨트롤)에 서식을 줘야 해요. 적용할 곳을 "모든 컨트롤 선택"으로 바꾸고, 규칙은 "식이"로 [급여]>=400처럼 써요.');
+  if(r.target==='all'&&r.kind==='val')return fb(false,'필드 값이로는 안 돼요','모든 컨트롤에 "필드 값이"를 쓰면 컨트롤마다 자기 값을 비교해요. 다른 필드(급여)를 기준으로 칠하려면 "식이"를 써요.');
+  if(mine!==a)return fb(false,'칠해지는 레코드가 달라요','급여가 400 이상인 레코드만 칠해져야 해요.');
+  if(mineH!==aH)return fb(false,'예시 표에서만 맞아요','보이는 데이터에서는 맞지만 다른 데이터에서는 칠해지는 레코드가 달라져요. 400 "이상"인지, 직접 고른 값은 없는지 보세요.');
+  if(!r.b||r.c!==1||r.i)return fb(false,'서식이 달라요','굵게 + 빨강만 켜야 해요.'+(r.i?' 기울임은 끄세요.':''));
+  done[cur]=1;save();tabs();fb(true,'정답이에요!',p.why)}
+
+/* ───── 보고서: 그룹화 및 정렬 ───── */
+var RF=['직급','이름','급여','사번'];
+function repUI(){var st=S[cur];
+  $('#work').innerHTML='<div class="sheet"><b>그룹화 및 정렬</b><div id="lv"></div><div class="bar"><button type="button" class="sub" id="ag">+ 그룹 추가</button><button type="button" class="sub" id="as">+ 정렬 추가</button></div>'
+   +'<label><span>txt순번 (컨트롤 원본 =1) · 누적 합계</span><select id="rs">'+['아니요','그룹','모두'].map(function(o){return '<option'+(st.rs===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label></div>'
+   +'<div class="res" id="rp"></div><div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#ag').onclick=function(){st.lv.push({g:true,f:'직급',o:'asc'});lv()};$('#as').onclick=function(){st.lv.push({g:false,f:'급여',o:'asc'});lv()};
+  $('#rs').onchange=function(){st.rs=this.value;repPrev()};$('#gradeb').onclick=repGrade;$('#resetb').onclick=function(){S[cur]=fresh(cur);repUI()};lv()}
+function lv(){var st=S[cur];$('#lv').innerHTML=st.lv.length?st.lv.map(function(l,i){return '<div class="lvr"><em>'+(l.g?'그룹화 기준':'정렬 기준')+'</em><select data-l="'+i+'" data-k="f">'+RF.map(function(f){return '<option'+(l.f===f?' selected':'')+'>'+f+'</option>'}).join('')+'</select><select data-l="'+i+'" data-k="o"><option value="asc"'+(l.o==='asc'?' selected':'')+'>오름차순</option><option value="desc"'+(l.o==='desc'?' selected':'')+'>내림차순</option></select><button type="button" data-d="'+i+'" aria-label="지우기">×</button></div>'}).join(''):'<p class="hint">아직 그룹과 정렬이 없어요.</p>';
+  $('#lv').querySelectorAll('select').forEach(function(s){s.onchange=function(){st.lv[+s.dataset.l][s.dataset.k]=s.value;repPrev()}});
+  $('#lv').querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){st.lv.splice(+b.dataset.d,1);lv()}});repPrev()}
+function repBuild(st,rows){var L=st.lv,rs=rows.slice();rs.sort(function(a,b){for(var i=0;i<L.length;i++){var c=AQ.cmp(a[L[i].f],b[L[i].f]);if(c)return L[i].o==='desc'?-c:c}return 0});
+  var gf=L.filter(function(l){return l.g}).map(function(l){return l.f}),out=[],prev=null,n=0,all=0;
+  rs.forEach(function(r){var key=gf.map(function(f){return r[f]}).join('|');if(gf.length&&key!==prev){out.push({h:gf.map(function(f){return f+': '+r[f]}).join(' · ')});prev=key;n=0}n++;all++;out.push({r:r,no:st.rs==='그룹'?n:st.rs==='모두'?all:1})});return out}
+function repPrev(){var o=repBuild(S[cur],DB.사원);$('#rp').innerHTML='<table class="rep"><caption>보고서 미리 보기</caption><tr><th>순번</th><th>이름</th><th>직급</th><th>급여</th></tr>'+o.map(function(x){return x.h?'<tr class="gh"><td colspan="4">'+esc(x.h)+'</td></tr>':'<tr><td>'+x.no+'</td><td>'+esc(x.r.이름)+'</td><td>'+esc(x.r.직급)+'</td><td>'+x.r.급여+'</td></tr>'}).join('')+'</table>'}
+function repGrade(){var p=P[cur],st=S[cur],L=st.lv,g=L.filter(function(l){return l.g});
+  if(!g.length)return fb(false,'그룹이 없어요','"+ 그룹 추가"로 직급 그룹을 만들어 보세요.');
+  if(g.length>1||g[0].f!=='직급')return fb(false,'그룹 기준이 달라요','직급 하나로만 묶어야 해요.');
+  if(L[0]!==g[0])return fb(false,'그룹이 맨 위에 있어야 해요','정렬보다 그룹화 기준이 먼저 와야 직급별로 묶여요.');
+  var s=L.filter(function(l){return !l.g});
+  if(!s.length||s[0].f!=='급여')return fb(false,'그룹 안 정렬이 없어요','"+ 정렬 추가"로 급여 정렬을 넣어 보세요.');
+  if(s[0].o!=='desc')return fb(false,'정렬 방향이 달라요','급여가 많은 순은 내림차순이에요.');
+  if(st.rs!=='그룹')return fb(false,'순번이 그룹마다 1부터 시작하지 않아요',st.rs==='모두'?'"모두"는 보고서 끝까지 이어서 세요. "그룹"으로 바꿔 보세요.':'누적 합계를 "그룹"으로 바꾸면 그룹마다 1, 2, 3…이 돼요.');
+  done[cur]=1;save();tabs();fb(true,'정답이에요!',p.why)}
+
+addEventListener('resize',function(){if(!P[cur].form&&!P[cur].type||P[cur].type==='rel')lines()});
 show();
 })();
 </script>
