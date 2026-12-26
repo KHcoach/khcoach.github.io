@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>액세스 실기 폰 연습 (시제품) | 셀코치</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0d120f);--card:light-dark(#fff,#151c18);--ink:light-dark(#17211b,#e6ede8);--mute:light-dark(#5f6b63,#97a69d);--line:light-dark(#dde3de,#2a352f);--soft:light-dark(#f0f3f0,#1b241f);--head:light-dark(#e9eeea,#222c26);--green:light-dark(#107c41,#5fd394);--btn:light-dark(#107c41,#1f8f52);--greenbg:light-dark(#e6f4ec,#163323);--pen:light-dark(#c2362b,#ff8a7f);--penbg:light-dark(#fdecea,#3a1d1a);--acc:light-dark(#a4373a,#e0787b);--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip}
+header{padding:14px 16px 4px;max-width:900px;margin:0 auto}
+header small{color:var(--mute);font-weight:700}
+h1{font-size:24px;margin:2px 0 4px;letter-spacing:-.03em}
+main{max-width:900px;margin:0 auto;padding:4px 12px 40px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.tabs button{flex:none;font:inherit;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
+.tabs button.ok::after{content:" ✓"}
+.ask{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin:8px 0}
+.ask b{display:block;font-size:13px;color:var(--mute)}
+.ask p{margin:2px 0 0;font-weight:600}
+.hint{font-size:13.5px;color:var(--mute);margin:6px 2px}
+/* 쿼리 디자인 */
+.canvas{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;height:250px;overflow:hidden}
+.canvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tbl{position:absolute;width:132px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.tbl h3{margin:0;font-size:13.5px;padding:6px 10px;background:var(--head)}
+.fld{display:block;width:100%;text-align:left;font:inherit;font-size:14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:7px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.fld.key{font-weight:800}
+.fld.hit{background:var(--greenbg)}
+.joins{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.joins span{font-size:13px;background:var(--greenbg);border-radius:999px;padding:3px 4px 3px 10px;display:inline-flex;gap:4px;align-items:center}
+.joins button{border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;min-width:28px;min-height:28px}
+.gridwrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table.grid{border-collapse:collapse;font-size:13.5px}
+.grid th{background:var(--head);color:var(--mute);font-weight:700;text-align:left;padding:4px 8px;white-space:nowrap;position:sticky;left:0;z-index:1;border-bottom:1px solid var(--line)}
+.grid td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px;width:118px;min-width:118px;height:36px}
+.grid td.drop{background:var(--soft)}
+.grid td.drop.hit{background:var(--greenbg);outline:2px solid var(--green);outline-offset:-2px}
+.grid td .fn{display:flex;justify-content:space-between;align-items:center;font-weight:800;padding-left:5px}
+.grid td .fn button{border:0;background:none;color:var(--mute);font-size:16px;min-width:28px;min-height:28px;cursor:pointer}
+.grid select,.grid input[type=text]{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:7px;padding:4px 5px;background:var(--card);color:var(--ink)}
+.grid input[type=checkbox]{width:20px;height:20px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bar button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer;background:var(--btn);color:#fff}
+.bar button.sub{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bar button.sig[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fb{margin-top:10px;border-radius:14px;padding:12px 14px;display:none}
+.fb.g{display:block;background:var(--greenbg)}.fb.r{display:block;background:var(--penbg)}
+.fb b{display:block;font-size:16.5px}
+.res{margin-top:10px;overflow-x:auto}
+.res table{border-collapse:collapse;font-size:14px;background:var(--card)}
+.res th,.res td{border:1px solid var(--line);padding:5px 10px;white-space:nowrap}
+.res th{background:var(--head)}
+.res caption{text-align:left;font-weight:800;font-size:13.5px;color:var(--mute);padding:2px 0 4px}
+.ghost{position:fixed;z-index:50;pointer-events:none;background:var(--btn);color:#fff;font-weight:800;font-size:14px;border-radius:8px;padding:5px 10px;transform:translate(-50%,-130%);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ghost.form{transform:none;border-radius:2px;background:var(--card);color:var(--ink);border:1.5px solid var(--btn);padding:2px 6px}
+/* 폼 디자인 */
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.fl .fld{width:auto;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:6px 14px;font-weight:700}
+.fz{position:relative;height:300px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--soft);touch-action:pan-x pan-y}
+.paper{position:relative}
+.ruler{position:absolute;background:var(--head);font:600 10px/1 system-ui;color:var(--mute)}
+.ruler.top{left:22px;top:0;height:20px}.ruler.left{left:0;top:20px;width:22px}
+.ruler i{position:absolute;background:var(--mute)}
+.ruler span{position:absolute}
+.sec{position:absolute;left:22px;background:var(--card);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
+.sec>em{position:absolute;left:0;top:-18px;font-size:11px;font-style:normal;color:var(--mute);font-weight:700}
+.secbar{position:absolute;left:22px;height:18px;background:var(--head);font-size:11px;font-weight:800;color:var(--mute);padding-left:6px;line-height:18px}
+.ctl{position:absolute;border:1.5px solid var(--ink);background:var(--card);font-size:12px;padding:0 4px;white-space:nowrap;overflow:hidden;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none;display:flex;align-items:center}
+.ctl.sel{border-color:var(--btn);box-shadow:0 0 0 2px var(--greenbg)}
+.zoombar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.zoombar button{font:inherit;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-width:44px;min-height:40px;cursor:pointer}
+.pos{font-weight:800;font-variant-numeric:tabular-nums}
+.zl{font-size:13px;color:var(--mute)}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:var(--mute)}
+</style>
+<script src="q.js"></script>
+</head>
+<body>
+<header>
+  <small>시제품 · 대표님 확인용</small>
+  <h1>액세스 실기, 폰으로 끌어서 연습</h1>
+</header>
+<main>
+<div class="tabs" id="tabs"></div>
+<div class="ask"><b id="kind"></b><p id="askp"></p></div>
+<div id="work"></div>
+<div class="fb" id="fb" role="status"></div>
+<div class="res" id="res"></div>
+</main>
+<footer>문제와 데이터는 모두 셀코치가 새로 만든 연습용이에요. 채점은 보이는 데이터와 숨겨 둔 다른 데이터로 결과를 비교해요.</footer>
+<script>
+(function(){
+'use strict';
+var $=function(s,el){return (el||document).querySelector(s)}, esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+var 사원=[[101,'김하늘','D1','대리',320],[102,'이도윤','D2','사원',240],[103,'박서준','D1','주임',280],[104,'최유나','D3','대리',410],[105,'정민재','D2','대리',260],[106,'한지우','D3','사원',230],[107,'오세린','D1','과장',450]];
+var 사원H=[[201,'강도현','D2','대리',300],[202,'윤가은','D1','주임',310],[203,'서지호','D3','대리',350],[204,'문채원','D2','사원',220],[205,'임태오','D1','대리',290],[206,'배수아','D3','과장',500],[207,'조하린','D2','주임',270]];
+var obj=function(keys,rows){return rows.map(function(r){var o={};keys.forEach(function(k,i){o[k]=r[i]});return o})};
+var SK=['사번','이름','부서코드','직급','급여'],BK=['부서코드','부서명','지역'];
+var DB={사원:obj(SK,사원),부서:obj(BK,[['D1','영업','서울'],['D2','기획','부산'],['D3','총무','서울']])};
+var DBH={사원:obj(SK,사원H),부서:obj(BK,[['D1','영업','부산'],['D2','기획','서울'],['D3','총무','대구']])};
+var C=function(f,o){return Object.assign({field:f,sort:'',show:true,crit:['',''],agg:'group'},o||{})};
+var P=[
+ {kind:'쿼리 · 조건 두 개 (And)',ask:'<사원> 테이블에서 직급이 "대리"이고 급여가 300 이상인 사원의 이름, 직급, 급여를 급여가 많은 순으로 조회하시오.',
+  tables:['사원'],pos:{사원:[10,10]},ordered:true,
+  answer:{tables:['사원'],joins:[],cols:[C('사원.이름'),C('사원.직급',{crit:['대리','']}),C('사원.급여',{sort:'desc',crit:['>=300','']})]},
+  why:'같은 줄의 조건 칸끼리는 "그리고(And)"예요. 300 이상은 >=300, 300 초과는 >300이라 결과가 달라질 수 있어요.'},
+ {kind:'쿼리 · 둘 중 하나 (Or)',ask:'<사원> 테이블에서 직급이 "사원" 또는 "주임"인 사원의 이름과 직급을 조회하시오.',
+  tables:['사원'],pos:{사원:[10,10]},
+  answer:{tables:['사원'],joins:[],cols:[C('사원.이름'),C('사원.직급',{crit:['사원','주임']})]},
+  why:'"또는" 줄에 적은 조건은 "또는(Or)"으로 묶여요. 한 칸에 "사원" Or "주임" 또는 In ("사원","주임")으로 써도 같아요.'},
+ {kind:'쿼리 · 두 테이블 잇기',ask:'<사원>과 <부서> 테이블을 부서코드로 이어서, 지역이 "서울"인 부서의 사원 이름과 부서명을 조회하시오. 지역은 결과에 표시하지 마시오.',
+  tables:['사원','부서'],pos:{사원:[10,10],부서:[175,40]},
+  answer:{tables:['사원','부서'],joins:[{a:'사원.부서코드',b:'부서.부서코드'}],cols:[C('사원.이름'),C('부서.부서명'),C('부서.지역',{show:false,crit:['서울','']})]},
+  why:'공통 필드끼리 끌어서 이으면 짝이 맞는 레코드만 나와요. 조건만 걸고 표시는 끄려면 표시 체크를 풀어요.'},
+ {kind:'쿼리 · 묶어서 평균 (요약)',ask:'<사원> 테이블에서 직급별 급여 평균을 직급 오름차순으로 조회하시오.',
+  tables:['사원'],pos:{사원:[10,10]},ordered:true,
+  answer:{tables:['사원'],joins:[],total:true,cols:[C('사원.직급',{sort:'asc'}),C('사원.급여',{agg:'avg'})]},
+  why:'Σ 요약을 켜고, 묶을 필드는 "묶는 방법", 계산할 필드는 "평균"을 골라요. 결과 열 이름이 "급여의평균"이 돼요.'},
+ {kind:'폼 · 끌어서 놓고 cm 맞추기',form:true,ask:'<사원입력> 폼의 본문에 [이름] 필드를 끌어다 놓아 텍스트 상자를 만들고, 왼쪽 2.3cm, 위쪽 0.6cm에 오도록 맞추시오.',target:{f:'이름',x:23,y:6},
+  why:'두 손가락으로 벌려 확대할수록 0.1cm 단위로 맞출 수 있어요. 실제 액세스에서는 속성 시트의 왼쪽·위쪽 칸에 숫자를 넣어도 돼요.'}
+];
+var KEY='khacclab.v1',done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var cur=0,S=[];
+function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
+P.forEach(function(p,i){p.db=DB;p.hidden=DBH;S[i]=fresh(i)});
+
+function tabs(){$('#tabs').innerHTML=P.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"'+(done[i]?' class="ok"':'')+'>'+(i+1)+'</button>'}).join('');
+  $('#tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;show()}})}
+function show(){var p=P[cur];tabs();$('#kind').textContent=(cur+1)+'. '+p.kind;$('#askp').textContent=p.ask;$('#fb').className='fb';$('#res').innerHTML='';
+  if(p.form)formUI();else queryUI()}
+
+/* ───── 쿼리 디자인 ───── */
+function queryUI(){var p=P[cur],q=S[cur];
+  var h='<div class="canvas" id="cv"><svg id="lines"></svg>';
+  p.tables.forEach(function(t){var ks=Object.keys(DB[t][0]);h+='<div class="tbl" style="left:'+p.pos[t][0]+'px;top:'+p.pos[t][1]+'px"><h3>'+t+'</h3>'+ks.map(function(k,j){return '<button type="button" class="fld'+(j===0?' key':'')+'" data-f="'+t+'.'+k+'">'+k+'</button>'}).join('')+'</div>'});
+  h+='</div><div class="joins" id="joins"></div><p class="hint">필드를 아래 칸으로 끌어 놓아요(눌러도 빈칸에 들어가요).'+(p.tables.length>1?' 테이블끼리 이으려면 필드를 다른 테이블의 같은 필드 위로 끌어요.':'')+'</p>';
+  h+='<div class="gridwrap"><table class="grid" id="grid"></table></div>';
+  h+='<div class="bar"><button type="button" class="sub sig" id="sig" aria-pressed="'+q.total+'">Σ 요약</button><button type="button" class="sub" id="runb">실행 (결과 보기)</button><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#work').innerHTML=h;grid();joins();
+  $('#sig').onclick=function(){q.total=!q.total;this.setAttribute('aria-pressed',q.total);grid()};
+  $('#runb').onclick=function(){try{var r=AQ.run(q,DB);result(r,'실행 결과');$('#fb').className='fb'}catch(e){fb(false,'실행할 수 없어요',e.message)}};
+  $('#gradeb').onclick=function(){var g=AQ.grade(p,q);fb(g.ok,g.title,g.msg);if(g.mine)result(g.mine,'내 결과 (보이는 데이터)');else $('#res').innerHTML='';if(g.ok){done[cur]=1;save();tabs()}};
+  $('#resetb').onclick=function(){S[cur]=fresh(cur);queryUI()};
+  $('#cv').querySelectorAll('.fld').forEach(function(b){drag(b,b.dataset.f,false)});
+  requestAnimationFrame(lines);
+}
+function grid(){var q=S[cur],rows=[['필드','f'],['테이블','t']];if(q.total)rows.push(['요약','a']);rows.push(['정렬','s'],['표시','v'],['조건','c0'],['또는','c1']);
+  $('#grid').innerHTML=rows.map(function(r){return '<tr><th>'+r[0]+'</th>'+q.cols.map(function(c,i){var f=c.field,tb=f?f.split('.')[0]:'',fn=f?f.split('.')[1]:'';
+    if(r[1]==='f')return '<td class="drop" data-col="'+i+'">'+(f?'<div class="fn"><span>'+esc(fn)+'</span><button type="button" data-x="'+i+'" aria-label="'+esc(fn)+' 빼기">×</button></div>':'')+'</td>';
+    if(r[1]==='t')return '<td class="drop" data-col="'+i+'" style="color:var(--mute)">'+esc(tb)+'</td>';
+    if(!f)return '<td></td>';
+    if(r[1]==='a')return '<td><select data-k="agg" data-i="'+i+'">'+Object.keys(AQ.AGG).map(function(k){return '<option value="'+k+'"'+(c.agg===k?' selected':'')+'>'+AQ.AGG[k]+'</option>'}).join('')+'</select></td>';
+    if(r[1]==='s')return '<td><select data-k="sort" data-i="'+i+'"><option value="">(없음)</option><option value="asc"'+(c.sort==='asc'?' selected':'')+'>오름차순</option><option value="desc"'+(c.sort==='desc'?' selected':'')+'>내림차순</option></select></td>';
+    if(r[1]==='v')return '<td style="text-align:center"><input type="checkbox" data-k="show" data-i="'+i+'"'+(c.show!==false?' checked':'')+' aria-label="'+esc(fn)+' 표시"></td>';
+    var n=r[1]==='c0'?0:1;return '<td><input type="text" data-k="crit" data-n="'+n+'" data-i="'+i+'" value="'+esc(c.crit[n])+'" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="'+esc(fn)+' '+r[0]+'"></td>'}).join('')+'</tr>'}).join('');
+  $('#grid').querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){q.cols[+b.dataset.x]=C('',{});grid()}});
+  $('#grid').querySelectorAll('[data-k]').forEach(function(el){var c=q.cols[+el.dataset.i],k=el.dataset.k;
+    el.addEventListener(el.type==='text'?'input':'change',function(){if(k==='show')c.show=el.checked;else if(k==='crit')c.crit[+el.dataset.n]=el.value;else c[k]=el.value})});
+}
+function joins(){var q=S[cur];$('#joins').innerHTML=q.joins.map(function(j,i){return '<span>'+esc(j.a)+' ─ '+esc(j.b)+'<button type="button" data-j="'+i+'" aria-label="선 지우기">×</button></span>'}).join('');
+  $('#joins').querySelectorAll('button').forEach(function(b){b.onclick=function(){q.joins.splice(+b.dataset.j,1);joins();lines()}})}
+function lines(){var cv=$('#cv');if(!cv)return;var R=cv.getBoundingClientRect();
+  $('#lines').innerHTML=S[cur].joins.map(function(j){var a=cv.querySelector('[data-f="'+j.a+'"]'),b=cv.querySelector('[data-f="'+j.b+'"]');if(!a||!b)return '';var ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+    var ax=ra.right-R.left,ay=ra.top+ra.height/2-R.top,bx=rb.left-R.left,by=rb.top+rb.height/2-R.top;if(ra.left>rb.left){ax=ra.left-R.left;bx=rb.right-R.left}
+    return '<path d="M'+ax+' '+ay+' C'+(ax+bx)/2+' '+ay+' '+(ax+bx)/2+' '+by+' '+bx+' '+by+'" fill="none" stroke="var(--green)" stroke-width="2.5"/>'}).join('')}
+function addField(f,col){var q=S[cur];if(col==null){col=q.cols.findIndex(function(c){return !c.field});if(col<0)return}q.cols[col]=C(f,{});grid()}
+
+/* 끌기: 마우스·터치 공용 */
+var hit=null;
+function drag(el,f,isForm){
+  el.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();var sx=e.clientX,sy=e.clientY,moving=false,g=null;
+    function mv(ev){if(!moving&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
+      if(!moving){moving=true;g=document.createElement('div');g.className='ghost'+(isForm?' form':'');g.textContent=f.split('.').pop();document.body.appendChild(g)}
+      if(isForm){formGhost(g,ev)}else{g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';mark(document.elementFromPoint(ev.clientX,ev.clientY),f)}}
+    function up(ev){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);mark(null);
+      if(g)g.remove();
+      if(ev.type==='pointercancel')return;
+      if(isForm){if(moving)formDrop(f,ev);else formDropTap(f);return}
+      if(!moving){addField(f);return}
+      var t=document.elementFromPoint(ev.clientX,ev.clientY);if(!t)return;
+      var td=t.closest('[data-col]');if(td){addField(f,+td.dataset.col);return}
+      var o=t.closest('.fld');if(o&&o.dataset.f&&o.dataset.f.split('.')[0]!==f.split('.')[0]){var q=S[cur];if(!q.joins.some(function(j){return (j.a===f&&j.b===o.dataset.f)||(j.b===f&&j.a===o.dataset.f)}))q.joins.push({a:f,b:o.dataset.f});joins();lines()}}
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
+function mark(t,f){if(hit){hit.classList.remove('hit');hit=null}if(!t)return;var td=t.closest('td.drop')||t.closest('.fld');
+  if(td&&td.classList.contains('fld')&&(!td.dataset.f||td.dataset.f.split('.')[0]===f.split('.')[0]))td=null;
+  if(td){var col=td.dataset.col;if(col!=null)td=$('#grid td.drop[data-col="'+col+'"]');td.classList.add('hit');hit=td}}
+
+function result(r,cap){$('#res').innerHTML='<table><caption>'+esc(cap)+' · '+r.rows.length+'개</caption><tr>'+r.head.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr>'+r.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(AQ.fmt(v))+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function fb(ok,t,m){var el=$('#fb');el.className='fb '+(ok?'g':'r');el.innerHTML='<b>'+esc(t)+'</b>'+esc(m)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+
+/* ───── 폼 디자인: 핀치 확대 + cm 맞추기 ───── */
+var d0=0,z0=1,mid=null,lastB=null,pz=0;
+var CM=38,W=9,HH=1,BH=4; // 1cm = 38px(100%), 폼 너비 9cm, 머리글 1cm, 본문 4cm
+function step(z){return z<1.5?5:z<3?2:1} // 0.1cm 단위
+function formUI(){var st=S[cur];
+  $('#work').innerHTML='<div class="fl">'+['이름','직급','급여'].map(function(f){return '<button type="button" class="fld" data-f="'+f+'">'+f+'</button>'}).join('')+'</div><p class="hint">필드를 본문으로 끌어 놓고, 텍스트 상자를 끌어서 옮겨요. 두 손가락으로 벌리면 확대돼요.</p>'
+   +'<div class="fz" id="fz"><div class="paper" id="paper"></div></div>'
+   +'<div class="zoombar"><button type="button" id="zo" aria-label="축소">−</button><button type="button" id="zi" aria-label="확대">+</button><span class="zl" id="zl"></span></div>'
+   +'<p class="pos" id="pos">텍스트 상자를 놓으면 위치가 여기에 나와요</p>'
+   +'<div class="bar"><button type="button" id="gradeb">채점</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#work').querySelectorAll('.fl .fld').forEach(function(b){drag(b,b.dataset.f,true)});
+  $('#zi').onclick=function(){zoomTo(st.z*1.5)};$('#zo').onclick=function(){zoomTo(st.z/1.5)};
+  $('#gradeb').onclick=formGrade;$('#resetb').onclick=function(){S[cur]=fresh(cur);formUI()};
+  var fz=$('#fz');d0=0;
+  fz.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=dist(e.touches);z0=st.z;mid=center(e.touches)}},{passive:true});
+  // 손가락을 벌리는 동안은 그림만 키우고(닿은 요소를 지우지 않게), 손을 떼면 그 배율로 다시 그린다
+  fz.addEventListener('touchmove',function(e){if(e.touches.length===2&&d0){e.preventDefault();pz=Math.max(1,Math.min(5,z0*dist(e.touches)/d0));var pa=$('#paper'),R=pa.getBoundingClientRect();
+      pa.style.transformOrigin=(mid.x-R.left)+'px '+(mid.y-R.top)+'px';pa.style.transform='scale('+(pz/z0)+')';$('#zl').textContent='확대 ×'+pz.toFixed(1)}},{passive:false});
+  var endP=function(e){if(d0&&e.touches.length<2){d0=0;var pa=$('#paper');if(pa)pa.style.transform='';if(pz)zoomTo(pz,mid);pz=0;paint()}};
+  fz.addEventListener('touchend',endP);fz.addEventListener('touchcancel',endP);
+  fz.addEventListener('wheel',function(e){if(e.ctrlKey){e.preventDefault();zoomTo(st.z*(e.deltaY<0?1.1:1/1.1),{x:e.clientX,y:e.clientY})}},{passive:false});
+  paint()}
+function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
+function center(t){return {x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2}}
+function zoomTo(z,at){var st=S[cur],fz=$('#fz');z=Math.max(1,Math.min(5,z));if(Math.abs(z-st.z)<.001)return;
+  var R=fz.getBoundingClientRect(),ax=at?at.x-R.left:R.width/2,ay=at?at.y-R.top:R.height/2,k=z/st.z;
+  var sl=(fz.scrollLeft+ax)*k-ax,stp=(fz.scrollTop+ay)*k-ay;st.z=z;paint();fz.scrollLeft=sl;fz.scrollTop=stp}
+function paint(){var st=S[cur],z=st.z,u=CM*z,p=$('#paper');var w=22+W*u+20,top=20+18;
+  var h='<div class="ruler top" style="width:'+(W*u)+'px">';for(var i=0;i<=W*10;i++){var big=i%10===0,mid=i%5===0;if(!big&&!mid&&z<2.5)continue;h+='<i style="left:'+(i*u/10)+'px;bottom:0;width:1px;height:'+(big?10:mid?6:3)+'px"></i>';if(big)h+='<span style="left:'+(i*u/10+2)+'px;top:2px">'+(i/10)+'</span>'}h+='</div>';
+  h+='<div class="ruler left" style="height:'+((HH+BH)*u+36)+'px"></div>';
+  h+='<div class="secbar" style="top:20px;width:'+(W*u)+'px">폼 머리글</div><div class="sec" id="shead" style="top:'+top+'px;width:'+(W*u)+'px;height:'+(HH*u)+'px;background-size:'+(u/2)+'px '+(u/2)+'px"></div>';
+  var btop=top+HH*u+18;
+  h+='<div class="secbar" style="top:'+(top+HH*u)+'px;width:'+(W*u)+'px">본문</div><div class="sec" id="sbody" style="top:'+btop+'px;width:'+(W*u)+'px;height:'+(BH*u)+'px;background-size:'+(u/2)+'px '+(u/2)+'px"></div>';
+  p.style.width=w+'px';p.style.height=(btop+BH*u+20)+'px';p.innerHTML=h;
+  var sb=$('#sbody');st.ctl.forEach(function(c,i){var d=document.createElement('div');d.className='ctl'+(i===st.sel?' sel':'');d.textContent=c.f;d.style.cssText='left:'+(c.x/10*u)+'px;top:'+(c.y/10*u)+'px;width:'+(2.5*u)+'px;height:'+(0.6*u)+'px;font-size:'+(12*Math.min(z,2.5)/1.2)+'px';sb.appendChild(d);moveCtl(d,i)});
+  $('#zl').textContent='확대 ×'+z.toFixed(1)+' · '+(step(z)/10)+'cm 간격으로 맞춰져요';
+  if(st.sel>=0)posText(st.ctl[st.sel])}
+function snapCm(px,z){var s=step(z);return Math.max(0,Math.round(px/(CM*z)*10/s)*s)}
+function bodyPos(ev){var st=S[cur],R=$('#sbody').getBoundingClientRect();if(ev.clientX<R.left||ev.clientX>R.right||ev.clientY<R.top||ev.clientY>R.bottom)return null;
+  return {x:Math.min(snapCm(ev.clientX-R.left,st.z),W*10-25),y:Math.min(snapCm(ev.clientY-R.top,st.z),BH*10-6)}}
+function formGhost(g,ev){var st=S[cur],u=CM*st.z,b=bodyPos(ev),R=$('#sbody').getBoundingClientRect();g.style.width=(2.5*u)+'px';g.style.height=(0.6*u)+'px';g.style.fontSize=(12*Math.min(st.z,2.5)/1.2)+'px';
+  lastB=b;if(b){g.style.left=(R.left+b.x/10*u)+'px';g.style.top=(R.top+b.y/10*u)+'px';posText(b)}else{g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';$('#pos').textContent='본문 안에 놓아야 해요'}}
+function formDrop(f,ev){var st=S[cur],b=lastB;lastB=null;if(!b){$('#pos').textContent='본문 밖에 놓아서 만들어지지 않았어요';return}st.ctl.push({f:f,x:b.x,y:b.y});st.sel=st.ctl.length-1;paint()}
+function formDropTap(f){var st=S[cur];st.ctl.push({f:f,x:10,y:10});st.sel=st.ctl.length-1;paint()}
+function posText(c){$('#pos').textContent='왼쪽 '+(c.x/10).toFixed(1)+'cm · 위쪽 '+(c.y/10).toFixed(1)+'cm'}
+function moveCtl(d,i){d.addEventListener('pointerdown',function(e){e.preventDefault();var st=S[cur],c=st.ctl[i],u=CM*st.z,sx=e.clientX,sy=e.clientY,x0=c.x,y0=c.y,s=step(st.z);st.sel=i;
+  document.querySelectorAll('.ctl').forEach(function(el){el.classList.remove('sel')});d.classList.add('sel');posText(c);
+  function mv(ev){c.x=Math.max(0,Math.min(W*10-25,x0+Math.round((ev.clientX-sx)/u*10/s)*s));c.y=Math.max(0,Math.min(BH*10-6,y0+Math.round((ev.clientY-sy)/u*10/s)*s));
+    if(c.x%s)c.x=Math.round(c.x/s)*s;if(c.y%s)c.y=Math.round(c.y/s)*s;d.style.left=(c.x/10*u)+'px';d.style.top=(c.y/10*u)+'px';posText(c)}
+  function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
+function formGrade(){var p=P[cur],st=S[cur],t=p.target;var c=st.ctl.filter(function(c){return c.f===t.f});
+  if(!st.ctl.length)return fb(false,'텍스트 상자가 없어요','위의 ['+t.f+'] 필드를 본문으로 끌어다 놓아 보세요.');
+  if(!c.length)return fb(false,'다른 필드를 놓았어요','['+t.f+'] 필드로 만들어야 해요.');
+  if(st.ctl.length>1)return fb(false,'텍스트 상자가 너무 많아요','['+t.f+'] 텍스트 상자 하나만 있어야 해요. 처음부터를 눌러 다시 해 보세요.');
+  c=c[0];if(c.x===t.x&&c.y===t.y){done[cur]=1;save();tabs();return fb(true,'정답이에요!',p.why)}
+  fb(false,'위치가 달라요','지금은 왼쪽 '+(c.x/10).toFixed(1)+'cm, 위쪽 '+(c.y/10).toFixed(1)+'cm예요. 왼쪽 '+(t.x/10).toFixed(1)+'cm, 위쪽 '+(t.y/10).toFixed(1)+'cm에 맞춰 보세요. 확대를 ×3 넘게 하면 0.1cm씩 움직여요.')}
+
+addEventListener('resize',function(){if(!P[cur].form)lines()});
+show();
+})();
+</script>
+</body>
+</html>
