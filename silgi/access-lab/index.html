@@ -417,8 +417,8 @@ show();
 /* 측정: 액세스 유입을 함수 실기와 따로 보려고 이름 앞에 access-lab-. ref 꼬리는 day.js가 붙인다 */
 var M=window.KHMetric,mo=function(n,sc){try{if(M)M.once(n,sc)}catch(e){}};
 try{if(M&&!sessionStorage.getItem('kh-s-access-lab-open')){sessionStorage.setItem('kh-s-access-lab-open','1');M.count('access-lab-open')}}catch(e){}
-$('#work').addEventListener('pointerdown',function(){mo('access-lab-first-tap')},true);
-$('#work').addEventListener('click',function(e){if(e.target.closest('#gradeb')){mo('access-lab-first-grade');try{if(M)M.firstGrade()}catch(x){}}},true);
+$('#work').addEventListener('pointerdown',function(){mo('access-lab-type')},true);
+$('#work').addEventListener('click',function(e){if(e.target.closest('#gradeb')){mo('access-lab-first-grade')}},true);
 var save0=save;save=function(){save0();mo('access-lab-solved',P[cur].id||cur+1);if(M)mo('access-lab-active-'+M.isoWeek(new Date()))};
 })();
 </script>

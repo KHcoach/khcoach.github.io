@@ -1015,8 +1015,8 @@ bar()})();
 (function(){var M=window.KHMetric;if(!M)return;var P='${o.metric}',mo=function(n,sc){try{M.once(n,sc)}catch(e){}};
 try{if(!sessionStorage.getItem('kh-s-'+P+'-open')){sessionStorage.setItem('kh-s-'+P+'-open','1');M.count(P+'-open')}}catch(e){}
 document.querySelectorAll('.vq').forEach(function(q){var i=+q.dataset.i+1,inp=q.querySelector('input'),was=q.classList.contains('ok');
-  inp.addEventListener('pointerdown',function(){mo(P+'-first-tap')});inp.addEventListener('focus',function(){mo(P+'-first-tap')});
-  var g=function(){if(!inp.value.trim())return;mo(P+'-first-grade');try{M.firstGrade()}catch(e){}setTimeout(function(){if(!was&&q.classList.contains('ok')){mo(P+'-solved',i);mo(P+'-active-'+M.isoWeek(new Date()))}},0)};
+  inp.addEventListener('pointerdown',function(){mo(P+'-type')});inp.addEventListener('focus',function(){mo(P+'-type')});
+  var g=function(){if(!inp.value.trim())return;mo(P+'-first-grade');setTimeout(function(){if(!was&&q.classList.contains('ok')){mo(P+'-solved',i);mo(P+'-active-'+M.isoWeek(new Date()))}},0)};
   q.querySelector('.vr2 button').addEventListener('click',g);inp.addEventListener('keydown',function(e){if(e.key==='Enter')g()})})})();
 </script>` : ''}`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
