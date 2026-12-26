@@ -94,6 +94,14 @@ tr[data-m]{cursor:pointer}.dv td{width:auto;min-width:0;padding:8px 10px}.dv tr.
 .fmt button[aria-pressed=true]{background:var(--greenbg);border-color:var(--green)}.sw span{width:14px;height:14px;border-radius:50%;display:inline-block}
 .lvr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center}.lvr em{font-style:normal;font-size:13px;font-weight:800;color:var(--mute)}.lvr select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--ink)}
 .rep .gh td{background:var(--greenbg);font-weight:800}
+/* 외부 데이터 가져오기 */
+.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}.src>b{font-size:13.5px;color:var(--mute)}.src pre{margin:6px 0 0;font:500 14px/1.6 "IBM Plex Mono",monospace;overflow-x:auto}.src .res{margin-top:6px}
+.wiz{display:grid;gap:10px;margin-top:10px}.wiz .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.wiz .st>em{font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--btn);border-radius:999px;width:22px;height:22px;display:grid;place-items:center}
+.wiz .st>b{font-size:15px}.wiz .hint{margin:0}.wiz .chk{display:flex;gap:8px;align-items:center;font-weight:700;min-height:40px}.wiz .chk input{width:22px;height:22px}
+.wiz select,.wiz .tn input{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--ink)}.wiz .tn{display:grid;gap:4px;font-weight:700}
+.skp{font:inherit;font-weight:800;border:0;background:none;color:var(--ink);cursor:pointer;min-height:36px;padding:0;text-decoration:underline dotted}.skp.off{color:var(--mute);text-decoration:line-through}
+#iprev td.off{color:var(--mute);background:var(--soft)}
 footer{max-width:900px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:var(--mute)}
 </style>
 <script src="q.js"></script>
@@ -162,17 +170,25 @@ var P=[
   answer:{target:'all',kind:'exp',exp:'[급여]>=400',op:'>=',v:''},
   why:'다른 필드 값을 기준으로 레코드 전체를 칠할 때는 모든 컨트롤을 선택하고 "식이"에 [급여]>=400처럼 써요.'},
  {kind:'보고서 · 그룹화 및 정렬',type:'rep',ask:'<사원현황> 보고서를 직급별로 묶고, 같은 직급 안에서는 급여가 많은 순으로 정렬하시오. txt순번은 그룹마다 1부터 다시 시작하게 하시오.',
-  why:'그룹화 기준을 맨 위에, 정렬 기준을 그 아래에 둬요. =1에 누적 합계 "그룹"이면 그룹마다 1, 2, 3…이 돼요.'}
+  why:'그룹화 기준을 맨 위에, 정렬 기준을 그 아래에 둬요. =1에 누적 합계 "그룹"이면 그룹마다 1, 2, 3…이 돼요.'},
+ {kind:'외부 데이터 · 엑셀 시트 가져오기',type:'imp',ask:'신입사원.xlsx 파일의 [명단] 시트를 가져와 <신입사원> 테이블을 새로 만드시오. 첫 행은 필드 이름이고, [메모] 필드는 가져오지 않으며, [사번]을 기본 키로 지정하시오.',
+  src:{kind:'xlsx',file:'신입사원.xlsx',sheet:'명단',rows:[['사번','이름','부서코드','입사일','메모'],['N01','유하준','D1','2027-01-04','교육 중'],['N02','신예린','D2','2027-01-04',''],['N03','장도겸','D3','2027-01-11','2월 배치'],['N04','허나연','D1','2027-01-11','']]},
+  target:{mode:'new',header:true,skip:[4],pk:0,name:'신입사원'},
+  why:'첫 행을 필드 이름으로 쓰려면 머리글 체크, 안 가져올 열은 "필드 포함 안 함", 기본 키는 "기본 키 선택"에서 골라요. "Access에서 기본 키 추가"를 고르면 [ID] 필드가 새로 생겨요.'},
+ {kind:'외부 데이터 · 텍스트 파일 가져오기',type:'imp',ask:'거래처.txt 파일을 가져와 <거래처> 테이블을 새로 만드시오. 필드는 쉼표(,)로 구분되어 있고 첫 행은 필드 이름이며, 기본 키는 지정하지 마시오.',
+  src:{kind:'txt',file:'거래처.txt',lines:['코드,거래처명,지역,담당자','C01,한빛상사,서울,문지후','C02,바다물산,부산,송아라','C03,들꽃유통,대구,엄태윤','C04,새벽식품,서울,진수빈']},
+  target:{mode:'new',delim:'comma',header:true,skip:[],pk:'none',name:'거래처'},
+  why:'텍스트 파일은 "구분" 방식에서 필드를 나누는 기호를 파일에 맞게 골라요. 기본 키를 지정하지 말라고 하면 "기본 키 없음"을 골라요.'}
 ];
 var KEY='khacclab.v1',done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 var cur=0,S=[];
-function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};if(p.type==='prop')return {sel:p.sel,props:{}};if(p.type==='rel')return {tables:p.tables.slice(),joins:[]};if(p.type==='cf')return {rule:{target:'all',kind:'val',op:'>=',v:'',exp:'',b:false,i:false,c:0}};if(p.type==='rep')return {lv:[],rs:'아니요'};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
+function fresh(i){var p=P[i];if(p.form)return {ctl:[],z:1,sel:-1};if(p.type==='prop')return {sel:p.sel,props:{}};if(p.type==='rel')return {tables:p.tables.slice(),joins:[]};if(p.type==='cf')return {rule:{target:'all',kind:'val',op:'>=',v:'',exp:'',b:false,i:false,c:0}};if(p.type==='rep')return {lv:[],rs:'아니요'};if(p.type==='imp')return {mode:'new',delim:'tab',header:false,skip:[],pk:'auto',name:p.src.kind==='xlsx'?p.src.sheet:p.src.file.replace(/\.\w+$/,'')};var cols=[];for(var k=0;k<6;k++)cols.push(C('',{show:true}));return {tables:p.tables.slice(),joins:[],total:false,cols:cols}}
 P.forEach(function(p,i){p.db=DB;p.hidden=DBH;S[i]=fresh(i)});
 
 function tabs(){$('#tabs').innerHTML=P.map(function(p,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===cur)+'"'+(done[i]?' class="ok"':'')+'>'+(i+1)+'</button>'}).join('');
   $('#tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;show()}})}
 function show(){var p=P[cur];tabs();$('#kind').textContent=(cur+1)+'. '+p.kind;$('#askp').textContent=p.ask;$('#fb').className='fb';$('#res').innerHTML='';
-  if(p.form)formUI();else if(p.type==='prop')propUI();else if(p.type==='rel')relUI();else if(p.type==='cf')cfUI();else if(p.type==='rep')repUI();else queryUI()}
+  if(p.form)formUI();else if(p.type==='prop')propUI();else if(p.type==='rel')relUI();else if(p.type==='cf')cfUI();else if(p.type==='rep')repUI();else if(p.type==='imp')impUI();else queryUI()}
 
 /* ───── 쿼리 디자인 ───── */
 function queryUI(){var p=P[cur],q=S[cur];
@@ -300,6 +316,37 @@ function formGrade(){var p=P[cur],st=S[cur],t=p.target;var c=st.ctl.filter(funct
   c=c[0];if(c.x===t.x&&c.y===t.y){done[cur]=1;save();tabs();return fb(true,'정답이에요!',p.why)}
   fb(false,'위치가 달라요','지금은 왼쪽 '+(c.x/10).toFixed(1)+'cm, 위쪽 '+(c.y/10).toFixed(1)+'cm예요. 왼쪽 '+(t.x/10).toFixed(1)+'cm, 위쪽 '+(t.y/10).toFixed(1)+'cm에 맞춰 보세요. 확대를 ×3 넘게 하면 0.1cm씩 움직여요.')}
 
+
+/* ───── 외부 데이터 가져오기 ───── */
+function impUI(){var p=P[cur],o=S[cur],txt=p.src.kind==='txt';
+  var pill=function(k,v,l){return '<button type="button" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(String(o[k])===String(v))+'">'+l+'</button>'};
+  var h='<div class="src"><b>'+esc(p.src.file)+(txt?'':' · ['+esc(p.src.sheet)+'] 시트')+'</b>'+(txt?'<pre>'+esc(p.src.lines.join('\n'))+'</pre>':'<div class="res"><table>'+p.src.rows.map(function(r,i){return '<tr>'+r.map(function(v){return (i?'<td>':'<th>')+esc(v)+(i?'</td>':'</th>')}).join('')+'</tr>'}).join('')+'</table></div>')+'</div>';
+  h+='<div class="wiz"><div class="st"><em>1</em><b>저장 방법</b><div class="fmt">'+pill('mode','new','새 테이블로 가져오기')+pill('mode','append','기존 테이블에 레코드 추가')+pill('mode','link','연결 테이블 만들기')+'</div></div>';
+  if(txt)h+='<div class="st"><em>2</em><b>구분 기호</b><div class="fmt">'+['tab','semi','comma','space'].map(function(d){return pill('delim',d,AQ.DELIM_NAME[d])}).join('')+'</div></div>';
+  h+='<div class="st"><em>'+(txt?3:2)+'</em><label class="chk"><input type="checkbox" id="ihd"'+(o.header?' checked':'')+'> '+(txt?'첫 행에 필드 이름 포함':'첫 행에 열 머리글이 있음')+'</label></div>';
+  h+='<div class="st"><em>'+(txt?4:3)+'</em><b>필드 옵션</b><span class="hint">필드 이름을 누르면 "필드 포함 안 함(건너뛰기)"이 켜지고 꺼져요.</span><div class="res" id="iprev"></div></div>';
+  h+='<div class="st"><em>'+(txt?5:4)+'</em><b>기본 키</b><div class="fmt">'+pill('pkm','auto','Access에서 기본 키 추가')+pill('pkm','pick','기본 키 선택')+pill('pkm','none','기본 키 없음')+'</div><select id="ipk" aria-label="기본 키로 쓸 필드"></select></div>';
+  h+='<div class="st"><em>'+(txt?6:5)+'</em><label class="tn">테이블로 가져오기 <input type="text" id="inm" value="'+esc(o.name)+'" autocomplete="off" spellcheck="false"></label></div></div>';
+  h+='<div class="bar"><button type="button" id="gradeb">마침 (채점)</button><button type="button" class="sub" id="resetb">처음부터</button></div>';
+  $('#work').innerHTML=h;
+  $('#work').querySelectorAll('.fmt button').forEach(function(b){b.onclick=function(){var k=b.dataset.k,v=b.dataset.v;if(k==='pkm'){o.pk=v==='pick'?(typeof o.pk==='number'?o.pk:impFirstKeep()):v}else o[k]=v;impSync()}});
+  $('#ihd').onchange=function(){o.header=this.checked;impSync()};
+  $('#ipk').onchange=function(){o.pk=+this.value;impSync()};
+  $('#inm').oninput=function(){o.name=this.value};
+  $('#gradeb').onclick=function(){var g=AQ.impGrade(p,o);fb(g.ok,g.title,g.msg);impResult(g.mine);if(g.ok){done[cur]=1;save();tabs()}};
+  $('#resetb').onclick=function(){S[cur]=fresh(cur);impUI()};
+  impSync()}
+function impNames(){var o=S[cur];return AQ.impTable(P[cur].src,Object.assign({},o,{skip:[],pk:'none'})).head}
+function impFirstKeep(){var o=S[cur],n=impNames();for(var i=0;i<n.length;i++)if(o.skip.indexOf(i)<0)return i;return 0}
+function impSync(){var p=P[cur],o=S[cur],names=impNames(),pm=o.pk==='auto'||o.pk==='none'?o.pk:'pick';
+  o.skip=o.skip.filter(function(i){return i<names.length});if(typeof o.pk==='number'&&(o.pk>=names.length||o.skip.indexOf(o.pk)>=0))o.pk=impFirstKeep();
+  $('#work').querySelectorAll('.fmt button').forEach(function(b){var k=b.dataset.k;b.setAttribute('aria-pressed',k==='pkm'?b.dataset.v===pm:String(o[k])===b.dataset.v)});
+  $('#ipk').innerHTML=names.map(function(n,i){return o.skip.indexOf(i)>=0?'':'<option value="'+i+'"'+(o.pk===i?' selected':'')+'>'+esc(n)+'</option>'}).join('');$('#ipk').hidden=pm!=='pick';
+  var t=AQ.impTable(p.src,Object.assign({},o,{skip:[],pk:'none'})),body=t.rows.slice(0,3);
+  $('#iprev').innerHTML='<table><tr>'+names.map(function(n,i){var off=o.skip.indexOf(i)>=0;return '<th><button type="button" class="skp'+(off?' off':'')+'" data-c="'+i+'" aria-pressed="'+off+'">'+esc(n)+(off?' · 건너뜀':'')+'</button></th>'}).join('')+'</tr>'+body.map(function(r){return '<tr>'+r.map(function(v,i){return '<td class="'+(o.skip.indexOf(i)>=0?'off':'')+'">'+esc(AQ.fmt(v))+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+  $('#iprev').querySelectorAll('.skp').forEach(function(b){b.onclick=function(){var c=+b.dataset.c,k=o.skip.indexOf(c);if(k>=0)o.skip.splice(k,1);else o.skip.push(c);impSync()}});
+  impResult(AQ.impTable(p.src,o),true)}
+function impResult(t,live){if(!t)return;$('#res').innerHTML='<table><caption>'+(live?'만들어질 테이블':'가져온 테이블')+' <'+esc(t.name||'(이름 없음)')+'> · '+t.rows.length+'개 레코드</caption><tr>'+t.head.map(function(h){return '<th>'+(h===t.pk?'🔑 ':'')+esc(h)+'</th>'}).join('')+'</tr>'+t.rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+esc(AQ.fmt(v))+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
 
 /* ───── 테이블 속성 ───── */
 var MF=[['이름','짧은 텍스트'],['점수','숫자'],['전화번호','짧은 텍스트'],['가입일','날짜/시간']];

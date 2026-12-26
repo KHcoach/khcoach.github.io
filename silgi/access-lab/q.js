@@ -130,5 +130,48 @@
     return { ok: true, title: '정답이에요!', msg: P.why, mine };
   }
 
-  return { parseCriteria, run, grade, AGG, fmt, cmp };
+  // ── 외부 데이터 가져오기 (엑셀 시트·구분 기호 텍스트 파일 → 새 테이블) ──
+  // src: { kind: 'xlsx'|'txt', rows: [[...]] 또는 lines: ['a,b', ...] }
+  // o: { mode: 'new'|'append'|'link', delim: 'tab'|'semi'|'comma'|'space', header, skip: [열 번호], pk: 'auto'|'none'|열 번호, name }
+  const DELIM = { tab: '\t', semi: ';', comma: ',', space: ' ' };
+  const DELIM_NAME = { tab: '탭', semi: '세미콜론', comma: '쉼표', space: '공백' };
+  const ro = w => { const c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 && c % 28 !== 8 ? '으로' : '로'; };
+  const eul = w => { const c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 ? '을' : '를'; };
+  function impRows(src, o) {
+    const raw = src.kind === 'txt' ? src.lines.map(l => l.split(DELIM[o.delim] || '\t')) : src.rows.map(r => r.slice());
+    const n = Math.max(...raw.map(r => r.length)); raw.forEach(r => { while (r.length < n) r.push(''); });
+    return raw;
+  }
+  function impTable(src, o) {
+    const raw = impRows(src, o), n = raw[0].length;
+    const names = o.header ? raw[0].map((h, i) => String(h).trim() || '필드' + (i + 1)) : raw[0].map((h, i) => '필드' + (i + 1));
+    const data = (o.header ? raw.slice(1) : raw).filter(r => r.some(v => String(v).trim() !== ''));
+    const keep = names.map((h, i) => i).filter(i => !(o.skip || []).includes(i));
+    const num = keep.map(i => data.length > 0 && data.every(r => /^-?\d+(\.\d+)?$/.test(String(r[i]).trim())));
+    let head = keep.map(i => names[i]), rows = data.map(r => keep.map((i, k) => num[k] ? +String(r[i]).trim() : String(r[i]).trim()));
+    let pk = null;
+    if (o.pk === 'auto') { head = ['ID'].concat(head); rows = rows.map((r, i) => [i + 1].concat(r)); pk = 'ID'; }
+    else if (typeof o.pk === 'number' && keep.includes(o.pk)) pk = names[o.pk];
+    return { name: String(o.name || '').trim(), head, rows, pk, cols: n };
+  }
+  function impGrade(P, o) {
+    const t = P.target, mine = impTable(P.src, o), ans = impTable(P.src, t);
+    const bad = (title, msg) => ({ ok: false, title, msg, mine });
+    if (o.mode === 'append') return bad('기존 테이블에 추가했어요', `지시는 <${ans.name}> 테이블을 새로 만드는 거예요. "새 테이블로 가져오기"를 골라요.`);
+    if (o.mode === 'link') return bad('연결 테이블을 만들었어요', '연결은 원본 파일을 바라보기만 해서 데이터가 이 데이터베이스에 들어오지 않아요. "새 테이블로 가져오기"를 골라요.');
+    if (P.src.kind === 'txt' && o.delim !== t.delim) return bad('필드가 바르게 나뉘지 않았어요', `지금은 ${DELIM_NAME[o.delim]}${ro(DELIM_NAME[o.delim])} 나눠서 필드가 ${mine.cols}개가 됐어요. 이 파일은 ${DELIM_NAME[t.delim]}${ro(DELIM_NAME[t.delim])} 필드가 구분돼 있어요.`);
+    if (!o.header && t.header) return bad('첫 행이 데이터로 들어갔어요', `필드 이름이 필드1, 필드2…가 되고, "${impRows(P.src, o)[0].join(', ')}"가 레코드 한 줄로 들어갔어요. ${P.src.kind === 'txt' ? '"첫 행에 필드 이름 포함"' : '"첫 행에 열 머리글이 있음"'}을 체크해요.`);
+    const names = impTable(P.src, Object.assign({}, o, { skip: [], pk: 'none' })).head;
+    const extra = (o.skip || []).filter(i => !(t.skip || []).includes(i)).map(i => names[i]), keepX = (t.skip || []).filter(i => !(o.skip || []).includes(i)).map(i => names[i]);
+    if (keepX.length) return bad('가져오면 안 되는 필드가 있어요', `[${keepX.join('], [')}] 필드는 "필드 포함 안 함"으로 건너뛰어요.`);
+    if (extra.length) return bad('필요한 필드를 빼 버렸어요', `[${extra.join('], [')}] 필드도 가져와야 해요.`);
+    if (mine.pk !== ans.pk) {
+      if (o.pk === 'auto') return bad('ID 필드가 새로 생겼어요', `"Access에서 기본 키 추가"를 고르면 일련번호 [ID] 필드가 앞에 붙어요. ${ans.pk ? `"기본 키 선택"에서 [${ans.pk}]를 골라요.` : '지시대로 "기본 키 없음"을 골라요.'}`);
+      return bad('기본 키가 달라요', ans.pk ? `기본 키는 [${ans.pk}]예요. "기본 키 선택"에서 골라요.` : '지시에 기본 키를 지정하지 말라고 했어요. "기본 키 없음"을 골라요.');
+    }
+    if (mine.name !== ans.name) return bad('테이블 이름이 달라요', `지금 이름은 "${mine.name || '(빈칸)'}"이에요. "테이블로 가져오기" 칸에 ${ans.name}${eul(ans.name)} 넣어요.`);
+    return { ok: true, title: '정답이에요!', msg: P.why, mine };
+  }
+
+  return { parseCriteria, run, grade, AGG, fmt, cmp, impTable, impGrade, DELIM_NAME };
 });
