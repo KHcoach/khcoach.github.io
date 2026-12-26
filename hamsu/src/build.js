@@ -531,7 +531,7 @@ ${t([['매크로 이름', '지시된 이름을 글자 하나 다르지 않게 �
     ['잘못 기록했을 때', '고치려 하지 말고 매크로를 삭제한 뒤 같은 이름으로 다시 기록하는 편이 빨라요.']])}
 <h2>연습 순서 추천</h2>
 <p>함수가 손에 익으면 나머지는 순서를 외우는 작업이라 훨씬 빨리 늘어요. 하루에 분석작업 하나, 기타작업 하나씩 직접 눌러 보고, 이동 시간에는 폰으로 함수와 프로시저를 풀어 보세요.</p>
-<p><a href="/silgi/">실기 함수 연습 →</a> · <a href="/silgi/vba/">VBA 프로시저 빈칸 채우기 →</a> · <a href="/silgi/sql/">액세스 쿼리 빈칸 채우기 →</a></p>
+<p><a href="/silgi/">실기 함수 연습 →</a> · <a href="/silgi/vba/">VBA 프로시저 빈칸 채우기 →</a> · <a href="/silgi/sql/">액세스 쿼리 빈칸 채우기 →</a> · <a href="/silgi/access/">액세스 속성·식 빈칸 채우기 →</a></p>
 <div class="tip"><b>참고</b> 메뉴 이름과 위치는 MS Office 2021 기준이에요. 실제 문제의 지시사항은 회차마다 다르니, 여기 적힌 것은 "확인할 곳"의 목록으로 써 주세요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</div>`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '실기 엑셀 체크리스트', item: url }] };
@@ -1028,6 +1028,13 @@ const sqlPage = () => quizPage(require('./sql.js'), { path: '/silgi/sql/', key: 
   desc: n => `컴활 1급 필기 3과목과 실기 액세스에 나오는 SQL을 빈칸 채우기로 연습합니다. SELECT, WHERE, ORDER BY, GROUP BY, HAVING, Like, Between, In, UPDATE, DELETE, INSERT, INNER JOIN까지 ${n}문제, 바로 채점.`,
   lead: n => `쿼리에 쓰이는 SQL 낱말과 조건식 ${n}개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.` });
 
+const accessPage = () => quizPage(require('./access.js'), { path: '/silgi/access/', key: 'khacc.v1', h1: '액세스 속성·식 빈칸 채우기', crumb: '액세스 속성·식',
+  how: '속성 시트와 식의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 실기 액세스의 테이블 속성, 폼·보고서 속성, 컨트롤 원본 식, 매크로와 이벤트 프로시저에서 직접 입력하는 값을 익히는 연습이에요. 쿼리 SQL은 <a href="/silgi/sql/">액세스 쿼리 빈칸 채우기</a>에 따로 있어요.',
+  note: '모두 새로 만든 연습 문제예요. 테이블·폼·컨트롤 이름은 시험마다 달라지니, 속성 이름과 식의 모양을 익혀 두세요. 디자인 보기에서 컨트롤을 놓고 크기를 맞추는 일은 액세스에서 직접 눌러 보며 연습해야 해요.',
+  title: n => `컴활 1급 실기 액세스 속성·식 빈칸 채우기 ${n}문제 (무료) | 셀코치`,
+  desc: n => `컴활 1급 실기 액세스에서 직접 입력하는 값을 빈칸 채우기로 연습합니다. 유효성 검사 규칙, 입력 마스크, 레코드 원본, 컨트롤 원본, IIf, DLookUp, Format, 누적 합계, OpenReport, Forms!, FilterOn까지 ${n}문제, 바로 채점.`,
+  lead: n => `테이블·폼·보고서 속성과 식 ${n}개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.` });
+
 // ---- 쓰기 ----
 const outDir = path.join(ROOT, 'hamsu');
 let n = 0;
@@ -1052,6 +1059,8 @@ fs.mkdirSync(path.join(ROOT, 'silgi', 'vba'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'silgi', 'vba', 'index.html'), vbaPage());
 fs.mkdirSync(path.join(ROOT, 'silgi', 'sql'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'silgi', 'sql', 'index.html'), sqlPage());
+fs.mkdirSync(path.join(ROOT, 'silgi', 'access'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'silgi', 'access', 'index.html'), accessPage());
 fs.mkdirSync(path.join(ROOT, 'guide', 'pilgi'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guide', 'pilgi', 'index.html'), conceptHub());
 fs.mkdirSync(path.join(ROOT, 'guide', 'tier'), { recursive: true });
@@ -1083,7 +1092,7 @@ function lastmod(u) {
     return git(['log', '-1', '--format=%cs', '--', ...files]) || TODAY;
   } catch (e) { return TODAY; }
 }
-const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/set/1/', '/silgi/vba/', '/silgi/sql/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/access-query/', '/guide/array-formula/', '/guide/format-m-mm/', '/guide/margin/', '/guide/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
+const urls = ['/', '/silgi/', '/silgi/p/', '/silgi/set/1/', '/silgi/vba/', '/silgi/sql/', '/silgi/access/', '/pilgi/', '/guide/2027/', '/guide/ai/', '/guide/win11/', '/guide/silgi/', '/guide/tier/', '/guide/faq/', '/guide/start/', '/guide/pair/', '/guide/access-query/', '/guide/array-formula/', '/guide/format-m-mm/', '/guide/margin/', '/guide/', '/guide/vs/', ...VS.map(v => `/guide/vs/${v[0]}/`), '/guide/error/', ...ERR.map(e => `/guide/error/${e[0]}/`), '/guide/pilgi/', '/guide/pilgi/1/', '/guide/pilgi/2/', '/guide/pilgi/3/', '/hamsu/', '/hamsu/cheatsheet/', ...G.map(g => `/hamsu/${g.slug}/`), ...PS.map((p, i) => `/silgi/p/${i + 1}/`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 console.log(`문제 페이지 ${PS.length}개, 함수 페이지 ${n}개, 목록 1개, map.js, sitemap.xml(${urls.length}개 주소)`);

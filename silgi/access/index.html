@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/fv.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="컴활 1급 실기 액세스에서 직접 입력하는 값을 빈칸 채우기로 연습합니다. 유효성 검사 규칙, 입력 마스크, 레코드 원본, 컨트롤 원본, IIf, DLookUp, Format, 누적 합계, OpenReport, Forms!, FilterOn까지 26문제, 바로 채점.">
+<link rel="canonical" href="https://cellcoach.kr/silgi/access/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="셀코치">
+<meta property="og:title" content="컴활 1급 실기 액세스 속성·식 빈칸 채우기 26문제 (무료) | 셀코치">
+<meta property="og:description" content="컴활 1급 실기 액세스에서 직접 입력하는 값을 빈칸 채우기로 연습합니다. 유효성 검사 규칙, 입력 마스크, 레코드 원본, 컨트롤 원본, IIf, DLookUp, Format, 누적 합계, OpenReport, Forms!, FilterOn까지 26문제, 바로 채점.">
+<meta property="og:url" content="https://cellcoach.kr/silgi/access/">
+<meta property="og:image" content="https://cellcoach.kr/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="셀코치">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+<title>컴활 1급 실기 액세스 속성·식 빈칸 채우기 26문제 (무료) | 셀코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* VOICE a clear study note, exact and calm
+   IDEA a reference card from an Excel workbook: syntax, a small sheet, the answer cell marked
+   PICTURE the example sheet with the result cell outlined in green
+   COLOUR mint ground, white rounded cards, Excel green for results, red pen for common mistakes
+   TYPE Pretendard for text, IBM Plex Mono for formulas and cell addresses
+   LAYOUT one reading column: syntax, examples, mistakes, practice links */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0d120f);--card:light-dark(#ffffff,#151c18);--ink:light-dark(#17211b,#e6ede8);--mute:light-dark(#5f6b63,#97a69d);--txt:light-dark(#3d4a42,#c9d6ce);--green:light-dark(#107c41,#5fd197);--btn:light-dark(#107c41,#1f7a4d);--greenbg:light-dark(#e7f3ec,#173226);--pen:light-dark(#d23a2a,#ff7a66);--penbg:light-dark(#ffecec,#3a1b17);--line:light-dark(#dde3de,#26302a);--head:light-dark(#f0f2ef,#1b231e);--soft:light-dark(#f9faf8,#121914);--shadow:0 0 0 1px var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all}
+a{color:var(--green)}
+.top{color:var(--ink);padding:14px max(5vw,16px) 6px}
+.in{max-width:860px;margin:0 auto}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;align-items:center;min-height:40px}
+.crumb a{color:var(--green);font-weight:700;text-decoration:none;padding:10px 4px;margin:-10px -4px}html{touch-action:manipulation;-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.crumb span{color:var(--mute)}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:10px 0 8px;overflow-wrap:anywhere}
+.top p{margin:0;font-size:17px;color:var(--mute);max-width:40em}
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 24px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 12px;font-weight:800;letter-spacing:-.03em}
+.mono,code,.syn,.fx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.syn{background:var(--card);border-left:5px solid var(--green);border-radius:16px;padding:14px 16px;font-size:15.5px;font-weight:500;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.args{width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px}
+.args th,.args td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.args{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border-collapse:separate;border-spacing:0;overflow:hidden}
+.args th,.args td{padding:12px 14px}.args tr:last-child th,.args tr:last-child td{border-bottom:0}
+.args th{white-space:nowrap;color:var(--ink);font-weight:800;width:1%}.args td{color:var(--txt)}
+@media(max-width:620px){.args,.args tbody{display:block}.args tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.args tr:last-child{border-bottom:0}.args th,.args td{display:block;border:0;padding:0;width:auto;white-space:normal}.args th{font-size:16.5px;margin-bottom:3px}}
+.vs{display:grid;gap:10px}.vs+.vs{margin-top:10px}
+.vr{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vr>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.vp{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.vp>div{border-radius:12px;padding:9px 12px 10px;font-weight:700;font-size:15.5px;line-height:1.45}
+.vp small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;margin-bottom:2px;opacity:.75}
+.vp .o{background:var(--head);color:var(--txt)}.vp .n{background:var(--btn);color:#fff}.vp .k{background:var(--greenbg);color:var(--ink)}
+.vp .o.gone,.vp .n.gone{font-weight:600}.vp .n.gone{background:var(--penbg);color:var(--pen)}
+.vp>i{align-self:center;font-style:normal;font-weight:800;color:var(--mute);font-size:17px}
+.vr>p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--txt)}
+.vr.same{display:flex;gap:12px;align-items:flex-start}.vr.same>span{flex:none;margin-top:1px;background:var(--head);color:var(--txt);font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.vr.same>div b{display:block;font-weight:800}.vr.same>div{font-size:15.5px;color:var(--txt)}.vr.same>div b{color:var(--ink);font-size:16.5px}
+main>p{color:var(--txt)}
+details.sec{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:60px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{margin:0;font-size:18.5px}
+.pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--btn);position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;border-radius:2px;background:#fff;transform:translate(-50%,-50%);transition:transform .2s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}details.sec[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details.sec[open] .pm{background:var(--head)}details.sec[open] .pm::before,details.sec[open] .pm::after{background:var(--ink)}
+.secb{padding:0 14px 16px;background:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.secb>*:first-child{margin-top:0}.secb .vr,.secb .args,.secb .go a{box-shadow:none;border:1px solid var(--line)}
+.allbar{margin:16px 0 4px;text-align:right}.allbar button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.ex{border-radius:20px;padding:16px;margin-top:14px;background:var(--card);box-shadow:var(--shadow)}
+.ex h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);height:32px;padding:0 8px;white-space:nowrap}
+.sheet th{background:var(--head);color:var(--mute);font:500 12px "IBM Plex Mono",monospace;text-align:center;min-width:30px}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet tr.hd td{font-weight:600;background:var(--soft)}
+.sheet td.res{outline:2px solid var(--green);outline-offset:-2px;background:var(--greenbg);color:var(--green);font-weight:700}
+.fl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fl li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fx{font-size:14.5px;font-weight:500;overflow-wrap:anywhere}.fx b{color:var(--green);margin-right:6px}
+.fx .to{color:var(--green);font-weight:700;white-space:nowrap}
+.fl small{color:var(--mute);font-size:14px}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mis li{background:var(--card);border-radius:14px;padding:12px 14px 12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--pen)}
+.tip{background:var(--greenbg);border-radius:16px;padding:14px 16px;margin-top:10px}
+details.tip summary{cursor:pointer;list-style-position:inside}details.tip[open] summary{margin-bottom:6px}.more{font-size:14.5px;color:var(--mute);margin:10px 2px 0}.ask{font-size:18px;font-weight:600;line-height:1.6;margin:0}.cta{margin-bottom:8px}
+.tip{color:var(--ink)}.tip b{color:var(--ink);font-weight:800}
+.go{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.go a{display:flex;gap:10px;align-items:center;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:60px;background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.go a:hover{box-shadow:0 0 0 1.5px var(--green)}
+.go .no{flex:none;width:36px;height:36px;border-radius:12px;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.go small{display:block;color:var(--mute);font-size:13px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.cta{margin-top:36px;position:relative;background:var(--greenbg);color:var(--ink);border:2px solid var(--green);border-radius:4px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.cta::after{content:"";position:absolute;right:-5px;bottom:-5px;width:8px;height:8px;background:var(--green);border:1.5px solid var(--bg)}
+.cta p{margin:0;font-size:17px;font-weight:700}
+.cta a{background:var(--green);color:light-dark(#fff,#0d120f);border-radius:10px;padding:0 18px;min-height:48px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none}
+.cat{margin-top:26px}.cat h2{margin:0 0 10px;font-size:19px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.list a{display:block;border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:var(--shadow);transition:transform .15s}
+.list a:hover{box-shadow:0 0 0 1.5px var(--green)}
+.list b{display:block;font-size:17px;color:var(--green);font-weight:800}.list small{color:var(--mute);font-size:14px;display:block;margin-top:2px}
+footer{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 36px;font-size:13px;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.cs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pbtn{background:var(--btn);color:#fff;border:0;border-radius:14px;min-height:46px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.cs-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-decoration:none;color:var(--ink)}
+.cs-link b{font-weight:800}.cs-link small{display:block;color:var(--mute);font-size:14px}.cs-link .ar{color:var(--green);font-weight:800;white-space:nowrap}
+.cs{columns:2 340px;column-gap:16px;margin-top:8px}
+.cs section{break-inside:avoid;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 16px}
+.cs h2{margin:0 0 6px;font-size:16px;color:var(--green)}
+.cs dl{margin:0}.cs dt{font:500 13.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;margin-top:8px;overflow-wrap:anywhere}.cs dt a{color:var(--ink);text-decoration:none;display:inline-block;padding:7px 0;margin:-7px 0}.cs dt a b{color:var(--green)}
+.cs dd{margin:1px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light}body{background:#fff;font-size:11px}.top{padding:0}.top p,.crumb,.cs-bar,.cta,footer,.noprint{display:none}h1{font-size:20px;margin:0 0 6px}main{padding:0;max-width:none}.cs{columns:2;column-gap:8mm}.cs section{box-shadow:none;border:1px solid #cfd8d2;border-radius:6px;padding:6px 8px;margin:0 0 6px}.cs dt{font-size:11.5px;margin-top:6px}.cs dd{font-size:10.5px}.cs h2{font-size:13.5px;margin:0 0 2px}}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://cellcoach.kr/"},{"@type":"ListItem","position":2,"name":"실기","item":"https://cellcoach.kr/silgi/"},{"@type":"ListItem","position":3,"name":"액세스 속성·식 빈칸 채우기","item":"https://cellcoach.kr/silgi/access/"}]}</script>
+<script src="/motion.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/silgi/">실기</a><span aria-hidden="true">›</span><span>액세스 속성·식</span></nav>
+  <h1>액세스 속성·식 빈칸 채우기</h1>
+  <p>테이블·폼·보고서 속성과 식 26개를 직접 입력하며 익혀요. 폰에서도 풀 수 있어요.</p>
+</div></header>
+<main>
+<style>
+.vq{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.vq h3{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
+.vq h3 i{font-style:normal;font:500 13px "IBM Plex Mono",monospace;background:var(--head);color:var(--mute);border-radius:8px;padding:2px 8px}
+.vq h3 em{font-style:normal;margin-left:auto;font-size:13px;color:#fff;background:var(--btn);border-radius:999px;padding:2px 10px;display:none}
+.vq.ok h3 em{display:inline}
+.vq p{margin:0 0 10px;color:var(--txt)}
+.vq pre{margin:0 0 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font:500 14.5px/1.65 "IBM Plex Mono",monospace;overflow-x:auto;color:var(--ink);white-space:pre}
+.vq pre mark{background:var(--penbg);color:var(--pen);border-radius:6px;padding:1px 8px;font-weight:700}
+.vq.ok pre mark{background:var(--greenbg);color:var(--ink)}
+.vr2{display:flex;gap:8px}
+.vr2 input{flex:1;font:500 17px "IBM Plex Mono",monospace;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.vr2 input:focus{outline:none;border-color:var(--green)}
+.vr2 button,.vshow{font:800 16px inherit;font-family:inherit;border:0;border-radius:12px;padding:0 18px;min-height:48px;background:var(--btn);color:#fff;cursor:pointer}
+.vshow{background:none;color:var(--mute);font-weight:700;font-size:14px;padding:0;min-height:40px;text-decoration:underline}
+.vfb{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:15.5px;display:none;color:var(--ink)}
+.vfb.g{display:block;background:var(--greenbg)}.vfb.r{display:block;background:var(--penbg)}
+.vfb b{font-weight:800}.vfb code{font:500 15px "IBM Plex Mono",monospace}
+.vbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;font-weight:800;display:flex;gap:10px;align-items:center}
+.vbar span{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.vbar span i{display:block;height:100%;background:var(--btn);width:0}
+</style>
+<div class="tip"><b>이렇게 풀어요</b> 속성 시트와 식의 빨간 빈칸에 들어갈 말을 입력하고 채점을 눌러요. 대소문자와 띄어쓰기 개수는 달라도 정답으로 봐요. 실기 액세스의 테이블 속성, 폼·보고서 속성, 컨트롤 원본 식, 매크로와 이벤트 프로시저에서 직접 입력하는 값을 익히는 연습이에요. 쿼리 SQL은 <a href="/silgi/sql/">액세스 쿼리 빈칸 채우기</a>에 따로 있어요.</div>
+<div class="vbar"><b id="vcnt">0 / 26</b><span><i id="vfill"></i></span></div>
+<section class="vq" id="q1" data-i="0"><h3><i>1</i>테이블 · 범위 안의 값만<em>해결</em></h3><p>&lt;성적&gt; 테이블의 [점수] 필드에 0 이상 100 이하의 값만 입력되게 하시오.</p><pre>[필드 속성: 점수]
+유효성 검사 규칙: <mark>____</mark> 0 And 100</pre><div class="vr2"><input type="text" aria-label="1번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q2" data-i="1"><h3><i>2</i>테이블 · 정해진 값만<em>해결</em></h3><p>&lt;회원&gt; 테이블의 [성별] 필드에 &quot;남&quot; 또는 &quot;여&quot;만 입력되게 하시오.</p><pre>[필드 속성: 성별]
+유효성 검사 규칙: <mark>____</mark> (&quot;남&quot;,&quot;여&quot;)</pre><div class="vr2"><input type="text" aria-label="2번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q3" data-i="2"><h3><i>3</i>테이블 · 규칙을 어겼을 때 문구<em>해결</em></h3><p>[점수]에 범위를 벗어난 값을 넣으면 &quot;0~100 사이로 입력하세요&quot;가 뜨게 하시오.</p><pre>[필드 속성: 점수]
+유효성 검사 규칙: Between 0 And 100
+<mark>____</mark>: 0~100 사이로 입력하세요</pre><div class="vr2"><input type="text" aria-label="3번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q4" data-i="3"><h3><i>4</i>테이블 · 반드시 입력<em>해결</em></h3><p>&lt;회원&gt; 테이블의 [이름] 필드를 비워 둘 수 없게 하시오.</p><pre>[필드 속성: 이름]
+<mark>____</mark>: 예</pre><div class="vr2"><input type="text" aria-label="4번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q5" data-i="4"><h3><i>5</i>테이블 · 같은 값 막기<em>해결</em></h3><p>&lt;회원&gt; 테이블의 [전화번호] 필드에 같은 번호가 두 번 들어가지 않게 하시오.</p><pre>[필드 속성: 전화번호]
+인덱스: 예(<mark>____</mark> 불가능)</pre><div class="vr2"><input type="text" aria-label="5번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q6" data-i="5"><h3><i>6</i>테이블 · 오늘 날짜 자동 입력<em>해결</em></h3><p>새 레코드를 만들면 [가입일] 필드에 오늘 날짜가 자동으로 들어가게 하시오.</p><pre>[필드 속성: 가입일]
+기본값: <mark>____</mark>()</pre><div class="vr2"><input type="text" aria-label="6번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q7" data-i="6"><h3><i>7</i>테이블 · 비워도 되는 숫자 자리<em>해결</em></h3><p>[전화] 필드에 02-123-4567처럼 가운데 자리가 3자리여도, 4자리여도 입력되게 하시오.</p><pre>[필드 속성: 전화]
+입력 마스크: 00-<mark>____</mark>000-0000</pre><div class="vr2"><input type="text" aria-label="7번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q8" data-i="7"><h3><i>8</i>테이블 · 콤보 상자로 고르기<em>해결</em></h3><p>[부서코드] 필드를 &lt;부서&gt; 테이블의 값 중에서 콤보 상자로 고르게 하시오.</p><pre>[조회 속성: 부서코드]
+컨트롤 표시: 콤보 상자
+행 원본 유형: <mark>____</mark>
+행 원본: 부서</pre><div class="vr2"><input type="text" aria-label="8번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q9" data-i="8"><h3><i>9</i>폼 · 무엇을 보여 줄지<em>해결</em></h3><p>&lt;사원입력&gt; 폼이 &lt;사원&gt; 테이블의 레코드를 보여 주게 하시오.</p><pre>[폼 속성]
+<mark>____</mark>: 사원</pre><div class="vr2"><input type="text" aria-label="9번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q10" data-i="9"><h3><i>10</i>폼 · 텍스트 상자에 필드 연결<em>해결</em></h3><p>txt이름 텍스트 상자에 [이름] 필드 값이 나오게 하시오.</p><pre>[txt이름 속성]
+<mark>____</mark>: 이름</pre><div class="vr2"><input type="text" aria-label="10번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q11" data-i="10"><h3><i>11</i>폼 · 여러 레코드를 한 화면에<em>해결</em></h3><p>&lt;사원목록&gt; 폼에 레코드가 한 줄씩 여러 개 이어서 보이게 하시오.</p><pre>[폼 속성]
+기본 보기: <mark>____</mark> 폼</pre><div class="vr2"><input type="text" aria-label="11번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q12" data-i="11"><h3><i>12</i>폼 · 새 레코드만 입력<em>해결</em></h3><p>&lt;주문입력&gt; 폼을 열면 기존 레코드는 안 보이고 새 레코드만 입력하게 하시오.</p><pre>[폼 속성]
+<mark>____</mark>: 예</pre><div class="vr2"><input type="text" aria-label="12번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q13" data-i="12"><h3><i>13</i>폼 · 레코드 추가 막기<em>해결</em></h3><p>&lt;사원조회&gt; 폼에서 새 레코드를 추가할 수 없게 하시오.</p><pre>[폼 속성]
+<mark>____</mark>: 아니요</pre><div class="vr2"><input type="text" aria-label="13번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q14" data-i="13"><h3><i>14</i>폼 · Tab으로 건너뛰기<em>해결</em></h3><p>Tab 키를 눌러도 txt사번 컨트롤로는 커서가 가지 않게 하시오.</p><pre>[txt사번 속성]
+<mark>____</mark>: 아니요</pre><div class="vr2"><input type="text" aria-label="14번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q15" data-i="14"><h3><i>15</i>폼 · 합계 계산<em>해결</em></h3><p>폼 바닥글의 txt합계에 [금액] 필드의 합계가 나오게 하시오.</p><pre>[txt합계 속성]
+컨트롤 원본: =<mark>____</mark>([금액])</pre><div class="vr2"><input type="text" aria-label="15번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q16" data-i="15"><h3><i>16</i>폼 · 조건에 따라 다른 글자<em>해결</em></h3><p>txt결과에 [점수]가 60 이상이면 &quot;합격&quot;, 아니면 &quot;불합격&quot;이 나오게 하시오.</p><pre>[txt결과 속성]
+컨트롤 원본: =<mark>____</mark>([점수]&gt;=60,&quot;합격&quot;,&quot;불합격&quot;)</pre><div class="vr2"><input type="text" aria-label="16번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q17" data-i="16"><h3><i>17</i>폼 · 다른 테이블에서 값 찾기<em>해결</em></h3><p>txt부서명에 &lt;부서&gt; 테이블에서 [부서코드]가 같은 [부서명]을 찾아 표시하시오.</p><pre>[txt부서명 속성]
+컨트롤 원본: =<mark>____</mark>(&quot;부서명&quot;,&quot;부서&quot;,&quot;부서코드=&#39;&quot; &amp; [부서코드] &amp; &quot;&#39;&quot;)</pre><div class="vr2"><input type="text" aria-label="17번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q18" data-i="17"><h3><i>18</i>보고서 · 날짜 모양 바꾸기<em>해결</em></h3><p>txt입사일에 [입사일]이 &quot;2026년 03월&quot;처럼 나오게 하시오.</p><pre>[txt입사일 속성]
+컨트롤 원본: =<mark>____</mark>([입사일],&quot;yyyy년 mm월&quot;)</pre><div class="vr2"><input type="text" aria-label="18번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q19" data-i="18"><h3><i>19</i>보고서 · 쪽 번호<em>해결</em></h3><p>페이지 바닥글에 &quot;3 / 10&quot;처럼 현재 쪽과 전체 쪽 수가 나오게 하시오.</p><pre>[txt쪽 속성]
+컨트롤 원본: =[Page] &amp; &quot; / &quot; &amp; [<mark>____</mark>]</pre><div class="vr2"><input type="text" aria-label="19번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q20" data-i="19"><h3><i>20</i>보고서 · 그룹마다 1부터 번호<em>해결</em></h3><p>부서 그룹마다 txt순번이 1, 2, 3…으로 다시 시작하게 하시오.</p><pre>[txt순번 속성]
+컨트롤 원본: =1
+누적 합계: <mark>____</mark></pre><div class="vr2"><input type="text" aria-label="20번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q21" data-i="20"><h3><i>21</i>보고서 · 같은 값 한 번만<em>해결</em></h3><p>같은 부서 이름이 연달아 나오면 첫 줄에만 보이게 하시오.</p><pre>[txt부서 속성]
+<mark>____</mark>: 예</pre><div class="vr2"><input type="text" aria-label="21번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q22" data-i="21"><h3><i>22</i>보고서 · 그룹마다 새 쪽<em>해결</em></h3><p>부서 그룹이 바뀔 때마다 새 쪽에서 시작하게 하시오.</p><pre>[부서 머리글 속성]
+페이지 바꿈: <mark>____</mark></pre><div class="vr2"><input type="text" aria-label="22번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q23" data-i="22"><h3><i>23</i>매크로 · 보고서 열기<em>해결</em></h3><p>cmd인쇄를 누르면 &lt;사원현황&gt; 보고서가 인쇄 미리 보기로 열리게 매크로를 만드시오.</p><pre>[매크로]
+<mark>____</mark>
+  보고서 이름: 사원현황
+  보기 형식: 인쇄 미리 보기</pre><div class="vr2"><input type="text" aria-label="23번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q24" data-i="23"><h3><i>24</i>매크로 · 폼 값으로 조건 걸기<em>해결</em></h3><p>보고서를 열 때 &lt;사원조회&gt; 폼의 cmb부서에서 고른 부서만 나오게 하시오.</p><pre>Where 조건: [부서] = [<mark>____</mark>]![사원조회]![cmb부서]</pre><div class="vr2"><input type="text" aria-label="24번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q25" data-i="24"><h3><i>25</i>이벤트 · 폼 열기 코드<em>해결</em></h3><p>cmd열기를 누르면 &lt;사원정보&gt; 폼이 열리게 이벤트 프로시저를 완성하시오.</p><pre>Private Sub cmd열기_Click()
+    DoCmd.<mark>____</mark> &quot;사원정보&quot;
+End Sub</pre><div class="vr2"><input type="text" aria-label="25번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<section class="vq" id="q26" data-i="25"><h3><i>26</i>이벤트 · 고른 값으로 거르기<em>해결</em></h3><p>cmb부서에서 고른 부서의 레코드만 폼에 보이게 이벤트 프로시저를 완성하시오.</p><pre>Private Sub cmb부서_AfterUpdate()
+    Me.Filter = &quot;부서 = &#39;&quot; &amp; cmb부서 &amp; &quot;&#39;&quot;
+    Me.<mark>____</mark> = True
+End Sub</pre><div class="vr2"><input type="text" aria-label="26번 빈칸에 들어갈 말" placeholder="빈칸에 들어갈 말" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button">채점</button></div><div class="vfb" role="status"></div><button type="button" class="vshow">정답 보기</button></section>
+<div class="tip"><b>참고</b> 모두 새로 만든 연습 문제예요. 테이블·폼·컨트롤 이름은 시험마다 달라지니, 속성 이름과 식의 모양을 익혀 두세요. 디자인 보기에서 컨트롤을 놓고 크기를 맞추는 일은 액세스에서 직접 눌러 보며 연습해야 해요.</div>
+<script>
+(function(){var V=[[["Between"],"Between A And B는 A 이상 B 이하예요. >=0 And <=100으로 써도 같은 뜻이에요."],[["In"],"In (값1, 값2)는 괄호 안의 값 중 하나일 때만 통과시켜요. \"남\" Or \"여\"로 써도 돼요."],[["유효성 검사 텍스트"],"규칙은 \"유효성 검사 규칙\", 어겼을 때 뜨는 문구는 \"유효성 검사 텍스트\"에 적어요. 둘을 헷갈리기 쉬워요."],[["필수"],"\"필수\"를 예로 바꾸면 값을 넣지 않고는 레코드를 저장할 수 없어요."],[["중복"],"인덱스는 아니요 / 예(중복 가능) / 예(중복 불가능) 중에서 골라요. 같은 값을 막으려면 중복 불가능이에요."],[["Date","=Date","Date()"],"Date()는 오늘 날짜, Now()는 날짜와 시각까지 돌려줘요. 시각이 필요 없으면 Date()예요."],[["9"],"입력 마스크에서 0은 반드시 숫자를 넣는 자리, 9는 숫자를 넣어도 되고 비워도 되는 자리예요. 비워도 되는 첫 자리에 9를 써요."],[["테이블/쿼리"],"다른 테이블이나 쿼리에서 목록을 가져오면 \"테이블/쿼리\", 직접 값을 적으면 \"값 목록\"이에요."],[["레코드 원본"],"폼과 보고서 전체가 어떤 테이블·쿼리를 쓸지는 \"레코드 원본\", 텍스트 상자 하나가 무엇을 보여 줄지는 \"컨트롤 원본\"이에요."],[["컨트롤 원본"],"컨트롤 원본에 필드 이름을 적으면 그 필드와 연결돼요. =로 시작하면 계산식이 돼요."],[["연속"],"기본 보기는 단일 폼(한 번에 하나), 연속 폼(여러 개를 이어서), 데이터시트, 분할 표시 폼 중에서 골라요."],[["데이터 입력"],"\"데이터 입력\"을 예로 하면 폼이 빈 새 레코드로 열려요. 추가만 막는 \"추가 가능\"과 헷갈리지 마세요."],[["추가 가능"],"추가 가능(새 레코드), 삭제 가능(지우기), 편집 가능(고치기)을 따로 막을 수 있어요."],[["탭 정지"],"\"탭 정지\"를 아니요로 하면 Tab으로 이동할 때 그 컨트롤을 건너뛰어요. 순서를 바꾸는 건 \"탭 인덱스\"예요."],[["Sum"],"계산식은 =로 시작하고 필드 이름은 대괄호로 감싸요. 평균은 Avg, 개수는 Count예요."],[["IIf"],"액세스는 IF가 아니라 IIf를 써요. 엑셀 IF처럼 (조건, 참일 때, 거짓일 때) 순서예요."],[["DLookUp","DLookup"],"DLookUp(\"찾을 필드\",\"테이블\",\"조건\") 순서예요. 세 칸 모두 큰따옴표로 감싸요."],[["Format"],"Format(값,\"형식\")으로 모양만 바꿔요. yyyy는 연도 4자리, mm은 월 2자리, dd는 일 2자리예요."],[["Pages"],"[Page]는 현재 쪽, [Pages]는 전체 쪽 수예요. &로 글자와 이어 붙여요."],[["그룹"],"=1에 누적 합계를 \"그룹\"으로 하면 그룹마다 1부터 다시 세요. \"모두\"로 하면 보고서 끝까지 이어서 세요."],[["중복 내용 숨기기"],"\"중복 내용 숨기기\"를 예로 하면 바로 위 레코드와 값이 같을 때 표시하지 않아요."],[["구역 전"],"페이지 바꿈은 없음 / 구역 전 / 구역 후 / 구역 전/후 중에서 골라요. 그룹 머리글 앞에서 쪽을 넘기려면 구역 전이에요."],[["OpenReport"],"보고서는 OpenReport, 폼은 OpenForm으로 열어요. 닫을 때는 CloseWindow예요."],[["Forms"],"열려 있는 폼의 컨트롤은 [Forms]![폼 이름]![컨트롤 이름]으로 가리켜요."],[["OpenForm"],"DoCmd 뒤에 매크로 함수 이름을 그대로 써요. DoCmd.OpenReport, DoCmd.Close도 같은 방식이에요."],[["FilterOn"],"Filter에 조건을 넣은 뒤 FilterOn을 True로 해야 실제로 걸러져요. 둘 중 하나만 쓰면 안 걸러져요."]],KEY='khacc.v1',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var norm=function(s){return String(s).replace(/\s+/g,'').replace(/[−–]/g,'-').toLowerCase()},esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+function bar(){var n=0;for(var k in st)if(st[k])n++;document.getElementById('vcnt').textContent=n+' / '+V.length;document.getElementById('vfill').style.width=(n/V.length*100)+'%'}
+function done(q,i){q.classList.add('ok');q.querySelectorAll('mark').forEach(function(m){m.textContent=V[i][0][0]})}
+document.querySelectorAll('.vq').forEach(function(q){var i=+q.dataset.i,inp=q.querySelector('input'),fb=q.querySelector('.vfb');
+  if(st[i])done(q,i);
+  function check(){var v=norm(inp.value);if(!v){fb.className='vfb r';fb.innerHTML='빈칸에 들어갈 말을 먼저 입력해 주세요.';return}
+    if(V[i][0].some(function(a){return norm(a)===v})){fb.className='vfb g';fb.innerHTML='<b>정답이에요!</b> '+esc(V[i][1]);st[i]=1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}done(q,i);bar()}
+    else{fb.className='vfb r';fb.innerHTML='<b>아직 아니에요.</b> 철자를 다시 확인하거나 정답 보기를 눌러 보세요.'}}
+  q.querySelector('.vr2 button').addEventListener('click',check);inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+  q.querySelector('.vshow').addEventListener('click',function(){fb.className='vfb g';fb.innerHTML='<b>정답</b> <code>'+esc(V[i][0][0])+'</code><br>'+esc(V[i][1])})});
+bar()})();
+</script>
+<div class="cta"><p>읽기만 하면 금방 잊어요. 직접 써 보고 채점받아 보세요.</p><a href="/silgi/">실기 함수 연습하기 →</a></div>
+</main>
+<footer>문제와 예제는 모두 셀코치가 새로 만든 연습용이에요. 정확한 출제 기준은 대한상공회의소 자격평가사업단 공지를 확인하세요.</footer>
+<script data-goatcounter="https://khcoach.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
