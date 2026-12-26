@@ -53,4 +53,22 @@ const sg = o => A.subGrade(SP, Object.assign({ src: '사원목록', lm: '부서�
 T('sub ok', sg({}).ok); T('sub none', /없어요/.test(sg({ src: '' }).title)); T('sub other', /다른 폼/.test(sg({ src: '부서목록' }).title));
 T('sub nolink', /모든/.test(sg({ lm: '', lc: '' }).title)); T('sub half', /하나/.test(sg({ lc: '' }).title)); T('sub empty', /비었/.test(sg({ lm: '부서명' }).title));
 T('sub rows', A.subRows({ src: '사원목록', lm: '부서코드', lc: '부서코드' }, SD, '부서', SP.forms)[0].length === 2);
+// 이벤트 프로시저
+const ED = { 사원: [{ 사번: 1, 부서코드: 'D1', 직급: '대리' }, { 사번: 2, 부서코드: 'D2', 직급: '사원' }, { 사번: 3, 부서코드: 'D1', 직급: '사원' }] };
+const EF = { ev: 'filter', db: ED, hidden: ED, table: '사원', field: '부서코드', ctl: 'cmb부서', why: 'ok' };
+const ER = { ev: 'report', db: ED, hidden: ED, table: '사원', field: '직급', ctl: 'cmb직급', report: '사원현황', why: 'ok' };
+const Q = `'`, FL = `Me.Filter = "부서코드 = ${Q}" & cmb부서 & "${Q}"`;
+T('ev filter ok', A.evGrade(EF, [FL, 'Me.FilterOn = True']).ok);
+T('ev filter order ok', A.evGrade(EF, ['Me.FilterOn = True', FL]).ok);
+T('ev filter noquote', /묻는/.test(A.evGrade(EF, ['Me.Filter = "부서코드 = " & cmb부서', 'Me.FilterOn = True']).title));
+T('ev filter off', /켜지지/.test(A.evGrade(EF, [FL, 'Me.FilterOn = False']).title));
+T('ev filter dangling', /실행할 수 없어요/.test(A.evGrade(EF, [`Me.Filter = "부서코드 = ${Q}" & cmb부서 &`, 'Me.FilterOn = True']).title));
+const RW = `"직급 = ${Q}" & cmb직급 & "${Q}"`;
+T('ev report ok', A.evGrade(ER, [`DoCmd.OpenReport "사원현황", acViewPreview, , ${RW}`]).ok);
+T('ev report 3rd', /세 번째/.test(A.evGrade(ER, [`DoCmd.OpenReport "사원현황", acViewPreview, ${RW}`]).title));
+T('ev report print', /인쇄/.test(A.evGrade(ER, [`DoCmd.OpenReport "사원현황", acViewNormal, , ${RW}`]).title));
+T('ev report form', /폼을 열었/.test(A.evGrade(ER, [`DoCmd.OpenForm "사원현황", acViewPreview, , ${RW}`]).title));
+T('ev report nowhere', /조건이 없어요/.test(A.evGrade(ER, ['DoCmd.OpenReport "사원현황", acViewPreview']).title));
+T('ev where', A.whereRows(`부서코드 = 'D1'`, ED.사원).rows.length === 2 && A.whereRows('부서코드 = D1', ED.사원).ask === 'D1');
+T('ev vba quotes', A.vbaRun(['Me.Filter = "a = ""x"""'], {}).filter === 'a = "x"');
 console.log(fail ? fail + ' failed' : 'access-lab ok'); process.exit(fail ? 1 : 0);
