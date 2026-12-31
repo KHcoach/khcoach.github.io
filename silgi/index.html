@@ -833,7 +833,9 @@ function grade() {
       items.push({ ref: true, html: (fixed.length ? '' : '첫 칸은 맞는데, 수식을 채우면 다른 칸이 틀려요. ') + '복사할 때 움직이면 안 되는 범위가 밀리고 있어요.' + (loose.length ? ` 이렇게 고정하세요: ${loose.join(', ')}. 주소를 누르고 $ 전환(F4) 버튼을 쓰면 돼요.` : ' $ 전환(F4) 버튼으로 표 범위를 절대참조로 고정하세요.') });
       if (t.r2 > t.r1 && t.c2 > t.c1) items.push({ ref: true, tip: true, html: '행과 열로 모두 채우는 문제예요. 행 머리글은 열만 고정(<code>$A12</code>), 열 머리글은 행만 고정(<code>B$11</code>)하는 혼합 참조를 쓰세요.' });
     }
-    errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류: ${esc(ERR_TIP[c])}${ERR_PAGE[c] ? ` <a href="/guide/error/${ERR_PAGE[c]}/" target="_blank" rel="noopener">원인 더 보기 →</a>` : ''}` }); });
+    // #N/A가 IFS·SWITCH에서 났으면(찾기 함수 없이) 조회 안내 대신 '맞는 조건 없음'을 짚는다
+    const noMatch = !['VLOOKUP', 'HLOOKUP', 'LOOKUP', 'MATCH', 'XLOOKUP', 'XMATCH', 'INDEX'].some(f => info.fns.has(f)) && (info.fns.has('IFS') ? 'IFS는 맞는 조건이 하나도 없으면 #N/A가 나와요. 나머지 경우는 맨 끝에 TRUE,"값"을 넣어 처리하세요.' : info.fns.has('SWITCH') ? 'SWITCH는 맞는 값이 하나도 없으면 #N/A가 나와요. 맨 끝에 기본값을 넣어 처리하세요.' : '');
+    errCodes.forEach(c => { if (ERR_TIP[c]) items.push({ html: `${code(c)} 오류: ${esc(c === '#N/A' && noMatch ? noMatch : ERR_TIP[c])}${ERR_PAGE[c] ? ` <a href="/guide/error/${ERR_PAGE[c]}/" target="_blank" rel="noopener">원인 더 보기 →</a>` : ''}` }); });
     if (/배열/.test(p.tags.join()) && (info.fns.has('AND') || info.fns.has('OR')) && !solInfo.fns.has('AND')) items.push({ html: '배열 수식 안에서 AND·OR는 범위 전체를 하나의 TRUE/FALSE로 뭉쳐버려요. 조건마다 괄호로 감싸서 그리고는 <code>*</code>, 또는은 <code>+</code>로 연결하세요.' });
     // 반올림 안내는 반올림이 들어가는 문제에서, 참조가 밀린 게 아닐 때만
     const rounds = ['ROUND', 'ROUNDUP', 'ROUNDDOWN', 'TRUNC', 'INT', 'FIXED'].some(f => info.fns.has(f) || solInfo.fns.has(f));
