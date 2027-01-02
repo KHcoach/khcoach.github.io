@@ -36,7 +36,7 @@
    SIGNATURE "이어서 풀기"는 선택된 셀: 수식 입력줄, 열 머리글, 초록 선택 테두리와 채우기 핸들. 대담함은 여기 한 곳에만
    COLOUR paper #f6f7f4 · ink #17201a · grid #dde3de · excel #107c41 · select #e7f3ec (필기만 #d9622b)
    TYPE Pretendard 하나. 제목은 굵고 촘촘하게, 숫자는 tabular
-   LAYOUT 큰 버튼 넷(필기·실기·약점분석·오늘)만. 누르면 그 아래로 가지가 펼쳐짐(트리). 공유·카톡·앱 추가는 맨 아래 작은 줄 */
+   LAYOUT 세로 목록 하나. 필기·실기는 주요 연습이 바로 보이는 줄(한 번 눌러 바로 문제로), 자료는 '더 보기'로 한 단계만 펼침. 약점분석·오늘의 개념은 줄을 누르면 그 아래로 펼침. 공유·카톡·앱 추가는 맨 아래 작은 줄 */
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#0d120f);--card:light-dark(#ffffff,#151c18);--ink:light-dark(#17201a,#e6ede8);--mute:light-dark(#5f6b63,#97a69d);--line:light-dark(#dde3de,#26302a);--green:light-dark(#107c41,#5fd197);--fill:light-dark(#107c41,#5fd197);--sel:light-dark(#e7f3ec,#173226);--track:light-dark(#eceff0,#222b26);--head:light-dark(#f0f2ef,#1b231e);--pen:light-dark(#d23a2a,#ff7a66);--orange:light-dark(#d9622b,#ff9a5c);--r:18px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -64,25 +64,36 @@ h1 em{font-style:normal}
 .plan b{color:var(--green);font-weight:800}
 .plan:hover{border-color:var(--green)}
 h1{font-size:clamp(26px,7vw,36px)}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(min-width:860px){.big{grid-template-columns:repeat(4,1fr);gap:14px}}
-.b4{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:148px;padding:16px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
-.b4:hover{border-color:var(--green)}
-.b4:active{transform:scale(.98)}
-.b4[aria-expanded=true]{border-color:var(--green);background:var(--sel)}
-.b4 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:auto;background:var(--sel);color:var(--green)}
-.b4[aria-expanded=true] .ic{background:var(--card)}
-.b4 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.b4 b{font-size:20px;font-weight:850;letter-spacing:-.035em;line-height:1.25;margin-top:14px}
-.b4 small{color:var(--mute);font-size:13px;line-height:1.4;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* 카드 설명은 한 줄 (제목 높이를 맞춤) */
-.b4.pil .ic{color:var(--orange)}
-.b4.go4{background:var(--green);border-color:var(--green);color:light-dark(#fff,#0d120f)}
-.b4.go4 .ic{background:rgba(255,255,255,.18);color:inherit}
-.b4.go4 small{color:inherit;opacity:.85}
-.b4 .chev{position:absolute;top:16px;right:14px;color:var(--mute);font-size:18px;transition:transform .2s}
-.b4[aria-expanded=true] .chev{transform:rotate(90deg);color:var(--green)}
+/* 세로 목록: 구역(필기·실기)마다 제목 + 바로 가는 줄, 약점·오늘은 펼치는 줄 */
+.list{display:grid;gap:12px}
+@media(min-width:860px){.list{grid-template-columns:1fr 1fr;align-items:start}.list .wide{grid-column:1/-1}}
+.sec{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:6px}
+.sh{display:flex;align-items:center;gap:10px;padding:8px 8px 6px}
+.ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--sel);color:var(--green)}
+.ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pil .ic{color:var(--orange)}
+.sh b{font-size:19px;font-weight:850;letter-spacing:-.035em;line-height:1.2}
+.sh small{display:block;color:var(--mute);font-size:13px;font-weight:600;line-height:1.3}
+.row{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 12px;border-radius:12px;font:inherit;color:var(--ink);text-align:left;width:100%;background:none;border:0;cursor:pointer}
+.row+.row{border-top:1px solid var(--line);border-radius:0}
+.row span:not(.ic){display:flex;flex-direction:column;flex:1}
+.row span b{font-weight:800;font-size:16px;letter-spacing:-.025em;line-height:1.3}
+.row span small{font-weight:600;font-size:12.5px;color:var(--mute);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row i{flex:none;font-style:normal;color:var(--mute);font-size:20px;transition:transform .2s}
+.row:hover{background:var(--head)}
+.row.first{background:var(--green);color:light-dark(#fff,#0d120f);border-radius:12px;margin-bottom:2px}
+.row.first small,.row.first i{color:inherit;opacity:.85}
+.row.first+.row{border-top:0}
+.more{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:0 12px;margin-top:2px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer;text-align:left}
+.more i{font-style:normal;margin-left:auto;transition:transform .2s}
+.more:hover{color:var(--green)}
+.more[aria-expanded=true] i,.fold[aria-expanded=true] i{transform:rotate(90deg);color:var(--green)}
+.more+.res[hidden]{display:none}
+.fold{min-height:64px;scroll-margin-top:72px} /* #today 링크로 오면 브라우저가 이 줄로 바로 스크롤: 머리줄에 가리지 않게 */
+.fold[aria-expanded=true]{background:var(--sel)}
+.sec.go{border-color:var(--green)}
 /* 펼친 가지 */
-.panel{grid-column:1/-1;background:var(--card);border:1.5px solid var(--green);border-radius:var(--r);padding:8px;animation:pin .22s ease}
+.panel{padding:2px 4px 6px;animation:pin .22s ease}
 .panel[hidden]{display:none}
 @keyframes pin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .panel h2{font-size:13px;font-weight:800;color:var(--green);margin:8px 10px 4px}
@@ -114,10 +125,7 @@ h1{font-size:clamp(26px,7vw,36px)}
 .opts .dim{opacity:.6}
 .cv{margin:10px 2px 6px;font-size:14.5px;line-height:1.55}.cv.ok b{color:var(--green)}.cv.ng b{color:var(--orange)}
 .cq .more{display:inline-block;margin:2px 2px 0;font-weight:800;font-size:14px;color:var(--green);min-height:36px;line-height:36px}
-.b4.go4 .chev{color:inherit;opacity:.8}
-.b4.go4[aria-expanded=true]{background:var(--green);color:light-dark(#fff,#0d120f)}
-.b4.go4[aria-expanded=true] .chev{color:inherit}
-.cont{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 16px;min-height:52px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:15px}
+.cont{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 16px;min-height:52px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-size:15px}
 .cont[hidden]{display:none}
 .cont:hover{border-color:var(--green)}
 .cont b{flex:none;color:var(--green);font-weight:800}
@@ -155,25 +163,33 @@ button.dd.set{color:var(--mute);font-weight:700}
     <button type="button" class="plan" id="plan" aria-controls="pToday" hidden></button>
     <div class="ask" id="ask" hidden><b>시험일이 언제예요?</b><input type="date" id="askD" aria-label="시험일"><button type="button" class="ok" id="askOk">저장</button><button type="button" class="no" id="askNo">건너뛰기</button></div>
   </section>
-  <nav class="big" aria-label="메뉴">
-    <button type="button" class="b4 pil" id="tPilgi" aria-expanded="false" aria-controls="pPilgi"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg></span><b>필기</b><small id="pM">900여 문항 · 모의고사</small><span class="chev" aria-hidden="true">›</span></button>
-    <button type="button" class="b4" id="tSilgi" aria-expanded="false" aria-controls="pSilgi"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/></svg></span><b>실기</b><small id="sM">수식 쓰면 바로 채점</small><span class="chev" aria-hidden="true">›</span></button>
-    <button type="button" class="b4" id="tWeak" aria-expanded="false" aria-controls="pWeak"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><b>약점분석</b><small id="nM">틀린 문제가 모여요</small><span class="chev" aria-hidden="true">›</span></button>
-    <button type="button" class="b4 go4" id="today" aria-expanded="false" aria-controls="pToday"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span><b>오늘의 개념·문제</b><small id="tdT">개념 1개 · 실기 3문제</small><span class="chev" aria-hidden="true">›</span></button>
-  </nav>
   <a class="cont" id="cont" href="/silgi/#p1" hidden><b id="contN">1번 이어서 풀기</b><span id="contT"></span><i aria-hidden="true">›</i></a>
-  <div class="panel" id="pPilgi" hidden>
-    <div class="lv"><a class="first" href="/pilgi/#today">오늘의 10문제<small id="pT">과목 섞어서 10문제</small></a><a href="/pilgi/#mock">모의고사<small>제한시간 실전처럼</small></a><a href="/pilgi/">과목별 연습<small>단원 골라 풀기</small></a></div>
-    <h2>개념 정리</h2>
-    <div class="res"><a href="/guide/pilgi/">필기 필수 개념</a><a href="/guide/pair/">헷갈리는 개념 짝</a><a href="/guide/2027/">2027 개정 정리</a><a href="/guide/ai/">AI 기초 정리</a><a href="/guide/win11/">Windows 11 정리</a></div>
-  </div>
-  <div class="panel" id="pSilgi" hidden>
-    <div class="lv"><a class="first" id="sGo" href="/silgi/#p1">1번부터 풀기<small id="sGoT">수식을 직접 써서 채점</small></a><a href="/silgi/set/1/">계산작업 실전 세트 1<small>시험처럼 이어서 풀기</small></a><a href="/silgi/vba/">VBA·쿼리 연습<small>프로시저 · 액세스 쿼리</small></a></div>
-    <h2>공부 자료</h2>
-    <div class="res"><a href="/silgi/p/">문제 목록·해설</a><a href="/hamsu/">함수 사전</a><a href="/hamsu/cheatsheet/">함수 한 장 정리</a><a href="/guide/tier/?ref=home">함수 실수 티어</a><a href="/guide/vs/">헷갈리는 함수 비교</a><a href="/guide/error/">엑셀 오류 해결</a><a href="/guide/silgi/">실기 엑셀 체크리스트</a><a href="/guide/margin/?ref=home">합격 여유 점수 계산기</a><a href="/silgi/sql/">액세스 쿼리 연습</a></div>
-  </div>
-  <div class="panel" id="pWeak" hidden></div>
-  <div class="panel" id="pToday" hidden></div>
+  <nav class="list" aria-label="메뉴">
+    <section class="sec pil" id="sPilgi" data-tag="pilgi">
+      <div class="sh"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg></span><div><b>필기</b><small id="pM">900여 문항 · 모의고사</small></div></div>
+      <a class="row first" href="/pilgi/#today"><span><b>오늘의 10문제</b><small id="pT">과목 섞어서 10문제</small></span><i aria-hidden="true">›</i></a>
+      <a class="row" href="/pilgi/#mock"><span><b>모의고사</b><small>제한시간 실전처럼</small></span><i aria-hidden="true">›</i></a>
+      <a class="row" href="/pilgi/"><span><b>과목별 연습</b><small>단원 골라 풀기</small></span><i aria-hidden="true">›</i></a>
+      <button type="button" class="more" id="mP" aria-expanded="false" aria-controls="rP">개념 정리 5개<i aria-hidden="true">›</i></button>
+      <div class="res" id="rP" hidden><a href="/guide/pilgi/">필기 필수 개념</a><a href="/guide/pair/">헷갈리는 개념 짝</a><a href="/guide/2027/">2027 개정 정리</a><a href="/guide/ai/">AI 기초 정리</a><a href="/guide/win11/">Windows 11 정리</a></div>
+    </section>
+    <section class="sec" id="sSilgi" data-tag="silgi">
+      <div class="sh"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18"/></svg></span><div><b>실기</b><small id="sM">수식 쓰면 바로 채점</small></div></div>
+      <a class="row first" id="sGo" href="/silgi/#p1"><span><b>1번부터 풀기</b><small id="sGoT">수식을 직접 써서 채점</small></span><i aria-hidden="true">›</i></a>
+      <a class="row" href="/silgi/set/1/"><span><b>계산작업 실전 세트 1</b><small>시험처럼 이어서 풀기</small></span><i aria-hidden="true">›</i></a>
+      <a class="row" href="/silgi/vba/"><span><b>VBA·쿼리 연습</b><small>프로시저 · 액세스 쿼리</small></span><i aria-hidden="true">›</i></a>
+      <button type="button" class="more" id="mS" aria-expanded="false" aria-controls="rS">공부 자료 9개<i aria-hidden="true">›</i></button>
+      <div class="res" id="rS" hidden><a href="/silgi/p/">문제 목록·해설</a><a href="/hamsu/">함수 사전</a><a href="/hamsu/cheatsheet/">함수 한 장 정리</a><a href="/guide/tier/?ref=home">함수 실수 티어</a><a href="/guide/vs/">헷갈리는 함수 비교</a><a href="/guide/error/">엑셀 오류 해결</a><a href="/guide/silgi/">실기 엑셀 체크리스트</a><a href="/guide/margin/?ref=home">합격 여유 점수 계산기</a><a href="/silgi/sql/">액세스 쿼리 연습</a></div>
+    </section>
+    <section class="sec" id="sWeak">
+      <button type="button" class="row fold" id="tWeak" aria-expanded="false" aria-controls="pWeak"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><b>약점분석</b><small id="nM">틀린 문제가 모여요</small></span><i aria-hidden="true">›</i></button>
+      <div class="panel" id="pWeak" hidden></div>
+    </section>
+    <section class="sec go" id="sToday">
+      <button type="button" class="row fold" id="today" aria-expanded="false" aria-controls="pToday"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>오늘의 개념·문제</b><small id="tdT">개념 1개 · 실기 3문제</small></span><i aria-hidden="true">›</i></button>
+      <div class="panel" id="pToday" hidden></div>
+    </section>
+  </nav>
   <nav class="small" aria-label="더 보기">
     <a href="/guide/start/">처음이라면: 독학 첫날 가이드</a><a href="/guide/">막혔을 때 찾기</a><a href="/guide/faq/">합격 기준·FAQ</a>
     <button type="button" id="shareHub">친구에게 알려주기</button><a id="kakaoAdd" href="https://pf.kakao.com/_udVDX/friend" target="_blank" rel="noopener">카톡 채널(매주 1문제)</a><button type="button" id="install" hidden>홈 화면에 추가</button>
@@ -208,7 +224,7 @@ button.dd.set{color:var(--mute);font-weight:700}
   if (sTried && PS[s.cur || 0]) {
     next = s.cur || 0;
     if (isDone(next)) for (let k = 1; k <= PS.length; k++) { const j = (next + k) % PS.length; if (!isDone(j)) { next = j; break; } }
-    $('sGo').firstChild.textContent = `${next + 1}번 이어서 풀기`;
+    $('sGo').querySelector('b').textContent = `${next + 1}번 이어서 풀기`;
   }
   if (PS[next]) $('sGoT').textContent = PS[next].title;
   $('sGo').href = `/silgi/#p${next + 1}`;
@@ -277,23 +293,22 @@ button.dd.set{color:var(--mute);font-weight:700}
     if (window.KHDay) { const d = KHDay.info(); $('tdT').textContent = d.today >= d.goal ? `오늘 ${d.today}문제 · 목표 달성!` : d.today ? `오늘 ${d.today} / ${d.goal}문제` : '개념 1개 · 실기 3문제'; }
   }
 
-  // 트리: 버튼 하나를 누르면 그 아래로 가지가 펼쳐짐 (한 번에 하나)
-  const T = [['tPilgi', 'pPilgi', 'pilgi'], ['tSilgi', 'pSilgi', 'silgi'], ['tWeak', 'pWeak', 'weak'], ['today', 'pToday', 'today']];
-  const nav = document.querySelector('.big');
+  // 세로 목록: 필기·실기 줄은 바로 이동(누른 구역만 센다), 약점분석·오늘은 그 줄 아래로 펼침 (한 번에 하나)
+  ['sPilgi', 'sSilgi'].forEach(id => $(id).addEventListener('click', e => { if (e.target.closest('a')) ev('home-tap-' + $(id).dataset.tag); }));
+  [['mP', 'rP'], ['mS', 'rS']].forEach(([b, r]) => $(b).addEventListener('click', () => { const o = $(b).getAttribute('aria-expanded') !== 'true'; $(b).setAttribute('aria-expanded', String(o)); $(r).hidden = !o; if (o) ev('home-more-' + b); }));
+  const T = [['tWeak', 'pWeak', 'weak'], ['today', 'pToday', 'today']];
   function toggle(b, pn, tag, viaHash) {
     const open = $(b).getAttribute('aria-expanded') !== 'true';
     T.forEach(([b2, p2]) => { $(b2).setAttribute('aria-expanded', 'false'); $(p2).hidden = true; });
     if (!open) return;
     $(b).setAttribute('aria-expanded', 'true'); const P = $(pn); P.hidden = false;
-    // 누른 버튼이 있는 줄 바로 아래에 펼침 (폰 2열: 필기·실기 줄 / 약점·오늘 줄, PC 4열: 한 줄)
-    (getComputedStyle(nav).gridTemplateColumns.split(' ').length > 2 || b === 'tWeak' || b === 'today' ? $('today') : $('tSilgi')).after(P);
     const top = document.querySelector('.top').offsetHeight + 8, r = P.getBoundingClientRect();
-    // 링크로 들어온 경우: 패널 맨 위를 머리줄 바로 아래로 (질문과 보기가 첫 화면에). 누른 경우: 넘치는 만큼만
+    // 링크로 들어온 경우: 펼친 줄 맨 위를 머리줄 바로 아래로 (질문과 보기가 첫 화면에). 누른 경우: 넘치는 만큼만
     if (viaHash) {
       // 글꼴·이미지가 늦게 와서 위쪽 높이가 바뀌면 다시 맞춤 (그사이 사람이 스크롤했으면 건드리지 않음)
-      let mine = -1; const go = () => { if (mine >= 0 && Math.abs(scrollY - mine) > 2) return; scrollTo({ top: Math.max(0, scrollY + P.getBoundingClientRect().top - top), behavior: 'instant' }); mine = scrollY; };
+      let mine = -1; const go = () => { if (mine >= 0 && Math.abs(scrollY - mine) > 2) return; scrollTo({ top: Math.max(0, scrollY + $(b).getBoundingClientRect().top - top), behavior: 'instant' }); mine = scrollY; };
       go(); if (document.fonts) document.fonts.ready.then(go); addEventListener('load', go); setTimeout(go, 600);
-    } else if (r.bottom > innerHeight) scrollBy({ top: Math.min(r.top - 70, r.bottom - innerHeight + 12), behavior: 'smooth' });
+    } else if (r.bottom > innerHeight) scrollBy({ top: Math.min($(b).getBoundingClientRect().top - top, r.bottom - innerHeight + 12), behavior: 'smooth' });
     if (viaHash) { if (window.KHMetric) KHMetric.once('today-open-hash', window.KHDay ? KHDay.ymd(new Date()) : ''); } // 릴스 링크(#today)로 펼침: 누른 횟수(home-tap-today)와 따로
     else ev('home-tap-' + tag);
   }
